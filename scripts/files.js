@@ -20,6 +20,7 @@ const CONTENTS = {
   'dist/ristrel-surfaces.min.css': () => 'Surface, elevation, glass',
   'dist/ristrel-overlay.min.css': () => 'Media, overlay, scroll row',
   'dist/ristrel-patterns.min.css': () => 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder',
+  'dist/ristrel-extras.min.css': () => 'Toast, spinner, pagination, list group',
   'dist/ristrel-themes.min.css': () => `${lookCount()} looks set by data-rl-look`,
   'dist/ristrel-all.min.css': () => 'The core and the optional files above, in layer order, in one file',
   'behavior/index.js': () => 'The optional behavior module (ES module)',
@@ -86,7 +87,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) writeTables();
 // `packed` maps a package name to { version, paths }. A version written as an editor placeholder ("${1:0.3.1}") is not checked.
 export function cdnProblems(text, packed) {
   const problems = [];
-  const address = /(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/(@[\w-]+\/[\w-]+)@([^/\s"'`<>]+)\/([^\s"'`<>)]+)/g;
+  const address = /(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/(@[\w-]+\/[\w-]+)@([^/\s"'`<>]+)\/([^\s"'`<>)\\]+)/g;
   for (const [, name, version, path] of text.matchAll(address)) {
     const own = packed[name];
     if (!own) { problems.push(`${name} is not a package of this repository`); continue; }

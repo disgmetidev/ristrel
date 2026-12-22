@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { startTabs } from './installation.js';
 import { BASE } from '../config.js';
 import { escape } from '../lib/markdown.js';
 import { path, read } from '../lib/sources.js';
@@ -54,7 +55,7 @@ const header = (area) => `<a class="rl-skip" href="#content">Skip to content</a>
 
 // The footer lists only pages that exist.
 const FOOT = (version) => [
-  ['Docs', [['Installation', PAGES.install], ['Theming', 'docs/theming.html'], ['Browsers and devices', 'docs/browsers.html'], ['Accessibility', 'docs/accessibility.html']]],
+  ['Docs', [['Installation', PAGES.install], ['Theming', 'docs/theming.html'], ['Browser support', 'docs/browsers.html'], ['Accessibility', 'docs/accessibility.html']]],
   ['Library', [['Components', PAGES.components], ['Icons', PAGES.icons], ['Examples', PAGES.examples]]],
   ['Tools', [['Theme builder', PAGES.builder], ['VS Code extension', 'docs/editor.html'], ['Changelog', PAGES.changelog]]],
   ['Project', [['Repository', REPO, true], ['Limitations', 'docs/limitations.html'], ['License', REPO + '/blob/main/LICENSE', true]]],
@@ -117,9 +118,15 @@ function home(version, cssFile, facts) {
 <p class="meta">For an AI agent: <a href="${BASE}llms.txt">llms.txt</a> holds the rules and the vocabulary, and <a href="${BASE}docs/ai.html">ristrel check</a> checks the page it wrote.</p>
 </div>
 </div>
+<section class="quick rl-stack" aria-labelledby="quick">
+<h2 id="quick">Start a page</h2>
+<p>A complete page that needs nothing installed. <a href="${BASE}docs/first-page.html">Your first page</a> builds on it, and the <a href="${BASE}docs/layout-guide.html">layout guide</a> says which piece to use for what.</p>
+${startTabs(version, 'home')}
+</section>
 <section class="live" aria-labelledby="themes">
 <div class="rl-stack live-text"><h2 id="themes">${heading}</h2><p>${note}</p>
 <div class="live-chips rl-row" role="group" aria-label="Theme">${looks.map(([slug, name]) => `<button type="button" class="rl-button" data-rl-size="small" data-look="${slug || 'default'}" aria-pressed="${!slug}">${name}</button>`).join('')}</div>
+<div class="live-tools rl-row"><div class="rl-row" role="group" aria-label="Color mode">${['auto', 'light', 'dark'].map((m) => `<button type="button" class="rl-button" data-rl-size="small" data-mode="${m}" aria-pressed="${m === 'auto'}">${m[0].toUpperCase()}${m.slice(1)}</button>`).join('')}</div><button type="button" class="rl-button" data-rl-emphasis="solid" data-rl-size="small" id="copy-page">Copy a page with this look</button></div>
 <p class="meta"><a href="${BASE}docs/theming.html">How theming works</a>. <a href="${BASE}${PAGES.builder}">Make your own in the Theme builder</a>.</p></div>
 <div class="looks">${looks.map(sample).join('\n')}</div>
 </section>
@@ -213,7 +220,7 @@ ${footer(version)}
   const icons = { count: set.data.icons.length, spriteBytes: spriteText.length, spriteGzip: gzipSync(spriteText, { level: 9 }).length, cssGzip: gzipSync(readFileSync(set.css), { level: 9 }).length };
   const gz = (file) => gzipSync(readFileSync(file), { level: 9 }).length;
   const themeCount = Object.keys(JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'))).length;
-  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
+  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
     .map(([name, adds, entry]) => ({ name, adds, gzip: gz(exported(entry)) }));
   const { docs, comp, reference, changelog, overview, examples, recipes } = contentPages({ tokens, icons, files: { version, list } });
   // The order of the side navigation is the order of Previous and Next.
@@ -251,6 +258,7 @@ ${footer(version)}
   cpSync(exported('/surfaces.css'), resolve(out, 'lib/dist/ristrel-surfaces.min.css'));
   cpSync(exported('/overlay.css'), resolve(out, 'lib/dist/ristrel-overlay.min.css'));
   cpSync(exported('/patterns.css'), resolve(out, 'lib/dist/ristrel-patterns.min.css'));
+  cpSync(exported('/extras.css'), resolve(out, 'lib/dist/ristrel-extras.min.css'));
   cpSync(exported('/themes.css'), resolve(out, 'lib/dist/ristrel-themes.min.css'));
   cpSync(exported('/all.css'), resolve(out, 'lib/dist/ristrel-all.min.css'));
   // The files for AI agents are at the root of the site, as the package ships them.

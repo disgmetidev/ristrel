@@ -20,7 +20,13 @@ The command reads one file and reports a link to a file that is not in the packa
 
 ## Recipes
 
-The [recipes](../recipes/index.html) are eight complete pages made by following these rules, each with a different look and no CSS of its own: a store, an agency, a SaaS landing, a blog, game server hosting, a news site, a cooking site and a dashboard. They are the starting point for an agent: pick the one closest to the page you need, copy it and change the content.
+The [recipes](../recipes/index.html) are {{count}} complete pages made by following these rules, with no CSS of their own. They are the starting point for an agent: pick the one closest to the page you need, copy it and change the content.
+
+{{recipes}}
+
+Each recipe has an address of its own, listed with a one-line description in `llms.txt` and `llms-full.txt`, so an agent can read the HTML of one page without the rest.
+
+> **Tell the agent this.** Copy the HTML of the recipe, replace the text and the numbers, replace the pictures with ones you may use, and remove the simulation notice at the top and the demonstration script at the bottom. The photographs and the recipes are not in the npm package, so a project that installs Ristrel does not have them: the pictures of a recipe are only in the repository, each with its license in `ASSETS.md`.
 
 - Every recipe says at the top that it is a **simulation**: the buttons, links and forms do nothing, and nothing is sent or saved. Pressing one shows a message that says so.
 - Some things do move, so the pages feel alive: filters and search, a bag counter, a billing switch, a price slider, quantities that follow the servings, figures that change by themselves. That is `simulation.js` and the `data-sim-*` attributes, a small file of the demonstration and not part of Ristrel. A page of your own does not need it: delete the script, the attributes and the notice.

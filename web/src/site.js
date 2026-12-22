@@ -29,6 +29,22 @@ function showLook(chip, announce = true) {
   describeSamples();
 }
 for (const chip of chips) chip.addEventListener('click', () => showLook(chip));
+// Try it: the color mode of the samples, and the starter page written with the look that is shown.
+const modes = all('[data-mode]');
+for (const button of modes) button.addEventListener('click', () => {
+  for (const other of modes) other.setAttribute('aria-pressed', String(other === button));
+  const mode = button.dataset.mode;
+  mode === 'auto' ? one('.looks').removeAttribute('data-rl-theme') : one('.looks').setAttribute('data-rl-theme', mode);
+  one('#said').textContent = `${button.textContent} mode shown`;
+});
+one('#copy-page')?.addEventListener('click', async () => {
+  const chip = chips.find((c) => c.getAttribute('aria-pressed') === 'true');
+  const mode = modes.find((m) => m.getAttribute('aria-pressed') === 'true')?.dataset.mode;
+  let page = one('#home-cdn code').textContent.replace(/ data-rl-look="[^"]*"/, '');
+  page = page.replace('<html lang="en"', `<html lang="en"${chip.dataset.look === 'default' ? '' : ` data-rl-look="${chip.dataset.look}"`}${mode && mode !== 'auto' ? ` data-rl-theme="${mode}"` : ''}`);
+  await navigator.clipboard.writeText(page);
+  one('#said').textContent = `A page with the ${chip.textContent} look was copied`;
+});
 
 // Motion on the home page. It is all Web Animations, it starts only when the thing is in view and the window is visible, it is
 // off when reduced motion is asked for, and everything it moves is complete in the HTML when it does not run.

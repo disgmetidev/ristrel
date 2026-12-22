@@ -20,7 +20,7 @@ Spacing, borders, alignment and position use the start and end of the line: `inl
 
 ## What is tested
 
-Each of these runs in a browser with `dir="rtl"`, in the engines listed in [Browsers and devices](browsers.md):
+Each of these runs in a browser with `dir="rtl"`, in the engines listed in [Browser support](browsers.md):
 
 {{checks}}
 
@@ -30,4 +30,4 @@ The other components are written with the same properties and have not been mirr
 
 ## Related
 
-[Limitations](limitations.md), [Browsers and devices](browsers.md).
+[Limitations](limitations.md), [Browser support](browsers.md).

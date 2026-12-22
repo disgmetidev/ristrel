@@ -307,7 +307,7 @@ code { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
 }
 @media (max-width: 47.99rem) {
   .top .rl-button, .top .find, .top #theme { min-block-size: 2.75rem; min-inline-size: 2.75rem; }
-  .rl-code-head .rl-button, .install .rl-button, .icon-actions .rl-button, #icon-close, .icon-tools .rl-input { min-block-size: 2.75rem; }
+  .rl-code-head .rl-button, .install .rl-button, .quick .rl-button, .live-tools .rl-button, .icon-actions .rl-button, #icon-close, .icon-tools .rl-input { min-block-size: 2.75rem; }
 }
 /* A block marked to wrap shows every line whole, with its indent; nothing in it scrolls sideways. */
 .rl-code[data-wrap] pre { max-block-size: none; overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; background: none; }
@@ -359,12 +359,12 @@ code { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
 .hero .lede { font-size: var(--rl-text-lg); line-height: 1.45; max-inline-size: 36rem; }
 .live { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-6); align-items: start; margin-block-start: calc(var(--rl-space-8) * 1.5); }
 .live-text { --rl-stack-gap: var(--rl-space-3); }
-.live-chips { display: none; gap: var(--rl-space-2); }
-[data-js] .live-chips { display: flex; }
+.live-chips, .live-tools { display: none; gap: var(--rl-space-2); }
+[data-js] .live-chips, [data-js] .live-tools { display: flex; }
 .looks { display: grid; gap: var(--rl-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 [data-js] .looks { grid-template-columns: minmax(0, 1fr); }
 [data-js] .looks .sample:not(.is-on) { display: none; }
-.figures-band, .icons-band, .builder-band, .editor-band { margin-block-start: calc(var(--rl-space-8) * 1.5); }
+.quick, .figures-band, .icons-band, .builder-band, .editor-band { margin-block-start: calc(var(--rl-space-8) * 1.5); }
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--rl-space-6) var(--rl-space-4); margin: 0; }
 .figures dt { font-size: var(--rl-text-sm); color: var(--rl-ink-soft); }
 .figures dd { margin: 0; font-size: var(--rl-text-xl, 1.5rem); font-weight: var(--rl-weight-heavy); }

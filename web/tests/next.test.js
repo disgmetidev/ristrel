@@ -66,6 +66,19 @@ const look = (page, scope) => page.$eval(scope, (el) => {
 describe('files', () => {
   test('links and anchors resolve under the base path', () => assert.deepEqual(brokenLinks(dist), []));
 
+  test('every page names the current version of the package and no other: the home page and Installation say the same', () => {
+    const { version } = JSON.parse(readFileSync(new URL('../../packages/ristrel/package.json', import.meta.url), 'utf8'));
+    const { version: icons } = JSON.parse(readFileSync(new URL('../../packages/ristrel-icons/package.json', import.meta.url), 'utf8'));
+    const html = (file) => readFileSync(join(dist, file), 'utf8');
+    for (const file of pageFiles.filter((f) => !/^(changelog|icons)/.test(f))) {
+      for (const [, found] of html(file).matchAll(/@disgmetidev\/ristrel@(\d+\.\d+\.\d+)/g)) assert.equal(found, version, `${file} names ristrel@${found}`);
+    }
+    for (const file of ['index.html', 'docs/installation.html', 'docs/first-page.html']) assert.ok(html(file).includes(version), `${file} does not name ${version}`);
+    const stale = (file) => [...html(file).matchAll(/\b(0\.\d+\.\d+)\b/g)].map((m) => m[1]).filter((v) => v !== version && v !== icons);
+    assert.deepEqual(stale('index.html'), [], 'the home page names another version');
+    assert.deepEqual(stale('docs/installation.html'), [], 'Installation names another version');
+  });
+
   test('no page or published document names another library', () => {
     const others = /bootstrap|tailwind|popper|material design|foundation|bulma/i;
     for (const file of [...pageFiles, 'assets/search.json']) assert.doesNotMatch(readFileSync(join(dist, file), 'utf8'), others, file);
@@ -327,6 +340,19 @@ describe('behavior', () => {
     assert.equal(await page.evaluate(() => window.atFirstBody), 'dark');
   }));
 
+  test('try it: the color mode of the samples changes, and the copied page has the look and the mode that are shown', () => open(PAGES.home, {}, async (page) => {
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (v) => { window.page = v; } } }));
+    await page.click('[data-look="editorial"]');
+    await page.click('[data-mode="dark"]');
+    assert.equal(await page.getAttribute('.looks', 'data-rl-theme'), 'dark');
+    await page.click('#copy-page');
+    const copied = await page.evaluate(() => window.page);
+    assert.match(copied, /<html lang="en" data-rl-look="editorial" data-rl-theme="dark">/);
+    assert.match(copied, /<link rel="stylesheet" href="https:\/\/cdn\.jsdelivr\.net\/npm\/@disgmetidev\/ristrel@\d+\.\d+\.\d+\/dist\/ristrel-all\.min\.css">/);
+    await page.click('[data-mode="auto"]');
+    assert.equal(await page.getAttribute('.looks', 'data-rl-theme'), null);
+  }));
+
   test('copy writes the command and says so', () => open(PAGES.home, {}, async (page) => {
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (v) => { window.copied = v; } } }));
     await page.click('[data-copy]');
@@ -335,7 +361,7 @@ describe('behavior', () => {
   }));
 
   test('the contents mark the section in view with a bar', () => open(PAGES.install, {}, async (page) => {
-    assert.equal(await page.getAttribute('.toc [aria-current]', 'href'), '#install-from-npm');
+    assert.equal(await page.getAttribute('.toc [aria-current]', 'href'), '#start-a-page');
     await page.evaluate(() => document.getElementById('javascript').scrollIntoView());
     await page.waitForFunction(() => document.querySelector('.toc [aria-current]')?.hash === '#javascript');
     assert.equal(await page.$eval('.toc [aria-current]', (el) => getComputedStyle(el, '::before').borderInlineStartWidth), '3px');
@@ -369,7 +395,7 @@ describe('behavior', () => {
 
   test('without JavaScript the navigation and every section are there', () => open(PAGES.install, { javaScriptEnabled: false }, async (page) => {
     assert.equal(await page.locator('#side a[aria-current] >> visible=true').textContent(), 'Installation');
-    for (const id of ['install-from-npm', 'import-the-stylesheet', 'optional-files', 'your-first-page', 'change-a-variable', 'javascript', 'browser-support']) assert.ok(await page.isVisible(`#${id}`), id);
+    for (const id of ['start-a-page', 'install-from-npm', 'import-the-stylesheet', 'optional-files', 'your-first-page', 'change-a-variable', 'javascript', 'browser-support']) assert.ok(await page.isVisible(`#${id}`), id);
     for (const id of ['pm-npm', 'pm-pnpm', 'pm-yarn', 'pm-cdn']) assert.ok(await page.isVisible(`#${id}`), `${id}: without the script every way to install is shown`);
     assert.ok(await page.isVisible('text=Behavior is optional.'));
   }));
@@ -679,7 +705,7 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
   // Real boxes. 24 px is the floor of WCAG 2.2 (2.5.8) for any control that is not a link inside a sentence;
   // the controls a person reaches for on a phone are 44 px.
   const ANY = 'a[href], button, input:not([type=hidden]), select, summary, [role=tab]';
-  const INLINE = '.content p a, .content li a, .content td a, .content .meta a, .meta a, .lede a, .try-note a, .rl-skip, .hidden-text, .hidden-text a';
+  const INLINE = '.quick p a, .content p a, .content li a, .content td a, .content .meta a, .meta a, .lede a, .try-note a, .rl-skip, .hidden-text, .hidden-text a';
   const MAIN = ['.top button', '.top a', '.step', '.foot li a', '.install-tabs a', '.icon-cell a', '.icon-tools select', '.icon-tools input', '.icon-actions button', '.rl-code-head button', '.install button', '#icon-close', '.toc a', '.pager a', '.tx-chips button'];
   async function sizes(page, selector, skip) {
     return page.$$eval(selector, (all, skipSelector) => all.filter((el) => el.checkVisibility() && !el.matches(skipSelector) && !el.closest('dialog:not([open]), [popover]:not(:popover-open)')).map((el) => {
@@ -792,7 +818,7 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
 
   test('the optional files table lists the files of the build, with their gzip size', () => {
     const html = readFileSync(join(dist, 'docs/installation.html'), 'utf8');
-    for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['patterns.css', 'lib/dist/ristrel-patterns.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
+    for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['patterns.css', 'lib/dist/ristrel-patterns.min.css'], ['extras.css', 'lib/dist/ristrel-extras.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
       const size = gzipSync(readFileSync(join(dist, entry)), { level: 9 }).length.toLocaleString('en-US');
       assert.ok(html.includes(`<code>${name}</code></td><td>`) && html.includes(`${size} B</span>`), `${name} ${size}`);
     }

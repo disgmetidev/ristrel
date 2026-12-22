@@ -11,7 +11,7 @@ export const list = (relative, extension) => readdirSync(new URL(relative, root)
 // Examples live two folders below the root both in the repository and, rewritten, one below the site base.
 export const forSite = (html) => html.replaceAll('../../packages/ristrel/', '../lib/');
 
-const rendering = () => ['packages/ristrel/dist/ristrel.css', 'packages/ristrel/dist/ristrel-utilities.min.css', 'packages/ristrel/dist/ristrel-primitives.min.css', 'packages/ristrel/dist/ristrel-labels.min.css', 'packages/ristrel/dist/ristrel-surfaces.min.css', 'packages/ristrel/dist/ristrel-overlay.min.css', 'packages/ristrel/dist/ristrel-patterns.min.css', 'packages/ristrel/dist/ristrel-themes.min.css',
+const rendering = () => ['packages/ristrel/dist/ristrel.css', 'packages/ristrel/dist/ristrel-utilities.min.css', 'packages/ristrel/dist/ristrel-primitives.min.css', 'packages/ristrel/dist/ristrel-labels.min.css', 'packages/ristrel/dist/ristrel-surfaces.min.css', 'packages/ristrel/dist/ristrel-overlay.min.css', 'packages/ristrel/dist/ristrel-patterns.min.css', 'packages/ristrel/dist/ristrel-extras.min.css', 'packages/ristrel/dist/ristrel-themes.min.css',
   ...list('packages/ristrel/behavior/', '.js').map((name) => `packages/ristrel/behavior/${name}`)].map(read).join('');
 
 // A screenshot is current when nothing that drew it has changed.

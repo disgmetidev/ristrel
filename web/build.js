@@ -10,9 +10,15 @@ import { properties } from '../scripts/variables.js';
 const COMPONENTS = {
   accordion: 'components/accordion', breadcrumb: 'components/trail', button: 'components/button', code: 'components/code', dialog: 'components/dialog',
   form: 'components/form', navigation: 'base', notice: 'components/notice', popover: 'components/popover',
-  progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', patterns: 'patterns', themes: 'themes', table: 'components/table', tabs: 'components/tabs',
+  progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', patterns: 'patterns', themes: 'themes', extras: 'extras', table: 'components/table', tabs: 'components/tabs',
 };
 const APPS = {
+  'first-page-1': ['First page, step 1', 'A band with content.', 'band'],
+  'first-page-2': ['First page, step 2', 'A band and a grid.', 'band, grid, card'],
+  'first-page-3': ['First page, step 3', 'A form added.', 'form, field, button'],
+  'first-page-4': ['First page, step 4', 'A header and a menu added.', 'header, nav, dialog'],
+  'first-page-5': ['First page, step 5', 'A look chosen.', 'look'],
+  'first-page-6': ['First page, step 6', 'Dark mode set.', 'color mode'],
   'delivery-request': ['Delivery request', 'A long form with validation.', 'form, choice, notice, breadcrumb, button'],
   orders: ['Orders', 'A table filtered from a side drawer.', 'table, drawer, form, popover, button'],
   checkout: ['Checkout', 'Three steps with a confirmation dialog.', 'step navigation, form, sidebar, dialog'],

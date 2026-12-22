@@ -1,6 +1,6 @@
 // The content pages. Every page is made from a source in the repository: Markdown in docs/, the examples,
 // tokens.json, the custom property registry, the changelog and the engine list. Nothing here restates them.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileRows, linkTag } from '../../scripts/files.js';
 import { BASE } from '../config.js';
 import { escape, markdown, slug, table } from '../lib/markdown.js';
@@ -15,6 +15,8 @@ import { CATEGORIES } from '../../packages/ristrel/cli/utilities.js';
 import { propertiesFor, utilityText, values } from './reference.js';
 import { iconUse } from './icons.js';
 import { installation } from './installation.js';
+import { firstPage } from './first-page.js';
+import { recipeList as recipesOf } from '../../scripts/recipes.js';
 import { showcase } from './theme-samples.js';
 
 const slugOf = (text) => text.toLowerCase().replaceAll(' ', '-');
@@ -29,7 +31,7 @@ const DOCS = {
   'getting-started': 'installation', installation: 'installation', approach: 'approach', 'variables': 'css-variables', 'css-variables': 'css-variables',
   javascript: 'javascript', browsers: 'browsers', accessibility: 'accessibility', theming: 'theming', 'color-modes': 'color-modes',
   tokens: 'tokens', utilities: 'utilities', layout: 'page-and-sections', 'page-and-sections': 'page-and-sections', grid: 'grid', sidebar: 'sidebar',
-  limitations: 'limitations', design: 'design', icons: 'icons', ai: 'ai',
+  limitations: 'limitations', design: 'design', icons: 'icons', ai: 'ai', 'layout-guide': 'layout-guide', 'first-page': 'first-page',
   customize: 'customize', optimize: 'optimize', breakpoints: 'breakpoints', containers: 'containers', layers: 'layers', rtl: 'rtl',
   typography: 'typography', 'base-styles': 'base-styles', helpers: 'helpers',
   'utilities-static': 'utilities-static', 'utilities-spacing': 'utilities-spacing', 'utilities-text': 'utilities-text',
@@ -215,6 +217,18 @@ function enginesList() {
   ].join('\n');
 }
 
+// The feature table: what each engine of the matrix has, as measured by tests/support.test.js in the last run of the matrix.
+function supportTable() {
+  const file = new URL('benchmarks/results/support.json', root);
+  if (!existsSync(file)) return 'The feature table is written when the engine matrix runs (`npm run test:engines`).';
+  const all = JSON.parse(readFileSync(file, 'utf8'));
+  const columns = Object.values(all).sort((a, b) => a.engine.localeCompare(b.engine) || Number(a.older) - Number(b.older));
+  const names = Object.keys(columns[0].features);
+  const head = ['Feature', ...columns.map((c) => `${c.engine[0].toUpperCase()}${c.engine.slice(1)} ${c.version}${c.older ? ' (older build)' : ''}`)];
+  const rows = names.map((name) => [name, ...columns.map((c) => (c.features[name] ? 'yes' : 'no'))]);
+  return [`| ${head.join(' | ')} |`, `|${head.map(() => '---').join('|')}|`, ...rows.map((row) => `| ${row.join(' | ')} |`)].join('\n');
+}
+
 // The rows of the browser support table: the engines and versions the suites are pinned to.
 const engineRows = () => {
   const pinned = (engine) => engineSets.map((set) => set.pinned[engine].browserVersion).join(' and ');
@@ -301,13 +315,14 @@ export function contentPages({ tokens, icons, files }) {
   ].map(([slugged, label, source]) => site(`forms/${slugged}.html`, 'Forms', label, `docs/site/${source}.md`));
   const docs = [
     installation(page, { version: files.version, files: files.list, themes: Object.keys(loadThemes()).length, engines: engineRows() }),
+    firstPage(page, { version: files.version, shots: manifest() }),
     prose('docs/approach.html', 'Getting started', 'docs', 'Approach', 'docs/site/approach.md'),
-    site('docs/ai.html', 'Getting started', 'For AI agents', 'docs/site/ai.md'),
+    site('docs/ai.html', 'Getting started', 'For AI agents', 'docs/site/ai.md', { recipes: `| You need | Copy | Look |\n| --- | --- | --- |\n${recipesOf().map((r) => `| ${r.kind} | [${r.title.split(':')[0]}](../recipes/${r.name}) | \`${r.look}\` |`).join('\n')}`, count: String(recipesOf().length) }),
     prose('docs/css-variables.html', 'Getting started', 'docs', 'CSS variables', 'docs/VARIABLES.md', { name: 'CSS variables' }),
     prose('docs/javascript.html', 'Getting started', 'docs', 'JavaScript', 'docs/site/javascript.md'),
     editorPage('docs/editor.html', 'Getting started', 'docs', 'Editor extension', 'docs/site/editor.md'),
     usingIconsPage('docs/icons.html', 'Utilities', 'docs', 'docs/site/icons.md', icons, tokens),
-    prose('docs/browsers.html', 'Getting started', 'docs', 'Browsers and devices', 'docs/site/browsers.md', { replace: { engines: enginesList() } }),
+    prose('docs/browsers.html', 'Getting started', 'docs', 'Browser support', 'docs/site/browsers.md', { replace: { engines: enginesList(), support: supportTable() } }),
     accessibilityPage('docs/accessibility.html', 'Getting started', 'docs'),
     site('docs/customize.html', 'Customize', 'Overview', 'docs/site/customize.md'),
     prose('docs/theming.html', 'Customize', 'docs', 'Theming', 'docs/site/theming.md', { replace: { ledger: LEDGER } }),
@@ -317,6 +332,7 @@ export function contentPages({ tokens, icons, files }) {
     componentPage('docs/page-and-sections.html', 'Layout', 'docs', 'docs/site/page-and-sections.md'),
     componentPage('docs/grid.html', 'Layout', 'docs', 'docs/site/grid.md'),
     componentPage('docs/sidebar.html', 'Layout', 'docs', 'docs/site/sidebar.md'),
+    site('docs/layout-guide.html', 'Layout', 'Layout guide', 'docs/site/layout-guide.md'),
     site('docs/breakpoints.html', 'Layout', 'Breakpoints and container queries', 'docs/site/breakpoints.md'),
     site('docs/containers.html', 'Layout', 'Containers', 'docs/site/containers.md'),
     site('docs/columns.html', 'Layout', 'Columns', 'docs/site/columns.md'),
@@ -354,17 +370,13 @@ export function contentPages({ tokens, icons, files }) {
     `# Changelog\n\nThe changes of each package, newest first. Each package has its own version.\n\n## @disgmetidev/ristrel\n\n${versions('packages/ristrel/CHANGELOG.md')}\n## @disgmetidev/ristrel-icons\n\n${versions('packages/ristrel-icons/CHANGELOG.md')}\n## Visual Studio Code extension\n\n${versions('vscode/CHANGELOG.md')}`);
   const overview = overviewPage('components/index.html', null, 'components', comp);
   const examples = examplesPage('examples/index.html', null, 'examples', [...comp, ...docs]);
-  const recipeList = list('docs/recipes/', '.html').map((name) => {
-    const html = read(`docs/recipes/${name}`);
-    return { name, look: html.match(/data-rl-look="([^"]+)"/)?.[1], title: html.match(/<title>([^<]+)/)?.[1] ?? name, about: html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '' };
-  });
   const recipes = generated('recipes/index.html', null, 'examples', 'Recipes', 'docs/recipes/', `# Recipes
 
-Eight complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. Each one uses a different look, and each is the starting point for an agent or a person: copy one and change the content.
+${recipesOf().length} complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. The eight looks are all used, none more than twice, and each page is the starting point for an agent or a person: copy one and change the content.
 
 **These pages are a simulation.** Their buttons, links and forms do not work, and nothing is sent or saved; what moves (filters, counters, sliders, figures) is a small script of the demonstration, not part of Ristrel. The vocabulary they are made from is on the [patterns](../components/patterns.md) page.
 
-${recipeList.map((r) => `- [${r.title}](../recipes/${r.name}): look \`${r.look}\`. ${r.about}`).join('\n')}
+${recipesOf().map((r) => `- [${r.title}](../recipes/${r.name}): ${r.kind}. Look \`${r.look}\`. ${r.about}`).join('\n')}
 
 Check a page of your own with \`npx @disgmetidev/ristrel check page.html\`.`);
   return { docs, comp, reference, changelog, overview, examples, recipes };
