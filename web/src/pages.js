@@ -1,6 +1,7 @@
 // The content pages. Every page is made from a source in the repository: Markdown in docs/, the examples,
 // tokens.json, the custom property registry, the changelog and the engine list. Nothing here restates them.
 import { existsSync } from 'node:fs';
+import { fileRows, linkTag } from '../../scripts/files.js';
 import { BASE } from '../config.js';
 import { escape, markdown, slug, table } from '../lib/markdown.js';
 import { forSite, list, read, root } from '../lib/sources.js';
@@ -169,6 +170,13 @@ function playground() {
 <div class="playground-out rl-stack"><div class="playground-stage" id="pg-preview">${buttonMarkup(DEFAULTS, BASE + 'assets/icons.svg')}</div>${codeBlock(first, 'the button of the playground', 'html fragment wrap').replace('<code>', '<code id="pg-code">')}</div></div>`;
 }
 
+// The components that live in an optional file say which file to load, with the exact link.
+const LOADS = { 'components/primitives.html': './primitives.css', 'components/labels.html': './labels.css', 'components/surfaces.html': './surfaces.css', 'components/overlay.html': './overlay.css', 'components/themes.html': './themes.css' };
+const loadLine = (file) => {
+  const row = LOADS[file] && fileRows().find((r) => r.key === LOADS[file]);
+  return row ? `<p class="load"><strong>Load:</strong> after the core, <code>${escape(linkTag(row))}</code></p>` : '';
+};
+
 function componentPage(file, group, area, edit, label) {
   const source = read(edit);
   const [intro, ...rest] = source.split('\n## ');
@@ -177,6 +185,7 @@ function componentPage(file, group, area, edit, label) {
   const lede = render(intro.split('\n').filter((line) => !/^Examples?:/.test(line)).join('\n'));
   const sections = render(`## ${rest.join('\n## ')}`);
   const html = `${lede.html}
+${loadLine(file)}
 ${themed ? showcase(loadThemes(), { base: BASE, builder: `${BASE}theme-builder/` }) : `<h2 id="examples">Examples</h2>${examples.map(showExample).join('\n')}`}
 ${sections.html.replace('<h2 id="tokens">', `${propertyTable(source)}\n<h2 id="tokens">`).replace('<h2 id="states">', `${file === 'components/themes.html' ? themesMeasured() : ''}${file === 'components/button.html' ? playground() : ''}<h2 id="states">`)}`;
   const headings = [...lede.headings, { level: 2, id: 'examples', text: 'Examples' }, ...sections.headings.flatMap((h) => (h.level === 2 && h.id === 'states' && file === 'components/themes.html' ? [{ level: 2, id: 'measured', text: 'Measured in this build' }, h] : h.level === 2 && h.id === 'states' && file === 'components/button.html' ? [{ level: 2, id: 'playground', text: 'Playground' }, h] : [h])).flatMap((h) => (h.level === 2 && h.id === 'tokens' && propertyTable(source) ? [{ level: 2, id: 'custom-properties', text: 'Custom properties' }, h] : [h]))];

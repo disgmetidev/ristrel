@@ -2,9 +2,9 @@
   "browser": "159.0.4402.72",
   "ristrel": {
     "css": {
-      "raw": 30611,
-      "gzip": 5893,
-      "brotli": 5215
+      "raw": 30645,
+      "gzip": 5897,
+      "brotli": 5219
     },
     "js": {
       "raw": 4006,
@@ -85,7 +85,7 @@
       }
     },
     "customPropertiesDeclared": 449,
-    "themeSwitchMs": 0.3,
+    "themeSwitchMs": 0.4,
     "axeViolations": {
       "light": {
         "initial": [],

@@ -1,0 +1,1735 @@
+
+<!DOCTYPE html>
+<html lang="es" data-rl-look="nova-boutique" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOVA WEAR — Boutique</title>
+
+    <!-- Ristrel 0.4.1 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =================================
+           1. NOVA BOUTIQUE THEME
+        ================================= */
+
+        [data-rl-look="nova-boutique"] {
+            color-scheme: light;
+
+            --rl-ground: #f7f5f0;
+            --rl-plane: #eeeae2;
+            --rl-raised: #ffffff;
+            --rl-line: #ded8ce;
+
+            --rl-ink: #29251f;
+            --rl-ink-soft: #777067;
+
+            --rl-accent: #99734e;
+            --rl-alert: #b94b40;
+
+            --rl-font-heading: 'Playfair Display', Georgia, serif;
+            --rl-font-body: 'DM Sans', sans-serif;
+
+            --rl-radius-button: 3px;
+            --rl-radius-field: 3px;
+            --rl-radius-large: 8px;
+
+            --rl-edge-field: 2px;
+
+            --rl-shadow-1: 0 2px 8px rgba(45, 35, 25, .04);
+            --rl-shadow-2: 0 8px 25px rgba(45, 35, 25, .08);
+            --rl-shadow-3: 0 15px 45px rgba(45, 35, 25, .12);
+
+            --rl-space-2: .5rem;
+            --rl-space-3: .75rem;
+            --rl-space-4: 1rem;
+            --rl-space-6: 1.5rem;
+            --rl-space-8: 2rem;
+
+            --rl-heading-weight: 500;
+            --rl-heading-leading: 1.15;
+
+            --rl-action-bg: var(--rl-ink);
+            --rl-action-ink: #ffffff;
+            --rl-action-border: var(--rl-ink);
+
+            --rl-field-bg: var(--rl-raised);
+            --rl-field-ink: var(--rl-ink);
+            --rl-field-border: var(--rl-line);
+        }
+
+        /* DARK MODE */
+
+        [data-rl-look="nova-boutique"][data-theme="dark"] {
+            color-scheme: dark;
+
+            --rl-ground: #191816;
+            --rl-plane: #24221e;
+            --rl-raised: #2b2924;
+            --rl-line: #454139;
+
+            --rl-ink: #f4efe6;
+            --rl-ink-soft: #b4ac9e;
+
+            --rl-accent: #c5a47d;
+            --rl-alert: #ff9186;
+
+            --rl-action-bg: #c5a47d;
+            --rl-action-ink: #191816;
+            --rl-action-border: #c5a47d;
+
+            --rl-field-bg: #24221e;
+            --rl-field-ink: #f4efe6;
+            --rl-field-border: #575044;
+
+            --rl-shadow-1: 0 2px 8px rgba(0,0,0,.12);
+            --rl-shadow-2: 0 8px 25px rgba(0,0,0,.2);
+            --rl-shadow-3: 0 15px 45px rgba(0,0,0,.3);
+        }
+
+        /* =================================
+           2. GLOBAL
+        ================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--rl-ground);
+            color: var(--rl-ink);
+            font-family: var(--rl-font-body);
+            transition: background .25s, color .25s;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: 1320px;
+            margin: auto;
+            padding-inline: 5%;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--rl-accent);
+            font-weight: 700;
+        }
+
+        .serif {
+            font-family: var(--rl-font-heading);
+        }
+
+        /* =================================
+           3. ANNOUNCEMENT
+        ================================= */
+
+        .announcement {
+            background: #29251f;
+            color: #fff;
+            padding: 11px 15px;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* =================================
+           4. HEADER
+        ================================= */
+
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--rl-raised);
+            border-bottom: 1px solid var(--rl-line);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .logo {
+            font-family: var(--rl-font-heading);
+            font-size: 31px;
+            letter-spacing: 3px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--rl-accent);
+        }
+
+        .navigation {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .navigation a {
+            font-size: 12px;
+            color: var(--rl-ink-soft);
+            transition: color .2s;
+        }
+
+        .navigation a:hover {
+            color: var(--rl-accent);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .icon-button {
+            background: transparent;
+            border: none;
+            color: var(--rl-ink);
+            font-size: 19px;
+            padding: 5px;
+        }
+
+        .cart-button {
+            background: var(--rl-ink);
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        [data-theme="dark"] .cart-button {
+            background: var(--rl-accent);
+            color: #191816;
+        }
+
+        .cart-count {
+            margin-left: 5px;
+            font-weight: 700;
+        }
+
+        /* =================================
+           5. HERO
+        ================================= */
+
+        .hero {
+            min-height: 650px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--rl-plane);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 9% 8% 9% 12%;
+        }
+
+        .hero-content h1 {
+            font-family: var(--rl-font-heading);
+            font-size: clamp(48px, 5.5vw, 78px);
+            line-height: 1.05;
+            font-weight: 400;
+            margin: 25px 0;
+            max-width: 570px;
+        }
+
+        .hero-content h1 em {
+            color: var(--rl-accent);
+        }
+
+        .hero-content p {
+            color: var(--rl-ink-soft);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 390px;
+            margin-bottom: 32px;
+        }
+
+        .primary-button {
+            background: var(--rl-ink);
+            color: white;
+            border: 1px solid var(--rl-ink);
+            padding: 16px 26px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            transition: .25s;
+        }
+
+        [data-theme="dark"] .primary-button {
+            background: var(--rl-accent);
+            color: #191816;
+            border-color: var(--rl-accent);
+        }
+
+        .primary-button:hover {
+            opacity: .8;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            min-height: 650px;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-image::after {
+            content: "NOVA / COLLECTION 2026";
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            color: white;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 8px #000;
+        }
+
+        /* =================================
+           6. BENEFITS
+        ================================= */
+
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--rl-raised);
+            border-bottom: 1px solid var(--rl-line);
+        }
+
+        .benefit {
+            padding: 27px 15px;
+            text-align: center;
+            border-right: 1px solid var(--rl-line);
+        }
+
+        .benefit:last-child {
+            border: none;
+        }
+
+        .benefit strong {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .benefit p {
+            color: var(--rl-ink-soft);
+            font-size: 10px;
+        }
+
+        .benefit-icon {
+            color: var(--rl-accent);
+            font-size: 19px;
+            margin-bottom: 9px;
+        }
+
+        /* =================================
+           7. COLLECTION
+        ================================= */
+
+        .collection {
+            padding-block: 110px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: var(--rl-font-heading);
+            font-size: clamp(34px, 4vw, 49px);
+            font-weight: 400;
+            margin: 13px 0;
+        }
+
+        .section-header p {
+            font-size: 12px;
+            color: var(--rl-ink-soft);
+        }
+
+        .catalog-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter {
+            background: transparent;
+            border: 1px solid var(--rl-line);
+            color: var(--rl-ink-soft);
+            padding: 10px 17px;
+            font-size: 10px;
+            transition: .2s;
+        }
+
+        .filter.active,
+        .filter:hover {
+            background: var(--rl-ink);
+            border-color: var(--rl-ink);
+            color: white;
+        }
+
+        [data-theme="dark"] .filter.active,
+        [data-theme="dark"] .filter:hover {
+            background: var(--rl-accent);
+            border-color: var(--rl-accent);
+            color: #191816;
+        }
+
+        .search {
+            background: var(--rl-raised);
+            border: 1px solid var(--rl-line);
+            color: var(--rl-ink);
+            padding: 11px 15px;
+            width: 230px;
+            outline: none;
+            font-size: 11px;
+        }
+
+        .search:focus {
+            border-color: var(--rl-accent);
+        }
+
+        /* PRODUCT GRID */
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 27px 18px;
+        }
+
+        .product {
+            min-width: 0;
+            background: var(--rl-raised);
+            border: 1px solid var(--rl-line);
+            transition: transform .3s, box-shadow .3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--rl-shadow-2);
+        }
+
+        .product-image {
+            height: 340px;
+            position: relative;
+            overflow: hidden;
+            background: var(--rl-plane);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s;
+        }
+
+        .product:hover .product-image img {
+            transform: scale(1.06);
+        }
+
+        .product-label {
+            position: absolute;
+            top: 13px;
+            left: 13px;
+            background: var(--rl-raised);
+            color: var(--rl-ink);
+            padding: 7px 10px;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-category {
+            font-size: 9px;
+            color: var(--rl-accent);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .product-name {
+            font-size: 13px;
+            font-weight: 600;
+            margin: 9px 0;
+        }
+
+        .product-price {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .add-button {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--rl-line);
+            color: var(--rl-ink);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: .2s;
+        }
+
+        .add-button:hover {
+            background: var(--rl-ink);
+            color: white;
+            border-color: var(--rl-ink);
+        }
+
+        [data-theme="dark"] .add-button:hover {
+            background: var(--rl-accent);
+            color: #191816;
+        }
+
+        .empty-results {
+            grid-column: 1 / -1;
+            padding: 60px 10px;
+            text-align: center;
+            color: var(--rl-ink-soft);
+            font-size: 13px;
+        }
+
+        /* =================================
+           8. EDITORIAL BANNER
+        ================================= */
+
+        .editorial {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 450px;
+            background: var(--rl-plane);
+        }
+
+        .editorial-image {
+            min-height: 450px;
+        }
+
+        .editorial-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .editorial-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 10%;
+        }
+
+        .editorial-content h2 {
+            font-family: var(--rl-font-heading);
+            font-size: clamp(35px, 4vw, 53px);
+            font-weight: 400;
+            margin: 20px 0;
+            line-height: 1.1;
+        }
+
+        .editorial-content p {
+            color: var(--rl-ink-soft);
+            font-size: 12px;
+            line-height: 1.9;
+            max-width: 380px;
+            margin-bottom: 25px;
+        }
+
+        .text-link {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            border-bottom: 1px solid var(--rl-accent);
+            padding-bottom: 6px;
+        }
+
+        /* =================================
+           9. NEWSLETTER
+        ================================= */
+
+        .newsletter {
+            padding-block: 100px;
+            text-align: center;
+        }
+
+        .newsletter h2 {
+            font-family: var(--rl-font-heading);
+            font-size: 40px;
+            font-weight: 400;
+            margin: 15px 0;
+        }
+
+        .newsletter p {
+            color: var(--rl-ink-soft);
+            font-size: 12px;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 450px;
+            margin: auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px;
+            border: 1px solid var(--rl-line);
+            background: var(--rl-raised);
+            color: var(--rl-ink);
+            outline: none;
+            font-size: 11px;
+        }
+
+        .newsletter-form button {
+            padding: 0 22px;
+            background: var(--rl-ink);
+            color: white;
+            border: none;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        [data-theme="dark"] .newsletter-form button {
+            background: var(--rl-accent);
+            color: #191816;
+        }
+
+        /* =================================
+           10. FOOTER
+        ================================= */
+
+        .footer {
+            background: #29251f;
+            color: #f4efe6;
+            padding: 65px 5% 25px;
+        }
+
+        .footer-content {
+            max-width: 1250px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--rl-font-heading);
+            font-size: 29px;
+            letter-spacing: 3px;
+            margin-bottom: 17px;
+        }
+
+        .footer-description {
+            color: #b7ad9e;
+            font-size: 11px;
+            line-height: 1.9;
+            max-width: 300px;
+        }
+
+        .footer h4 {
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .footer-links a {
+            font-size: 11px;
+            color: #b7ad9e;
+            transition: .2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1250px;
+            margin: 55px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #51483d;
+            text-align: center;
+            font-size: 9px;
+            color: #a69a88;
+        }
+
+        /* =================================
+           11. CART DRAWER
+        ================================= */
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0,0,0,.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: .3s;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-panel {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: min(440px, 100%);
+            background: var(--rl-ground);
+            color: var(--rl-ink);
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: .3s;
+        }
+
+        .cart-overlay.open .cart-panel {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--rl-line);
+        }
+
+        .cart-header h2 {
+            font-family: var(--rl-font-heading);
+            font-size: 27px;
+            font-weight: 400;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--rl-ink);
+            font-size: 26px;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding-block: 20px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 10px;
+            color: var(--rl-ink-soft);
+            font-size: 12px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .cart-item img {
+            width: 65px;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .cart-item-info p {
+            font-size: 11px;
+            color: var(--rl-ink-soft);
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--rl-alert);
+            font-size: 10px;
+        }
+
+        .cart-total {
+            padding-top: 20px;
+            border-top: 1px solid var(--rl-line);
+        }
+
+        .cart-total div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .checkout {
+            width: 100%;
+            padding: 16px;
+            background: var(--rl-ink);
+            color: white;
+            border: none;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        [data-theme="dark"] .checkout {
+            background: var(--rl-accent);
+            color: #191816;
+        }
+
+        /* =================================
+           12. RESPONSIVE
+        ================================= */
+
+        @media (max-width: 950px) {
+            .navigation {
+                gap: 15px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 310px;
+            }
+
+            .hero {
+                min-height: 530px;
+            }
+
+            .hero-image {
+                min-height: 530px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                min-height: 70px;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-block: 12px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .header-actions {
+                gap: 8px;
+            }
+
+            .navigation {
+                order: 3;
+                width: 100%;
+                justify-content: space-between;
+                overflow-x: auto;
+                padding: 10px 0 4px;
+            }
+
+            .navigation a {
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content {
+                padding: 70px 8%;
+            }
+
+            .hero-content h1 {
+                font-size: 51px;
+            }
+
+            .hero-image {
+                min-height: 380px;
+                height: 380px;
+            }
+
+            .benefits {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit {
+                border-right: none;
+                border-bottom: 1px solid var(--rl-line);
+            }
+
+            .collection {
+                padding-block: 75px;
+            }
+
+            .catalog-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .search {
+                width: 100%;
+            }
+
+            .products {
+                gap: 12px;
+            }
+
+            .product-image {
+                height: 230px;
+            }
+
+            .product-info {
+                padding: 11px;
+            }
+
+            .product-name {
+                font-size: 11px;
+            }
+
+            .product-price {
+                font-size: 12px;
+            }
+
+            .add-button {
+                font-size: 8px;
+                padding: 10px 5px;
+            }
+
+            .editorial {
+                grid-template-columns: 1fr;
+            }
+
+            .editorial-image {
+                height: 350px;
+                min-height: 350px;
+            }
+
+            .editorial-content {
+                padding: 60px 8%;
+            }
+
+            .newsletter {
+                padding-block: 75px;
+            }
+
+            .newsletter h2 {
+                font-size: 32px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px 20px;
+            }
+
+            .footer-about {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .product-image {
+                height: 190px;
+            }
+
+            .filter {
+                padding: 9px 11px;
+            }
+
+            .cart-button {
+                padding: 9px 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+
+    <div class="announcement">
+        ENVÍO GRATIS EN COMPRAS SUPERIORES A $3.000 · URUGUAY
+    </div>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="#" class="logo">
+                NOVA<span>.</span>
+            </a>
+
+            <div class="navigation">
+                <a href="#">Inicio</a>
+                <a href="#coleccion">Colección</a>
+                <a href="#coleccion" data-category="Mujer">Mujer</a>
+                <a href="#coleccion" data-category="Hombre">Hombre</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    class="icon-button"
+                    id="theme-toggle"
+                    aria-label="Cambiar tema"
+                    title="Cambiar tema"
+                >
+                    ☾
+                </button>
+
+                <button class="cart-button" id="open-cart">
+                    BOLSA <span class="cart-count" id="cart-count">0</span>
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                NEW COLLECTION / 2026
+            </span>
+
+            <h1>
+                La elegancia está en <em>los detalles.</em>
+            </h1>
+
+            <p>
+                Descubrí una nueva forma de vestir.
+                Prendas cuidadosamente seleccionadas para
+                quienes encuentran belleza en la simplicidad.
+            </p>
+
+            <button class="primary-button" onclick="scrollCatalog()">
+                EXPLORAR COLECCIÓN →
+            </button>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85"
+                alt="Colección de moda NOVA"
+            >
+        </div>
+
+    </section>
+
+    <!-- BENEFITS -->
+
+    <section class="benefits">
+
+        <div class="benefit">
+            <div class="benefit-icon">✧</div>
+            <strong>Envíos a todo Uruguay</strong>
+            <p>Recibí tus compras en la puerta de tu casa.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">◇</div>
+            <strong>Calidad seleccionada</strong>
+            <p>Prendas pensadas para durar.</p>
+        </div>
+
+        <div class="benefit">
+            <div class="benefit-icon">♡</div>
+            <strong>Compra personalizada</strong>
+            <p>Encontrá prendas que hablen de vos.</p>
+        </div>
+
+    </section>
+
+    <!-- COLLECTION -->
+
+    <main class="collection container" id="coleccion">
+
+        <div class="section-header">
+
+            <span class="eyebrow">NOVA / STORE</span>
+
+            <h2>Descubrí nuestra colección</h2>
+
+            <p>Una selección de prendas para cada ocasión.</p>
+
+        </div>
+
+        <div class="catalog-toolbar">
+
+            <div class="filters">
+
+                <button class="filter active" data-filter="Todos">
+                    Todos
+                </button>
+
+                <button class="filter" data-filter="Mujer">
+                    Mujer
+                </button>
+
+                <button class="filter" data-filter="Hombre">
+                    Hombre
+                </button>
+
+                <button class="filter" data-filter="Accesorios">
+                    Accesorios
+                </button>
+
+            </div>
+
+            <input
+                class="search"
+                type="search"
+                id="search"
+                placeholder="Buscar una prenda..."
+                aria-label="Buscar productos"
+            >
+
+        </div>
+
+        <div class="products" id="products"></div>
+
+    </main>
+
+    <!-- EDITORIAL -->
+
+    <section class="editorial">
+
+        <div class="editorial-image">
+            <img
+                src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1200&q=85"
+                alt="Estilo y moda"
+                loading="lazy"
+            >
+        </div>
+
+        <div class="editorial-content">
+
+            <span class="eyebrow">OUR PHILOSOPHY</span>
+
+            <h2>Menos, pero mejor.</h2>
+
+            <p>
+                Creemos que el verdadero estilo no depende
+                de seguir tendencias, sino de encontrar
+                aquellas prendas que representan quién sos.
+                Simpleza, personalidad y autenticidad.
+            </p>
+
+            <a href="#coleccion" class="text-link">
+                DESCUBRIR NOVA →
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- NEWSLETTER -->
+
+    <section class="newsletter container" id="contacto">
+
+        <span class="eyebrow">STAY CONNECTED</span>
+
+        <h2>Un mundo de novedades.</h2>
+
+        <p>
+            Recibí nuestras últimas colecciones y novedades.
+        </p>
+
+        <form class="newsletter-form" id="newsletter-form">
+
+            <input
+                type="email"
+                placeholder="Tu correo electrónico"
+                required
+            >
+
+            <button type="submit">
+                SUSCRIBIRME
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+                <div class="footer-logo">NOVA.</div>
+
+                <p class="footer-description">
+                    Una propuesta de moda contemporánea.
+                    Diseñada para expresar tu esencia
+                    en cada detalle.
+                </p>
+            </div>
+
+            <div>
+                <h4>EXPLORAR</h4>
+
+                <div class="footer-links">
+                    <a href="#">Inicio</a>
+                    <a href="#coleccion">Colección</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+            </div>
+
+            <div>
+                <h4>INFORMACIÓN</h4>
+
+                <div class="footer-links">
+                    <a href="#">Envíos</a>
+                    <a href="#">Cambios y devoluciones</a>
+                    <a href="#">Privacidad</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 NOVA WEAR. TODOS LOS DERECHOS RESERVADOS.
+        </div>
+
+    </footer>
+
+    <!-- CART DRAWER -->
+
+    <div class="cart-overlay" id="cart-overlay">
+
+        <aside class="cart-panel">
+
+            <div class="cart-header">
+
+                <h2>Tu bolsa</h2>
+
+                <button class="close-cart" id="close-cart">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="cart-items" id="cart-items"></div>
+
+            <div class="cart-total">
+
+                <div>
+                    <span>Total</span>
+                    <span id="cart-total">$ 0</span>
+                </div>
+
+                <button class="checkout" id="checkout">
+                    FINALIZAR COMPRA →
+                </button>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // PRODUCTOS
+
+        const products = [
+
+            {
+                id: 1,
+                name: "Campera Oversize",
+                category: "Hombre",
+                price: 2890,
+                image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80",
+                label: "NUEVO"
+            },
+
+            {
+                id: 2,
+                name: "Vestido Casual",
+                category: "Mujer",
+                price: 1890,
+                image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR"
+            },
+
+            {
+                id: 3,
+                name: "Remera Básica",
+                category: "Hombre",
+                price: 790,
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+                label: "BÁSICO"
+            },
+
+            {
+                id: 4,
+                name: "Bolso Minimalista",
+                category: "Accesorios",
+                price: 1490,
+                image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=700&q=80",
+                label: "NUEVO"
+            },
+
+            {
+                id: 5,
+                name: "Camisa Elegante",
+                category: "Mujer",
+                price: 1590,
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
+                label: ""
+            },
+
+            {
+                id: 6,
+                name: "Pantalón Urbano",
+                category: "Hombre",
+                price: 2190,
+                image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80",
+                label: "POPULAR"
+            },
+
+            {
+                id: 7,
+                name: "Blusa Moderna",
+                category: "Mujer",
+                price: 1290,
+                image: "https://images.unsplash.com/photo-1564257577-7e8c6d6f6c8b?auto=format&fit=crop&w=700&q=80",
+                label: ""
+            },
+
+            {
+                id: 8,
+                name: "Gorra Urbana",
+                category: "Accesorios",
+                price: 590,
+                image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",
+                label: "NUEVO"
+            }
+
+        ];
+
+        // ESTADO
+
+        let cart = [];
+        let currentFilter = "Todos";
+
+        // ELEMENTOS
+
+        const productContainer = document.getElementById("products");
+        const cartOverlay = document.getElementById("cart-overlay");
+
+        // PRECIO
+
+        function formatPrice(price) {
+            return "$ " + price.toLocaleString("es-UY");
+        }
+
+        // MOSTRAR PRODUCTOS
+
+        function renderProducts() {
+
+            const search = document
+                .getElementById("search")
+                .value
+                .toLowerCase()
+                .trim();
+
+            const filtered = products.filter(product => {
+
+                const matchesCategory =
+                    currentFilter === "Todos" ||
+                    product.category === currentFilter;
+
+                const matchesSearch =
+                    product.name.toLowerCase().includes(search);
+
+                return matchesCategory && matchesSearch;
+
+            });
+
+            if (filtered.length === 0) {
+
+                productContainer.innerHTML = `
+                    <div class="empty-results">
+                        No encontramos prendas con esa búsqueda.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            productContainer.innerHTML = filtered.map(product => `
+
+                <article class="product">
+
+                    <div class="product-image">
+
+                        <img
+                            src="${product.image}"
+                            alt="${product.name}"
+                            loading="lazy"
+                        >
+
+                        ${product.label ? `
+                            <span class="product-label">
+                                ${product.label}
+                            </span>
+                        ` : ""}
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <span class="product-category">
+                            ${product.category}
+                        </span>
+
+                        <h3 class="product-name">
+                            ${product.name}
+                        </h3>
+
+                        <p class="product-price">
+                            ${formatPrice(product.price)}
+                        </p>
+
+                        <button
+                            class="add-button"
+                            onclick="addToCart(${product.id})"
+                        >
+                            AGREGAR A LA BOLSA +
+                        </button>
+
+                    </div>
+
+                </article>
+
+            `).join("");
+
+        }
+
+        // FILTROS
+
+        document.querySelectorAll("[data-filter]").forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                currentFilter = button.dataset.filter;
+
+                document.querySelectorAll("[data-filter]")
+                    .forEach(item => item.classList.remove("active"));
+
+                button.classList.add("active");
+
+                renderProducts();
+
+            });
+
+        });
+
+        // CATEGORÍAS DEL MENÚ
+
+        document.querySelectorAll("[data-category]").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                currentFilter = link.dataset.category;
+
+                document.querySelectorAll("[data-filter]")
+                    .forEach(button => {
+
+                        button.classList.toggle(
+                            "active",
+                            button.dataset.filter === currentFilter
+                        );
+
+                    });
+
+                renderProducts();
+
+            });
+
+        });
+
+        // BUSCADOR
+
+        document.getElementById("search")
+            .addEventListener("input", renderProducts);
+
+        // AGREGAR AL CARRITO
+
+        function addToCart(id) {
+
+            const product = products.find(item => item.id === id);
+
+            const existing = cart.find(item => item.id === id);
+
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCart();
+
+        }
+
+        // ACTUALIZAR CARRITO
+
+        function updateCart() {
+
+            const container = document.getElementById("cart-items");
+
+            const count = cart.reduce(
+                (sum, item) => sum + item.quantity, 0
+            );
+
+            const total = cart.reduce(
+                (sum, item) => sum + item.price * item.quantity, 0
+            );
+
+            document.getElementById("cart-count").textContent = count;
+
+            document.getElementById("cart-total").textContent =
+                formatPrice(total);
+
+            if (cart.length === 0) {
+
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        Tu bolsa todavía está vacía.
+                        <br><br>
+                        ¡Descubrí nuestra colección!
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            container.innerHTML = cart.map(item => `
+
+                <div class="cart-item">
+
+                    <img src="${item.image}" alt="${item.name}">
+
+                    <div class="cart-item-info">
+
+                        <h4>${item.name}</h4>
+
+                        <p>
+                            ${formatPrice(item.price)}
+                            × ${item.quantity}
+                        </p>
+
+                    </div>
+
+                    <button
+                        class="remove-item"
+                        onclick="removeFromCart(${item.id})"
+                    >
+                        ELIMINAR
+                    </button>
+
+                </div>
+
+            `).join("");
+
+        }
+
+        // ELIMINAR DEL CARRITO
+
+        function removeFromCart(id) {
+
+            cart = cart.filter(item => item.id !== id);
+
+            updateCart();
+
+        }
+
+        // ABRIR Y CERRAR CARRITO
+
+        function openCart() {
+            cartOverlay.classList.add("open");
+        }
+
+        function closeCart() {
+            cartOverlay.classList.remove("open");
+        }
+
+        document.getElementById("open-cart")
+            .addEventListener("click", openCart);
+
+        document.getElementById("close-cart")
+            .addEventListener("click", closeCart);
+
+        cartOverlay.addEventListener("click", event => {
+
+            if (event.target === cartOverlay) {
+                closeCart();
+            }
+
+        });
+
+        // FINALIZAR COMPRA
+
+        document.getElementById("checkout")
+            .addEventListener("click", () => {
+
+                if (cart.length === 0) {
+                    alert("Tu bolsa está vacía.");
+                    return;
+                }
+
+                alert(
+                    "¡Gracias por elegir NOVA WEAR! " +
+                    "La integración de pagos todavía está pendiente."
+                );
+
+            });
+
+        // CAMBIAR TEMA
+
+        const themeToggle = document.getElementById("theme-toggle");
+        const root = document.documentElement;
+
+        themeToggle.addEventListener("click", () => {
+
+            const isDark = root.dataset.theme === "dark";
+
+            root.dataset.theme = isDark ? "light" : "dark";
+
+            themeToggle.textContent = isDark ? "☾" : "☀";
+
+        });
+
+        // NEWSLETTER
+
+        document.getElementById("newsletter-form")
+            .addEventListener("submit", event => {
+
+                event.preventDefault();
+
+                alert("¡Gracias por suscribirte a NOVA!");
+
+                event.target.reset();
+
+            });
+
+        // SCROLL
+
+        function scrollCatalog() {
+
+            document.getElementById("coleccion")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+        // INICIALIZACIÓN
+
+        renderProducts();
+        updateCart();
+
+    </script>
+
+    <!-- RISTREL BEHAVIOR -->
+    <script type="module">
+        import { init } from
+            "https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/behavior/index.js";
+
+        init(document);
+    </script>
+
+</body>
+</html>

@@ -10,6 +10,7 @@ import { renderSurface } from '../scripts/surface.js';
 import { checkVariables, problemsIn, renderVariables } from '../scripts/variables.js';
 import { utilities, utilityCss, usedClasses, scan } from '../packages/ristrel/cli/utilities.js';
 import { tokens, contrastFailures } from '../scripts/contrast.js';
+import { cdnProblems, fileRows } from '../scripts/files.js';
 
 const root = new URL('..', import.meta.url);
 const text = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -381,5 +382,59 @@ describe('blocks: the recipes use only what the library ships', () => {
     const fences = [...page.matchAll(/^## (.+)\n[\s\S]*?```html\n([\s\S]*?)```/gm)].map(([, title, html]) => ({ title, html: squash(html) }));
     assert.equal(fences.length, regions.length);
     regions.forEach((region, index) => assert.equal(fences[index].html, squash(region.html), region.name));
+  });
+});
+
+describe('the addresses of the files of the package', () => {
+  // What npm would put in the tarball of each package, read with a dry run.
+  const pack = (directory) => {
+    const run = process.env.npm_execpath ? [process.execPath, [process.env.npm_execpath, 'pack', '--dry-run', '--json']] : ['npm', ['pack', '--dry-run', '--json']];
+    const out = execFileSync(run[0], run[1], { cwd: new URL(directory, root), encoding: 'utf8', shell: !process.env.npm_execpath });
+    const [{ files }] = JSON.parse(out.slice(out.indexOf('[')));
+    return files.map((file) => file.path);
+  };
+  const packed = () => Object.fromEntries([['@disgmetidev/ristrel', 'packages/ristrel/'], ['@disgmetidev/ristrel-icons', 'packages/ristrel-icons/']].map(([name, directory]) => [name, { version: JSON.parse(text(`${directory}package.json`)).version, paths: pack(directory) }]));
+
+  const sources = () => {
+    const files = ['README.md', 'packages/ristrel/README.md', 'packages/ristrel-icons/README.md', 'vscode/README.md', 'vscode/snippets/ristrel.json'];
+    const walk = (directory) => readdirSync(new URL(directory, root), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(`${directory}${entry.name}/`) : [`${directory}${entry.name}`]));
+    return [...files.filter((file) => existsSync(new URL(file, root))), ...walk('docs/').filter((file) => /\.(md|html)$/.test(file) && !file.startsWith('docs/internal/')), ...walk('web/src/').filter((file) => file.endsWith('.js'))];
+  };
+
+  test('every jsDelivr or unpkg address in the README, the docs and the site sources is a file of the packed package', () => {
+    const known = packed();
+    const found = sources().flatMap((file) => cdnProblems(text(file), known).map((problem) => `${file}: ${problem}`));
+    assert.deepEqual(found, []);
+  });
+
+  test('the check fails for a name that is not in the package and for a version that is not the current one', () => {
+    const known = { '@disgmetidev/ristrel': { version: '1.2.3', paths: ['dist/ristrel.min.css'] } };
+    const base = 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@';
+    assert.deepEqual(cdnProblems(`<link href="${base}1.2.3/dist/ristrel.min.css">`, known), []);
+    assert.deepEqual(cdnProblems(`<link href="${base}1.2.3/dist/primitives.css">`, known), ['@disgmetidev/ristrel: dist/primitives.css is not in the package']);
+    assert.deepEqual(cdnProblems(`<link href="${base}1.2.2/dist/ristrel.min.css">`, known), ['@disgmetidev/ristrel@1.2.2 is not the current version 1.2.3']);
+    assert.deepEqual(cdnProblems('https://unpkg.com/@disgmetidev/other@1.0.0/a.css', known), ['@disgmetidev/other is not a package of this repository']);
+  });
+
+  test('ristrel-all.min.css is the core and the five optional files with one layer statement, and weighs less than the six separately', () => {
+    const file = (name) => readFileSync(new URL(`packages/ristrel/dist/${name}`, root), 'utf8');
+    const statement = '@layer rl.reset,rl.tokens,rl.layout,rl.components,rl.utilities;';
+    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-themes'].map((name) => file(`${name}.min.css`));
+    const all = file('ristrel-all.min.css');
+    assert.equal(all, parts[0] + parts.slice(1).map((part) => part.slice(statement.length)).join(''));
+    assert.equal(all.split(statement).length - 1, 1, 'the layer order is declared once');
+    const gz = (css) => gzipSync(css, { level: 9 }).length;
+    assert.ok(gz(all) < parts.reduce((sum, part) => sum + gz(part), 0), 'one file must weigh less than the six');
+    assert.equal(file('ristrel.min.css'), parts[0], 'the core is not changed by the all-in-one file');
+  });
+
+  test('every file the package exports has a description in the table of files', () => {
+    for (const row of fileRows()) assert.ok(row.contents, `${row.path} has no description in scripts/files.js`);
+  });
+
+  test('the table of files in the READMEs and the guide is the one the build writes', async () => {
+    const { TARGETS, withTable } = await import('../scripts/files.js');
+    const { version } = JSON.parse(text('packages/ristrel/package.json'));
+    for (const file of TARGETS) assert.equal(text(file), withTable(text(file), version), `${file} is out of date: run npm run build`);
   });
 });

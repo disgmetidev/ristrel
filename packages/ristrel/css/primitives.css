@@ -15,12 +15,17 @@
 }
 
 @layer rl.layout {
-  .rl-band { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-band-gap, var(--rl-page-gap, var(--rl-space-8))); padding-block: var(--rl-band-padding, var(--rl-space-band)); padding-inline: calc(max(0px, (100% - var(--rl-page-width, var(--rl-measure-page))) / 2) + var(--rl-page-padding-inline, var(--rl-space-4))); }
+  .rl-band { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-band-gap, var(--rl-page-gap, var(--rl-space-8))); padding-block: var(--rl-band-padding, var(--rl-space-band)); padding-inline: calc(max(0px, (100% - var(--rl-page-width, var(--rl-measure-page))) / 2) + var(--rl-page-padding-inline, var(--rl-space-4))); }
   .rl-band[data-rl-size="small"] { --rl-band-padding: var(--rl-space-12); }
   .rl-band[data-rl-fill="plane"] { background: var(--rl-band-bg, var(--rl-plane)); }
   /* A stack that holds an anchored item becomes a column that can grow: the item takes the free space above it. */
   .rl-stack:has(> [data-rl-anchor="end"]) { display: flex; flex-direction: column; }
   .rl-stack > [data-rl-anchor="end"] { margin-block-start: auto; }
+  /* A child of a stack fills the line. data-rl-justify gives it its natural width at the start, the middle or the end. */
+  :is(.rl-stack, .rl-page, .rl-band) > [data-rl-justify] { justify-self: var(--_justify); align-self: var(--_justify); }
+  [data-rl-justify="start"] { --_justify: start; }
+  [data-rl-justify="center"] { --_justify: center; }
+  [data-rl-justify="end"] { --_justify: end; }
   .rl-center { margin-inline: auto; max-inline-size: var(--rl-center-width, var(--rl-measure-prose)); }
   [data-rl-width="wide"] { --rl-page-width: var(--rl-measure-wide); }
   [data-rl-width="narrow"] { --rl-page-width: var(--rl-measure-narrow); }

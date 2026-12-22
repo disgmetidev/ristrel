@@ -1,6 +1,6 @@
 @layer rl.components {
   /* Labels share one column sized to the longest one: subgrid, no per-field widths. */
-  .rl-form { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
+  .rl-form { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
   .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: 0; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
   .rl-label { padding: 0; color: var(--rl-label-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
   .rl-help, .rl-error { font-size: var(--rl-message-size, var(--rl-text-sm)); }

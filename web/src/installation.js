@@ -3,6 +3,7 @@
 import { BASE } from '../config.js';
 import { escape, slug, table } from '../lib/markdown.js';
 import { codeBlock } from './blocks.js';
+import { fileRows, linkTag } from '../../scripts/files.js';
 
 // One piece of markup is both the code shown and the result drawn beside it, so they cannot differ.
 const FIRST = `<main class="rl-page">
@@ -29,25 +30,26 @@ export function installation(page, { version, files, themes, engines }) {
   const headings = [{ level: 1, text: 'Installation', id: 'installation' }];
   const section = (text, body) => { headings.push({ level: 2, text, id: slug(text) }); return `<h2 id="${slug(text)}">${escape(text)}</h2>\n${body}`; };
   const tab = (id, label, block) => ({ id, label, block });
-  const jsd = `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@${version}`;
+  const rows = fileRows(version);
   const tabs = [
     tab('npm', 'npm', codeBlock('npm install @disgmetidev/ristrel', 'npm', 'sh wrap')),
     tab('pnpm', 'pnpm', codeBlock('pnpm add @disgmetidev/ristrel', 'pnpm', 'sh wrap')),
     tab('yarn', 'yarn', codeBlock('yarn add @disgmetidev/ristrel', 'yarn', 'sh wrap')),
-    tab('cdn', 'CDN', codeBlock(`<link rel="stylesheet" href="${jsd}/dist/ristrel.min.css">`, 'CDN', 'html fragment wrap')),
+    tab('cdn', 'CDN', codeBlock(linkTag(rows.find((r) => r.key === './css/min')), 'CDN', 'html fragment wrap')),
   ];
   const tabbed = `<div class="install-tabs">
 <ul class="rl-row" data-rl-tabs aria-label="How to install">${tabs.map((t) => `<li><a class="rl-button" id="tab-${t.id}" href="#pm-${t.id}">${t.label}</a></li>`).join('')}</ul>
 ${tabs.map((t) => `<section class="rl-stack" id="pm-${t.id}"><h3 class="hidden-text">${t.label}</h3>${t.block}</section>`).join('\n')}
 </div>`;
-  const rows = files.map((f) => [`<code>${escape(f.name)}</code>`, escape(f.adds), `<span class="nowrap">${number(f.gzip)} B</span>`]);
+  const optional = files.map((f) => [`<code>${escape(f.name)}</code>`, escape(f.adds), `<span class="nowrap">${number(f.gzip)} B</span>`]);
   const stylesheet = ['import \'@disgmetidev/ristrel/css\';', 'import \'@disgmetidev/ristrel/primitives.css\';', 'import \'@disgmetidev/ristrel/themes.css\';'].join('\n');
   const body = [
     '<h1>Installation</h1>',
     '<p>Add the stylesheet, write native HTML, change the variables. Nothing from the library runs unless you import the optional behavior module.</p>',
     section('Install from npm', `${tabbed}\n<p>The package ships plain CSS. Import the core once, then add only the optional files you need.</p>`),
     section('Import the stylesheet', `<p>With a bundler:</p>${codeBlock(stylesheet, 'Import the stylesheet', 'js wrap')}<p>Without one, copy <code>dist/ristrel.min.css</code> and link it:</p>${codeBlock('<link rel="stylesheet" href="ristrel.min.css">', 'Link the stylesheet', 'html fragment wrap')}`),
-    section('Optional files', `<p>Each file is a separate import. The core never grows when you add one. Sizes are gzip, read from the files of this build.</p>${table(['File', 'Adds', 'gzip'], rows, 'Files of the package')}`),
+    section('Optional files', `<p>Each file is a separate import. The core never grows when you add one. Sizes are gzip, read from the files of this build.</p>${table(['File', 'Adds', 'gzip'], optional, 'Files and addresses')}`),
+    section('Files and addresses', `<p>Every file of the package, with the path to import and the exact address for a <code>link</code>. Link only these: a name that is not here does not exist, and the browser answers 404 without telling the page. <code>ristrel-all.min.css</code> is the core and the five optional files in one link, in the order of the layers.</p>${table(['File', 'Import', 'CDN address', 'gzip', 'Holds'], rows.map((r) => [`<code>${escape(r.path)}</code>`, `<code>${escape(r.importPath)}</code>`, `<code>${escape(r.cdn)}</code>`, `<span class="nowrap">${number(r.gzip)} B</span>`, escape(r.contents)]), 'Files of the package')}`),
     section('Your first page', `<p>Link the stylesheet and use the classes. The markup on the left is the one drawn on the right.</p>
 <div class="first"><div>${codeBlock(`<link rel="stylesheet" href="ristrel.min.css">\n${FIRST}`, 'Your first page', 'html fragment wrap')}</div>
 <div class="try" role="group" aria-label="Live result">${RESULT}<p class="try-note">Live result</p></div></div>

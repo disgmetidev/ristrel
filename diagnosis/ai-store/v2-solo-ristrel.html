@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="es" data-rl-look="warm-craft">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVA WEAR - Moda y estilo para todos los días.">
+  <title>NOVA WEAR | Tienda de ropa</title>
+
+  <!-- Ristrel 0.4.1 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/primitives.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/labels.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/surfaces.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/overlay.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/themes.css">
+</head>
+
+<body>
+  <main class="rl-page rl-stack">
+
+    <!-- ENCABEZADO -->
+    <header class="rl-stack">
+      <div class="rl-row">
+        <a href="#" aria-label="NOVA WEAR - Inicio">
+          <strong>NOVA WEAR</strong>
+        </a>
+
+        <nav class="rl-row" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#productos">Productos</a>
+          <a href="#nosotros">Nosotros</a>
+        </nav>
+
+        <button class="rl-button" type="button" id="botonCarrito">
+          Carrito (<span id="cantidadCarrito">0</span>)
+        </button>
+      </div>
+      <hr>
+    </header>
+
+    <!-- PRESENTACIÓN -->
+    <section id="inicio" class="rl-stack">
+      <div class="rl-surface rl-stack" data-rl-elevation="1" data-rl-shape="large">
+        <p>NUEVA TEMPORADA · NOVA WEAR</p>
+        <h1>Vestite a tu manera.</h1>
+        <p>
+          Encontrá prendas que acompañen tu estilo.
+          Diseños modernos, comodidad y personalidad en un solo lugar.
+        </p>
+        <div class="rl-row">
+          <a href="#productos" class="rl-button" data-rl-emphasis="solid">
+            Explorar colección
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="rl-stack">
+      <div class="rl-stack">
+        <p>DESCUBRÍ NOVA WEAR</p>
+        <h2>Nuestra colección</h2>
+        <p>Explorá nuestras prendas y encontrá tu próximo favorito.</p>
+      </div>
+
+      <!-- BÚSQUEDA -->
+      <div class="rl-row">
+        <label class="rl-field">
+          <span class="rl-label">Buscar productos</span>
+          <input
+            class="rl-input"
+            type="search"
+            id="buscador"
+            placeholder="¿Qué estás buscando?"
+          >
+        </label>
+
+        <label class="rl-field">
+          <span class="rl-label">Categoría</span>
+          <select class="rl-input" id="filtroCategoria">
+            <option value="Todos">Todas las categorías</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="contadorProductos" aria-live="polite"></p>
+
+      <!-- LISTADO DINÁMICO -->
+      <ul class="rl-grid" data-rl-columns="3" id="listaProductos">
+      </ul>
+    </section>
+
+    <!-- CARRITO -->
+    <section id="seccionCarrito" class="rl-surface rl-stack" hidden>
+      <div class="rl-row">
+        <h2>Tu carrito</h2>
+        <button class="rl-button" type="button" id="cerrarCarrito">
+          Cerrar
+        </button>
+      </div>
+
+      <div id="listaCarrito" class="rl-stack">
+        <p>Tu carrito está vacío.</p>
+      </div>
+
+      <hr>
+
+      <div class="rl-row">
+        <strong>Total:</strong>
+        <strong id="totalCarrito">$ 0</strong>
+      </div>
+
+      <button class="rl-button" type="button" data-rl-emphasis="solid" id="finalizarCompra">
+        Finalizar compra
+      </button>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="rl-surface rl-stack">
+      <p>CONOCÉ NUESTRA MARCA</p>
+      <h2>Sobre NOVA WEAR</h2>
+      <p>
+        Somos una tienda de ropa enfocada en ofrecer prendas modernas,
+        versátiles y accesibles. Queremos que cada persona encuentre
+        su propio estilo y se sienta cómoda con lo que usa.
+      </p>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="rl-stack">
+      <hr>
+      <div class="rl-row">
+        <strong>NOVA WEAR</strong>
+        <p>Moda, estilo y personalidad.</p>
+      </div>
+      <p>© 2026 NOVA WEAR. Todos los derechos reservados.</p>
+    </footer>
+
+  </main>
+
+  <!-- FUNCIONALIDAD DE LA TIENDA -->
+  <script>
+    const productos = [
+      {
+        id: 1,
+        nombre: "Campera Oversize",
+        categoria: "Hombre",
+        precio: 2890,
+        imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+      },
+      {
+        id: 2,
+        nombre: "Vestido Casual",
+        categoria: "Mujer",
+        precio: 1890,
+        imagen: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"
+      },
+      {
+        id: 3,
+        nombre: "Remera Básica",
+        categoria: "Hombre",
+        precio: 790,
+        imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
+      },
+      {
+        id: 4,
+        nombre: "Bolso Minimalista",
+        categoria: "Accesorios",
+        precio: 1490,
+        imagen: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"
+      },
+      {
+        id: 5,
+        nombre: "Camisa Elegante",
+        categoria: "Mujer",
+        precio: 1590,
+        imagen: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=600"
+      },
+      {
+        id: 6,
+        nombre: "Pantalón Urbano",
+        categoria: "Hombre",
+        precio: 2190,
+        imagen: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600"
+      },
+      {
+        id: 7,
+        nombre: "Blusa Moderna",
+        categoria: "Mujer",
+        precio: 1290,
+        imagen: "https://images.unsplash.com/photo-1564257577-6a9c7e7a7b2d?w=600"
+      },
+      {
+        id: 8,
+        nombre: "Gorra Urbana",
+        categoria: "Accesorios",
+        precio: 590,
+        imagen: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600"
+      }
+    ];
+
+    let carrito = [];
+
+    const listaProductos = document.getElementById("listaProductos");
+    const buscador = document.getElementById("buscador");
+    const filtroCategoria = document.getElementById("filtroCategoria");
+
+    const listaCarrito = document.getElementById("listaCarrito");
+    const cantidadCarrito = document.getElementById("cantidadCarrito");
+    const totalCarrito = document.getElementById("totalCarrito");
+    const seccionCarrito = document.getElementById("seccionCarrito");
+
+    // Formatear precios en pesos uruguayos
+    function formatoPrecio(precio) {
+      return "$ " + precio.toLocaleString("es-UY");
+    }
+
+    // Mostrar productos
+    function mostrarProductos() {
+      const busqueda = buscador.value.toLowerCase();
+      const categoria = filtroCategoria.value;
+
+      const productosFiltrados = productos.filter(producto => {
+        const coincideNombre = producto.nombre.toLowerCase().includes(busqueda);
+        const coincideCategoria =
+          categoria === "Todos" || producto.categoria === categoria;
+
+        return coincideNombre && coincideCategoria;
+      });
+
+      listaProductos.innerHTML = "";
+
+      document.getElementById("contadorProductos").textContent =
+        productosFiltrados.length + " productos encontrados";
+
+      if (productosFiltrados.length === 0) {
+        listaProductos.innerHTML = "<li>No se encontraron productos.</li>";
+        return;
+      }
+
+      productosFiltrados.forEach(producto => {
+        const elemento = document.createElement("li");
+
+        elemento.innerHTML = `
+          <article class="rl-surface rl-stack" data-rl-elevation="1">
+            <img
+              src="${producto.imagen}"
+              alt="${producto.nombre}"
+              loading="lazy"
+              width="600"
+            >
+
+            <p>${producto.categoria}</p>
+            <h3>${producto.nombre}</h3>
+            <strong>${formatoPrecio(producto.precio)}</strong>
+
+            <button
+              class="rl-button"
+              type="button"
+              data-rl-emphasis="solid"
+              onclick="agregarAlCarrito(${producto.id})"
+            >
+              Agregar al carrito
+            </button>
+          </article>
+        `;
+
+        listaProductos.appendChild(elemento);
+      });
+    }
+
+    // Agregar un producto al carrito
+    function agregarAlCarrito(id) {
+      const producto = productos.find(item => item.id === id);
+
+      const productoExistente = carrito.find(item => item.id === id);
+
+      if (productoExistente) {
+        productoExistente.cantidad++;
+      } else {
+        carrito.push({
+          ...producto,
+          cantidad: 1
+        });
+      }
+
+      actualizarCarrito();
+    }
+
+    // Quitar un producto del carrito
+    function quitarDelCarrito(id) {
+      carrito = carrito.filter(item => item.id !== id);
+      actualizarCarrito();
+    }
+
+    // Actualizar información del carrito
+    function actualizarCarrito() {
+      listaCarrito.innerHTML = "";
+
+      let cantidadTotal = 0;
+      let precioTotal = 0;
+
+      if (carrito.length === 0) {
+        listaCarrito.innerHTML = "<p>Tu carrito está vacío.</p>";
+      }
+
+      carrito.forEach(producto => {
+        cantidadTotal += producto.cantidad;
+        precioTotal += producto.precio * producto.cantidad;
+
+        const elemento = document.createElement("div");
+        elemento.className = "rl-row";
+
+        elemento.innerHTML = `
+          <div class="rl-stack">
+            <strong>${producto.nombre}</strong>
+            <p>
+              ${producto.cantidad} x ${formatoPrecio(producto.precio)}
+            </p>
+          </div>
+
+          <button
+            class="rl-button"
+            type="button"
+            data-rl-tone="alert"
+            onclick="quitarDelCarrito(${producto.id})"
+          >
+            Quitar
+          </button>
+        `;
+
+        listaCarrito.appendChild(elemento);
+      });
+
+      cantidadCarrito.textContent = cantidadTotal;
+      totalCarrito.textContent = formatoPrecio(precioTotal);
+    }
+
+    // Eventos de búsqueda y filtros
+    buscador.addEventListener("input", mostrarProductos);
+    filtroCategoria.addEventListener("change", mostrarProductos);
+
+    // Abrir carrito
+    document.getElementById("botonCarrito").addEventListener("click", () => {
+      seccionCarrito.hidden = false;
+      seccionCarrito.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Cerrar carrito
+    document.getElementById("cerrarCarrito").addEventListener("click", () => {
+      seccionCarrito.hidden = true;
+    });
+
+    // Finalizar compra (demostración)
+    document.getElementById("finalizarCompra").addEventListener("click", () => {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      alert("¡Gracias por tu compra! Esta es una demostración de la tienda.");
+    });
+
+    // Carga inicial
+    mostrarProductos();
+    actualizarCarrito();
+  </script>
+</body>
+</html>

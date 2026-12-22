@@ -1,5 +1,5 @@
 {
- "ristrel": "0.4.1",
+ "ristrel": "0.4.2",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -1567,6 +1567,17 @@
    "text": "`data-rl-hint=\"fade\"` on `rl-scroll-row`: the end of the row fades while there is more to scroll to.",
    "title": "Overlay",
    "page": "components/overlay.html"
+  },
+  {
+   "name": "data-rl-justify",
+   "values": [
+    "center",
+    "end",
+    "start"
+   ],
+   "text": "`data-rl-justify=\"start\"`, `\"center\"` or `\"end\"` on the child gives it its natural width on that side.",
+   "title": "Page and sections",
+   "page": "docs/page-and-sections.html"
   },
   {
    "name": "data-rl-look",

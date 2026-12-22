@@ -603,6 +603,33 @@ attributes, 287 custom properties), a typo in one gives no error, and the docume
 - Blocks on the Installation page wrap (`data-wrap`): every line shows whole, with its indent. A block that is not marked still scrolls, is a tab stop, has a name and a hint (web/tests/next.test.js, "whatever scrolls sideways").
 - Icons: the selected icon is shown in a panel (a sticky column when wide, a sheet when narrow) instead of a dialog, so the choice stays beside the grid. Category is a native select when narrow and buttons when wide. The grid is one tab stop and the arrows move inside it (roving tabindex); without JavaScript every icon is a link and a tab stop. Size is a property of the preview and of what is copied; stroke applies to the whole grid as well. The color control of the interaction list is not built.
 
+## D60. Width of a child of a stack: an attribute on the child, not a new default
+
+- Context: the children of `rl-stack` fill its width, so a button or a field stretches from edge to edge (H5 of the NOVA WEAR study). The product buttons were 311 px wide in a 311 px card and the newsletter button 608 px.
+- Options measured on the existing pages (documentation examples and all 93 pages of the site, at 1280):
+  1. `justify-self: start` by default for buttons that are direct children of a stack. It changes one visible button in the existing pages: the Close button of the menu panel of the Hill Mill recipe (`docs/examples/blocks.html`), from 303 px to 75 px (captures `hill-mill-before.png` and `hill-mill-option-b-default-start.png` in `diagnosis/ai-store/captures/`, from `diagnosis/ai-store/width-control.mjs`). It also changes every user page that has a full-width button in a stack, with no way back short of CSS.
+  2. An attribute on the child, `data-rl-justify` with `start`, `center` or `end`, setting `justify-self` and `align-self` for a child of `rl-stack`, `rl-page` or `rl-band`. It changes no page, because without it the child behaves as before.
+- Decision: option 2. It is in `ristrel-primitives.min.css` (1,141 to 1,198 B gzip), so the core does not grow. A full-width submit in a form stays the default. The Hill Mill capture with the attribute is `hill-mill-option-a-attribute.png`.
+- Discovery is the cost of an opt-in: the guide for AI (`llms.txt`), the table of equivalences and `ristrel check` name it, and the patterns of the next part use it.
+- Not covered: the stack as a whole has no attribute that applies it to all its children, on purpose: a field would stop filling the line.
+
+## D59. A page, a band and a form keep their width inside a grid, a stack or a row
+
+- Context: `rl-page`, `rl-band` and `rl-form` are size containers (`container-type: inline-size`). Size containment makes the natural width of the box zero. A box that is stretched by its parent does not show it, but a box that is not stretched does: a grid item with `margin-inline: auto` (`rl-page` has it), and any flex item. An `rl-page` inside an `rl-band` measured 37 px in a band of 987 px, and the text ran one letter per line (14,388 px tall page at 1280).
+- Cause measured, not assumed: the fixtures of `tests/nesting.test.js` were run before the change. Six of the twelve nestings failed (page in band, page in page, page in stack, page in a grid cell, page in a row, band in a row) and two more once forms were added (form in a row, form in a grid cell).
+- Decision: `inline-size: 100%` on the three. `max-inline-size` still limits the page and the automatic margins still center it; in a block parent it is the same as `auto`. The alternative, `justify-self: stretch`, does not work: automatic margins win over it in a grid.
+- Cost: the core goes from 5,893 to 5,897 B gzip (+4 B, under the 20 B that needs a justification), `ristrel-primitives.min.css` from 1,135 to 1,141 B. The unit test of the core size is raised to the new figure with the 0.4.2 note.
+- Matrix: fourteen nestings with a paragraph, a link button and a field; the criterion is no paragraph under 12ch, at least 8 characters a line, a field at 12ch or more and no sideways scroll, at 1280 and 390, in the four engines. No nesting of the list is left as unsupported.
+- Not covered: a band inside a row takes the full line and wraps instead of sharing it with its siblings; if two bands must sit side by side, put them in a grid.
+
+## D58. One table of files, and one all-in-one stylesheet
+
+- Context: a page built by an AI linked `dist/primitives.css`, `labels.css`, `surfaces.css`, `overlay.css` and `themes.css`. They are `dist/ristrel-<name>.min.css` in the package. The browser answered 404 five times and said nothing, and the page lost its display type, its labels, its surfaces, its overlay and its looks. The guides showed only the address of the core.
+- Decision: `scripts/files.js` builds one table from `package.json` (the exports) and `dist/`: file, import path, the exact jsDelivr address with the version, gzip bytes of the build, and what the file holds. Only the one-line description of each file is written by hand, and a test fails if an exported file has none. The table is written into both READMEs and the getting-started guide between markers by `scripts/build.js`, shown on the Installation page (section "Files and addresses"), and each component page that lives in an optional file starts with the exact `link` to load.
+- Test: every jsDelivr or unpkg address in the READMEs, the docs, the VS Code snippets and the site sources must be a file that `npm pack --dry-run` lists, at the current version. It was run against the stored attempt that linked the five wrong names and reports all five.
+- All-in-one: `dist/ristrel-all.min.css` (export `@disgmetidev/ristrel/all.css`) is the core file followed by the five optional files, each without its own copy of the layer order. Measured from the build: 9,678 B gzip against 11,393 B for the six files loaded separately (1,715 B less and one request instead of six); the layer order is declared once; the core file is the same bytes as before, so its cap (5,893 B gzip) is untouched. A test holds all three facts. It does not contain the utilities, which are written per project.
+- Not covered: the weight of the all-in-one file is the sum of everything, so a page that needs the core and one optional file should link those two. The table says so by listing the sizes.
+
 ## D57. Themes 0.4.1: tokens that make the looks differ, a minimum hue distance, a placeholder
 
 - Context: in 0.4.0 the eight panels looked alike. The notice, the bottom line of a field, the shadows and the headings were the same in every theme; `clean-saas` was 27 degrees of hue from `sober-consulting`; the placeholder color was left to each browser.

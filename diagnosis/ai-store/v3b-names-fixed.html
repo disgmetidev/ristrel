@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="es" data-rl-look="editorial" data-rl-theme="light" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NOVA WEAR: moda contemporánea, prendas y accesorios.">
+  <title>NOVA WEAR | Encontrá tu estilo</title>
+
+  <!-- Ristrel 0.4.1 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel-primitives.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel-labels.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel-surfaces.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel-overlay.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel-themes.min.css">
+
+  <style>
+    @layer user {
+      [data-theme="light"] { color-scheme: light; }
+      [data-theme="dark"] { color-scheme: dark; }
+
+      body {
+        background: var(--rl-ground);
+        color: var(--rl-ink);
+      }
+
+      .site-header {
+        position: fixed;
+        inset-block-start: 0;
+        inset-inline: 0;
+        z-index: 20;
+        background: var(--rl-ground);
+        border-block-end: 1px solid var(--rl-line);
+      }
+
+      .site-header-inner {
+        padding-block: var(--rl-space-3);
+      }
+
+      .site-main {
+        padding-block-start: var(--rl-space-12);
+      }
+
+      .hero {
+        --rl-overlay-padding: var(--rl-space-8);
+      }
+
+      .hero .rl-overlay {
+        max-width: var(--rl-measure-wide);
+      }
+
+      .product-card {
+        min-width: 0;
+      }
+
+      .product-card .rl-ratio {
+        --rl-ratio: 4 / 5;
+      }
+
+      .product-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .product-info {
+        gap: var(--rl-space-2);
+      }
+
+      .cart-dialog {
+        position: fixed;
+        inset-block: 0;
+        inset-inline: auto 0;
+        margin: 0;
+        width: min(32rem, 100%);
+        height: 100dvh;
+        max-height: none;
+        padding: var(--rl-space-6);
+        border: 0;
+        border-inline-start: 1px solid var(--rl-line);
+        background: var(--rl-ground);
+        color: var(--rl-ink);
+        overflow-y: auto;
+      }
+
+      .cart-dialog::backdrop {
+        background: color-mix(in srgb, var(--rl-ink) 55%, transparent);
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--rl-space-3);
+        padding-block: var(--rl-space-3);
+        border-block-end: 1px solid var(--rl-line);
+      }
+
+      .cart-total {
+        padding-block: var(--rl-space-4);
+        border-block-start: 1px solid var(--rl-line);
+      }
+
+      .editorial-band {
+        padding-block: var(--rl-space-12);
+      }
+
+      .newsletter-form {
+        max-width: 38rem;
+      }
+
+      .footer-content {
+        padding-block: var(--rl-space-8);
+      }
+
+      @media (max-width: 42rem) {
+        .desktop-nav {
+          display: none;
+        }
+
+        .site-main {
+          padding-block-start: var(--rl-space-8);
+        }
+
+        .hero {
+          --rl-overlay-padding: var(--rl-space-4);
+        }
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="rl-page rl-row site-header-inner">
+      <a href="#inicio" aria-label="NOVA WEAR - Inicio">
+        <strong>NOVA WEAR</strong>
+      </a>
+
+      <nav class="rl-row desktop-nav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#coleccion">Colección</a>
+        <a href="#nosotros">Nosotros</a>
+      </nav>
+
+      <div class="rl-row">
+        <button class="rl-button" type="button" id="themeToggle" aria-label="Cambiar tema">
+          ◐
+        </button>
+        <button class="rl-button" type="button" id="openCart">
+          Bolsa (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rl-page rl-stack site-main" id="inicio">
+
+    <!-- HERO -->
+    <section class="rl-media hero" data-rl-scrim="dark">
+      <img
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800"
+        alt="Colección de moda contemporánea"
+        width="1800"
+        height="1100"
+      >
+
+      <div class="rl-overlay rl-stack">
+        <p>COLECCIÓN 2026 / 2027</p>
+        <h1 class="rl-display">Vestite para ser vos.</h1>
+        <p class="rl-lead">
+          Prendas que hablan de tu estilo. Una colección pensada
+          para quienes no necesitan seguir las tendencias.
+        </p>
+        <div class="rl-row">
+          <a href="#coleccion" class="rl-button" data-rl-emphasis="solid">
+            Descubrir colección
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS DESTACADAS -->
+    <section class="rl-stack">
+      <div class="rl-row">
+        <div>
+          <p>EXPLORÁ NOVA WEAR</p>
+          <h2>Encontrá tu estilo</h2>
+        </div>
+      </div>
+
+      <ul class="rl-scroll-row" tabindex="0" aria-label="Categorías">
+        <li>
+          <a href="#coleccion" class="rl-surface rl-stack">
+            <div class="rl-ratio" data-rl-ratio="4x5">
+              <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" alt="Moda femenina" width="500" height="625">
+            </div>
+            <h3>Mujer</h3>
+          </a>
+        </li>
+        <li>
+          <a href="#coleccion" class="rl-surface rl-stack">
+            <div class="rl-ratio" data-rl-ratio="4x5">
+              <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=500" alt="Moda masculina" width="500" height="625">
+            </div>
+            <h3>Hombre</h3>
+          </a>
+        </li>
+        <li>
+          <a href="#coleccion" class="rl-surface rl-stack">
+            <div class="rl-ratio" data-rl-ratio="4x5">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Accesorios de moda" width="500" height="625">
+            </div>
+            <h3>Accesorios</h3>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="coleccion" class="rl-stack">
+      <div class="rl-stack">
+        <p>SELECCIÓN NOVA</p>
+        <h2>La colección</h2>
+        <p>Diseños elegidos para acompañarte todos los días.</p>
+      </div>
+
+      <div class="rl-row">
+        <label class="rl-field">
+          <span class="rl-label">Buscar</span>
+          <input class="rl-input" type="search" id="searchInput" placeholder="Buscar una prenda...">
+        </label>
+
+        <label class="rl-field">
+          <span class="rl-label">Categoría</span>
+          <select class="rl-input" id="categoryFilter">
+            <option value="Todos">Todas</option>
+            <option value="Mujer">Mujer</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+        </label>
+
+        <label class="rl-field">
+          <span class="rl-label">Ordenar por</span>
+          <select class="rl-input" id="sortFilter">
+            <option value="default">Destacados</option>
+            <option value="low">Menor precio</option>
+            <option value="high">Mayor precio</option>
+            <option value="name">Nombre</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="productCount" aria-live="polite"></p>
+      <ul class="rl-grid" data-rl-columns="3" id="productGrid"></ul>
+    </section>
+
+    <!-- BANDA EDITORIAL -->
+    <section class="rl-band editorial-band" data-rl-fill="plane">
+      <div class="rl-page rl-stack">
+        <p>MENOS, PERO MEJOR.</p>
+        <h2 class="rl-display">El estilo no se compra. Se construye.</h2>
+        <p class="rl-lead">
+          Creemos en prendas versátiles, combinaciones simples
+          y en encontrar aquello que realmente te representa.
+        </p>
+        <a href="#nosotros" class="rl-button">Conocé nuestra filosofía</a>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="rl-stack">
+      <p>NUESTRA IDENTIDAD</p>
+      <h2>Una forma diferente de vestir.</h2>
+      <p>
+        NOVA WEAR nace con una idea sencilla: ofrecer moda actual
+        sin perder de vista la comodidad y la personalidad.
+        Seleccionamos prendas para que puedas crear combinaciones
+        propias y expresar quién sos.
+      </p>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="rl-surface rl-stack" data-rl-elevation="1">
+      <p>EL UNIVERSO NOVA</p>
+      <h2>Un poco de inspiración en tu correo.</h2>
+      <p>
+        Suscribite para enterarte de nuevas colecciones,
+        lanzamientos y novedades.
+      </p>
+
+      <form class="rl-stack newsletter-form" id="newsletterForm">
+        <label class="rl-field">
+          <span class="rl-label">Tu correo electrónico</span>
+          <input
+            class="rl-input"
+            type="email"
+            id="newsletterEmail"
+            placeholder="nombre@correo.com"
+            required
+          >
+        </label>
+        <button class="rl-button" data-rl-emphasis="solid" type="submit">
+          Suscribirme
+        </button>
+        <p id="newsletterMessage" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="rl-band" data-rl-fill="plane">
+    <div class="rl-page rl-stack footer-content">
+      <div class="rl-row">
+        <div class="rl-stack">
+          <strong>NOVA WEAR</strong>
+          <p>Encontrá tu propia forma de vestir.</p>
+        </div>
+
+        <nav class="rl-stack" aria-label="Enlaces del pie">
+          <a href="#inicio">Inicio</a>
+          <a href="#coleccion">Colección</a>
+          <a href="#nosotros">Nosotros</a>
+        </nav>
+      </div>
+
+      <hr class="rl-rule">
+      <p>© 2026 NOVA WEAR. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- CARRITO LATERAL -->
+  <dialog class="rl-dialog cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="rl-stack">
+      <div class="rl-row">
+        <h2 id="cartTitle">Tu bolsa</h2>
+        <button class="rl-button" type="button" id="closeCart" aria-label="Cerrar carrito">
+          ✕
+        </button>
+      </div>
+
+      <p id="emptyCart">Todavía no agregaste productos.</p>
+      <div id="cartItems" class="rl-stack"></div>
+
+      <div class="cart-total rl-stack">
+        <div class="rl-row">
+          <strong>Total</strong>
+          <strong id="cartTotal">$ 0</strong>
+        </div>
+        <button class="rl-button" type="button" data-rl-emphasis="solid" id="checkout">
+          Continuar
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // PRODUCTOS
+    const products = [
+      {
+        id: 1,
+        name: "Campera Oversize",
+        category: "Hombre",
+        price: 2890,
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700",
+        description: "Un clásico urbano para todos los días."
+      },
+      {
+        id: 2,
+        name: "Vestido Casual",
+        category: "Mujer",
+        price: 1890,
+        image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=700",
+        description: "Sencillo, cómodo y versátil."
+      },
+      {
+        id: 3,
+        name: "Remera Básica",
+        category: "Hombre",
+        price: 790,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700",
+        description: "Una prenda esencial."
+      },
+      {
+        id: 4,
+        name: "Bolso Minimalista",
+        category: "Accesorios",
+        price: 1490,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700",
+        description: "El complemento ideal."
+      },
+      {
+        id: 5,
+        name: "Camisa Elegante",
+        category: "Mujer",
+        price: 1590,
+        image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=700",
+        description: "Elegancia para cualquier ocasión."
+      },
+      {
+        id: 6,
+        name: "Pantalón Urbano",
+        category: "Hombre",
+        price: 2190,
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=700",
+        description: "Comodidad y estilo."
+      },
+      {
+        id: 7,
+        name: "Blusa Moderna",
+        category: "Mujer",
+        price: 1290,
+        image: "https://images.unsplash.com/photo-1564257577-6a9c7e7a7b2d?w=700",
+        description: "Un toque diferente para tu look."
+      },
+      {
+        id: 8,
+        name: "Gorra Urbana",
+        category: "Accesorios",
+        price: 590,
+        image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700",
+        description: "Un accesorio para destacar."
+      }
+    ];
+
+    // ESTADO
+    let cart = [];
+
+    const productGrid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categoryFilter = document.getElementById("categoryFilter");
+    const sortFilter = document.getElementById("sortFilter");
+
+    const cartDialog = document.getElementById("cartDialog");
+    const cartItems = document.getElementById("cartItems");
+
+    // FORMATO DE PRECIOS
+    function formatPrice(price) {
+      return "$ " + price.toLocaleString("es-UY");
+    }
+
+    // MOSTRAR PRODUCTOS
+    function renderProducts() {
+      const search = searchInput.value.toLowerCase();
+      const category = categoryFilter.value;
+      const order = sortFilter.value;
+
+      let filtered = products.filter(product => {
+        const matchesName = product.name.toLowerCase().includes(search);
+        const matchesCategory =
+          category === "Todos" || product.category === category;
+
+        return matchesName && matchesCategory;
+      });
+
+      if (order === "low") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (order === "high") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (order === "name") {
+        filtered.sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      productGrid.innerHTML = "";
+
+      document.getElementById("productCount").textContent =
+        `${filtered.length} productos encontrados`;
+
+      if (!filtered.length) {
+        productGrid.innerHTML = "<li>No encontramos productos.</li>";
+        return;
+      }
+
+      filtered.forEach(product => {
+        const item = document.createElement("li");
+        item.className = "product-card rl-stack";
+
+        item.innerHTML = `
+          <div class="rl-ratio" data-rl-ratio="4x5">
+            <img src="${product.image}" alt="${product.name}"
+              width="700" height="875" loading="lazy">
+          </div>
+
+          <div class="rl-stack product-info">
+            <p>${product.category}</p>
+            <h3>${product.name}</h3>
+            <p>${product.description}</p>
+            <strong>${formatPrice(product.price)}</strong>
+
+            <button class="rl-button" type="button"
+              data-rl-emphasis="solid" data-add="${product.id}">
+              Agregar a la bolsa
+            </button>
+          </div>
+        `;
+
+        productGrid.appendChild(item);
+      });
+    }
+
+    // AGREGAR AL CARRITO
+    function addToCart(id) {
+      const product = products.find(item => item.id === id);
+      const existing = cart.find(item => item.id === id);
+
+      if (existing) {
+        existing.quantity++;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+
+      renderCart();
+    }
+
+    // QUITAR DEL CARRITO
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    // ACTUALIZAR CARRITO
+    function renderCart() {
+      cartItems.innerHTML = "";
+
+      let total = 0;
+      let count = 0;
+
+      cart.forEach(product => {
+        total += product.price * product.quantity;
+        count += product.quantity;
+
+        const item = document.createElement("div");
+        item.className = "cart-item";
+
+        item.innerHTML = `
+          <div class="rl-stack">
+            <strong>${product.name}</strong>
+            <p>${product.quantity} × ${formatPrice(product.price)}</p>
+          </div>
+
+          <button class="rl-button" type="button"
+            data-remove="${product.id}">
+            Quitar
+          </button>
+        `;
+
+        cartItems.appendChild(item);
+      });
+
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = formatPrice(total);
+
+      document.getElementById("emptyCart").hidden = cart.length > 0;
+    }
+
+    // EVENTOS DE PRODUCTOS
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+
+      addToCart(Number(button.dataset.add));
+    });
+
+    // EVENTOS DEL CARRITO
+    cartItems.addEventListener("click", event => {
+      const button = event.target.closest("[data-remove]");
+      if (!button) return;
+
+      removeFromCart(Number(button.dataset.remove));
+    });
+
+    document.getElementById("openCart").addEventListener("click", () => {
+      cartDialog.showModal();
+    });
+
+    document.getElementById("closeCart").addEventListener("click", () => {
+      cartDialog.close();
+    });
+
+    cartDialog.addEventListener("click", event => {
+      if (event.target === cartDialog) {
+        cartDialog.close();
+      }
+    });
+
+    document.getElementById("checkout").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("Primero agregá algún producto a tu bolsa.");
+        return;
+      }
+
+      alert("La tienda todavía no tiene un sistema de pagos conectado.");
+    });
+
+    // FILTROS
+    searchInput.addEventListener("input", renderProducts);
+    categoryFilter.addEventListener("change", renderProducts);
+    sortFilter.addEventListener("change", renderProducts);
+
+    // CAMBIO DE TEMA
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+      const root = document.documentElement;
+      const nextTheme =
+        root.dataset.theme === "dark" ? "light" : "dark";
+
+      root.dataset.theme = nextTheme;
+      root.dataset.rlTheme = nextTheme;
+    });
+
+    // NEWSLETTER
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const email = document.getElementById("newsletterEmail").value;
+
+      document.getElementById("newsletterMessage").textContent =
+        `¡Gracias por suscribirte, ${email}!`;
+
+      event.target.reset();
+    });
+
+    // INICIALIZACIÓN
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>

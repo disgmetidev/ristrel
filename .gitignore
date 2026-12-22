@@ -25,3 +25,4 @@ diagnosis/extension-themes/
 *.key
 .vsce
 .ovsx
+diagnosis/ai-store/captures/

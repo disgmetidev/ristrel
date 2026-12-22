@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.2
+
+- Fix: a page, a band or a form that is a child of a grid, a stack or a row, or has automatic side margins, no longer shrinks to no width. All three are size containers, so their natural width is zero; they now take `inline-size: 100%`. Before, an `rl-page` inside an `rl-band` was 37 px wide and its text ran one letter per line. The core grows from 5,893 to 5,897 B gzip (+4 B); `ristrel-primitives.min.css` is the one that holds the band.
+- New: `data-rl-justify="start"`, `"center"` or `"end"` on a child of `rl-stack`, `rl-page` or `rl-band` gives it its natural width on that side (a lone button no longer has to fill the line). It is in `ristrel-primitives.min.css` (1,141 to 1,198 B gzip); no existing page changes, because without the attribute the child still fills the line.
+- New file `dist/ristrel-all.min.css` (export `@disgmetidev/ristrel/all.css`): the core and the five optional files in one link, with one declaration of the layer order. 9,739 B gzip against 11,460 B for the six files loaded separately. The core file is unchanged by it.
+- Documentation: one table of every file of the package (name, import path, exact jsDelivr address with the version, gzip size, contents), generated from `package.json` and `dist/` and written into both READMEs, the getting-started guide and the Installation page. A test checks that every jsDelivr or unpkg address in the READMEs, the docs, the snippets and the site sources is a file of the packed package.
+- Documentation: the Page and sections guide says that bands are top-level sections and reach the edges of the window only outside `rl-page`, with a correct and an incorrect example.
+- Tests: a matrix of fourteen nestings (page in band, band in page, page in page, stack in row, grid in sidebar, media in band, section in band, group in stack and others) in the four engines.
+
 ## 0.4.1
 
 Only `themes.css` changes (1,200 B gzip to the size in `docs/internal/DECISIONS.md` D57). The main stylesheet and the behavior module are the same as in 0.4.0.

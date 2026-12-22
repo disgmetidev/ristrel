@@ -1,5 +1,5 @@
 @layer rl.layout {
-  .rl-page { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-page-gap, var(--rl-space-8)); max-inline-size: var(--rl-page-width, var(--rl-measure-page)); margin-inline: auto; padding-block: var(--rl-page-padding-block, var(--rl-space-6)); padding-inline: var(--rl-page-padding-inline, var(--rl-space-4)); }
+  .rl-page { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-page-gap, var(--rl-space-8)); max-inline-size: var(--rl-page-width, var(--rl-measure-page)); margin-inline: auto; padding-block: var(--rl-page-padding-block, var(--rl-space-6)); padding-inline: var(--rl-page-padding-inline, var(--rl-space-4)); }
   .rl-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-stack-gap, var(--rl-space-4)); }
   .rl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-row-gap, var(--rl-space-3)); }
   :is(ul, ol):is(.rl-row, .rl-stack, .rl-grid) { margin: 0; padding: 0; list-style: none; }

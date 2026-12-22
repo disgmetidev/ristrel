@@ -1,6 +1,6 @@
 {
   "note": "Gzip size (level 9) of packages/ristrel/dist/ristrel.min.css. The test fails when the file grows past it. Lower it when the file shrinks; raise it only with a version note in the changelog.",
-  "version": "0.4.1",
-  "minBytes": 30611,
-  "gzipBytes": 5893
+  "version": "0.4.2",
+  "minBytes": 30645,
+  "gzipBytes": 5897
 }

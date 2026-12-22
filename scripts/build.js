@@ -1,5 +1,6 @@
 // Turns tokens and CSS sources into the published files. No dependencies.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { writeTables } from './files.js';
 import { STATIC_UTILITIES, utilityCss } from '../packages/ristrel/cli/utilities.js';
 import { loadThemes, themeCss } from './themes.js';
 
@@ -71,10 +72,16 @@ export function build() {
     write(`${name}.min.css`, minify(text));
   }
   write('ristrel.min.css', minify(core));
+  // One link for the core and the five optional files: the core, then each optional file without its own copy of the layer order.
+  const statement = minify(order);
+  const parts = optionalSources.map((source) => minify([order, read(source)].join('\n')));
+  for (const part of parts) if (!part.startsWith(statement)) throw new Error('an optional file does not start with the layer order');
+  write('ristrel-all.min.css', minify(core) + parts.map((part) => part.slice(statement.length)).join(''));
   write('behavior.cjs', commonJs());
   // TypeScript 7 rejects a side-effect import of a path without declarations.
   write('css.d.ts', 'export {};\n');
   write('ristrel-utilities.min.css', minify(`@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;\n${all}`));
+  writeTables();
 }
 
 build();

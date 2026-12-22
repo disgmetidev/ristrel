@@ -49,23 +49,35 @@ https://cdn.jsdelivr.net/npm/package@version/file
 For Ristrel the package is `@disgmetidev/ristrel`, with its scope. Link the stylesheet and, if the page needs tabs, form messages or `command` buttons in older browsers, load the module:
 
 ```html fragment
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel.min.css">
 
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/behavior/index.js';
   init(document);
 </script>
 ```
 
-| File | Address after `@disgmetidev/ristrel@0.4.1/` |
-|---|---|
-| Stylesheet, minified | `dist/ristrel.min.css` |
-| Stylesheet, readable | `dist/ristrel.css` |
-| Three utility classes | `dist/ristrel-utilities.min.css` |
-| Behavior module | `behavior/index.js` |
-| Tokens | `tokens/tokens.json` |
+<!-- files:start -->
 
-Pin the version, as above: a version that is published does not change. `@0` takes the latest 0.x and no version takes the latest, which can change what the page looks like. The root of the package, `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/`, lists its files.
+| File | Import | CDN address | gzip | Holds |
+| --- | --- | --- | ---: | --- |
+| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel.css` | 7,928 B | The core, not minified |
+| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel.min.css` | 5,897 B | The core: tokens, base styles, layout and the components |
+| `dist/ristrel-utilities.min.css` | `@disgmetidev/ristrel/utilities.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-utilities.min.css` | 141 B | The static utility classes; the generator writes the rest |
+| `dist/ristrel-primitives.min.css` | `@disgmetidev/ristrel/primitives.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-primitives.min.css` | 1,198 B | Display type, band, rule, quote, avatar, ratio, grid options |
+| `dist/ristrel-labels.min.css` | `@disgmetidev/ristrel/labels.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-labels.min.css` | 1,094 B | Badge, pill, rating |
+| `dist/ristrel-surfaces.min.css` | `@disgmetidev/ristrel/surfaces.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-surfaces.min.css` | 528 B | Surface, elevation, glass |
+| `dist/ristrel-overlay.min.css` | `@disgmetidev/ristrel/overlay.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-overlay.min.css` | 989 B | Media, overlay, scroll row |
+| `dist/ristrel-themes.min.css` | `@disgmetidev/ristrel/themes.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-themes.min.css` | 1,754 B | 8 looks set by data-rl-look |
+| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/dist/ristrel-all.min.css` | 9,739 B | The core and the optional files above, in layer order, in one file |
+| `behavior/index.js` | `@disgmetidev/ristrel/behavior` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/behavior/index.js` | 239 B | The optional behavior module (ES module) |
+| `tokens/tokens.json` | `@disgmetidev/ristrel/tokens.json` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/tokens/tokens.json` | 791 B | The design tokens as JSON |
+
+<!-- files:end -->
+
+A name that is not in the table does not exist: the browser answers 404 and ignores the link without a message. `ristrel-all.min.css` is the core and the five optional files in one link.
+
+Pin the version, as above: a version that is published does not change. `@0` takes the latest 0.x and no version takes the latest, which can change what the page looks like. The root of the package, `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.2/`, lists its files.
 
 The address works once the version is on npm. A version published a few minutes ago may answer 404 for a short time.
 

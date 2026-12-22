@@ -7,7 +7,7 @@ Three utility classes ship in ristrel-utilities.min.css; the others exist only w
 |---|---:|
 | Component and layout classes | 50 |
 | Utility classes | 143 |
-| Data attributes | 22 |
+| Data attributes | 23 |
 | Custom properties | 356 |
 | Exported functions | 4 |
 | CLI commands | 1 |
@@ -22,7 +22,7 @@ Three utility classes ship in ristrel-utilities.min.css; the others exist only w
 
 ## Data attributes
 
-`data-rl-align`, `data-rl-anchor`, `data-rl-columns`, `data-rl-elevation`, `data-rl-emphasis`, `data-rl-fill`, `data-rl-hint`, `data-rl-look`, `data-rl-message`, `data-rl-orphan`, `data-rl-ratio`, `data-rl-scrim`, `data-rl-shape`, `data-rl-side`, `data-rl-size`, `data-rl-surface`, `data-rl-tabs`, `data-rl-theme`, `data-rl-tone`, `data-rl-validate`, `data-rl-value`, `data-rl-width`
+`data-rl-align`, `data-rl-anchor`, `data-rl-columns`, `data-rl-elevation`, `data-rl-emphasis`, `data-rl-fill`, `data-rl-hint`, `data-rl-justify`, `data-rl-look`, `data-rl-message`, `data-rl-orphan`, `data-rl-ratio`, `data-rl-scrim`, `data-rl-shape`, `data-rl-side`, `data-rl-size`, `data-rl-surface`, `data-rl-tabs`, `data-rl-theme`, `data-rl-tone`, `data-rl-validate`, `data-rl-value`, `data-rl-width`
 
 ## Custom properties
 

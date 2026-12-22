@@ -37,7 +37,7 @@ try {
   const installed = join(consumer, 'node_modules', NAME);
 
   const names = 'init,initInvokers,initTabs,initValidation';
-  const assets = ['css', 'css/min', 'utilities.css', 'primitives.css', 'labels.css', 'surfaces.css', 'overlay.css', 'themes.css', 'tokens.json', 'package.json'].map((entry) => `${NAME}/${entry}`);
+  const assets = ['css', 'css/min', 'utilities.css', 'primitives.css', 'labels.css', 'surfaces.css', 'overlay.css', 'themes.css', 'all.css', 'tokens.json', 'package.json'].map((entry) => `${NAME}/${entry}`);
   // Importing and calling without a document is what server rendering does.
   file('esm.mjs', `import * as behavior from '${NAME}/behavior';
 import { createRequire } from 'node:module';
