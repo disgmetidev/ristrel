@@ -382,3 +382,4 @@ code { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
 .playground-stage { display: grid; place-items: center; min-block-size: 8rem; padding: var(--rl-space-6); background: var(--rl-plane); border: var(--rl-edge-thin) solid var(--rl-line); }
 @media (min-width: 64rem) { .playground { grid-template-columns: 18rem minmax(0, 1fr); } .playground-controls { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 47.99rem) { .playground-controls .rl-input { min-block-size: 2.75rem; } }
+.load code { overflow-wrap: anywhere; }

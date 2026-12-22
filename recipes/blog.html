@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-rl-look="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Field Notes: blog recipe</title>
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the posts and the text. -->
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#posts">Skip to the posts</a>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Field Notes</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Latest</a></li>
+      <li><a href="#posts">Archive</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+  <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+</header>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Latest</a></li>
+        <li><a href="#posts">Archive</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+
+<main id="top">
+  <section class="rl-split" aria-labelledby="featured-title" data-rl-sample>
+    <div class="rl-placeholder" role="img" aria-label="Picture for the featured post"></div>
+    <div class="rl-stack">
+      <p><span class="rl-badge">Featured</span> 12 March</p>
+      <h1 id="featured-title">The slow art of mending a stone wall</h1>
+      <p class="rl-lead">Three weekends, one collapsed corner and everything the old waller left unsaid.</p>
+      <a class="rl-button" href="#">Read the story</a>
+    </div>
+  </section>
+
+  <section class="rl-band" id="posts" aria-labelledby="posts-title" data-rl-sample>
+    <h2 id="posts-title">Recent posts</h2>
+    <div class="rl-row" role="group" aria-label="Topic">
+      <button class="rl-pill" type="button" aria-pressed="true">All</button>
+      <button class="rl-pill" type="button" aria-pressed="false">Craft</button>
+      <button class="rl-pill" type="button" aria-pressed="false">Land</button>
+      <button class="rl-pill" type="button" aria-pressed="false">Tools</button>
+    </div>
+    <ul class="rl-catalog">
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><div class="rl-placeholder" role="img" aria-label="Hedgerow"></div></div><div class="rl-stack"><p>Land, 2 March</p><h3>A hedge is a long conversation</h3><p>What a hundred metres of hawthorn taught me about patience.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><div class="rl-placeholder" role="img" aria-label="Chisel"></div></div><div class="rl-stack"><p>Tools, 20 February</p><h3>Sharpening without a jig</h3><p>Three stones, one strop and a steady wrist.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><div class="rl-placeholder" role="img" aria-label="Workshop bench"></div></div><div class="rl-stack"><p>Craft, 9 February</p><h3>The bench I built twice</h3><p>On mistakes that are cheaper than they feel.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><div class="rl-placeholder" role="img" aria-label="Orchard"></div></div><div class="rl-stack"><p>Land, 30 January</p><h3>Pruning in the cold</h3><p>Why winter is the kindest time to cut.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="about" data-rl-fill="plane" aria-labelledby="about-title" data-rl-sample>
+    <div class="rl-sidebar">
+      <div class="rl-stack">
+        <h2 id="about-title">About these notes</h2>
+        <p>Field Notes is one person writing about land, tools and the slow trades, twice a month. No ads, no tracking, and a reply to every letter.</p>
+      </div>
+      <aside class="rl-stack" aria-labelledby="letter">
+        <h2 id="letter">The letter</h2>
+        <form class="rl-stack" action="#">
+          <div class="rl-group"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="name@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Join</button></div>
+        </form>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">Field Notes</strong><p>Slow trades, written down.</p></div>
+    <nav class="rl-stack" aria-labelledby="f-read"><h2 id="f-read">Read</h2><ul class="rl-stack"><li><a href="#top">Latest</a></li><li><a href="#posts">Archive</a></li></ul></nav>
+    <div class="rl-stack"><h2>Write</h2><p>letters@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">RSS</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Field Notes.</p>
+</footer>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

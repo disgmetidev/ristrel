@@ -3,6 +3,7 @@
 <url><loc>https://disgmetidev.github.io/ristrel/</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/installation.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/approach.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/docs/ai.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/css-variables.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/javascript.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/editor.html</loc></url>
@@ -39,6 +40,7 @@
 <url><loc>https://disgmetidev.github.io/ristrel/components/navigation.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/notice.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/overlay.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/patterns.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/popover.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/primitives.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/progress.html</loc></url>
@@ -91,5 +93,6 @@
 <url><loc>https://disgmetidev.github.io/ristrel/changelog.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/examples/</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/recipes/</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/icons/</loc></url>
 </urlset>

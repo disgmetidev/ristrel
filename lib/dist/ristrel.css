@@ -95,7 +95,7 @@
 }
 
 @layer rl.layout {
-  .rl-page { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-page-gap, var(--rl-space-8)); max-inline-size: var(--rl-page-width, var(--rl-measure-page)); margin-inline: auto; padding-block: var(--rl-page-padding-block, var(--rl-space-6)); padding-inline: var(--rl-page-padding-inline, var(--rl-space-4)); }
+  .rl-page { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-page-gap, var(--rl-space-8)); max-inline-size: var(--rl-page-width, var(--rl-measure-page)); margin-inline: auto; padding-block: var(--rl-page-padding-block, var(--rl-space-6)); padding-inline: var(--rl-page-padding-inline, var(--rl-space-4)); }
   .rl-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-stack-gap, var(--rl-space-4)); }
   .rl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-row-gap, var(--rl-space-3)); }
   :is(ul, ol):is(.rl-row, .rl-stack, .rl-grid) { margin: 0; padding: 0; list-style: none; }
@@ -166,7 +166,7 @@
 
 @layer rl.components {
   /* Labels share one column sized to the longest one: subgrid, no per-field widths. */
-  .rl-form { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
+  .rl-form { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
   .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: 0; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
   .rl-label { padding: 0; color: var(--rl-label-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
   .rl-help, .rl-error { font-size: var(--rl-message-size, var(--rl-text-sm)); }
@@ -366,7 +366,7 @@
 
 @layer rl.components {
   /* A field with something fixed beside it: a unit, a prefix or an action. The pieces share one outline. */
-  .rl-group { display: flex; align-items: stretch; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-group { display: flex; align-items: stretch; min-inline-size: min(100%, var(--rl-group-min, 24rem)); max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
   .rl-group > * { flex: none; min-block-size: var(--rl-input-height, var(--rl-control-medium)); }
   .rl-group > .rl-input { flex: 1 1 auto; min-inline-size: 0; }
   .rl-group > select.rl-input { flex: none; inline-size: auto; }

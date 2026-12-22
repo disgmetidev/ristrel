@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-rl-look="bold-agency">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halftone: agency recipe</title>
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names and text, and add real pictures in place of each rl-placeholder. -->
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#work">Skip to the work</a>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">HALFTONE</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Studio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#contact">Start a project</a>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Studio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+
+<main id="top">
+  <section class="rl-split" aria-labelledby="hero-title" data-rl-sample>
+    <div class="rl-stack">
+      <h1 class="rl-display" id="hero-title">We make brands people remember.</h1>
+      <p class="rl-lead">Strategy, identity and campaigns for companies that would rather be noticed than liked.</p>
+      <a class="rl-button" data-rl-emphasis="solid" href="#work">See the work</a>
+    </div>
+    <div class="rl-placeholder" role="img" aria-label="Campaign picture"></div>
+  </section>
+
+  <section class="rl-band" id="services" aria-labelledby="services-title" data-rl-sample>
+    <h2 id="services-title">What we do</h2>
+    <ul class="rl-grid" data-rl-columns="3">
+      <li class="rl-surface rl-stack"><h3>Strategy</h3><p>Positioning, naming and a plan the whole company can repeat.</p></li>
+      <li class="rl-surface rl-stack"><h3>Identity</h3><p>Logos, type and color systems that survive a rushed Tuesday.</p></li>
+      <li class="rl-surface rl-stack"><h3>Campaigns</h3><p>Launches in print, video and social, measured against one goal.</p></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="work" data-rl-fill="plane" aria-labelledby="work-title" data-rl-sample>
+    <h2 id="work-title">Selected work</h2>
+    <ul class="rl-tiles" tabindex="0" aria-label="Projects">
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder" role="img" aria-label="Kiln Coffee"></div><span class="rl-overlay">Kiln Coffee</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder" role="img" aria-label="Northline Rail"></div><span class="rl-overlay">Northline Rail</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder" role="img" aria-label="Maple Bank"></div><span class="rl-overlay">Maple Bank</span></a></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" aria-label="Client words" data-rl-sample>
+    <figure class="rl-center rl-stack">
+      <blockquote class="rl-quote"><p>They told us what we did not want to hear, and the launch doubled our expectations.</p></blockquote>
+      <figcaption>Ines Calder, marketing director at Kiln Coffee</figcaption>
+    </figure>
+  </section>
+
+  <section class="rl-band" id="contact" data-rl-fill="plane" aria-labelledby="contact-title" data-rl-sample>
+    <h2 id="contact-title">Tell us about the project</h2>
+    <form class="rl-form" action="#" data-rl-validate>
+      <div class="rl-field"><label class="rl-label" for="name">Name</label><input class="rl-input" id="name" name="name" required autocomplete="name" data-rl-message="Enter your name."><span class="rl-error"></span></div>
+      <div class="rl-field"><label class="rl-label" for="email">Email</label><input class="rl-input" id="email" name="email" type="email" required autocomplete="email" data-rl-message="Enter a full address, such as name@example.com."><span class="rl-error"></span></div>
+      <div class="rl-field"><label class="rl-label" for="brief">The brief</label><textarea class="rl-input" id="brief" name="brief" rows="4"></textarea></div>
+      <button class="rl-button" data-rl-emphasis="solid" type="submit">Send the brief</button>
+    </form>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">HALFTONE</strong><p>A small studio with a large appetite.</p></div>
+    <nav class="rl-stack" aria-labelledby="f-studio"><h2 id="f-studio">Studio</h2><ul class="rl-stack"><li><a href="#services">Services</a></li><li><a href="#work">Work</a></li></ul></nav>
+    <div class="rl-stack"><h2>Contact</h2><p>hello@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Halftone Studio.</p>
+</footer>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>
