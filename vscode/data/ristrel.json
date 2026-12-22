@@ -1,5 +1,5 @@
 {
- "ristrel": "0.4.2",
+ "ristrel": "0.5.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -38,11 +38,32 @@
    "page": "components/overlay.html"
   },
   {
+   "name": "rl-brand",
+   "kind": "component",
+   "text": "Children: `a.rl-brand`, a `nav.rl-nav`, then a `div.rl-row` of actions.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
    "name": "rl-button",
    "kind": "component",
    "text": "Use a `button` element; use a link with `rl-button` only when it navigates.",
    "title": "Button",
    "page": "components/button.html"
+  },
+  {
+   "name": "rl-card",
+   "kind": "component",
+   "text": "`rl-card`: a `li` or `article` with an `rl-ratio` that holds the picture (a badge may sit in it), then an `rl-stack` with the text.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
+   "name": "rl-catalog",
+   "kind": "component",
+   "text": "`rl-catalog`: a `ul` of cards.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-center",
@@ -89,9 +110,9 @@
   {
    "name": "rl-display",
    "kind": "component",
-   "text": "`rl-display` is a large heading and `rl-lead` is the paragraph under it.",
-   "title": "Primitives",
-   "page": "components/primitives.html"
+   "text": "A heading of the class `rl-display` is smaller here, because it has half the width.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-error",
@@ -99,6 +120,13 @@
    "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "rl-features",
+   "kind": "component",
+   "text": "`rl-features`: a `ul` of short statements with a rule between them.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-field",
@@ -113,6 +141,13 @@
    "text": "`rl-float` holds a field and its label, with the label inside the field until there is a value.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "rl-footer",
+   "kind": "component",
+   "text": "`rl-footer`: the columns of a footer that is an `rl-band`.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-form",
@@ -136,11 +171,25 @@
    "page": "components/form.html"
   },
   {
+   "name": "rl-header",
+   "kind": "component",
+   "text": "`rl-header`: the top bar.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
    "name": "rl-help",
    "kind": "component",
    "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "rl-hero",
+   "kind": "component",
+   "text": "`rl-hero` next to `rl-media`: a picture, a scrim and the text in an `rl-overlay`.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-icon-link",
@@ -185,6 +234,13 @@
    "page": "components/overlay.html"
   },
   {
+   "name": "rl-menu-button",
+   "kind": "component",
+   "text": "Under 48rem the navigation is hidden and the `rl-menu-button` inside the actions shows; that button opens an `rl-dialog` with `data-rl-side=\"start\"` that holds the same links, through `command=\"show-modal\"` and `commandfor`.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
    "name": "rl-nav",
    "kind": "component",
    "text": "`rl-nav` styles a list of places without underlines.",
@@ -218,6 +274,13 @@
    "text": "`rl-pill` is a rounded label on a `span`, an `a` or a `button`.",
    "title": "Labels",
    "page": "components/labels.html"
+  },
+  {
+   "name": "rl-placeholder",
+   "kind": "component",
+   "text": "A hero that has no picture yet takes an `rl-placeholder` in the place of the picture.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-popover",
@@ -297,6 +360,13 @@
    "page": "components/skip-link.html"
   },
   {
+   "name": "rl-split",
+   "kind": "component",
+   "text": "`rl-split`: a picture and a text block side by side that fill the width.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
    "name": "rl-stack",
    "kind": "component",
    "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
@@ -330,6 +400,27 @@
    "text": "`table.rl-table` with `caption`, `thead` and `th scope`.",
    "title": "Table",
    "page": "components/table.html"
+  },
+  {
+   "name": "rl-tile",
+   "kind": "component",
+   "text": "`rl-tiles`: a `ul` of `rl-media rl-tile` links with a title in the overlay.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
+   "name": "rl-tiles",
+   "kind": "component",
+   "text": "`rl-tiles`: a `ul` of `rl-media rl-tile` links with a title in the overlay.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
+   "name": "rl-toolbar",
+   "kind": "component",
+   "text": "`rl-toolbar`: the search field takes the room, the pills follow, the last child goes to the end.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "rl-trail",
@@ -1513,9 +1604,19 @@
    "values": [
     "end"
    ],
-   "text": "`data-rl-anchor=\"end\"` on a child of `rl-stack`: the child goes to the bottom of the stack when the stack is taller than its content.",
-   "title": "Primitives",
-   "page": "components/primitives.html"
+   "text": "Wrap the price and the button in one `rl-stack` with `data-rl-anchor=\"end\"`: the pair goes to the bottom, so the cards of a row line up whether they have a rating or not.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
+   "name": "data-rl-collapse",
+   "values": [
+    "large",
+    "small"
+   ],
+   "text": "`data-rl-collapse` on `rl-header`: `small` (under 36rem) or `large` (under 64rem).",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "data-rl-columns",
@@ -1569,15 +1670,25 @@
    "page": "components/overlay.html"
   },
   {
+   "name": "data-rl-hover",
+   "values": [
+    "lift",
+    "zoom"
+   ],
+   "text": "`data-rl-hover` on `rl-card`: `lift` raises the card, `zoom` scales the picture.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
    "name": "data-rl-justify",
    "values": [
     "center",
     "end",
     "start"
    ],
-   "text": "`data-rl-justify=\"start\"`, `\"center\"` or `\"end\"` on the child gives it its natural width on that side.",
-   "title": "Page and sections",
-   "page": "docs/page-and-sections.html"
+   "text": "`data-rl-justify` on the `rl-overlay` of an `rl-hero`: `start`, `center` or `end` places the text and its button horizontally.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "data-rl-look",
@@ -1591,9 +1702,9 @@
     "sober-consulting",
     "warm-craft"
    ],
-   "text": "`data-rl-look` goes on `html`, `body` or any element, and the look applies to everything inside it.",
-   "title": "Themes",
-   "page": "components/themes.html"
+   "text": "The look of a page changes with `data-rl-look` and with these properties, not with new CSS.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "data-rl-message",
@@ -1601,6 +1712,15 @@
    "text": "`data-rl-message` on a control sets its message.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "data-rl-order",
+   "values": [
+    "reverse"
+   ],
+   "text": "`data-rl-order=\"reverse\"` on `rl-split`: the picture goes last.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "name": "data-rl-orphan",
@@ -2418,7 +2538,7 @@
    "name": "--rl-button-padding-inline",
    "level": "component",
    "effect": "Side padding",
-   "value": "var(--rl-space-4)"
+   "value": "var(--rl-space-3)"
   },
   {
    "name": "--rl-button-weight",
@@ -3540,7 +3660,7 @@
    "name": "--rl-display-size",
    "level": "component",
    "effect": "Font size of rl-display",
-   "value": "var(--rl-text-display)"
+   "value": "var(--rl-split-display, clamp(2.25rem, 1rem + 3.6vw, 4.5rem))"
   },
   {
    "name": "--rl-display-weight",
@@ -3786,7 +3906,7 @@
    "name": "--rl-media-min",
    "level": "component",
    "effect": "Minimum height of a media box",
-   "value": "20rem"
+   "value": "var(--rl-hero-height, clamp(20rem, 56vh, 36rem))"
   },
   {
    "name": "--rl-media-fit",
@@ -3810,7 +3930,7 @@
    "name": "--rl-overlay-align",
    "level": "component",
    "effect": "Vertical place of the layer over a picture: start, center or end",
-   "value": "end"
+   "value": "var(--rl-hero-align, center)"
   },
   {
    "name": "--rl-overlay-padding",
@@ -3877,6 +3997,252 @@
    "level": "component",
    "effect": "Background of an rl-avatar, seen behind initials; default is the plane color",
    "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-header-layer",
+   "level": "component",
+   "effect": "Stacking order of the sticky header",
+   "value": "10"
+  },
+  {
+   "name": "--rl-header-gap",
+   "level": "component",
+   "effect": "Space between brand, navigation and actions of the header",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-header-height",
+   "level": "component",
+   "effect": "Minimum height of the header",
+   "value": "4rem"
+  },
+  {
+   "name": "--rl-header-bg",
+   "level": "component",
+   "effect": "Background of the header",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-header-line",
+   "level": "component",
+   "effect": "Color of the line under the header",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-header-nav-margin",
+   "level": "component",
+   "effect": "Margin around the navigation of the header; auto centers it",
+   "value": "auto"
+  },
+  {
+   "name": "--rl-brand-size",
+   "level": "component",
+   "effect": "Font size of the brand name",
+   "value": "clamp(1.125rem, 4.5vw, var(--rl-text-xl))"
+  },
+  {
+   "name": "--rl-brand-weight",
+   "level": "component",
+   "effect": "Font weight of the brand name",
+   "value": "var(--rl-weight-heavy)"
+  },
+  {
+   "name": "--rl-brand-tracking",
+   "level": "component",
+   "effect": "Letter spacing of the brand name",
+   "value": "0.04em"
+  },
+  {
+   "name": "--rl-brand-case",
+   "level": "component",
+   "effect": "Text transform of the brand name",
+   "value": "none"
+  },
+  {
+   "name": "--rl-hero-height",
+   "level": "component",
+   "effect": "Minimum height of the hero",
+   "value": "clamp(20rem, 56vh, 36rem)"
+  },
+  {
+   "name": "--rl-hero-align",
+   "level": "component",
+   "effect": "Vertical placement of the hero text: start, center or end",
+   "value": "center"
+  },
+  {
+   "name": "--rl-hero-measure",
+   "level": "component",
+   "effect": "Widest line of the hero text",
+   "value": "36rem"
+  },
+  {
+   "name": "--rl-card-bg",
+   "level": "component",
+   "effect": "Background of the card",
+   "value": "var(--rl-raised)"
+  },
+  {
+   "name": "--rl-card-border",
+   "level": "component",
+   "effect": "Border color of the card",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-card-radius",
+   "level": "component",
+   "effect": "Corner radius of the card",
+   "value": "var(--rl-radius-soft)"
+  },
+  {
+   "name": "--rl-card-padding",
+   "level": "component",
+   "effect": "Padding of the card body",
+   "value": "var(--_pad)"
+  },
+  {
+   "name": "--rl-card-lift",
+   "level": "component",
+   "effect": "How far a card with data-rl-hover=\"lift\" rises on hover",
+   "value": "-0.25rem"
+  },
+  {
+   "name": "--rl-hover-zoom",
+   "level": "component",
+   "effect": "Scale of the picture of a card or tile on hover",
+   "value": "1.06"
+  },
+  {
+   "name": "--rl-tile-ratio",
+   "level": "component",
+   "effect": "Shape of a tile, as an aspect ratio",
+   "value": "4 / 5"
+  },
+  {
+   "name": "--rl-tile-size",
+   "level": "component",
+   "effect": "Font size of the title over a tile",
+   "value": "var(--rl-text-xl)"
+  },
+  {
+   "name": "--rl-toolbar-gap",
+   "level": "component",
+   "effect": "Row and column gap of the toolbar",
+   "value": "var(--rl-space-3) var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-toolbar-search",
+   "level": "component",
+   "effect": "Basis width of the search field of the toolbar",
+   "value": "16rem"
+  },
+  {
+   "name": "--rl-split-min",
+   "level": "component",
+   "effect": "Narrowest column of a split before it stacks",
+   "value": "24rem"
+  },
+  {
+   "name": "--rl-split-bg",
+   "level": "component",
+   "effect": "Background of a split",
+   "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-split-height",
+   "level": "component",
+   "effect": "Minimum height of the picture of a split",
+   "value": "18rem"
+  },
+  {
+   "name": "--rl-split-padding",
+   "level": "component",
+   "effect": "Padding of the text block of a split",
+   "value": "clamp(var(--rl-space-6), 5vw, var(--rl-space-12))"
+  },
+  {
+   "name": "--rl-features-min",
+   "level": "component",
+   "effect": "Narrowest item of the features row before it wraps",
+   "value": "14rem"
+  },
+  {
+   "name": "--rl-features-align",
+   "level": "component",
+   "effect": "Text alignment of the features",
+   "value": "center"
+  },
+  {
+   "name": "--rl-footer-gap",
+   "level": "component",
+   "effect": "Gap between the columns of the footer",
+   "value": "var(--rl-space-8)"
+  },
+  {
+   "name": "--rl-footer-link",
+   "level": "component",
+   "effect": "Color of the links of the footer",
+   "value": "inherit"
+  },
+  {
+   "name": "--rl-footer-min",
+   "level": "component",
+   "effect": "Narrowest link column of the footer",
+   "value": "10rem"
+  },
+  {
+   "name": "--rl-catalog-gap",
+   "level": "component",
+   "effect": "Gap between the cards of a catalog or the tiles of a row",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-tiles-item",
+   "level": "component",
+   "effect": "Width of a tile while the row scrolls",
+   "value": "70%"
+  },
+  {
+   "name": "--rl-tiles-min",
+   "level": "component",
+   "effect": "Narrowest tile once the row is a grid",
+   "value": "12rem"
+  },
+  {
+   "name": "--rl-touch",
+   "level": "component",
+   "effect": "Minimum height of the controls of a pattern on a narrow window or a touch screen",
+   "value": "2.75rem"
+  },
+  {
+   "name": "--rl-placeholder-tint",
+   "level": "component",
+   "effect": "How much of the accent color the placeholder takes, as a percentage",
+   "value": "40%"
+  },
+  {
+   "name": "--rl-group-min",
+   "level": "component",
+   "effect": "Narrowest width of a group (field and button), so a search or a subscription is not a small box in a wide band",
+   "value": "24rem"
+  },
+  {
+   "name": "--rl-split-display",
+   "level": "component",
+   "effect": "Size of an rl-display heading inside a split, which has half the width",
+   "value": "clamp(2.25rem, 1rem + 3.6vw, 4.5rem)"
+  },
+  {
+   "name": "--rl-footer-heading",
+   "level": "component",
+   "effect": "Font size of the headings of the footer columns",
+   "value": "var(--rl-text-lg)"
+  },
+  {
+   "name": "--rl-card-title",
+   "level": "component",
+   "effect": "Font size of the title of a card",
+   "value": "var(--rl-text-md)"
   }
  ],
  "pages": [
@@ -3961,6 +4327,10 @@
    "page": "docs/helpers-focus.html"
   },
   {
+   "title": "For AI agents",
+   "page": "docs/ai.html"
+  },
+  {
    "title": "Form",
    "page": "components/form.html"
   },
@@ -4039,6 +4409,10 @@
   {
    "title": "Page and sections",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "title": "Patterns",
+   "page": "components/patterns.html"
   },
   {
    "title": "Popover",
@@ -4151,6 +4525,7 @@
   "navigation",
   "notice",
   "overlay",
+  "patterns",
   "popover",
   "primitives",
   "screen",

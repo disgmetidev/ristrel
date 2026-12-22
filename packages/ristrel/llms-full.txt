@@ -1,0 +1,505 @@
+# Ristrel 0.5.0: vocabulary for AIs
+
+> Everything the stylesheets of @disgmetidev/ristrel 0.5.0 expose, generated from the build. A name that is not in this file does not exist.
+
+## Rules
+
+- Link only the files in the table of files. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
+- Load `ristrel-all.min.css` for a page. It holds the core and every optional file, in layer order, in one request.
+- Do not write CSS for what a class here already does. Look for the class in the list before you write a rule.
+- Set the look of the page with `data-rl-look` on `html`. Do not write colors, and do not set `color` or `background` on a Ristrel element.
+- Use `rl-page` for the content of a page, and `rl-band` for each full-width section. Never put `rl-page` inside `rl-band`, and never put `rl-band` inside `rl-page`.
+- Do not reset margins or box sizing globally. The stylesheet does it in its own layer.
+- Do not hide the navigation on a narrow window unless a menu button opens a side panel with the same links. `rl-header` does it with no CSS of yours.
+- Do not invent the address of a picture. Use an address the user gave you, a file that is in the project, or `rl-placeholder`. Every picture has an `alt`, or `role="img"` with an `aria-label` on a placeholder.
+- A child of `rl-stack` fills the line. Add `data-rl-justify="start"`, `center` or `end` to give it its own width on that side.
+- If you need custom CSS, put it in `@layer user` after the Ristrel files and keep it to a few lines. Say what it is for.
+
+## Files
+
+Link only these. Each is a stylesheet except where it says otherwise. Load the core first, then the optional files, or load `ristrel-all.min.css` alone.
+
+- `dist/ristrel.css` (7,943 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.css
+- `dist/ristrel.min.css` (5,911 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (141 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,200 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-labels.min.css` (1,094 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (528 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (989 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (2,082 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-themes.min.css` (1,755 B gzip): 8 looks set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (11,138 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css
+- `behavior/index.js` (239 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/behavior/index.js
+- `tokens/tokens.json` (791 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/tokens/tokens.json
+
+## What to use for what
+
+| Need | Use |
+| --- | --- |
+| A side panel for a cart or a filter | `dialog.rl-dialog` with `data-rl-side="end"`, opened by `command="show-modal"` and `commandfor` |
+| A mobile menu | `rl-header` with `rl-menu-button` and a `dialog.rl-dialog` with `data-rl-side="start"` |
+| Filters | `rl-pill` buttons with `aria-pressed` inside `rl-toolbar` |
+| A label such as New or Sold out | `rl-badge`, with `data-rl-tone="accent"` or `"alert"` |
+| A star rating | `rl-rating` with `data-rl-value` and an `aria-label` |
+| The main navigation | `nav.rl-nav` with `aria-current="page"` on the current link |
+| A field with a button beside it | `rl-group` with an `rl-input` and a button, and `data-rl-justify="center"` to center it. Put it straight in the band or the stack, not in an `rl-form`: a form puts a field with no label in its narrow label column |
+| A grid of products | `ul.rl-catalog` of `li.rl-card`, with the price and the button in one `rl-stack` with `data-rl-anchor="end"` |
+| Categories with a picture | `ul.rl-tiles` of `a.rl-media.rl-tile` with a title in an `rl-overlay` |
+| A picture that does not exist yet | `rl-placeholder`, inside `rl-ratio`, `rl-media`, `rl-card` or `rl-split` |
+| A hero with a picture and text over it | `rl-media rl-hero` with `data-rl-scrim="dark"` and an `rl-overlay` |
+| A hero in two columns | `rl-split` with the text in an `rl-stack` and the picture in `rl-placeholder` or `img` |
+| A picture beside a text block | `rl-split`, with `data-rl-order="reverse"` to put the picture last |
+| Three benefits in a row | `ul.rl-features` |
+| Columns in the footer | `footer.rl-band` with a `div.rl-footer` of one brand block and up to four link blocks |
+| A form | `form.rl-form` of `rl-field`, each with `rl-label`, `rl-input`, `rl-help` and `rl-error` |
+| Questions and answers | `details.rl-accordion` items with the same `name` |
+| A tag or a category in a list | `rl-pill` or `rl-badge` |
+
+## Classes
+
+- `rl-accordion`: A group of native details elements stacked as an accordion. On a div that holds details.
+- `rl-addon`: Text or a button beside the control inside an rl-group, drawn in the same outline.
+- `rl-avatar`: A round box for initials or a photograph. data-rl-size small or large. In ristrel-primitives.min.css.
+- `rl-badge`: A short boxed label on a span, such as New or Last units. data-rl-tone accent or alert. In ristrel-labels.min.css.
+- `rl-band`: A section that fills the window width and keeps its content at page width. Top level only, never inside rl-page. In ristrel-primitives.min.css.
+- `rl-brand`: The name of the site in a header: heading face, no underline. In ristrel-patterns.min.css.
+- `rl-button`: A button or a link that looks like one. data-rl-emphasis solid or quiet, data-rl-tone alert.
+- `rl-card`: A product or content card: a picture in rl-ratio, a body in rl-stack, the action anchored to the bottom. In ristrel-patterns.min.css.
+- `rl-catalog`: A ul of rl-card: two columns on a phone, three from 40rem and four from 56rem, with no card alone in the last row. In ristrel-patterns.min.css.
+- `rl-center`: Narrows a block to the measure of prose and centers it. In ristrel-primitives.min.css.
+- `rl-choice`: A native checkbox or radio next to its text, as a pair. On a label.
+- `rl-clearfix`: Makes a box contain its floated children.
+- `rl-code`: A block of code with an optional head. On a div that holds a pre.
+- `rl-code-head`: The head of an rl-code block: its name and a copy button.
+- `rl-dialog`: A native dialog. With data-rl-side start or end it is a side panel, used for a menu or a cart.
+- `rl-display`: A very large heading for a hero. On an h1 or h2. In ristrel-primitives.min.css.
+- `rl-error`: The error message of a field. In rl-field, after the control.
+- `rl-features`: A row of short statements with a rule between them, such as three benefits. On a ul. In ristrel-patterns.min.css.
+- `rl-field`: A label, a control and its messages as one unit. On a div or a label.
+- `rl-float`: A field whose label sits inside it until there is a value.
+- `rl-footer`: The columns of a page footer, the first one wider. Inside a footer that is an rl-band. In ristrel-patterns.min.css.
+- `rl-form`: A form whose fields line up in columns when it is wide.
+- `rl-grid`: Equal columns that fit the width. data-rl-columns 2, 3, 4 or 6 sets the number it aims at.
+- `rl-group`: A control and a button or an rl-addon side by side in one outline, for a search or a subscription.
+- `rl-header`: The top bar: brand, navigation and actions on one line, fixed while scrolling. In ristrel-patterns.min.css.
+- `rl-help`: Help text of a field. In rl-field, after the control.
+- `rl-hero`: With rl-media: a hero with a picture, a scrim and a text block. In ristrel-patterns.min.css.
+- `rl-icon-link`: A link that holds an svg and text, side by side.
+- `rl-input`: The outline of a native input, select or textarea.
+- `rl-kbd`: A keyboard key, on kbd.
+- `rl-label`: The label of a field. On a label or a span.
+- `rl-lead`: The paragraph under a display heading, larger and softer. In ristrel-primitives.min.css.
+- `rl-media`: A picture, video or placeholder that fills its box, with an optional scrim and an rl-overlay layer. In ristrel-overlay.min.css.
+- `rl-menu-button`: The button that opens the menu dialog; it shows only under the collapse width of an rl-header. In ristrel-patterns.min.css.
+- `rl-nav`: A list of places inside nav. The current one carries aria-current.
+- `rl-notice`: A message box. data-rl-tone alert for an error. On a div with role status or alert.
+- `rl-overlay`: The layer of text over an rl-media. In ristrel-overlay.min.css.
+- `rl-page`: A centered column of page width. The content of a page, not a wrapper for bands.
+- `rl-pill`: A rounded label on a span, a link or a button. With aria-pressed it is a filter. In ristrel-labels.min.css.
+- `rl-placeholder`: A tonal block made from the theme, for a picture that does not exist yet. In rl-ratio, rl-media, rl-card and rl-split. In ristrel-patterns.min.css.
+- `rl-popover`: A native popover panel.
+- `rl-quote`: A block quote at the lead size. In ristrel-primitives.min.css.
+- `rl-range`: A native range slider.
+- `rl-rating`: Five stars filled up to data-rl-value 0 to 5. In ristrel-labels.min.css.
+- `rl-ratio`: A box with a fixed shape that crops its picture. data-rl-ratio 16x9, 4x5 and others.
+- `rl-row`: A wrapping line of items with a gap.
+- `rl-rule`: A thin visible line, on hr. In ristrel-primitives.min.css.
+- `rl-scroll-row`: A row of items that scrolls sideways. On a ul with tabindex 0 and an aria-label. In ristrel-overlay.min.css.
+- `rl-section`: A heading and its content; the heading moves to a column beside the content when it is wide.
+- `rl-sidebar`: Content beside a side column that wraps by its own width. The side column is an aside or a nav.
+- `rl-skip`: A link to the main content that shows when it takes focus. First element of the body.
+- `rl-split`: A picture and a text block side by side, filling the width. data-rl-order reverse puts the picture last. In ristrel-patterns.min.css.
+- `rl-stack`: A vertical list of children with a gap. Its children fill its width: see data-rl-justify.
+- `rl-stretch`: A box that a link with rl-stretched covers as a whole.
+- `rl-stretched`: The link inside an rl-stretch that covers the whole box.
+- `rl-surface`: A panel with a border and padding. data-rl-elevation 1 to 3 adds a shadow. In ristrel-surfaces.min.css.
+- `rl-table`: A native table with the borders and spacing of the library.
+- `rl-tile`: With rl-media: a link that is a picture with its title over it, for a category. In ristrel-patterns.min.css.
+- `rl-tiles`: A ul of rl-media rl-tile links, for categories: a row that scrolls sideways on a phone and a grid from 40rem. Give it tabindex 0 and an aria-label. In ristrel-patterns.min.css.
+- `rl-toolbar`: A search, the filters and a sort control on one line that wraps. In ristrel-patterns.min.css.
+- `rl-trail`: A breadcrumb trail. On an ol inside nav.
+- `rl-truncate`: One line that ends in an ellipsis instead of wrapping.
+- `rl-vr`: An empty element that draws a vertical rule between items of an rl-row.
+
+## Attributes and their values
+
+- `data-rl-align` (`end`, `start`): start or end on rl-row or rl-grid: aligns the items on the cross axis.
+- `data-rl-anchor` (`end`): end on a child of rl-stack: pushes it to the bottom of the stack, so the actions of cards in a row line up.
+- `data-rl-collapse` (`large`, `small`): small or large on rl-header: the width under which the navigation becomes the menu button. Default 48rem.
+- `data-rl-columns` (`2`, `3`, `4`, `6`): On rl-grid: the number of columns it aims at.
+- `data-rl-elevation` (`1`, `2`, `3`): 1, 2 or 3 on any element: a shadow of that height.
+- `data-rl-emphasis` (`quiet`, `solid`): solid or quiet on rl-button: the filled or the plain button.
+- `data-rl-fill` (`plane`): plane on rl-band: the band takes the plane color of the theme.
+- `data-rl-hint` (`fade`): fade on rl-scroll-row: the end of the row fades while there is more to scroll.
+- `data-rl-hover` (`lift`, `zoom`): lift or zoom on rl-card: the effect on hover, off with reduced motion.
+- `data-rl-justify` (`center`, `end`, `start`): start, center or end on a child of rl-stack, rl-page or rl-band, and on the rl-overlay of rl-hero: gives the child its natural width, or the text of the hero its place, on that side.
+- `data-rl-look` (`bold-agency`, `clean-saas`, `dark-dev`, `dark-security`, `editorial`, `playful`, `sober-consulting`, `warm-craft`): The name of a theme on html or any element. The eight themes are in ristrel-themes.min.css.
+- `data-rl-message`: On a control inside a data-rl-validate form: the message to show when it is invalid.
+- `data-rl-order` (`reverse`): reverse on rl-split: the picture goes last.
+- `data-rl-orphan` (`span`): span on rl-grid: an odd last item takes both columns on a narrow window.
+- `data-rl-ratio` (`16x9`, `1x1`, `21x9`, `2x3`, `3x4`, `4x3`, `4x5`, `9x16`): On rl-ratio: the shape of the box, such as 16x9, 4x5 or 1x1.
+- `data-rl-sample`: Marks content that was made up for a page or a recipe and must be replaced. It has no style and no script.
+- `data-rl-scrim` (`bottom`, `dark`, `light`): dark, light or bottom on rl-media: the layer that keeps the text over a picture readable.
+- `data-rl-shape` (`large`, `pill`): large or pill on rl-surface: the corner radius.
+- `data-rl-side` (`end`, `start`): start or end on rl-dialog: a side panel on that side.
+- `data-rl-size` (`large`, `small`): small or large on rl-band, rl-avatar and others: a smaller or larger step.
+- `data-rl-surface` (`glass`): glass on rl-surface: a translucent panel.
+- `data-rl-tabs`: On a ul of links to ids: the behavior module turns it into tabs.
+- `data-rl-theme` (`dark`, `light`): light or dark on html or any element: forces the color scheme of that subtree.
+- `data-rl-tone` (`accent`, `alert`): accent or alert on rl-badge, rl-button and rl-notice: the color of the message.
+- `data-rl-validate`: On a form: the behavior module shows the messages of its fields.
+- `data-rl-value` (`0`, `0.5`, `1`, `1.5`, `2`, `2.5`, `3`, `3.5`, `4`, `4.5`, `5`): 0 to 5 on rl-rating: the number of filled stars.
+- `data-rl-width` (`narrow`, `wide`): wide or narrow on rl-page or rl-band: another page width.
+
+## Looks
+
+Set on `html` with `data-rl-look`: `bold-agency` (Bold agency), `editorial` (Editorial), `sober-consulting` (Sober consulting), `dark-dev` (Dark dev), `clean-saas` (Clean SaaS), `dark-security` (Dark security), `warm-craft` (Warm craft), `playful` (Playful). Dark mode follows the system, or `data-rl-theme="dark"` forces it on a subtree.
+
+## Custom properties
+
+Set on any ancestor of the element to change it. Do not set them on `:root` unless you mean the whole page.
+
+- `--rl-accent`: Links and focus
+- `--rl-accordion-bg-hover`: Header under the pointer
+- `--rl-accordion-bg-open`: Header of an open section
+- `--rl-accordion-content-space`: Space under open content
+- `--rl-accordion-fg`: Header text
+- `--rl-accordion-focus-color`: Focus ring of a header
+- `--rl-accordion-height`: Smallest header
+- `--rl-accordion-indent`: Side padding of header and content
+- `--rl-accordion-mark`: Start mark of an open section
+- `--rl-accordion-marker`: Color of the disclosure chevron
+- `--rl-accordion-padding`: Header padding
+- `--rl-accordion-rule-color`: Rule color
+- `--rl-accordion-rule-width`: Rule width
+- `--rl-accordion-weight`: Header weight
+- `--rl-action-border`: Outline of actions and baseline of tabs
+- `--rl-active-bg`: Fill while pressed
+- `--rl-addon-bg`: Fill of the text beside a field
+- `--rl-addon-fg`: Text beside a field
+- `--rl-addon-padding`: Side padding of the text beside a field
+- `--rl-alert`: Errors and destructive actions
+- `--rl-avatar-bg`: Background of an rl-avatar, seen behind initials; default is the plane color
+- `--rl-avatar-size`: Width and height of an rl-avatar; default is the large control size, 3rem
+- `--rl-backdrop`: Layer behind a modal
+- `--rl-badge-accent-bg`: Fill of rl-badge with data-rl-tone="accent"
+- `--rl-badge-accent-fg`: Text color of rl-badge with data-rl-tone="accent"
+- `--rl-badge-alert-bg`: Fill of rl-badge with data-rl-tone="alert"
+- `--rl-badge-alert-fg`: Text color of rl-badge with data-rl-tone="alert"
+- `--rl-badge-bg`: Background of rl-badge
+- `--rl-badge-border`: Border color of rl-badge
+- `--rl-badge-fg`: Text color of rl-badge
+- `--rl-badge-padding-block`: Vertical padding of rl-badge
+- `--rl-badge-padding-inline`: Horizontal padding of rl-badge
+- `--rl-badge-radius`: Corner radius of rl-badge
+- `--rl-badge-size`: Font size of rl-badge
+- `--rl-badge-weight`: Font weight of rl-badge
+- `--rl-band-bg`: Background of a band with data-rl-fill="plane"; default is the plane color
+- `--rl-band-gap`: Space between the children of rl-band
+- `--rl-band-padding`: Vertical padding of rl-band
+- `--rl-body-leading`: Body line height
+- `--rl-body-size`: Body text size
+- `--rl-body-weight`: Body text weight
+- `--rl-brand-case`: Text transform of the brand name
+- `--rl-brand-size`: Font size of the brand name
+- `--rl-brand-tracking`: Letter spacing of the brand name
+- `--rl-brand-weight`: Font weight of the brand name
+- `--rl-button-alert-border`: Outline of the alert tone
+- `--rl-button-alert-fg`: Text of the alert tone
+- `--rl-button-bg`: Fill at rest
+- `--rl-button-bg-active`: Outline button while pressed
+- `--rl-button-bg-disabled`: Disabled fill
+- `--rl-button-bg-hover`: Outline button under the pointer
+- `--rl-button-bg-selected`: Fill and outline of solid, pressed and current buttons
+- `--rl-button-bg-solid-active`: Solid button while pressed
+- `--rl-button-bg-solid-hover`: Solid button under the pointer
+- `--rl-button-border`: Outline of a button
+- `--rl-button-border-disabled`: Disabled outline
+- `--rl-button-border-width`: Outline width
+- `--rl-button-duration`: Duration of the fill change
+- `--rl-button-ease`: Curve of the fill change
+- `--rl-button-fg`: Text of a button
+- `--rl-button-fg-disabled`: Disabled text
+- `--rl-button-fg-selected`: Text of solid, pressed and current buttons
+- `--rl-button-height`: Default height
+- `--rl-button-height-large`: Large height
+- `--rl-button-height-small`: Small height
+- `--rl-button-padding-inline`: Side padding
+- `--rl-button-padding-large`: Large side padding
+- `--rl-button-padding-small`: Small side padding
+- `--rl-button-radius`: Corner
+- `--rl-button-size-small`: Small text size
+- `--rl-button-weight`: Text weight
+- `--rl-caption-fg`: Caption text
+- `--rl-caption-size`: Caption size
+- `--rl-card-bg`: Background of the card
+- `--rl-card-border`: Border color of the card
+- `--rl-card-lift`: How far a card with data-rl-hover="lift" rises on hover
+- `--rl-card-padding`: Padding of the card body
+- `--rl-card-radius`: Corner radius of the card
+- `--rl-card-title`: Font size of the title of a card
+- `--rl-catalog-gap`: Gap between the cards of a catalog or the tiles of a row
+- `--rl-center-width`: Width of rl-center
+- `--rl-choice-accent`: Fill of checked boxes and radios
+- `--rl-choice-gap`: Space between box and label
+- `--rl-choice-height`: Smallest choice row
+- `--rl-choice-size`: Checkbox and radio size
+- `--rl-code-bg`: Fill behind the code
+- `--rl-code-border`: Hairline around a code block and under its strip
+- `--rl-code-head-bg`: Fill of the code block strip
+- `--rl-code-head-fg`: Text of the code block strip
+- `--rl-code-padding`: Padding around the code
+- `--rl-container-border`: Rules and outlines of containers
+- `--rl-dialog-backdrop`: Layer behind the dialog
+- `--rl-dialog-bg`: Dialog fill
+- `--rl-dialog-border`: Dialog outline
+- `--rl-dialog-border-width`: Dialog outline width
+- `--rl-dialog-fg`: Dialog text
+- `--rl-dialog-padding`: Dialog padding
+- `--rl-dialog-width`: Widest dialog
+- `--rl-disabled-bg`: Disabled fill
+- `--rl-disabled-border`: Disabled line
+- `--rl-disabled-fg`: Disabled text
+- `--rl-display-leading`: Line height of rl-display
+- `--rl-display-size`: Font size of rl-display
+- `--rl-display-tracking`: Letter spacing of rl-display
+- `--rl-display-weight`: Font weight of rl-display
+- `--rl-drawer-padding`: Drawer padding
+- `--rl-drawer-width`: Drawer width
+- `--rl-error-color`: Invalid and alert states
+- `--rl-error-message-fg`: Error text
+- `--rl-error-weight`: Error text weight
+- `--rl-features-align`: Text alignment of the features
+- `--rl-features-min`: Narrowest item of the features row before it wraps
+- `--rl-field-base`: Bottom line of fields
+- `--rl-field-border`: Outline of fields
+- `--rl-field-gap`: Space between label, control and message
+- `--rl-field-width`: Widest field
+- `--rl-figure-gap`: Space between a picture and its caption
+- `--rl-float-fg`: Label while it rests inside the field
+- `--rl-float-height`: Height of a field with a floating label
+- `--rl-float-padding-top`: Room above the value for the raised label
+- `--rl-focus-color`: Focus ring everywhere
+- `--rl-footer-gap`: Gap between the columns of the footer
+- `--rl-footer-heading`: Font size of the headings of the footer columns
+- `--rl-footer-link`: Color of the links of the footer
+- `--rl-footer-min`: Narrowest link column of the footer
+- `--rl-form-column-gap`: Space after the label column
+- `--rl-form-gap`: Space between fields
+- `--rl-form-label-width`: Widest label column
+- `--rl-glass-bg`: Translucent background of a glass surface; default is raised at 80%
+- `--rl-glass-blur`: Blur radius behind a glass surface
+- `--rl-grid-column-gap`: Space between grid columns
+- `--rl-grid-column-min`: Narrowest grid column
+- `--rl-grid-columns`: Most columns of a grid with data-rl-columns; set by the attribute
+- `--rl-grid-row-gap`: Space between grid rows
+- `--rl-ground`: Page color
+- `--rl-group-min`: Narrowest width of a group (field and button), so a search or a subscription is not a small box in a wide band
+- `--rl-h1-size`: Size of h1
+- `--rl-h2-size`: Size of h2
+- `--rl-h3-size`: Size of h3
+- `--rl-header-bg`: Background of the header
+- `--rl-header-gap`: Space between brand, navigation and actions of the header
+- `--rl-header-height`: Minimum height of the header
+- `--rl-header-layer`: Stacking order of the sticky header
+- `--rl-header-line`: Color of the line under the header
+- `--rl-header-nav-margin`: Margin around the navigation of the header; auto centers it
+- `--rl-heading-color`: Heading text
+- `--rl-heading-leading`: Heading line height
+- `--rl-heading-weight`: Heading weight
+- `--rl-help-fg`: Help text
+- `--rl-hero-align`: Vertical placement of the hero text: start, center or end
+- `--rl-hero-height`: Minimum height of the hero
+- `--rl-hero-measure`: Widest line of the hero text
+- `--rl-hover-bg`: Fill under the pointer
+- `--rl-hover-zoom`: Scale of the picture of a card or tile on hover
+- `--rl-icon-link-gap`: Space between the icon and the text of a link
+- `--rl-icon-link-size`: Size of the icon in a link
+- `--rl-ink`: Text and action lines
+- `--rl-ink-soft`: Secondary text and quiet lines
+- `--rl-input-base`: Bottom line at rest
+- `--rl-input-base-focus`: Bottom line with keyboard focus
+- `--rl-input-base-width`: Bottom line width
+- `--rl-input-base-width-error`: Bottom line when invalid
+- `--rl-input-bg`: Field fill
+- `--rl-input-bg-disabled`: Disabled fill
+- `--rl-input-border`: Outline at rest
+- `--rl-input-border-disabled`: Disabled outline
+- `--rl-input-border-error`: Outline when invalid
+- `--rl-input-border-hover`: Outline under the pointer
+- `--rl-input-border-width`: Outline width
+- `--rl-input-fg`: Value text
+- `--rl-input-fg-disabled`: Disabled value
+- `--rl-input-focus-color`: Focus ring of a field
+- `--rl-input-height`: Field height
+- `--rl-input-padding-block`: Padding above and below the value
+- `--rl-input-padding-inline`: Side padding
+- `--rl-input-radius`: Corner
+- `--rl-kbd-bg`: Fill of a key name
+- `--rl-kbd-border`: Frame of a key name
+- `--rl-label-fg`: Label text
+- `--rl-label-weight`: Label weight
+- `--rl-lead-size`: Font size of rl-lead
+- `--rl-line`: Hairline that separates surfaces; not the edge of a control
+- `--rl-link-color`: Links
+- `--rl-link-hover-thickness`: Underline under the pointer
+- `--rl-link-offset`: Distance of the link underline
+- `--rl-media-fit`: How the picture fills a media box; default is cover
+- `--rl-media-min`: Minimum height of a media box
+- `--rl-media-position`: Which part of the picture stays in view when it is cropped
+- `--rl-message-size`: Help and error text size
+- `--rl-muted-bg`: Fill of notices and inactive tabs
+- `--rl-muted-fg`: Help text and markers
+- `--rl-nav-current-fg`: Current page text
+- `--rl-nav-current-weight`: Current page weight
+- `--rl-nav-item-bg-current`: Fill of the current link in a navigation list
+- `--rl-nav-item-bg-hover`: Fill of a pointed link in a navigation list
+- `--rl-nav-item-fg`: Text of a link in a navigation list
+- `--rl-nav-item-gap`: Space between vertical navigation items
+- `--rl-nav-item-padding`: Inline padding of a link in a navigation list
+- `--rl-nav-mark`: Bar of the current link in a navigation list
+- `--rl-nav-target-size`: Smallest page number or crumb
+- `--rl-notice-alert-border`: Alert rules
+- `--rl-notice-alert-border-width`: Alert rule width
+- `--rl-notice-alert-fg`: Alert text
+- `--rl-notice-alert-weight`: Alert text weight
+- `--rl-notice-bg`: Notice fill
+- `--rl-notice-border`: Rule color
+- `--rl-notice-border-width`: Rule width
+- `--rl-notice-fg`: Notice text
+- `--rl-notice-padding`: Notice padding
+- `--rl-on-media-accent`: Accent color inside a layer over a picture; the default is the accent mixed toward the scrim so that links and solid buttons keep their contrast
+- `--rl-overlay-align`: Vertical place of the layer over a picture: start, center or end
+- `--rl-overlay-padding`: Vertical padding of the layer over a picture; the sides follow the page column
+- `--rl-page-bg`: Background of the body and themed regions
+- `--rl-page-gap`: Space between page blocks
+- `--rl-page-padding-block`: Space above and below the page
+- `--rl-page-padding-inline`: Space beside the page
+- `--rl-page-width`: Widest page content
+- `--rl-pill-bg`: Background of rl-pill
+- `--rl-pill-bg-hover`: Background of a link or button rl-pill under the pointer
+- `--rl-pill-bg-selected`: Fill of a pressed or current rl-pill
+- `--rl-pill-border`: Border color of rl-pill
+- `--rl-pill-fg`: Text color of rl-pill
+- `--rl-pill-fg-selected`: Text color of a pressed or current rl-pill
+- `--rl-pill-height`: Minimum height of rl-pill
+- `--rl-pill-padding-inline`: Horizontal padding of rl-pill
+- `--rl-pill-radius`: Corner radius of rl-pill
+- `--rl-pill-size`: Font size of rl-pill
+- `--rl-pill-weight`: Font weight of rl-pill
+- `--rl-placeholder-tint`: How much of the accent color the placeholder takes, as a percentage
+- `--rl-plane`: Second surface: hover, disabled, inactive tab
+- `--rl-popover-bg`: Popover fill
+- `--rl-popover-border`: Popover outline
+- `--rl-popover-border-width`: Popover outline width
+- `--rl-popover-fg`: Popover text
+- `--rl-popover-item-gap`: Space between items
+- `--rl-popover-min-width`: Narrowest menu
+- `--rl-popover-offset`: Distance from the button
+- `--rl-popover-padding`: Popover padding
+- `--rl-popover-row-bg-active`: Menu row while pressed
+- `--rl-popover-row-bg-hover`: Menu row under the pointer or with focus
+- `--rl-popover-row-height`: Smallest menu row
+- `--rl-popover-row-mark`: Side mark of a menu row
+- `--rl-popover-row-padding`: Side padding of a menu row
+- `--rl-popover-row-weight`: Text weight of a menu row
+- `--rl-progress-color`: Filled part of progress
+- `--rl-progress-height`: Bar height
+- `--rl-progress-width`: Widest bar
+- `--rl-prose-width`: Longest paragraph line
+- `--rl-quote-size`: Font size of an rl-quote; default is the lead size
+- `--rl-radius-button`: Corner of actions
+- `--rl-radius-field`: Corner of fields
+- `--rl-raised`: Surface above the page: current navigation item and code
+- `--rl-raised-bg`: Fill of floating surfaces
+- `--rl-range-height`: Height of the range control
+- `--rl-range-radius`: Corner of the handle
+- `--rl-range-thumb`: Handle of a range
+- `--rl-range-thumb-size`: Width and height of the handle
+- `--rl-range-track`: Line of a range
+- `--rl-range-track-height`: Thickness of the range line
+- `--rl-rating-color`: Color of the filled part of rl-rating
+- `--rl-rating-empty-color`: Color of the outline of rl-rating
+- `--rl-rating-size`: Height of one star of rl-rating; the rating is five stars wide
+- `--rl-ratio`: Aspect ratio of a box; set by data-rl-ratio
+- `--rl-row-gap`: Space in a row
+- `--rl-rule-color`: Color of an rl-rule; default is the line color
+- `--rl-rule-width`: Thickness of an rl-rule; default is the thin edge
+- `--rl-scrim-strength`: Opacity of the scrim over a picture; the text contrast guarantee holds at the default
+- `--rl-scroll-row-fade`: Width of the fade at the end of a scroll row that has data-rl-hint="fade"
+- `--rl-scroll-row-gap`: Space between the items of a scroll row
+- `--rl-scroll-row-item`: Width of each item in a scroll row
+- `--rl-section-column-gap`: Space after the heading column
+- `--rl-section-gap`: Space inside a section
+- `--rl-section-heading-offset`: Drops a section heading to the first label
+- `--rl-section-label-width`: Heading column of a section
+- `--rl-select-list-padding`: Padding of a list select
+- `--rl-selected-fg`: Text on a solid fill
+- `--rl-sidebar-content-min`: Content share below which the columns stack
+- `--rl-sidebar-gap`: Space between content and side column
+- `--rl-sidebar-width`: Width of the side column before it wraps
+- `--rl-skip-bg`: Fill
+- `--rl-skip-border`: Outline
+- `--rl-skip-fg`: Text
+- `--rl-skip-offset`: Distance from the page edges
+- `--rl-skip-padding`: Padding
+- `--rl-skip-radius`: Corner
+- `--rl-skip-weight`: Text weight
+- `--rl-space-band`: Vertical padding of a band, fluid from space-12 to space-24
+- `--rl-split-bg`: Background of a split
+- `--rl-split-display`: Size of an rl-display heading inside a split, which has half the width
+- `--rl-split-height`: Minimum height of the picture of a split
+- `--rl-split-min`: Narrowest column of a split before it stacks
+- `--rl-split-padding`: Padding of the text block of a split
+- `--rl-stack-gap`: Space in a vertical list
+- `--rl-strong-border`: Heavy rules: table head, menu row mark
+- `--rl-surface-bg`: Background of rl-surface, also the solid fallback of glass
+- `--rl-surface-border`: Border color of rl-surface
+- `--rl-surface-fg`: Text color of rl-surface
+- `--rl-surface-padding`: Padding of rl-surface
+- `--rl-surface-radius`: Corner radius of rl-surface; data-rl-shape sets it
+- `--rl-tab-bg`: Inactive tab fill
+- `--rl-tab-bg-active`: Tab while pressed
+- `--rl-tab-bg-hover`: Tab under the pointer
+- `--rl-tab-bg-selected`: Selected tab and panel join
+- `--rl-tab-border-hover`: Tab outline under the pointer
+- `--rl-tab-border-selected`: Selected tab outline
+- `--rl-tab-fg`: Tab text
+- `--rl-tab-fg-selected`: Selected tab text
+- `--rl-tab-focus-color`: Focus ring of a tab
+- `--rl-tab-mark`: Top mark of the selected tab
+- `--rl-table-caption-size`: Caption size
+- `--rl-table-caption-space`: Space under the caption
+- `--rl-table-caption-weight`: Caption weight
+- `--rl-table-cell-padding-block`: Cell padding above and below
+- `--rl-table-cell-padding-inline`: Cell side padding
+- `--rl-table-head-fg`: Column heading text
+- `--rl-table-head-rule`: Head rule color
+- `--rl-table-head-rule-width`: Head rule width
+- `--rl-table-head-weight`: Column heading weight
+- `--rl-table-rule-color`: Row rule color
+- `--rl-table-rule-width`: Row rule width
+- `--rl-tabs-baseline`: Baseline color
+- `--rl-tabs-baseline-width`: Baseline width
+- `--rl-tabs-gap`: Space between tabs
+- `--rl-tabs-panel-space`: Space between tab list and panel
+- `--rl-text-color`: Text of every component
+- `--rl-textarea-height`: Initial height of a text area
+- `--rl-tile-ratio`: Shape of a tile, as an aspect ratio
+- `--rl-tile-size`: Font size of the title over a tile
+- `--rl-tiles-item`: Width of a tile while the row scrolls
+- `--rl-tiles-min`: Narrowest tile once the row is a grid
+- `--rl-toolbar-gap`: Row and column gap of the toolbar
+- `--rl-toolbar-search`: Basis width of the search field of the toolbar
+- `--rl-touch`: Minimum height of the controls of a pattern on a narrow window or a touch screen
+- `--rl-trail-gap`: Space after a separator
+- `--rl-trail-separator`: Separator color
+- `--rl-vr-color`: Color of a vertical rule
+- `--rl-vr-width`: Width of a vertical rule
+
+## Where things are
+
+- Site: https://disgmetidev.github.io/ristrel/
+- Recipes: https://disgmetidev.github.io/ristrel/recipes/ (source in docs/recipes of the repository)
+- Patterns: https://disgmetidev.github.io/ristrel/components/patterns.html
+- Check a page: `npx @disgmetidev/ristrel check page.html`

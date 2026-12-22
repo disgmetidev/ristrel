@@ -10,7 +10,7 @@ import { properties } from '../scripts/variables.js';
 const COMPONENTS = {
   accordion: 'components/accordion', breadcrumb: 'components/trail', button: 'components/button', code: 'components/code', dialog: 'components/dialog',
   form: 'components/form', navigation: 'base', notice: 'components/notice', popover: 'components/popover',
-  progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', themes: 'themes', table: 'components/table', tabs: 'components/tabs',
+  progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', patterns: 'patterns', themes: 'themes', table: 'components/table', tabs: 'components/tabs',
 };
 const APPS = {
   'delivery-request': ['Delivery request', 'A long form with validation.', 'form, choice, notice, breadcrumb, button'],

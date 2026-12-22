@@ -2,9 +2,9 @@
   "browser": "159.0.4402.72",
   "ristrel": {
     "css": {
-      "raw": 30645,
-      "gzip": 5897,
-      "brotli": 5219
+      "raw": 30697,
+      "gzip": 5911,
+      "brotli": 5230
     },
     "js": {
       "raw": 4006,
@@ -57,7 +57,7 @@
       "billingContentReachable": true
     },
     "importsWithoutDom": true,
-    "customPropertiesSettable": 356
+    "customPropertiesSettable": 397
   },
   "bootstrap": {
     "css": {
@@ -85,7 +85,7 @@
       }
     },
     "customPropertiesDeclared": 449,
-    "themeSwitchMs": 0.4,
+    "themeSwitchMs": 0.3,
     "axeViolations": {
       "light": {
         "initial": [],
@@ -143,7 +143,7 @@
       }
     },
     "customPropertiesDeclared": 254,
-    "themeSwitchMs": 0.3,
+    "themeSwitchMs": 0.2,
     "axeViolations": {
       "light": {
         "initial": [],

@@ -653,3 +653,12 @@ attributes, 287 custom properties), a typo in one gives no error, and the docume
 - Weight: builder-page.js 1,776 B and theme-core.js 3,237 B gzip, 5,013 B together, under the 6,144 B limit a test enforces. The copies served to the browser lose whole-line comments and indentation; the sources are the ones read and tested.
 - Without JavaScript the page shows a notice and the eight themes with their CSS. The preview panels are inert: they are an illustration, not controls.
 - Not covered: the text color on a photograph under a scrim (the overlay file has its own guarantee), and any font load, since the fonts are system stacks.
+
+## D61 to D66: patterns, check and files for AI agents (0.5.0)
+
+- D61: the patterns are one optional file, `ristrel-patterns.min.css`, inside the layer `rl.components`, and `ristrel-all.min.css` includes it. Measured 2,056 B gzip against a cap of 2,500 B; the core stays at 5,911 B (cap 6,600 B; the only core change is the minimum width of `rl-group`, +14 B).
+- D62: the width at which the header collapses is the attribute `data-rl-collapse` (small, default, large), not a variable. CSS cannot read a custom property in a media query, so a variable would have promised something it cannot do.
+- D63: a catalog, a footer and a row of tiles are driven by container queries on the nearest `rl-band` or `rl-page`, with `:has()` rules that count the children, so that no card is alone in the last row. `data-rl-orphan="span"` only covered two columns on a phone.
+- D64: in seven looks the raised surface was 1.05 to 1.08 against the plane. Every look and mode is now at least 1.10, held by a test (`MIN_SURFACE_STEP` in scripts/themes.js); the accent on the new planes is at least 6.57:1.
+- D65: `ristrel check` reads one regular .html file (2 MB at most), does not follow a link that leaves its folder, opens no connection and writes nothing; a test reads its source for network, process and eval use. It checks names and structures, not how a page looks.
+- D66: `llms.txt`, `llms-full.txt` and `AGENTS.md` are generated from the build (`scripts/llms.js`) and a test compares them with the files in the repository, so the vocabulary cannot name something that does not exist. The blind test (tests/ai-brief) is a measurement, not a guarantee: the six pages were measured, not all captures were viewed.

@@ -19,6 +19,7 @@ const CONTENTS = {
   'dist/ristrel-labels.min.css': () => 'Badge, pill, rating',
   'dist/ristrel-surfaces.min.css': () => 'Surface, elevation, glass',
   'dist/ristrel-overlay.min.css': () => 'Media, overlay, scroll row',
+  'dist/ristrel-patterns.min.css': () => 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder',
   'dist/ristrel-themes.min.css': () => `${lookCount()} looks set by data-rl-look`,
   'dist/ristrel-all.min.css': () => 'The core and the optional files above, in layer order, in one file',
   'behavior/index.js': () => 'The optional behavior module (ES module)',

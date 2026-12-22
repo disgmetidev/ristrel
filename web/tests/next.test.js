@@ -21,7 +21,7 @@ const dist = mkdtempSync(join(tmpdir(), 'ristrel-next-'));
 const built = build(dist);
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 // Every page of the site; the demo frames hold the library examples, which the library suite checks.
-const pageFiles = walk(dist).map((file) => relative(dist, file).replaceAll('\\', '/')).filter((file) => file.endsWith('.html') && !file.startsWith('demo/'));
+const pageFiles = walk(dist).map((file) => relative(dist, file).replaceAll('\\', '/')).filter((file) => file.endsWith('.html') && !file.startsWith('demo/') && !(file.startsWith('recipes/') && file !== 'recipes/index.html'));
 const schemes = ['light', 'dark'];
 
 let server;
@@ -427,6 +427,19 @@ describe('behavior', () => {
 });
 
 describe('documentation', () => {
+  test('the recipes, the page for AI agents, the files for agents and the all-in-one file are in the site', () => {
+    const at = (file) => readFileSync(join(dist, file), 'utf8');
+    for (const recipe of list('docs/recipes/', '.html')) {
+      assert.ok(at(`recipes/${recipe}`).includes('../lib/dist/ristrel-all.min.css'), recipe);
+      assert.ok(at('recipes/index.html').includes(recipe), recipe);
+    }
+    assert.ok(existsSync(join(dist, 'lib/dist/ristrel-all.min.css')));
+    assert.ok(at('docs/ai.html').includes('ristrel check'));
+    for (const file of ['llms.txt', 'llms-full.txt']) assert.match(at(file), /Ristrel/);
+    assert.ok(at('sitemap.xml').includes('/recipes/'));
+    assert.ok(at('docs/installation.html').includes('llms.txt'));
+  });
+
   test('every page is built from a source that exists, and its edit link points at it', () => {
     for (const page of built) assert.ok(existsSync(path(page.edit)), `${page.file}: ${page.edit}`);
     for (const page of built.filter((p) => !p.edit.endsWith('/'))) {
@@ -779,7 +792,7 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
 
   test('the optional files table lists the files of the build, with their gzip size', () => {
     const html = readFileSync(join(dist, 'docs/installation.html'), 'utf8');
-    for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
+    for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['patterns.css', 'lib/dist/ristrel-patterns.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
       const size = gzipSync(readFileSync(join(dist, entry)), { level: 9 }).length.toLocaleString('en-US');
       assert.ok(html.includes(`<code>${name}</code></td><td>`) && html.includes(`${size} B</span>`), `${name} ${size}`);
     }

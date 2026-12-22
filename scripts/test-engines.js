@@ -9,7 +9,7 @@ for (const set of engineSets) {
     const { browserVersion, revision } = set.pinned[engine];
     const label = `${engine} ${browserVersion} (build ${revision}${set.old ? ', older' : ''})`;
     console.log(`\n== ${label}`);
-    const run = spawnSync(process.execPath, ['--test', '--test-concurrency=1', 'tests/browser.test.js', 'tests/nesting.test.js', 'tests/direction.test.js', 'web/tests/site.test.js', 'web/tests/next.test.js', 'web/tests/rtl.test.js'], {
+    const run = spawnSync(process.execPath, ['--test', '--test-concurrency=1', 'tests/browser.test.js', 'tests/nesting.test.js', 'tests/patterns.test.js', 'tests/recipes.test.js', 'tests/direction.test.js', 'web/tests/site.test.js', 'web/tests/next.test.js', 'web/tests/rtl.test.js'], {
       stdio: 'inherit',
       env: { ...process.env, PLAYWRIGHT_BROWSERS_PATH: browsersPath, BROWSER: engine, OLD_ENGINES: set.old },
     });

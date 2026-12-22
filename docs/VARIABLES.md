@@ -7,8 +7,8 @@ The number of properties does not measure quality.
 |---|---:|---|
 | Primitive: palette and scales | 60 | On `:root` |
 | Semantic: roles shared by components | 30 | Base colors on `:root`; the rest on any element |
-| Component: one component, one state | 266 | On any element; applies to its subtree |
-| Total | 356 | |
+| Component: one component, one state | 307 | On any element; applies to its subtree |
+| Total | 397 | |
 
 Semantic and component hooks are not declared by the library, so a value set on an ancestor reaches the
 component. Properties that start with `--_` are private.
@@ -154,7 +154,7 @@ component. Properties that start with `--_` are private.
 | `--rl-button-border` | `var(--rl-action-border, var(--rl-ink-soft))` | Outline of a button |
 | `--rl-button-fg` | `var(--rl-text-color, var(--rl-ink))` | Text of a button |
 | `--rl-button-height` | `var(--rl-control-medium)` | Default height |
-| `--rl-button-padding-inline` | `var(--rl-space-4)` | Side padding |
+| `--rl-button-padding-inline` | `var(--rl-space-3)` | Side padding |
 | `--rl-button-weight` | `var(--rl-weight-strong)` | Text weight |
 | `--rl-button-bg` | `transparent` | Fill at rest |
 | `--rl-button-border-width` | `var(--rl-edge-base)` | Outline width |
@@ -329,7 +329,7 @@ component. Properties that start with `--_` are private.
 | `--rl-band-padding` | `var(--rl-space-12)` | Vertical padding of rl-band |
 | `--rl-band-gap` | `var(--rl-page-gap, var(--rl-space-8))` | Space between the children of rl-band |
 | `--rl-center-width` | `var(--rl-measure-prose)` | Width of rl-center |
-| `--rl-display-size` | `var(--rl-text-display)` | Font size of rl-display |
+| `--rl-display-size` | `var(--rl-split-display, clamp(2.25rem, 1rem + 3.6vw, 4.5rem))` | Font size of rl-display |
 | `--rl-display-weight` | `var(--rl-weight-heavy)` | Font weight of rl-display |
 | `--rl-display-leading` | `var(--rl-leading-tight)` | Line height of rl-display |
 | `--rl-display-tracking` | `-0.02em` | Letter spacing of rl-display |
@@ -367,11 +367,11 @@ component. Properties that start with `--_` are private.
 | `--rl-surface-radius` | `var(--rl-radius-large, 12px)` | Corner radius of rl-surface; data-rl-shape sets it |
 | `--rl-glass-bg` | `color-mix(in srgb, var(--rl-raised) 80%, transparent)` | Translucent background of a glass surface; default is raised at 80% |
 | `--rl-glass-blur` | `12px` | Blur radius behind a glass surface |
-| `--rl-media-min` | `20rem` | Minimum height of a media box |
+| `--rl-media-min` | `var(--rl-hero-height, clamp(20rem, 56vh, 36rem))` | Minimum height of a media box |
 | `--rl-media-fit` | `cover` | How the picture fills a media box; default is cover |
 | `--rl-media-position` | `center` | Which part of the picture stays in view when it is cropped |
 | `--rl-scrim-strength` | `0.65` | Opacity of the scrim over a picture; the text contrast guarantee holds at the default |
-| `--rl-overlay-align` | `end` | Vertical place of the layer over a picture: start, center or end |
+| `--rl-overlay-align` | `var(--rl-hero-align, center)` | Vertical place of the layer over a picture: start, center or end |
 | `--rl-overlay-padding` | `var(--rl-space-6)` | Vertical padding of the layer over a picture; the sides follow the page column |
 | `--rl-scroll-row-item` | `16rem` | Width of each item in a scroll row |
 | `--rl-scroll-row-gap` | `var(--rl-space-4)` | Space between the items of a scroll row |
@@ -383,3 +383,44 @@ component. Properties that start with `--_` are private.
 | `--rl-rule-color` | `var(--rl-line)` | Color of an rl-rule; default is the line color |
 | `--rl-avatar-size` | `var(--_step, var(--rl-control-large))` | Width and height of an rl-avatar; default is the large control size, 3rem |
 | `--rl-avatar-bg` | `var(--rl-plane)` | Background of an rl-avatar, seen behind initials; default is the plane color |
+| `--rl-header-layer` | `10` | Stacking order of the sticky header |
+| `--rl-header-gap` | `var(--rl-space-4)` | Space between brand, navigation and actions of the header |
+| `--rl-header-height` | `4rem` | Minimum height of the header |
+| `--rl-header-bg` | `var(--rl-ground)` | Background of the header |
+| `--rl-header-line` | `var(--rl-line)` | Color of the line under the header |
+| `--rl-header-nav-margin` | `auto` | Margin around the navigation of the header; auto centers it |
+| `--rl-brand-size` | `clamp(1.125rem, 4.5vw, var(--rl-text-xl))` | Font size of the brand name |
+| `--rl-brand-weight` | `var(--rl-weight-heavy)` | Font weight of the brand name |
+| `--rl-brand-tracking` | `0.04em` | Letter spacing of the brand name |
+| `--rl-brand-case` | `none` | Text transform of the brand name |
+| `--rl-hero-height` | `clamp(20rem, 56vh, 36rem)` | Minimum height of the hero |
+| `--rl-hero-align` | `center` | Vertical placement of the hero text: start, center or end |
+| `--rl-hero-measure` | `36rem` | Widest line of the hero text |
+| `--rl-card-bg` | `var(--rl-raised)` | Background of the card |
+| `--rl-card-border` | `var(--rl-line)` | Border color of the card |
+| `--rl-card-radius` | `var(--rl-radius-soft)` | Corner radius of the card |
+| `--rl-card-padding` | `var(--_pad)` | Padding of the card body |
+| `--rl-card-lift` | `-0.25rem` | How far a card with data-rl-hover="lift" rises on hover |
+| `--rl-hover-zoom` | `1.06` | Scale of the picture of a card or tile on hover |
+| `--rl-tile-ratio` | `4 / 5` | Shape of a tile, as an aspect ratio |
+| `--rl-tile-size` | `var(--rl-text-xl)` | Font size of the title over a tile |
+| `--rl-toolbar-gap` | `var(--rl-space-3) var(--rl-space-6)` | Row and column gap of the toolbar |
+| `--rl-toolbar-search` | `16rem` | Basis width of the search field of the toolbar |
+| `--rl-split-min` | `24rem` | Narrowest column of a split before it stacks |
+| `--rl-split-bg` | `var(--rl-plane)` | Background of a split |
+| `--rl-split-height` | `18rem` | Minimum height of the picture of a split |
+| `--rl-split-padding` | `clamp(var(--rl-space-6), 5vw, var(--rl-space-12))` | Padding of the text block of a split |
+| `--rl-features-min` | `14rem` | Narrowest item of the features row before it wraps |
+| `--rl-features-align` | `center` | Text alignment of the features |
+| `--rl-footer-gap` | `var(--rl-space-8)` | Gap between the columns of the footer |
+| `--rl-footer-link` | `inherit` | Color of the links of the footer |
+| `--rl-footer-min` | `10rem` | Narrowest link column of the footer |
+| `--rl-catalog-gap` | `var(--rl-space-4)` | Gap between the cards of a catalog or the tiles of a row |
+| `--rl-tiles-item` | `70%` | Width of a tile while the row scrolls |
+| `--rl-tiles-min` | `12rem` | Narrowest tile once the row is a grid |
+| `--rl-touch` | `2.75rem` | Minimum height of the controls of a pattern on a narrow window or a touch screen |
+| `--rl-placeholder-tint` | `40%` | How much of the accent color the placeholder takes, as a percentage |
+| `--rl-group-min` | `24rem` | Narrowest width of a group (field and button), so a search or a subscription is not a small box in a wide band |
+| `--rl-split-display` | `clamp(2.25rem, 1rem + 3.6vw, 4.5rem)` | Size of an rl-display heading inside a split, which has half the width |
+| `--rl-footer-heading` | `var(--rl-text-lg)` | Font size of the headings of the footer columns |
+| `--rl-card-title` | `var(--rl-text-md)` | Font size of the title of a card |

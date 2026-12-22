@@ -1,0 +1,34 @@
+# Ristrel
+
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.5.0.
+
+To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css">
+```
+
+## Read first
+
+- [Full vocabulary for AIs](https://disgmetidev.github.io/ristrel/llms-full.txt): every class, attribute, value, custom property and file, with the rules.
+- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): four complete pages with no CSS of their own: a store, an agency, a SaaS landing and a blog.
+- [Patterns](https://disgmetidev.github.io/ristrel/components/patterns.html): the header, hero, card, catalog, tiles, toolbar, split, features, footer and placeholder.
+- [Installation](https://disgmetidev.github.io/ristrel/docs/installation.html): the files of the package and how to load them.
+- [For AI agents](https://disgmetidev.github.io/ristrel/docs/ai.html): how to give an agent the rules and check what it wrote with `ristrel check`.
+
+## Rules
+
+- Link only the files in the table of files. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
+- Load `ristrel-all.min.css` for a page. It holds the core and every optional file, in layer order, in one request.
+- Do not write CSS for what a class here already does. Look for the class in the list before you write a rule.
+- Set the look of the page with `data-rl-look` on `html`. Do not write colors, and do not set `color` or `background` on a Ristrel element.
+- Use `rl-page` for the content of a page, and `rl-band` for each full-width section. Never put `rl-page` inside `rl-band`, and never put `rl-band` inside `rl-page`.
+- Do not reset margins or box sizing globally. The stylesheet does it in its own layer.
+- Do not hide the navigation on a narrow window unless a menu button opens a side panel with the same links. `rl-header` does it with no CSS of yours.
+- Do not invent the address of a picture. Use an address the user gave you, a file that is in the project, or `rl-placeholder`. Every picture has an `alt`, or `role="img"` with an `aria-label` on a placeholder.
+- A child of `rl-stack` fills the line. Add `data-rl-justify="start"`, `center` or `end` to give it its own width on that side.
+- If you need custom CSS, put it in `@layer user` after the Ristrel files and keep it to a few lines. Say what it is for.
+
+## Check a page
+
+`npx @disgmetidev/ristrel check page.html` reports a link to a file that does not exist, an unknown class or attribute, a value that is not valid, a nesting that collapses, a navigation hidden on mobile, a remote picture and the number of lines of CSS of your own. It only reads the file.

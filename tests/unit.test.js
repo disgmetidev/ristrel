@@ -62,7 +62,7 @@ test('size budget: CSS and behavior stay under their gzip limits', () => {
 });
 
 // One cap for each optional file, about 5% over the build. A cap is raised only with a reason written in DECISIONS.md.
-const OPTIONAL_CAPS = { primitives: 1200, labels: 1150, surfaces: 600, overlay: 1000, themes: 2400 };
+const OPTIONAL_CAPS = { primitives: 1200, labels: 1150, surfaces: 600, overlay: 1000, patterns: 2500, themes: 2400 };
 
 test('each optional file stays under its own gzip cap, and the core does not contain any of them', () => {
   for (const [name, cap] of Object.entries(OPTIONAL_CAPS)) {
@@ -245,7 +245,7 @@ describe('the core stylesheet stays small', () => {
 });
 
 describe('themes', async () => {
-  const { loadThemes, themeFailures, themeBlock, themeCss, hue, hueGap, radiusClass, distinctionFailures, separationFailures, secondaryTable, hueTable, noticeFailures, placeholderTable, MIN_HUE_GAP } = await import('../scripts/themes.js');
+  const { loadThemes, themeFailures, themeBlock, themeCss, hue, hueGap, radiusClass, distinctionFailures, separationFailures, secondaryTable, hueTable, noticeFailures, placeholderTable, MIN_HUE_GAP, surfaceFailures, MIN_SURFACE_STEP } = await import('../scripts/themes.js');
   const themes = loadThemes();
   const core = readFileSync(new URL('../packages/ristrel/dist/ristrel.min.css', import.meta.url));
 
@@ -304,6 +304,12 @@ describe('themes', async () => {
     assert.equal(new Set(Object.values(themes).map((t) => t.shadow)).size, 3);
   });
 
+  test('the raised surface is at least 1.10:1 from the plane in every theme, in light and dark', () => {
+    assert.deepEqual(surfaceFailures(themes), []);
+    assert.match(surfaceFailures({ flat: { color: { raised: ['#ffffff', '#101010'], plane: ['#f8f8f8', '#141414'] } } }).join('\n'), /flat dark/);
+    assert.equal(MIN_SURFACE_STEP, 1.1);
+  });
+
   test('the alert color is at least 40 degrees of hue away from the accent in every theme, in light and dark', () => {
     assert.deepEqual(separationFailures(themes), []);
   });
@@ -360,7 +366,7 @@ describe('themes', async () => {
 });
 
 describe('blocks: the recipes use only what the library ships', () => {
-  const dist = ['ristrel.css', 'ristrel-primitives.css', 'ristrel-labels.css', 'ristrel-surfaces.css', 'ristrel-overlay.css', 'ristrel-themes.css']
+  const dist = ['ristrel.css', 'ristrel-primitives.css', 'ristrel-labels.css', 'ristrel-surfaces.css', 'ristrel-overlay.css', 'ristrel-patterns.css', 'ristrel-themes.css']
     .map((name) => readFileSync(new URL(`../packages/ristrel/dist/${name}`, import.meta.url), 'utf8')).join('\n');
   const example = readFileSync(new URL('../docs/examples/blocks.html', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../docs/site/blocks.md', import.meta.url), 'utf8');
@@ -416,15 +422,15 @@ describe('the addresses of the files of the package', () => {
     assert.deepEqual(cdnProblems('https://unpkg.com/@disgmetidev/other@1.0.0/a.css', known), ['@disgmetidev/other is not a package of this repository']);
   });
 
-  test('ristrel-all.min.css is the core and the five optional files with one layer statement, and weighs less than the six separately', () => {
+  test('ristrel-all.min.css is the core and the six optional files with one layer statement, and weighs less than the seven separately', () => {
     const file = (name) => readFileSync(new URL(`packages/ristrel/dist/${name}`, root), 'utf8');
     const statement = '@layer rl.reset,rl.tokens,rl.layout,rl.components,rl.utilities;';
-    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-themes'].map((name) => file(`${name}.min.css`));
+    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-patterns', 'ristrel-themes'].map((name) => file(`${name}.min.css`));
     const all = file('ristrel-all.min.css');
     assert.equal(all, parts[0] + parts.slice(1).map((part) => part.slice(statement.length)).join(''));
     assert.equal(all.split(statement).length - 1, 1, 'the layer order is declared once');
     const gz = (css) => gzipSync(css, { level: 9 }).length;
-    assert.ok(gz(all) < parts.reduce((sum, part) => sum + gz(part), 0), 'one file must weigh less than the six');
+    assert.ok(gz(all) < parts.reduce((sum, part) => sum + gz(part), 0), 'one file must weigh less than the seven');
     assert.equal(file('ristrel.min.css'), parts[0], 'the core is not changed by the all-in-one file');
   });
 

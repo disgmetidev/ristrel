@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-rl-look="bold-agency">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Halftone | Brand and campaign agency</title>
+  <meta name="description" content="Halftone is a marketing agency that builds brands, campaigns and websites that people remember.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css">
+  <style>
+    /* Only what the library does not give: a narrower subscribe-style form block and a quote attribution row. */
+    @layer user {
+      .quote-by { align-items: center; }
+      .contact-form { max-width: 40rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="rl-skip" href="#main">Skip to main content</a>
+
+  <header class="rl-header">
+    <a class="rl-brand" href="#top">Halftone</a>
+    <nav class="rl-nav" aria-label="Main">
+      <ul class="rl-row">
+        <li><a href="#services" aria-current="page">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#clients">Clients</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="rl-row">
+      <a class="rl-button" data-rl-emphasis="solid" href="#contact">Start a project</a>
+      <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+    <form method="dialog" class="rl-stack">
+      <h2 id="menu-title">Halftone</h2>
+      <nav class="rl-nav" aria-label="Menu">
+        <ul class="rl-stack">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="rl-button" type="submit" autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <main id="main">
+    <div id="top" class="rl-split">
+      <div class="rl-stack" data-rl-justify="center">
+        <p><span class="rl-pill">Brand, campaigns and web</span></p>
+        <h1 class="rl-display">We make brands people notice.</h1>
+        <p class="rl-lead">Halftone is a marketing agency for ambitious companies. We shape the idea, design the identity and launch the campaign that carries it.</p>
+        <div class="rl-row">
+          <a class="rl-button" data-rl-emphasis="solid" href="#contact">Talk to us</a>
+          <a class="rl-button" data-rl-emphasis="quiet" href="#work">See our work</a>
+        </div>
+      </div>
+      <div>
+        <div class="rl-placeholder" role="img" aria-label="Halftone campaign artwork, to be replaced"></div>
+      </div>
+    </div>
+
+    <section class="rl-band" id="services" aria-labelledby="services-title">
+      <div class="rl-stack">
+        <h2 id="services-title">What we do</h2>
+        <p class="rl-lead">Three disciplines, one team, one clear point of view.</p>
+      </div>
+      <div class="rl-grid" data-rl-columns="3">
+        <article class="rl-surface rl-stack">
+          <h3>Brand strategy</h3>
+          <p>Positioning, naming and a story your team can repeat without a script.</p>
+        </article>
+        <article class="rl-surface rl-stack">
+          <h3>Campaigns</h3>
+          <p>Concept, creative and media in one plan, measured against the goal you set.</p>
+        </article>
+        <article class="rl-surface rl-stack">
+          <h3>Web and content</h3>
+          <p>Fast sites and steady content that turn attention into conversations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="rl-band" data-rl-fill="plane" id="work" aria-labelledby="work-title">
+      <div class="rl-stack">
+        <h2 id="work-title">Selected work</h2>
+        <p class="rl-lead">A few projects we are proud of.</p>
+      </div>
+      <ul class="rl-catalog">
+        <li class="rl-card" data-rl-hover="lift">
+          <div class="rl-ratio" data-rl-ratio="4x3">
+            <div class="rl-placeholder" role="img" aria-label="Northwind rebrand, image to come"></div>
+          </div>
+          <div class="rl-stack">
+            <h3>Northwind rebrand</h3>
+            <p>A new identity for a regional airline.</p>
+          </div>
+        </li>
+        <li class="rl-card" data-rl-hover="lift">
+          <div class="rl-ratio" data-rl-ratio="4x3">
+            <div class="rl-placeholder" role="img" aria-label="Fieldnote launch, image to come"></div>
+          </div>
+          <div class="rl-stack">
+            <h3>Fieldnote launch</h3>
+            <p>A product campaign that tripled sign-ups.</p>
+          </div>
+        </li>
+        <li class="rl-card" data-rl-hover="lift">
+          <div class="rl-ratio" data-rl-ratio="4x3">
+            <div class="rl-placeholder" role="img" aria-label="Alder &amp; Co website, image to come"></div>
+          </div>
+          <div class="rl-stack">
+            <h3>Alder &amp; Co website</h3>
+            <p>A new site for a family-run furniture maker.</p>
+          </div>
+        </li>
+        <li class="rl-card" data-rl-hover="lift">
+          <div class="rl-ratio" data-rl-ratio="4x3">
+            <div class="rl-placeholder" role="img" aria-label="Open Harbor festival, image to come"></div>
+          </div>
+          <div class="rl-stack">
+            <h3>Open Harbor festival</h3>
+            <p>Identity and city-wide posters for a summer festival.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="rl-band" id="clients" aria-labelledby="clients-title">
+      <h2 id="clients-title">What clients say</h2>
+      <figure class="rl-stack rl-center">
+        <blockquote class="rl-quote">
+          <p>Halftone understood our company faster than we did. The campaign gave our whole team a shared voice.</p>
+        </blockquote>
+        <figcaption class="rl-row quote-by">
+          <span class="rl-avatar" aria-hidden="true">MR</span>
+          <span>Maya Reyes, Head of Marketing, Fieldnote</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="rl-band" data-rl-fill="plane" id="contact" aria-labelledby="contact-title">
+      <div class="rl-stack">
+        <h2 id="contact-title">Tell us about your project</h2>
+        <p class="rl-lead">We reply within two working days.</p>
+      </div>
+      <form class="rl-form contact-form" action="#" method="post">
+        <div class="rl-field">
+          <label class="rl-label" for="c-name">Name</label>
+          <input class="rl-input" id="c-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="c-email">Email</label>
+          <input class="rl-input" id="c-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="c-budget">Budget</label>
+          <select class="rl-input" id="c-budget" name="budget">
+            <option>Under $10,000</option>
+            <option>$10,000 to $50,000</option>
+            <option>Over $50,000</option>
+          </select>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="c-message">Project</label>
+          <textarea class="rl-input" id="c-message" name="message" rows="5" required></textarea>
+        </div>
+        <div class="rl-row">
+          <button class="rl-button" data-rl-emphasis="solid" type="submit">Send message</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rl-band" data-rl-theme="dark">
+    <div class="rl-footer">
+      <div class="rl-stack">
+        <a class="rl-brand" href="#top">Halftone</a>
+        <p>A marketing agency for brands that want to be remembered.</p>
+      </div>
+      <div class="rl-stack">
+        <h2>Agency</h2>
+        <ul class="rl-stack">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#clients">Clients</a></li>
+        </ul>
+      </div>
+      <div class="rl-stack">
+        <h2>Contact</h2>
+        <ul class="rl-stack">
+          <li><a href="mailto:hello@halftone.example">hello@halftone.example</a></li>
+          <li><a href="#contact">Start a project</a></li>
+        </ul>
+      </div>
+      <div class="rl-stack">
+        <h2>Follow</h2>
+        <ul class="rl-stack">
+          <li><a href="#top">Instagram</a></li>
+          <li><a href="#top">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p>&copy; 2026 Halftone. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/behavior/index.js"></script>
+</body>
+</html>

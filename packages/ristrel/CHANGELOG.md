@@ -1,10 +1,17 @@
 # Changelog
 
-## 0.4.2
+## 0.5.0
 
+- New optional file `dist/ristrel-patterns.min.css` (export `@disgmetidev/ristrel/patterns.css`, 2,031 B gzip): `rl-header` with `rl-brand` and `rl-menu-button` (a menu that opens a side `rl-dialog`, with no script of the page), `rl-hero`, `rl-card`, `rl-catalog` (two, three and four columns with no card alone in the last row), `rl-tiles`, `rl-toolbar`, `rl-split`, `rl-features`, `rl-footer` and `rl-placeholder`. Every piece reads `--rl-*` variables. It is part of `ristrel-all.min.css`.
+- New: `ristrel check page.html` reports a link to a file that is not in the package, an unknown class or attribute, an invalid value, a nesting that collapses, a navigation hidden on a narrow window, a remote picture and the lines of CSS of your own. It only reads the file.
+- New: `llms.txt` and `llms-full.txt` in the package and on the site, and `AGENTS.md` in the repository: the vocabulary generated from the build, the rules and what to use for what.
+- New: four recipes in `docs/recipes` (store, agency, SaaS landing, blog), each a complete page with no CSS of its own and a different look.
+- Change: `rl-group` is at least 24rem wide (`--rl-group-min`), or the width of its container if that is smaller, so a search or a subscription is not a small box. Core +14 B gzip (5,911 B).
+- Change: in seven looks the raised surface was 1.05 to 1.08 against the plane; the plane of those looks is adjusted so that every look, light and dark, is at least 1.10. Tested in `tests/unit.test.js`.
+- Version 0.4.2 was prepared and not published; its changes are part of this release:
 - Fix: a page, a band or a form that is a child of a grid, a stack or a row, or has automatic side margins, no longer shrinks to no width. All three are size containers, so their natural width is zero; they now take `inline-size: 100%`. Before, an `rl-page` inside an `rl-band` was 37 px wide and its text ran one letter per line. The core grows from 5,893 to 5,897 B gzip (+4 B); `ristrel-primitives.min.css` is the one that holds the band.
 - New: `data-rl-justify="start"`, `"center"` or `"end"` on a child of `rl-stack`, `rl-page` or `rl-band` gives it its natural width on that side (a lone button no longer has to fill the line). It is in `ristrel-primitives.min.css` (1,141 to 1,198 B gzip); no existing page changes, because without the attribute the child still fills the line.
-- New file `dist/ristrel-all.min.css` (export `@disgmetidev/ristrel/all.css`): the core and the five optional files in one link, with one declaration of the layer order. 9,739 B gzip against 11,460 B for the six files loaded separately. The core file is unchanged by it.
+- New file `dist/ristrel-all.min.css` (export `@disgmetidev/ristrel/all.css`): the core and the optional files in one link, with one declaration of the layer order. 9,739 B gzip against 11,460 B for the six files loaded separately. The core file is unchanged by it.
 - Documentation: one table of every file of the package (name, import path, exact jsDelivr address with the version, gzip size, contents), generated from `package.json` and `dist/` and written into both READMEs, the getting-started guide and the Installation page. A test checks that every jsDelivr or unpkg address in the READMEs, the docs, the snippets and the site sources is a file of the packed package.
 - Documentation: the Page and sections guide says that bands are top-level sections and reach the edges of the window only outside `rl-page`, with a correct and an incorrect example.
 - Tests: a matrix of fourteen nestings (page in band, band in page, page in page, stack in row, grid in sidebar, media in band, section in band, group in stack and others) in the four engines.

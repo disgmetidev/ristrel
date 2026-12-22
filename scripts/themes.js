@@ -54,6 +54,12 @@ export function placeholderTable(themes) {
   })));
 }
 
+// A card is the raised surface, usually on a plane band: the two must differ enough to see the edge of the card without its border.
+export const MIN_SURFACE_STEP = 1.1;
+export const surfaceFailures = (themes) => Object.entries(themes).flatMap(([slug, theme]) => [0, 1]
+  .filter((mode) => ratio(theme.color.raised[mode], theme.color.plane[mode]) < MIN_SURFACE_STEP)
+  .map((mode) => `${slug} ${mode ? 'dark' : 'light'}: raised on plane is ${ratio(theme.color.raised[mode], theme.color.plane[mode]).toFixed(2)}`));
+
 // The alert must not read as the accent: at least 40 degrees of hue between them, in light and in dark.
 export function separationFailures(themes) {
   return Object.entries(themes).flatMap(([slug, theme]) => [0, 1]

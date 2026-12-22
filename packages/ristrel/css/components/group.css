@@ -1,6 +1,6 @@
 @layer rl.components {
   /* A field with something fixed beside it: a unit, a prefix or an action. The pieces share one outline. */
-  .rl-group { display: flex; align-items: stretch; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-group { display: flex; align-items: stretch; min-inline-size: min(100%, var(--rl-group-min, 24rem)); max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
   .rl-group > * { flex: none; min-block-size: var(--rl-input-height, var(--rl-control-medium)); }
   .rl-group > .rl-input { flex: 1 1 auto; min-inline-size: 0; }
   .rl-group > select.rl-input { flex: none; inline-size: auto; }

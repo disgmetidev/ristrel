@@ -10,10 +10,75 @@ Rules: no push, no publish, no emojis, no CI, one final report after block C, co
 - Version: 0.4.2 (core only). Icons and the extension are not bumped. `vscode/data/ristrel.json` has the new data (the 0.4.0 extension does not know `data-rl-justify` and `ristrel-all`).
 - Open at the end of block A: screenshots regenerated, full `npm test`, engine matrix, local commit.
 
-## Block B: parts 3, 4, 5: pending
+## Block B: parts 3, 4, 5: in progress
+### Part 3.1 budget table (written before the CSS; confirm or discard each)
+| Pattern | Est. gzip | Variables (--rl-*) | Decision |
+|---|---:|---|---|
+| a. header (rl-header, rl-brand) | 330 | header-height, header-gap, header-bg, header-line, header-layer, header-nav-margin, brand-size, brand-weight, brand-tracking, brand-case | keep |
+| b. mobile menu (rl-menu-button + rl-dialog start) | 180 | data-rl-collapse small / large (a media condition cannot read a variable: attribute instead) | keep, no JS: invokers |
+| c. hero (rl-hero on rl-media) | 150 | hero-height, hero-align, hero-measure, scrim-strength (exists), data-rl-justify | keep |
+| d. card (rl-card) | 380 | card-bg, card-border, card-radius, card-padding, card-lift, zoom, data-rl-hover lift or zoom | keep |
+| e. tile (rl-tile on rl-media) | 120 | tile-ratio, tile-size, zoom | keep |
+| f. toolbar (rl-toolbar) | 120 | toolbar-gap, toolbar-search; rl-pill and rl-group are reused | keep |
+| g. split (rl-split) | 220 | split-min, split-bg, split-height, split-padding, data-rl-order | keep |
+| h. features (rl-features) | 110 | features-min, features-align | keep |
+| i. subscription | 0 | rl-group + data-rl-justify (documented) | no new CSS |
+| j. footer (rl-footer) | 90 | footer-min | keep |
+| k. cart panel | 0 | rl-dialog data-rl-side end (documented) | no new CSS |
+| l. placeholder (rl-placeholder) | 140 | placeholder-tint | keep |
+Estimated total 1,500 B gzip against the cap of 2,500 B. First measurement of the prototype: 1,485 B.
+
 ## Block C: part 6 (version 0.5.0): pending
 
 ## Measurements so far
 - Core gzip: 5,893 B -> 5,897 B (+4). primitives 1,135 -> 1,198 (collapse fix +6, justify +57). all-in-one 9,739 B vs 11,460 B for the six files.
 - Nesting fixtures before the fix: 6 of 12 failed (page in band, page in page, page in stack, page in grid cell, page in row, band in row); form in row and form in grid cell failed before it too. After: 14 of 14.
 - Default `justify-self: start` for stack buttons would change 1 existing button (Hill Mill menu panel, 303 px to 75 px); the attribute changes none.
+
+## Part 8 (added mid-run): v4 and defects D1 to D9
+- v4 files (diagnosis/ai-store/v4-ia-externa.html, v4-shots/) were NOT in the repo when this part arrived. Everything in 8.0 that needs the file (line counts, link check, class and attribute audit, own-CSS table, why v4 beats v2/v3 with evidence, baseline captures at 360/600/736/1024/1280 in diagnosis/reference/) is NO verificado until the file is there. Work continues from the observations of the message.
+- D1 to D9 are folded into block B together with the patterns (card grid, catalog mobile, placeholder, hero in two columns, footer, link color on dark bands, card rhythm, dark surface contrast, newsletter width, display scale).
+- Weight caps in force: core <= 6,600 B gzip, patterns <= 2,500 B gzip. If D1 to D8 do not fit, report the shortfall with the measurement and propose the new cap; do not raise it silently.
+- Block A engine matrix (Edge full npm test earlier; Firefox 162.0.1: 388 pass, 0 fail; WebKit 27.2: 388 pass, 0 fail; Firefox 132.0: 386 pass, 0 fail; WebKit 18.2: 386 pass, 0 fail). Run on commit 0b16468.
+- Unexplained: on a cold first load of docs/recipes/agency.html in Edge, the submit button of the contact form had a background-color transition running (axe read white on #f0f0f0); not reproducible on later loads. tests/recipes.test.js waits for animations before axe. Not root-caused; listed as NO verificado.
+
+## Block B progress (patterns, D1 to D9, vocabulary, check)
+- Done and tested: `css/patterns.css` (1,8xx to 2,0xx B gzip; cap 2,500), tests/patterns.test.js, tests/recipes.test.js, docs/recipes (store, agency, saas, blog; each its own look, 0 lines of own CSS), docs/components/patterns.md and docs/examples/patterns.html, `scripts/llms.js` (llms.txt, llms-full.txt, AGENTS.md generated), tests/vocabulary.test.js, `packages/ristrel/cli/check.js` and tests/check.test.js, web/scripts/freedom.js (design freedom), `group` minimum width (D8, core +14 B gzip).
+- D1: a catalog (rl-catalog) with a count-aware column rule; data-rl-orphan="span" did not cover it (it only handles two columns on a phone). Measured: 2 to 13 cards at 360, 390, 600, 736, 1024, 1280: no lone card in the last row.
+- D2: header with menu (keyboard open/close, 44 px), tiles that scroll on a phone, catalog in two columns on a phone with the picture under 300 px; touch size 44 px.
+- D3: rl-placeholder (tonal, theme colors, light and dark); hero as rl-split; hero default height 56vh (was a variable of 70vh in the first prototype).
+- D4: footer: one column under 36rem, brand row plus up to three link blocks to 56rem, brand column plus links from 56rem; counts 2, 3 and 4 tested at six widths.
+- D5: the footer links take the text color; accent on ground, plane and raised measured in all 8 looks, light and dark: minimum 6.57:1 (after D7), AA is 4.5.
+- D6: price and button in one rl-stack with data-rl-anchor="end": same top for the price and same bottom for the button in a row with and without rating (test).
+- D7: raised on plane was 1.05 to 1.08 in seven looks; planes adjusted so every look and mode is at least 1.10 (tokens/themes.json; test surfaceFailures). The accent on the new planes: minimum 6.57:1.
+- D8: rl-group min-inline-size min(100%, 24rem) (--rl-group-min).
+- D9: no change. rl-display at 1280 is 80 px (5rem cap) and the hero 36rem (576 px) maximum: 14% of the height; the first prototype (hero 70vh at 900) was the empty look; with the 56vh default the headline fills the box. No before/after capture justified a change of rl-display.
+- Design freedom (web/scripts/freedom.js, docs/internal/FREEDOM.md): looks differ by 46.6 to 70.5% of pixels, three sets of variables on one look by 13.8 to 50.6%.
+- Open: Part 5 (blind test with fresh agents), site pages (Patterns, Recipes, AI guide, Installation and home links), version 0.5.0, extension data, changelog, final report. Weights now: core 5,911 B (cap 6,600), patterns about 2,0xx B (cap 2,500).
+
+## Part 5: blind test (six pages, fresh agents, no repository access)
+Measured with tests/ai-brief/measure.mjs after fixing the library (see "found"). All six: 0 files not found, 0 unknown names, 0 collapsed text, 0 axe serious or critical (1280 and 390), 0 text over a picture under 4.5:1, no overflow at 390 and 360.
+| Page | Own CSS lines | CSS loaded, gzip |
+|---|---:|---:|
+| A store, strict | 0 | 11,150 B |
+| A store, flexible | 9 | 11,529 B |
+| B agency, strict | 0 | 11,150 B |
+| B agency, flexible | 4 | 11,307 B |
+| C SaaS, strict | 0 | 11,150 B |
+| C SaaS, flexible | 5 | 11,424 B |
+Found by the test, before the fixes: (1) both store pages overflowed 42 px at 390 (a header with a Search link, a Cart button and a Menu button); fixed in patterns.css (the header wraps under 30rem) with a test; (2) the first text-over-picture probe reported a badge and a tile as low contrast: the probe, not the library (it sampled a border and a button edge); (3) the newsletter group in the store pages is tiny because the agent put it in an rl-form, whose label column is narrow; documented in the equivalence table instead of changed in CSS (not fixed in the library: NO verificado that a wider default would be right).
+Gaps the agents reported in the documentation: no markup example of a header with search/cart count, of a label over a card picture, of rl-footer link lists with headings, of rl-toolbar children, of rl-tile with overlay; pricing has no pattern; it is not said whether behavior/index.js is needed for command/commandfor (all four that used the menu loaded it); rl-accordion on a wrapper or on each details is ambiguous; the recipes were not in the kit, so no agent could copy one. These are documentation gaps, not fixed in this pass, listed in the final report.
+Visual check (12 points): looked at 2 of 30 captures (store strict 1280 light, SaaS strict 390 dark): structure sound, no overlap; the store's newsletter box is tiny (item: forms); the other 28 captures were not viewed (NO verificado). Comparison against v1 not made: the v1 file is a different kind of artifact (image-heavy, own CSS) and the same metrics were not run on it in this block.
+
+### Review of the blind-test captures and comparison with v1
+Looked at 24 of the 30 captures (1280 light and dark, 390 light and dark of each of the six pages, as contact sheets). The six 360 px captures were not looked at (the overflow probe found no overflow at 360). Findings, with the state after the fixes of this block:
+1. The newsletter box was tiny in both store pages (a 38 px stack at 390). Root cause found: `.rl-center` (margin auto, max width) shrink-wrapped inside a band and, as the form is a size container, its content width was 0. Fixed in primitives.css (`inline-size: 100%`), with a test; the subscription field is now 512 px at 1280 and the full width at 390.
+2. A long e-mail address in a footer column was broken mid-word at 1280. The footer now uses `overflow-wrap: normal` from 36rem, so an address overflows into the gap instead (a test counts the lines of the link at 1280, 1024 and 736).
+3. A card without a label has its title higher than its neighbors in the same row (the store pages): D6 is only solved when every card has the same rows. Not fixed; it needs a reserved meta row and is listed in the final report.
+4. A badge used as an eyebrow in a stack stretches to a full-width bar in one page (agent did not use data-rl-justify="start"); the documentation says it, the agent did not read it.
+5. A hero with `rl-center` leaves its text left-aligned next to a centered badge: `rl-center` centers the box, not the text; a documentation point, not a CSS defect.
+6. No overlap, no clipped text, no broken contrast seen in the other captures; tiles scroll sideways on a phone as designed; cards are two columns on a phone; the dark mode keeps surface separation.
+v1 (diagnosis/ai-store/v1-custom-css.html) with the same metrics, against the current library: 821 lines of own CSS, 1 unknown name (data-rl-look="nova-boutique"), 4 axe serious, 0 collapse, no overflow at 390 and 360, 9,465 B gzip loaded. The corrected v2 and v3 (v2b, v3b): v2b 0 own lines, 0 unknown names, 0 axe, 11,497 B; v3b 92 own lines, 8 warnings (nesting), 0 axe, 12,136 B. The six new pages: 0 to 9 own lines, 0 unknown names, 0 axe, 0 warnings. v1 is a different artifact (it was written with its own CSS and remote photos), so the comparison is of metrics, not of design quality.
+
+### Transition on first load (cold start): not resolved, NO verificado
+What it is: in about half of the cold starts of a new browser process, the solid submit button of docs/recipes/agency.html (below the fold, in a band with data-rl-fill="plane") runs a background-color transition from rgb(240, 240, 240) (the value of --rl-plane, which is also the hover and the disabled background of rl-button) to the accent, 100 to 1,200 ms after navigation. Tested: it is the same without the behavior script, without data-rl-look, with and without a viewport option; getComputedStyle at DOMContentLoaded already returns 240; the button is neither :hover nor :disabled nor :active at that moment; prefers-reduced-motion: reduce removes it (the library's own rule), so it is not seen by those users. Not found: what makes the first computed style the plane color. It is harmless to see (one button, 150 ms) but it made the axe contrast check flaky; the recipes test waits for the animations to finish. Not fixed.

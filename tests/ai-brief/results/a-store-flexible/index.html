@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-rl-look="editorial">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA WEAR - Clothing for every day</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css">
+<style>
+/* Custom CSS (user layer): the library has no cart-count bubble, no hidden-by-filter state and no cart line layout. */
+@layer user {
+  [hidden] { display: none !important; }
+  .cart-count { display: inline-block; min-width: 1.5em; margin-inline-start: .4em; padding: 0 .4em; border-radius: 999px; background: var(--rl-ink); color: var(--rl-ground); font-size: .8em; text-align: center; }
+  .cart-line { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .75rem; border-block-end: 1px solid var(--rl-line); }
+  .cart-line p { margin: 0; }
+  .cart-line .rl-button { flex: none; }
+  .cart-empty[hidden] { display: none; }
+  .price { font-weight: 600; margin: 0; }
+}
+</style>
+</head>
+<body>
+<a class="rl-skip" href="#main">Skip to content</a>
+
+<header class="rl-header">
+  <a class="rl-brand" href="#top">NOVA WEAR</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="quiet" href="#shop-search" aria-label="Search the shop">Search</a>
+    <button class="rl-button" type="button" command="show-modal" commandfor="cart">Cart<span class="cart-count" id="cart-count" aria-label="items in cart">0</span></button>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Mobile">
+      <ul class="rl-stack">
+        <li><a href="#top" aria-current="page">Home</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#story">Our story</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" data-rl-justify="start" autofocus>Close</button>
+  </form>
+</dialog>
+
+<dialog class="rl-dialog" id="cart" data-rl-side="end" aria-labelledby="cart-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="cart-title">Your cart</h2>
+    <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+    <div id="cart-lines"></div>
+    <p class="price">Total: <span id="cart-total">$0</span></p>
+    <button class="rl-button" data-rl-emphasis="solid" type="button">Checkout</button>
+    <button class="rl-button" data-rl-emphasis="quiet" autofocus>Keep shopping</button>
+  </form>
+</dialog>
+
+<main id="main">
+  <div id="top" class="rl-band" data-rl-fill="plane">
+    <div class="rl-split">
+      <div class="rl-stack">
+        <span class="rl-badge" data-rl-tone="accent">New season</span>
+        <h1 class="rl-display">Wear it well, every day.</h1>
+        <p class="rl-lead">Honest fabrics, relaxed cuts and colors that go with everything. Made to last more than one season.</p>
+        <div class="rl-row">
+          <a class="rl-button" data-rl-emphasis="solid" href="#shop">Shop the collection</a>
+          <a class="rl-button" data-rl-emphasis="quiet" href="#story">Our story</a>
+        </div>
+      </div>
+      <div class="rl-placeholder" role="img" aria-label="Model wearing the new season collection"></div>
+    </div>
+  </div>
+
+  <section class="rl-band" id="categories" aria-labelledby="cat-title">
+    <h2 id="cat-title">Shop by category</h2>
+    <ul class="rl-tiles" tabindex="0" aria-label="Categories">
+      <li><a class="rl-media rl-tile" href="#shop" data-rl-scrim="bottom" data-cat="Tops"><span class="rl-placeholder" role="img" aria-label="Tops"></span><span class="rl-overlay">Tops</span></a></li>
+      <li><a class="rl-media rl-tile" href="#shop" data-rl-scrim="bottom" data-cat="Bottoms"><span class="rl-placeholder" role="img" aria-label="Bottoms"></span><span class="rl-overlay">Bottoms</span></a></li>
+      <li><a class="rl-media rl-tile" href="#shop" data-rl-scrim="bottom" data-cat="Outerwear"><span class="rl-placeholder" role="img" aria-label="Outerwear"></span><span class="rl-overlay">Outerwear</span></a></li>
+      <li><a class="rl-media rl-tile" href="#shop" data-rl-scrim="bottom" data-cat="Accessories"><span class="rl-placeholder" role="img" aria-label="Accessories"></span><span class="rl-overlay">Accessories</span></a></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="shop" aria-labelledby="shop-title" data-rl-fill="plane">
+    <h2 id="shop-title">The collection</h2>
+    <div class="rl-toolbar">
+      <div class="rl-group">
+        <input class="rl-input" id="shop-search" type="search" placeholder="Search products" aria-label="Search products">
+      </div>
+      <div class="rl-row" role="group" aria-label="Filter by category" id="filters">
+        <button class="rl-pill" type="button" aria-pressed="true" data-filter="All">All</button>
+        <button class="rl-pill" type="button" aria-pressed="false" data-filter="Tops">Tops</button>
+        <button class="rl-pill" type="button" aria-pressed="false" data-filter="Bottoms">Bottoms</button>
+        <button class="rl-pill" type="button" aria-pressed="false" data-filter="Outerwear">Outerwear</button>
+        <button class="rl-pill" type="button" aria-pressed="false" data-filter="Accessories">Accessories</button>
+      </div>
+      <select class="rl-input" id="sort" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="name">Name</option>
+      </select>
+    </div>
+    <p id="no-results" hidden>No products match your search.</p>
+    <ul class="rl-catalog" id="catalog">
+      <li class="rl-card" data-cat="Tops" data-price="38" data-name="Linen Camp Shirt">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Linen camp shirt"></div></div>
+        <div class="rl-stack"><span class="rl-badge" data-rl-tone="accent" data-rl-justify="start">New</span><h3>Linen Camp Shirt</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$38</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Tops" data-price="24" data-name="Essential Tee">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Essential tee"></div></div>
+        <div class="rl-stack"><h3>Essential Tee</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$24</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Bottoms" data-price="62" data-name="Straight Chinos">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Straight chinos"></div></div>
+        <div class="rl-stack"><span class="rl-badge" data-rl-tone="alert" data-rl-justify="start">Last units</span><h3>Straight Chinos</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$62</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Bottoms" data-price="55" data-name="Pleated Wide Trousers">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Pleated wide trousers"></div></div>
+        <div class="rl-stack"><h3>Pleated Wide Trousers</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$55</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Outerwear" data-price="128" data-name="Wool Overcoat">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Wool overcoat"></div></div>
+        <div class="rl-stack"><span class="rl-badge" data-rl-tone="accent" data-rl-justify="start">New</span><h3>Wool Overcoat</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$128</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Outerwear" data-price="84" data-name="Quilted Vest">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Quilted vest"></div></div>
+        <div class="rl-stack"><span class="rl-badge" data-rl-tone="alert" data-rl-justify="start">Last units</span><h3>Quilted Vest</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$84</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Accessories" data-price="19" data-name="Cotton Scarf">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Cotton scarf"></div></div>
+        <div class="rl-stack"><h3>Cotton Scarf</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$19</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+      <li class="rl-card" data-cat="Accessories" data-price="45" data-name="Leather Belt">
+        <div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Leather belt"></div></div>
+        <div class="rl-stack"><span class="rl-badge" data-rl-tone="accent" data-rl-justify="start">New</span><h3>Leather Belt</h3>
+          <div class="rl-stack" data-rl-anchor="end"><p class="price">$45</p><button class="rl-button add" type="button">Add to cart</button></div></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="story" aria-labelledby="story-title">
+    <div class="rl-split" data-rl-order="reverse">
+      <div class="rl-stack">
+        <h2 class="rl-display" id="story-title">Made slowly, worn for years.</h2>
+        <p class="rl-lead">NOVA WEAR began with one idea: clothes should be easy to wear and hard to wear out. We work with small mills, pay fair prices and cut only what we can sell.</p>
+        <a class="rl-button" data-rl-emphasis="quiet" data-rl-justify="start" href="#contact">Get in touch</a>
+      </div>
+      <div class="rl-placeholder" role="img" aria-label="Our workshop"></div>
+    </div>
+  </section>
+
+  <section class="rl-band" data-rl-fill="plane" aria-label="Benefits">
+    <ul class="rl-features">
+      <li><strong>Free shipping</strong><br>On orders over $75</li>
+      <li><strong>Easy returns</strong><br>30 days, no questions</li>
+      <li><strong>Made to last</strong><br>Quality fabrics, fair prices</li>
+    </ul>
+  </section>
+
+  <section class="rl-band" aria-labelledby="news-title">
+    <div class="rl-stack rl-center">
+      <h2 id="news-title">Join the list</h2>
+      <p>New arrivals and early access, once a month. No spam.</p>
+      <form action="#" id="news" class="rl-stack">
+        <label class="rl-label" for="email">Email address</label>
+        <div class="rl-group" data-rl-justify="center">
+          <input class="rl-input" id="email" name="email" type="email" required placeholder="you@example.com">
+          <button class="rl-button" data-rl-emphasis="solid" type="submit">Subscribe</button>
+        </div>
+        <p class="rl-help" id="news-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="rl-band" id="contact" data-rl-fill="plane">
+  <div class="rl-footer">
+    <div class="rl-stack">
+      <a class="rl-brand" href="#top">NOVA WEAR</a>
+      <p>Everyday clothing, made to last.</p>
+    </div>
+    <div class="rl-stack">
+      <h2>Shop</h2>
+      <ul class="rl-stack"><li><a href="#shop">Tops</a></li><li><a href="#shop">Bottoms</a></li><li><a href="#shop">Outerwear</a></li><li><a href="#shop">Accessories</a></li></ul>
+    </div>
+    <div class="rl-stack">
+      <h2>Contact</h2>
+      <ul class="rl-stack"><li><a href="mailto:hello@novawear.example">hello@novawear.example</a></li><li><a href="tel:+15550100">+1 555 0100</a></li><li>12 Market Street, New York</li></ul>
+    </div>
+    <div class="rl-stack">
+      <h2>Follow</h2>
+      <ul class="rl-stack"><li><a href="#contact">Instagram</a></li><li><a href="#contact">TikTok</a></li><li><a href="#contact">Pinterest</a></li></ul>
+    </div>
+  </div>
+  <p>&copy; 2026 NOVA WEAR. All rights reserved.</p>
+</footer>
+
+<script type="module">
+import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/behavior/index.js';
+init(document);
+
+const $ = (s, r = document) => r.querySelector(s);
+const catalog = $('#catalog');
+const cards = [...catalog.children];
+const order = new Map(cards.map((c, i) => [c, i]));
+let filter = 'All';
+
+function render() {
+  const q = $('#shop-search').value.trim().toLowerCase();
+  const sort = $('#sort').value;
+  const sorted = [...cards].sort((a, b) => {
+    if (sort === 'low') return a.dataset.price - b.dataset.price;
+    if (sort === 'high') return b.dataset.price - a.dataset.price;
+    if (sort === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+    return order.get(a) - order.get(b);
+  });
+  let shown = 0;
+  sorted.forEach(c => {
+    const ok = (filter === 'All' || c.dataset.cat === filter) && c.dataset.name.toLowerCase().includes(q);
+    c.hidden = !ok;
+    if (ok) shown++;
+    catalog.append(c);
+  });
+  $('#no-results').hidden = shown > 0;
+}
+function setFilter(f) {
+  filter = f;
+  document.querySelectorAll('#filters .rl-pill').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+  render();
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) setFilter(b.dataset.filter); });
+document.querySelectorAll('.rl-tile').forEach(t => t.addEventListener('click', () => setFilter(t.dataset.cat)));
+$('#shop-search').addEventListener('input', render);
+$('#sort').addEventListener('change', render);
+
+const cart = new Map();
+function drawCart() {
+  const lines = $('#cart-lines');
+  lines.replaceChildren();
+  let count = 0, total = 0;
+  cart.forEach((it, name) => {
+    count += it.qty; total += it.qty * it.price;
+    const row = document.createElement('div');
+    row.className = 'cart-line';
+    const p = document.createElement('p');
+    p.textContent = `${name} x ${it.qty} - $${it.qty * it.price}`;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'rl-button'; b.dataset.rlEmphasis = 'quiet';
+    b.textContent = 'Remove'; b.setAttribute('aria-label', `Remove ${name}`);
+    b.addEventListener('click', () => { cart.delete(name); drawCart(); });
+    row.append(p, b);
+    lines.append(row);
+  });
+  $('#cart-count').textContent = count;
+  $('#cart-total').textContent = `$${total}`;
+  $('#cart-empty').hidden = count > 0;
+}
+catalog.addEventListener('click', e => {
+  const btn = e.target.closest('.add');
+  if (!btn) return;
+  const c = btn.closest('.rl-card');
+  const it = cart.get(c.dataset.name) || { qty: 0, price: Number(c.dataset.price) };
+  it.qty++;
+  cart.set(c.dataset.name, it);
+  drawCart();
+});
+$('#news').addEventListener('submit', e => {
+  e.preventDefault();
+  $('#news-msg').textContent = 'Thanks for subscribing!';
+  e.target.reset();
+});
+render(); drawCart();
+</script>
+</body>
+</html>

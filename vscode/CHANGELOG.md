@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+Names are those of Ristrel 0.5.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.
+
+- Completion, hover and checks know the pattern classes (`rl-header`, `rl-brand`, `rl-menu-button`, `rl-hero`, `rl-card`, `rl-catalog`, `rl-tiles`, `rl-toolbar`, `rl-split`, `rl-features`, `rl-footer`, `rl-placeholder`) and their properties, `data-rl-justify`, `data-rl-collapse`, `data-rl-hover` and `data-rl-order`.
+- No other change: the film and the gallery are those of 0.4.0.
+
 ## 0.4.0
 
 Names are those of Ristrel 0.4.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.

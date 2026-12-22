@@ -8,7 +8,7 @@ export function staleScreenshots() {
   const problems = [];
   const { version } = JSON.parse(read('packages/ristrel/package.json'));
   if (manifest.some((shot) => shot.library !== version)) problems.push(`screenshots were not taken with ${version}`);
-  for (const [folder, example] of ['docs/examples/', 'web/examples/'].flatMap((place) => list(place, '.html').map((name) => [place, name]))) {
+  for (const [folder, example] of ['docs/examples/', 'docs/recipes/', 'web/examples/'].flatMap((place) => list(place, '.html').map((name) => [place, name]))) {
     const shots = manifest.filter((shot) => shot.example === example);
     if (!shots.length) problems.push(`${example} has no screenshot`);
     else if (shots.some((shot) => shot.hash !== sourceHash(example, folder))) problems.push(`${example} changed since its screenshots`);

@@ -29,7 +29,7 @@ const DOCS = {
   'getting-started': 'installation', installation: 'installation', approach: 'approach', 'variables': 'css-variables', 'css-variables': 'css-variables',
   javascript: 'javascript', browsers: 'browsers', accessibility: 'accessibility', theming: 'theming', 'color-modes': 'color-modes',
   tokens: 'tokens', utilities: 'utilities', layout: 'page-and-sections', 'page-and-sections': 'page-and-sections', grid: 'grid', sidebar: 'sidebar',
-  limitations: 'limitations', design: 'design', icons: 'icons',
+  limitations: 'limitations', design: 'design', icons: 'icons', ai: 'ai',
   customize: 'customize', optimize: 'optimize', breakpoints: 'breakpoints', containers: 'containers', layers: 'layers', rtl: 'rtl',
   typography: 'typography', 'base-styles': 'base-styles', helpers: 'helpers',
   'utilities-static': 'utilities-static', 'utilities-spacing': 'utilities-spacing', 'utilities-text': 'utilities-text',
@@ -47,6 +47,7 @@ function link(href) {
   const hash = anchor ? `#${anchor}` : '';
   if (file.includes('examples/')) return `${BASE}demo/${file.split('/').pop()}`;
   if (file.includes('internal/')) return null;
+  if (file.includes('recipes/')) return `${BASE}recipes/${file.split('/').pop().replace(/^index\.html$/, '')}`;
   if (components().includes(name)) return `${BASE}components/${name}.html${hash}`;
   if (FORMS[name]) return `${BASE}forms/${FORMS[name]}.html${hash}`;
   if (DOCS[name]) return `${BASE}docs/${DOCS[name]}.html${hash}`;
@@ -235,7 +236,7 @@ export const CAPTURE_WIDTHS = [320, 1280];
 const shot = (s, theme) => `<img class="shot-${theme}" loading="lazy" src="${BASE}assets/screenshots/${s.file}" width="${s.width}" height="${s.height}" alt="${escape(`${s.example.replace('.html', '')}, ${s.state}, ${s.width}px, ${theme}`)}">`;
 
 // The complete screens come first, then the examples of the components.
-const PLACES = [['web/examples/', 'Complete screen', 'examples/'], ['docs/examples/', 'Example', 'demo/']];
+const PLACES = [['web/examples/', 'Complete screen', 'examples/'], ['docs/recipes/', 'Recipe', 'recipes/'], ['docs/examples/', 'Example', 'demo/']];
 const exampleList = () => PLACES.flatMap(([folder, kind, served]) => list(folder, '.html').map((example) => ({ folder, kind, served, example })));
 const titleOf = ({ folder, example }) => read(`${folder}${example}`).match(/<h1[^>]*>([^<]+)/)[1];
 
@@ -301,6 +302,7 @@ export function contentPages({ tokens, icons, files }) {
   const docs = [
     installation(page, { version: files.version, files: files.list, themes: Object.keys(loadThemes()).length, engines: engineRows() }),
     prose('docs/approach.html', 'Getting started', 'docs', 'Approach', 'docs/site/approach.md'),
+    site('docs/ai.html', 'Getting started', 'For AI agents', 'docs/site/ai.md'),
     prose('docs/css-variables.html', 'Getting started', 'docs', 'CSS variables', 'docs/VARIABLES.md', { name: 'CSS variables' }),
     prose('docs/javascript.html', 'Getting started', 'docs', 'JavaScript', 'docs/site/javascript.md'),
     editorPage('docs/editor.html', 'Getting started', 'docs', 'Editor extension', 'docs/site/editor.md'),
@@ -352,7 +354,18 @@ export function contentPages({ tokens, icons, files }) {
     `# Changelog\n\nThe changes of each package, newest first. Each package has its own version.\n\n## @disgmetidev/ristrel\n\n${versions('packages/ristrel/CHANGELOG.md')}\n## @disgmetidev/ristrel-icons\n\n${versions('packages/ristrel-icons/CHANGELOG.md')}\n## Visual Studio Code extension\n\n${versions('vscode/CHANGELOG.md')}`);
   const overview = overviewPage('components/index.html', null, 'components', comp);
   const examples = examplesPage('examples/index.html', null, 'examples', [...comp, ...docs]);
-  return { docs, comp, reference, changelog, overview, examples };
+  const recipeList = list('docs/recipes/', '.html').map((name) => {
+    const html = read(`docs/recipes/${name}`);
+    return { name, look: html.match(/data-rl-look="([^"]+)"/)?.[1], title: html.match(/<title>([^<]+)/)?.[1] ?? name };
+  });
+  const recipes = generated('recipes/index.html', null, 'examples', 'Recipes', 'docs/recipes/', `# Recipes
+
+Four complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, no remote pictures, content invented for the example. Each one uses a different look, and each is the starting point for an agent or a person: copy one and change the content. The vocabulary they are made from is on the [patterns](../components/patterns.md) page.
+
+${recipeList.map((r) => `- [${r.title}](../recipes/${r.name}): look \`${r.look}\``).join('\n')}
+
+Check a page of your own with \`npx @disgmetidev/ristrel check page.html\`.`);
+  return { docs, comp, reference, changelog, overview, examples, recipes };
 }
 
 // The examples are also served alone, in the frames of the component pages.

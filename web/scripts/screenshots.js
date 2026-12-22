@@ -16,7 +16,7 @@ const { version: library } = JSON.parse(read('packages/ristrel/package.json'));
 const engine = `chromium ${browser.version()}`;
 const date = new Date().toISOString().slice(0, 10);
 
-const targets = ['docs/examples/', 'web/examples/'].flatMap((folder) => list(folder, '.html').map((example) => [folder, example]));
+const targets = ['docs/examples/', 'docs/recipes/', 'web/examples/'].flatMap((folder) => list(folder, '.html').map((example) => [folder, example]));
 for (const [folder, example] of targets) {
   const hash = sourceHash(example, folder);
   for (const width of [320, 768, 1280]) {

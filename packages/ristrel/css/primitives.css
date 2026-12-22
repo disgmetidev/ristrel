@@ -26,7 +26,7 @@
   [data-rl-justify="start"] { --_justify: start; }
   [data-rl-justify="center"] { --_justify: center; }
   [data-rl-justify="end"] { --_justify: end; }
-  .rl-center { margin-inline: auto; max-inline-size: var(--rl-center-width, var(--rl-measure-prose)); }
+  .rl-center { margin-inline: auto; inline-size: 100%; max-inline-size: var(--rl-center-width, var(--rl-measure-prose)); }
   [data-rl-width="wide"] { --rl-page-width: var(--rl-measure-wide); }
   [data-rl-width="narrow"] { --rl-page-width: var(--rl-measure-narrow); }
   :is(.rl-row, .rl-grid)[data-rl-align="start"] { align-items: start; }

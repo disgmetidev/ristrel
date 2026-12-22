@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-rl-look="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Tallyhouse: bookkeeping for small companies</title>
+  <meta name="description" content="Tallyhouse keeps the books of your small company up to date, so you can close the month in an afternoon.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css">
+</head>
+<body>
+  <a class="rl-skip" href="#main">Skip to the content</a>
+
+  <header class="rl-header">
+    <a class="rl-brand" href="#top">Tallyhouse</a>
+    <nav class="rl-nav" aria-label="Main">
+      <ul class="rl-row">
+        <li><a href="#features" aria-current="page">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="rl-row">
+      <a class="rl-button" data-rl-emphasis="solid" href="#signup">Sign up</a>
+      <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+    <form method="dialog" class="rl-stack">
+      <h2 id="menu-title">Menu</h2>
+      <nav class="rl-nav" aria-label="Menu">
+        <ul class="rl-stack">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#signup">Sign up</a></li>
+        </ul>
+      </nav>
+      <button class="rl-button" type="submit" autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <main id="main">
+    <section class="rl-band" id="top" aria-labelledby="hero-title">
+      <div class="rl-stack">
+        <span class="rl-badge" data-rl-tone="accent" data-rl-justify="center">Bookkeeping for small companies</span>
+        <h1 class="rl-display rl-center" id="hero-title">Your books, closed every month without a spreadsheet.</h1>
+        <p class="rl-lead rl-center">Tallyhouse sorts your invoices, bank lines and receipts, so you always know where the money is.</p>
+        <form class="rl-form" id="signup" action="#" data-rl-justify="center">
+          <div class="rl-field">
+            <label class="rl-label" for="signup-email">Work email</label>
+            <div class="rl-group">
+              <input class="rl-input" id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+              <button class="rl-button" data-rl-emphasis="solid" type="submit">Start free</button>
+            </div>
+            <p class="rl-help">14 days free. No card needed.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="rl-band" data-rl-fill="plane" id="features" aria-labelledby="features-title">
+      <div class="rl-stack">
+        <h2 id="features-title">Everything the books need</h2>
+        <ul class="rl-grid" data-rl-columns="3">
+          <li class="rl-surface rl-stack">
+            <h3>Bank sync</h3>
+            <p>Connect your accounts and every line is imported and matched to an invoice or a receipt.</p>
+          </li>
+          <li class="rl-surface rl-stack">
+            <h3>Invoices</h3>
+            <p>Send invoices in a minute, track who has paid and remind the ones who have not.</p>
+          </li>
+          <li class="rl-surface rl-stack">
+            <h3>Receipts</h3>
+            <p>Take a photo of a receipt and it is read, filed and tied to the right expense.</p>
+          </li>
+          <li class="rl-surface rl-stack">
+            <h3>Tax ready</h3>
+            <p>VAT and sales tax reports are ready when the date comes, in the format your accountant asks for.</p>
+          </li>
+          <li class="rl-surface rl-stack">
+            <h3>Live reports</h3>
+            <p>Profit, cash and what you owe, updated as the work happens.</p>
+          </li>
+          <li class="rl-surface rl-stack">
+            <h3>Your accountant</h3>
+            <p>Invite your accountant for free. They see the same books and leave notes in them.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rl-band" id="pricing" aria-labelledby="pricing-title">
+      <div class="rl-stack">
+        <h2 id="pricing-title">Simple pricing</h2>
+        <p class="rl-lead">Every plan starts with 14 days free. Change or cancel at any time.</p>
+        <ul class="rl-grid" data-rl-columns="3" data-rl-align="start">
+          <li class="rl-surface rl-stack">
+            <h3>Starter</h3>
+            <p><strong class="rl-display">$12</strong> per month</p>
+            <p>For one person who sends a few invoices.</p>
+            <ul class="rl-stack">
+              <li>1 user</li>
+              <li>20 invoices a month</li>
+              <li>1 bank account</li>
+            </ul>
+            <a class="rl-button" href="#signup" data-rl-anchor="end">Choose Starter</a>
+          </li>
+          <li class="rl-surface rl-stack" data-rl-elevation="3">
+            <div class="rl-row">
+              <h3>Business</h3>
+              <span class="rl-badge" data-rl-tone="accent">Most popular</span>
+            </div>
+            <p><strong class="rl-display">$29</strong> per month</p>
+            <p>For a team that wants its books always up to date.</p>
+            <ul class="rl-stack">
+              <li>5 users</li>
+              <li>Unlimited invoices</li>
+              <li>5 bank accounts</li>
+              <li>Tax reports</li>
+            </ul>
+            <a class="rl-button" data-rl-emphasis="solid" href="#signup" data-rl-anchor="end">Choose Business</a>
+          </li>
+          <li class="rl-surface rl-stack">
+            <h3>Scale</h3>
+            <p><strong class="rl-display">$59</strong> per month</p>
+            <p>For companies with several entities and many hands.</p>
+            <ul class="rl-stack">
+              <li>20 users</li>
+              <li>Unlimited everything</li>
+              <li>Several companies</li>
+              <li>Priority support</li>
+            </ul>
+            <a class="rl-button" href="#signup" data-rl-anchor="end">Choose Scale</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="rl-band" data-rl-fill="plane" id="faq" aria-labelledby="faq-title">
+      <div class="rl-stack">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div class="rl-stack">
+          <details class="rl-accordion" name="faq" open>
+            <summary>Do I need to know accounting?</summary>
+            <p>No. Tallyhouse suggests the category of every line and explains it in plain words. Your accountant can check it later.</p>
+          </details>
+          <details class="rl-accordion" name="faq">
+            <summary>Is my bank data safe?</summary>
+            <p>Your bank connection is read only. We cannot move money, and the data is encrypted at rest and in transit.</p>
+          </details>
+          <details class="rl-accordion" name="faq">
+            <summary>Can I import my old books?</summary>
+            <p>Yes. Upload a spreadsheet or an export from your old tool and we map the accounts for you.</p>
+          </details>
+          <details class="rl-accordion" name="faq">
+            <summary>Can I change plan later?</summary>
+            <p>At any time. The new price counts from the next month, and you can cancel from the settings page.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rl-band">
+    <div class="rl-footer">
+      <div class="rl-stack">
+        <a class="rl-brand" href="#top">Tallyhouse</a>
+        <p>Bookkeeping for small companies.</p>
+      </div>
+      <div class="rl-stack">
+        <h2>Product</h2>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div class="rl-stack">
+        <h2>Help</h2>
+        <a href="#faq">FAQ</a>
+        <a href="#signup">Contact</a>
+      </div>
+      <div class="rl-stack">
+        <h2>Legal</h2>
+        <a href="#top">Privacy</a>
+        <a href="#top">Terms</a>
+      </div>
+    </div>
+    <p>2026 Tallyhouse. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/behavior/index.js"></script>
+</body>
+</html>

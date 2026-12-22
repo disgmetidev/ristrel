@@ -113,7 +113,8 @@ function home(version, cssFile, facts) {
 </div>
 <div class="rl-stack">
 <div class="install"><code>${highlight('npm install @disgmetidev/ristrel', 'sh')}</code>${copy('install command')}</div>
-<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="${BASE}${PAGES.install}">Read the documentation</a><a class="rl-button" data-rl-emphasis="quiet" href="${BASE}${PAGES.examples}">Browse examples</a></div>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="${BASE}${PAGES.install}">Read the documentation</a><a class="rl-button" data-rl-emphasis="quiet" href="${BASE}${PAGES.examples}">Browse examples</a><a class="rl-button" data-rl-emphasis="quiet" href="${BASE}recipes/">Recipes</a></div>
+<p class="meta">For an AI agent: <a href="${BASE}llms.txt">llms.txt</a> holds the rules and the vocabulary, and <a href="${BASE}docs/ai.html">ristrel check</a> checks the page it wrote.</p>
 </div>
 </div>
 <section class="live" aria-labelledby="themes">
@@ -212,13 +213,13 @@ ${footer(version)}
   const icons = { count: set.data.icons.length, spriteBytes: spriteText.length, spriteGzip: gzipSync(spriteText, { level: 9 }).length, cssGzip: gzipSync(readFileSync(set.css), { level: 9 }).length };
   const gz = (file) => gzipSync(readFileSync(file), { level: 9 }).length;
   const themeCount = Object.keys(JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'))).length;
-  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
+  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
     .map(([name, adds, entry]) => ({ name, adds, gzip: gz(exported(entry)) }));
-  const { docs, comp, reference, changelog, overview, examples } = contentPages({ tokens, icons, files: { version, list } });
+  const { docs, comp, reference, changelog, overview, examples, recipes } = contentPages({ tokens, icons, files: { version, list } });
   // The order of the side navigation is the order of Previous and Next.
   const ordered = [...docs, ...comp, ...reference, changelog].sort((a, b) => GROUPS.indexOf(groupOf(a)) - GROUPS.indexOf(groupOf(b)) || FINER.indexOf(a.group) - FINER.indexOf(b.group));
   const gallery = { file: PAGES.icons + 'index.html', group: null, area: 'icons', label: 'Icons', title: 'Icons', edit: 'packages/ristrel-icons/', toc: set.data.categories.map((c) => ({ id: `group-${c.id}`, text: c.label })), body: '' };
-  const pages = [...ordered, overview, examples, gallery];
+  const pages = [...ordered, overview, examples, recipes, gallery];
   const main = (body) => `<main id="content" tabindex="-1">${body}</main>`;
   const columns = (current, body) => `<div class="rl-sidebar docs">${side(current, version, ordered)}${main(body)}</div>`;
   const behaviorGzip = JSON.parse(read('benchmarks/results/compare.json')).ristrel.js.gzip;
@@ -238,7 +239,7 @@ ${footer(version)}
   files[gallery.file] = shell('icons', 'Icons, ristrel', `<div class="landing">${main(iconsPage({ version: set.data.version, ...set.data }))}</div>${side('', version, ordered)}`, gallery.file);
   const builderFile = PAGES.builder + 'index.html';
   files[builderFile] = shell('builder', 'Theme builder, ristrel', `<div class="landing">${main(builderPage({ version }))}</div>${side('', version, ordered)}`, builderFile);
-  for (const p of [overview, examples]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, columns(p.file, reading(p)));
+  for (const p of [overview, examples, recipes]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, columns(p.file, reading(p)));
   for (const [file, html] of Object.entries(files)) write(file, html);
   for (const [file, html] of demoFiles()) write(file, html);
 
@@ -249,7 +250,11 @@ ${footer(version)}
   cpSync(exported('/labels.css'), resolve(out, 'lib/dist/ristrel-labels.min.css'));
   cpSync(exported('/surfaces.css'), resolve(out, 'lib/dist/ristrel-surfaces.min.css'));
   cpSync(exported('/overlay.css'), resolve(out, 'lib/dist/ristrel-overlay.min.css'));
+  cpSync(exported('/patterns.css'), resolve(out, 'lib/dist/ristrel-patterns.min.css'));
   cpSync(exported('/themes.css'), resolve(out, 'lib/dist/ristrel-themes.min.css'));
+  cpSync(exported('/all.css'), resolve(out, 'lib/dist/ristrel-all.min.css'));
+  // The files for AI agents are at the root of the site, as the package ships them.
+  for (const file of ['llms.txt', 'llms-full.txt']) cpSync(resolve(dirname(exported('/package.json')), file), resolve(out, file));
   cpSync(dirname(exported('/behavior')), resolve(out, 'lib/behavior'), { recursive: true });
   cpSync(set.css, resolve(out, 'lib/icons.css'));
   cpSync(set.sprite, resolve(out, 'assets/icons.svg'));

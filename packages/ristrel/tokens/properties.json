@@ -1422,5 +1422,169 @@
   "--rl-avatar-bg": [
     "component",
     "Background of an rl-avatar, seen behind initials; default is the plane color"
+  ],
+  "--rl-header-layer": [
+    "component",
+    "Stacking order of the sticky header"
+  ],
+  "--rl-header-gap": [
+    "component",
+    "Space between brand, navigation and actions of the header"
+  ],
+  "--rl-header-height": [
+    "component",
+    "Minimum height of the header"
+  ],
+  "--rl-header-bg": [
+    "component",
+    "Background of the header"
+  ],
+  "--rl-header-line": [
+    "component",
+    "Color of the line under the header"
+  ],
+  "--rl-header-nav-margin": [
+    "component",
+    "Margin around the navigation of the header; auto centers it"
+  ],
+  "--rl-brand-size": [
+    "component",
+    "Font size of the brand name"
+  ],
+  "--rl-brand-weight": [
+    "component",
+    "Font weight of the brand name"
+  ],
+  "--rl-brand-tracking": [
+    "component",
+    "Letter spacing of the brand name"
+  ],
+  "--rl-brand-case": [
+    "component",
+    "Text transform of the brand name"
+  ],
+  "--rl-hero-height": [
+    "component",
+    "Minimum height of the hero"
+  ],
+  "--rl-hero-align": [
+    "component",
+    "Vertical placement of the hero text: start, center or end"
+  ],
+  "--rl-hero-measure": [
+    "component",
+    "Widest line of the hero text"
+  ],
+  "--rl-card-bg": [
+    "component",
+    "Background of the card"
+  ],
+  "--rl-card-border": [
+    "component",
+    "Border color of the card"
+  ],
+  "--rl-card-radius": [
+    "component",
+    "Corner radius of the card"
+  ],
+  "--rl-card-padding": [
+    "component",
+    "Padding of the card body"
+  ],
+  "--rl-card-lift": [
+    "component",
+    "How far a card with data-rl-hover=\"lift\" rises on hover"
+  ],
+  "--rl-hover-zoom": [
+    "component",
+    "Scale of the picture of a card or tile on hover"
+  ],
+  "--rl-tile-ratio": [
+    "component",
+    "Shape of a tile, as an aspect ratio"
+  ],
+  "--rl-tile-size": [
+    "component",
+    "Font size of the title over a tile"
+  ],
+  "--rl-toolbar-gap": [
+    "component",
+    "Row and column gap of the toolbar"
+  ],
+  "--rl-toolbar-search": [
+    "component",
+    "Basis width of the search field of the toolbar"
+  ],
+  "--rl-split-min": [
+    "component",
+    "Narrowest column of a split before it stacks"
+  ],
+  "--rl-split-bg": [
+    "component",
+    "Background of a split"
+  ],
+  "--rl-split-height": [
+    "component",
+    "Minimum height of the picture of a split"
+  ],
+  "--rl-split-padding": [
+    "component",
+    "Padding of the text block of a split"
+  ],
+  "--rl-features-min": [
+    "component",
+    "Narrowest item of the features row before it wraps"
+  ],
+  "--rl-features-align": [
+    "component",
+    "Text alignment of the features"
+  ],
+  "--rl-footer-gap": [
+    "component",
+    "Gap between the columns of the footer"
+  ],
+  "--rl-footer-link": [
+    "component",
+    "Color of the links of the footer"
+  ],
+  "--rl-footer-min": [
+    "component",
+    "Narrowest link column of the footer"
+  ],
+  "--rl-catalog-gap": [
+    "component",
+    "Gap between the cards of a catalog or the tiles of a row"
+  ],
+  "--rl-tiles-item": [
+    "component",
+    "Width of a tile while the row scrolls"
+  ],
+  "--rl-tiles-min": [
+    "component",
+    "Narrowest tile once the row is a grid"
+  ],
+  "--rl-touch": [
+    "component",
+    "Minimum height of the controls of a pattern on a narrow window or a touch screen"
+  ],
+  "--rl-placeholder-tint": [
+    "component",
+    "How much of the accent color the placeholder takes, as a percentage"
+  ],
+  "--rl-group-min": [
+    "component",
+    "Narrowest width of a group (field and button), so a search or a subscription is not a small box in a wide band"
+  ],
+  "--rl-split-display": [
+    "component",
+    "Size of an rl-display heading inside a split, which has half the width"
+  ],
+  "--rl-footer-heading": [
+    "component",
+    "Font size of the headings of the footer columns"
+  ],
+  "--rl-card-title": [
+    "component",
+    "Font size of the title of a card"
   ]
 }

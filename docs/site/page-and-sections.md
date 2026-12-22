@@ -43,7 +43,7 @@ A band (`rl-band`, in `ristrel-primitives.min.css`) is a section of the page tha
 
 ## Bands inside a page
 
-Do not put the bands inside `rl-page`. The page is a column of a fixed width, so a band inside it is the width of the column, not of the window, and its colored background stops at the column. Do not put an `rl-page` inside a band either: the band already pads its content to the width of a page. Since 0.4.2 a page, a band and a form keep the full width of their container when they are a child of a grid, a stack or a row; before, a page inside a band was 37 px wide and its text ran one letter per line.
+Do not put the bands inside `rl-page`. The page is a column of a fixed width, so a band inside it is the width of the column, not of the window, and its colored background stops at the column. Do not put an `rl-page` inside a band either: the band already pads its content to the width of a page. Since 0.5.0 a page, a band and a form keep the full width of their container when they are a child of a grid, a stack or a row; before, a page inside a band was 37 px wide and its text ran one letter per line.
 
 ```html
 <main class="rl-page">

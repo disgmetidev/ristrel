@@ -1,6 +1,7 @@
 // Turns tokens and CSS sources into the published files. No dependencies.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { writeTables } from './files.js';
+import { writeLlms } from './llms.js';
 import { STATIC_UTILITIES, utilityCss } from '../packages/ristrel/cli/utilities.js';
 import { loadThemes, themeCss } from './themes.js';
 
@@ -10,7 +11,7 @@ export const sources = ['base', 'layout', 'components/button', 'components/form'
   .map((name) => `css/${name}.css`);
 
 // Files that ship next to the core stylesheet and are imported on their own. The core file does not contain them.
-export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/themes.css'];
+export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/themes.css'];
 
 export function tokenCss(tokens) {
   const { palette, color, overlay, ...scales } = tokens;
@@ -82,6 +83,7 @@ export function build() {
   write('css.d.ts', 'export {};\n');
   write('ristrel-utilities.min.css', minify(`@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;\n${all}`));
   writeTables();
+  writeLlms();
 }
 
 build();
