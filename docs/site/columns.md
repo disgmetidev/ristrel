@@ -13,7 +13,32 @@
 </ul>
 ```
 
-`data-rl-columns` takes `2`, `3`, `4` or `6`. The grid never makes columns narrower than the minimum: where three would be too narrow it makes two, and then one. There is no breakpoint and no media query.
+`data-rl-columns` takes `2`, `3`, `4`, `5` or `6`. The grid never makes columns narrower than the minimum: where three would be too narrow it makes two, and then one. There is no breakpoint and no media query.
+
+## More columns on a wide container
+
+`data-rl-wide` sets the cap once the container is at least 60rem wide. It still gives way to the minimum.
+
+```html
+<ul class="rl-grid" data-rl-columns="2" data-rl-wide="4">
+  <li>One</li><li>Two</li><li>Three</li><li>Four</li>
+</ul>
+```
+
+## Unequal columns and a wider item
+
+`data-rl-weights` makes two columns of unequal width (`1-2`, `2-1`, `1-3`, `3-1`) from 40rem, one column below. `data-rl-span` on a child makes it two columns wide (`2`) or the whole row (`full`) from 40rem.
+
+```html
+<div class="rl-grid" data-rl-weights="1-3">
+  <nav aria-label="Sections">Contents</nav>
+  <article>Body</article>
+</div>
+<ul class="rl-grid" data-rl-columns="3">
+  <li data-rl-span="2">The lead item</li><li>Two</li><li>Three</li>
+  <li data-rl-span="full">A row of its own</li>
+</ul>
+```
 
 ## The minimum
 

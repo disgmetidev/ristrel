@@ -1,6 +1,6 @@
 # Breakpoints and container queries
 
-The library has no breakpoints. It contains no query on the width of the window. A component changes by the width of its container.
+The components have no breakpoints: a component changes by the width of its container, not of the window. The only queries on the width of the window are the visibility helpers `rl-hide-sm-up` to `rl-hide-lg-down`, which are in the optional utilities file and in `ristrel-all.min.css`, not in the core. The [layout guide](layout-guide.md) says which to use.
 
 ## Container queries
 
@@ -18,9 +18,9 @@ The values above are fixed in the stylesheet. To change a component at a width o
 
 ## Limitations
 
-- Grid columns are not set per breakpoint. `rl-grid` makes as many equal columns as fit; see [Grid](grid.md).
+- Grid columns are not set per window breakpoint. `rl-grid` makes as many equal columns as fit, and `data-rl-columns`, `data-rl-wide`, `data-rl-weights` and `data-rl-span` answer to the container; see [Columns](columns.md).
 - The two query widths cannot be changed with a custom property, because a custom property cannot be used inside a container query condition.
 
 ## Related
 
-[Containers](containers.md), [Page and sections](page-and-sections.md), [Form layout](forms-layout.md).
+[Layout guide](layout-guide.md), [Containers](containers.md), [Page and sections](page-and-sections.md), [Form layout](forms-layout.md).

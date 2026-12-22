@@ -2,13 +2,13 @@
 
 Page width, vertical and horizontal spacing, equal columns, content with a side column, and a heading column shared with form labels.
 
-Example: [grid.html](../examples/grid.html). Example: [sidebar.html](../examples/sidebar.html). Example: [screen.html](../examples/screen.html). Example: [blocks.html](../examples/blocks.html).
+Example: [grid.html](../examples/grid.html). Example: [layout.html](../examples/layout.html). Example: [sidebar.html](../examples/sidebar.html). Example: [screen.html](../examples/screen.html). Example: [blocks.html](../examples/blocks.html).
 
 ## Anatomy
 
 `rl-page` wraps the content. `rl-section` holds a heading and its content. `rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns. All three list classes reset list styles on `ul` and `ol`.
 
-`rl-grid` with `data-rl-columns="2"`, `"3"`, `"4"` or `"6"` makes at most that many columns. `rl-sidebar` holds two children: the content and an `aside` or `nav`, which is the side column. Source order decides which side it is on.
+`rl-grid` with `data-rl-columns="2"`, `"3"`, `"4"`, `"5"` or `"6"` makes at most that many columns. `data-rl-wide` sets the number for a container of 60rem or more, `data-rl-weights` makes two unequal columns and `data-rl-span` makes an item wider. `rl-sidebar` holds two children: the content and an `aside` or `nav`, which is the side column. Source order decides which side it is on.
 
 ```html fragment
 <div class="rl-sidebar">
