@@ -1,0 +1,77 @@
+{
+  "chromium": {
+    "engine": "chromium",
+    "version": "159.0.4402.72",
+    "older": false,
+    "features": {
+      "Container queries": true,
+      "Cascade layers": true,
+      "light-dark()": true,
+      ":has()": true,
+      "Popover attribute": true,
+      "command and commandfor": true,
+      "Anchor positioning": true,
+      "Names for details (exclusive accordion)": true
+    }
+  },
+  "firefox": {
+    "engine": "firefox",
+    "version": "162.0.1",
+    "older": false,
+    "features": {
+      "Container queries": true,
+      "Cascade layers": true,
+      "light-dark()": true,
+      ":has()": true,
+      "Popover attribute": true,
+      "command and commandfor": true,
+      "Anchor positioning": true,
+      "Names for details (exclusive accordion)": true
+    }
+  },
+  "webkit": {
+    "engine": "webkit",
+    "version": "27.2",
+    "older": false,
+    "features": {
+      "Container queries": true,
+      "Cascade layers": true,
+      "light-dark()": true,
+      ":has()": true,
+      "Popover attribute": true,
+      "command and commandfor": true,
+      "Anchor positioning": true,
+      "Names for details (exclusive accordion)": true
+    }
+  },
+  "firefox-older": {
+    "engine": "firefox",
+    "version": "132.0",
+    "older": true,
+    "features": {
+      "Container queries": true,
+      "Cascade layers": true,
+      "light-dark()": true,
+      ":has()": true,
+      "Popover attribute": true,
+      "command and commandfor": false,
+      "Anchor positioning": false,
+      "Names for details (exclusive accordion)": true
+    }
+  },
+  "webkit-older": {
+    "engine": "webkit",
+    "version": "18.2",
+    "older": true,
+    "features": {
+      "Container queries": true,
+      "Cascade layers": true,
+      "light-dark()": true,
+      ":has()": true,
+      "Popover attribute": true,
+      "command and commandfor": false,
+      "Anchor positioning": false,
+      "Names for details (exclusive accordion)": true
+    }
+  }
+}

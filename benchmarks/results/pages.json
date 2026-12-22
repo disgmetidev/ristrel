@@ -1,0 +1,136 @@
+{
+  "version": "0.6.0",
+  "emulation": "Chromium (Edge) 390x844, device scale 2, touch, processor slowed 4x, local network",
+  "results": [
+    {
+      "page": "/ristrel/",
+      "lcpMs": 300,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 20,
+      "transferBytes": 141495,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/agency.html",
+      "lcpMs": 380,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 14,
+      "transferBytes": 143936,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/blog.html",
+      "lcpMs": 280,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 15,
+      "transferBytes": 396377,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/conference.html",
+      "lcpMs": 268,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 14,
+      "transferBytes": 143861,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/cooking.html",
+      "lcpMs": 280,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 15,
+      "transferBytes": 323725,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/courses.html",
+      "lcpMs": 252,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 15,
+      "transferBytes": 224850,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/dashboard.html",
+      "lcpMs": 264,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 10,
+      "transferBytes": 21942,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/hosting.html",
+      "lcpMs": 280,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 15,
+      "transferBytes": 250222,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/news.html",
+      "lcpMs": 212,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 15,
+      "transferBytes": 229646,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/restaurant.html",
+      "lcpMs": 284,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 15,
+      "transferBytes": 323581,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/saas.html",
+      "lcpMs": 280,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 11,
+      "transferBytes": 50726,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/settings.html",
+      "lcpMs": 208,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 10,
+      "transferBytes": 21158,
+      "errors": []
+    },
+    {
+      "page": "/docs/recipes/store.html",
+      "lcpMs": 288,
+      "clsAtLoad": 0,
+      "clsAfterScroll": 0,
+      "blockingMs": 0,
+      "requests": 19,
+      "transferBytes": 501289,
+      "errors": []
+    }
+  ]
+}
