@@ -125,7 +125,7 @@ export function checkHtml(html, vocabulary) {
     // Classes.
     for (const name of (node.attrs.class ?? '').split(/\s+/).filter((c) => c.startsWith('rl-'))) {
       if (vocabulary.classes.has(name)) continue;
-      if (vocabulary.utilities.has(name)) { add('warning', node.line, 'generated-class', `${name} exists only after \`ristrel utilities\` writes it; the published files hold three utility classes`); continue; }
+      if (vocabulary.utilities.has(name)) { add('warning', node.line, 'generated-class', `${name} exists only after \`ristrel utilities\` writes it; the published files hold only the short list of utility classes of the documentation`); continue; }
       const near = closest(name, [...vocabulary.classes]);
       add('error', node.line, 'unknown-class', `${name} is not a class of Ristrel${near ? `. Did you mean ${near}?` : ''}`);
     }
@@ -144,6 +144,7 @@ export function checkHtml(html, vocabulary) {
   walkTree(tree, (node) => {
     const above = ancestors(node);
     if (hasClass(node, 'rl-page') && above.some((a) => hasClass(a, 'rl-band'))) add('warning', node.line, 'page-in-band', 'rl-page inside rl-band adds a second column: the band already keeps its content at page width');
+    if (hasClass(node, 'rl-table') && node.tag === 'table' && !above.some((a) => a.attrs.role === 'region')) add('warning', node.line, 'table-region', 'a table wider than a phone scrolls the whole page: wrap it in a div with role="region", tabindex="0" and an aria-label');
     if (hasClass(node, 'rl-page') && above.some((a) => hasClass(a, 'rl-page'))) add('warning', node.line, 'page-in-page', 'rl-page inside rl-page: use rl-stack for the inner block');
     if (hasClass(node, 'rl-band') && above.some((a) => hasClass(a, 'rl-page'))) add('warning', node.line, 'band-in-page', 'rl-band inside rl-page stops at the column of the page and does not reach the edges of the window; put the bands outside rl-page');
     if (hasClass(node, 'rl-button') && node.parent && hasClass(node.parent, 'rl-stack') && node.attrs['data-rl-justify'] === undefined && node.attrs['data-rl-anchor'] === undefined && node.parent.attrs['data-rl-anchor'] === undefined && node.attrs.type !== 'submit' && !above.some((a) => a.tag === 'dialog') && !(node.parent.parent && hasClass(node.parent.parent, 'rl-split'))) add('note', node.line, 'stretched-button', 'a button that is a child of rl-stack fills the line; data-rl-justify="start" gives it its own width');

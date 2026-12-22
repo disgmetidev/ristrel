@@ -1,36 +1,85 @@
-# Ristrel 0.5.0: vocabulary for AIs
+# Ristrel 0.6.0: vocabulary for AIs
 
-> Everything the stylesheets of @disgmetidev/ristrel 0.5.0 expose, generated from the build. A name that is not in this file does not exist.
+> Everything the stylesheets of @disgmetidev/ristrel 0.6.0 expose, generated from the build. A name that is not in this file does not exist.
 
 ## Rules
 
-- Link only the files in the table of files. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
-- Load `ristrel-all.min.css` for a page. It holds the core and every optional file, in layer order, in one request.
-- Do not write CSS for what a class here already does. Look for the class in the list before you write a rule.
+- Link only the files in the table of files, and for a page load `ristrel-all.min.css`: it holds the core and every optional file, in layer order, in one request. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
+- Do not write CSS for what a class here already does. Look for the class in the list before you write a rule. If you need custom CSS, put it in `@layer user` after the Ristrel files, keep it to a few lines and say what it is for. Do not reset margins or box sizing: the stylesheet does it in its own layer.
 - Set the look of the page with `data-rl-look` on `html`. Do not write colors, and do not set `color` or `background` on a Ristrel element.
-- Use `rl-page` for the content of a page, and `rl-band` for each full-width section. Never put `rl-page` inside `rl-band`, and never put `rl-band` inside `rl-page`.
-- Do not reset margins or box sizing globally. The stylesheet does it in its own layer.
-- Do not hide the navigation on a narrow window unless a menu button opens a side panel with the same links. `rl-header` does it with no CSS of yours.
+- Give each full-width section an `rl-band`: it keeps its own centered column. Use `rl-page` only for the content of a page that has no bands. Do not nest one in the other, it adds a second column.
 - Do not invent the address of a picture. Use an address the user gave you, a file that is in the project, or `rl-placeholder`. Every picture has an `alt`, or `role="img"` with an `aria-label` on a placeholder.
 - A child of `rl-stack` fills the line. Add `data-rl-justify="start"`, `center` or `end` to give it its own width on that side.
-- If you need custom CSS, put it in `@layer user` after the Ristrel files and keep it to a few lines. Say what it is for.
+
+## A complete page
+
+Start every page from this one: it is valid, it needs nothing else, and it has no CSS of its own.
+
+```html
+<!DOCTYPE html>
+<html lang="en" data-rl-look="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My page</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+</head>
+<body>
+  <main>
+    <section class="rl-band">
+      <h1>My page</h1>
+      <p>Replace this with your content.</p>
+      <div class="rl-row">
+        <a class="rl-button" data-rl-emphasis="solid" href="https://disgmetidev.github.io/ristrel/">Documentation</a>
+      </div>
+    </section>
+  </main>
+  <!-- Optional: tabs, form messages and the command attribute in older browsers.
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    init(document);
+  </script>
+  -->
+</body>
+</html>
+```
+
+## Recipes
+
+Each page is made with `ristrel-all.min.css` only. Its buttons, forms and links are a simulation (`simulation.js` and the notice at the top belong to the demonstration, not to the library). Its photographs are in the repository with their license in ASSETS.md and are not part of the npm package: replace them with pictures you are allowed to use.
+
+Two things agents got wrong without a rule: a class that starts with `rl-` must be in this list, so a hook for a script gets a name without the prefix (or a `data-` attribute) and a thing that shows or hides uses the attribute `hidden`; and a table goes in a `div` with `role="region"`, `tabindex="0"` and an `aria-label`, as in the recipes, so a wide table scrolls inside it. A button that shows only an initial or an icon keeps its visible text inside its `aria-label`.
+
+- [Halftone: agency recipe](https://disgmetidev.github.io/ristrel/recipes/agency.html): A studio or agency: a hero over a picture, projects, a contact form. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/agency.html
+- [Field Notes: blog recipe](https://disgmetidev.github.io/ristrel/recipes/blog.html): A blog or magazine: a featured article, a list, a reading column. Look `editorial`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/blog.html
+- [Frontier Summit: conference](https://disgmetidev.github.io/ristrel/recipes/conference.html): A conference or event: a schedule in tabs, a venue, tickets and registration. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/conference.html
+- [Saltbox: cooking recipe](https://disgmetidev.github.io/ristrel/recipes/cooking.html): A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/cooking.html
+- [Nightclass: online courses](https://disgmetidev.github.io/ristrel/recipes/courses.html): Online courses: a catalog, lessons with a progress bar, plans. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/courses.html
+- [Beacon: dashboard recipe](https://disgmetidev.github.io/ristrel/recipes/dashboard.html): A dashboard: figures that update, a table, side navigation. Look `dark-security`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/dashboard.html
+- [Pixelpit: game server hosting recipe](https://disgmetidev.github.io/ristrel/recipes/hosting.html): Game server hosting: plans with a billing switch, a live status table. Look `dark-dev`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/hosting.html
+- [The Meridian Post: news recipe](https://disgmetidev.github.io/ristrel/recipes/news.html): A news site: a front page with a lead story, sections, a ticker. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/news.html
+- [Ember and Oak: restaurant](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, opening hours, a booking dialog, questions. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
+- [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
+- [Ledgerline: sign in and settings](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
+- [Nova Wear: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a catalog with filters, a bag in a side panel, a product page. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
 
 ## Files
 
 Link only these. Each is a stylesheet except where it says otherwise. Load the core first, then the optional files, or load `ristrel-all.min.css` alone.
 
-- `dist/ristrel.css` (8,009 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.css
-- `dist/ristrel.min.css` (5,919 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.min.css
-- `dist/ristrel-utilities.min.css` (141 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-utilities.min.css
-- `dist/ristrel-primitives.min.css` (1,200 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-primitives.min.css
-- `dist/ristrel-labels.min.css` (1,094 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-labels.min.css
-- `dist/ristrel-surfaces.min.css` (528 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-surfaces.min.css
-- `dist/ristrel-overlay.min.css` (989 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-overlay.min.css
-- `dist/ristrel-patterns.min.css` (2,082 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-patterns.min.css
-- `dist/ristrel-themes.min.css` (1,755 B gzip): 8 looks set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-themes.min.css
-- `dist/ristrel-all.min.css` (11,146 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css
-- `behavior/index.js` (239 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/behavior/index.js
-- `tokens/tokens.json` (791 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/tokens/tokens.json
+- `dist/ristrel.css` (8,210 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.css
+- `dist/ristrel.min.css` (6,046 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,200 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-labels.min.css` (1,094 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (528 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (989 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (2,082 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-extras.min.css` (794 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-extras.min.css
+- `dist/ristrel-themes.min.css` (1,755 B gzip): 8 looks set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (12,210 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css
+- `behavior/index.js` (267 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js
+- `tokens/tokens.json` (791 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/tokens/tokens.json
 
 ## What to use for what
 
@@ -59,6 +108,9 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 
 - `rl-accordion`: A group of native details elements stacked as an accordion. On a div that holds details.
 - `rl-addon`: Text or a button beside the control inside an rl-group, drawn in the same outline.
+- `rl-align-center`: Utility: text-align: center.
+- `rl-align-end`: Utility: text-align: end.
+- `rl-align-start`: Utility: text-align: start.
 - `rl-avatar`: A round box for initials or a photograph. data-rl-size small or large. In ristrel-primitives.min.css.
 - `rl-badge`: A short boxed label on a span, such as New or Last units. data-rl-tone accent or alert. In ristrel-labels.min.css.
 - `rl-band`: A section that fills the window width and keeps its content at page width. Top level only, never inside rl-page. In ristrel-primitives.min.css.
@@ -71,33 +123,97 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-clearfix`: Makes a box contain its floated children.
 - `rl-code`: A block of code with an optional head. On a div that holds a pre.
 - `rl-code-head`: The head of an rl-code block: its name and a copy button.
+- `rl-d-block`: Utility: display: block.
+- `rl-d-flex`: Utility: display: flex.
+- `rl-d-grid`: Utility: display: grid.
+- `rl-d-none`: Utility: display: none.
 - `rl-dialog`: A native dialog. With data-rl-side start or end it is a side panel, used for a menu or a cart.
 - `rl-display`: A very large heading for a hero. On an h1 or h2. In ristrel-primitives.min.css.
 - `rl-error`: The error message of a field. In rl-field, after the control.
 - `rl-features`: A row of short statements with a rule between them, such as three benefits. On a ul. In ristrel-patterns.min.css.
 - `rl-field`: A label, a control and its messages as one unit. On a div or a label.
+- `rl-flex-column`: Utility: flex-direction: column.
+- `rl-flex-grow`: Utility: flex-grow: 1.
+- `rl-flex-wrap`: Utility: flex-wrap: wrap.
 - `rl-float`: A field whose label sits inside it until there is a value.
 - `rl-footer`: The columns of a page footer, the first one wider. Inside a footer that is an rl-band. In ristrel-patterns.min.css.
 - `rl-form`: A form whose fields line up in columns when it is wide.
-- `rl-grid`: Equal columns that fit the width. data-rl-columns 2, 3, 4 or 6 sets the number it aims at.
+- `rl-gap-0`: Utility: gap: 0.
+- `rl-gap-1`: Utility: gap: var(--rl-space-1).
+- `rl-gap-2`: Utility: gap: var(--rl-space-2).
+- `rl-gap-3`: Utility: gap: var(--rl-space-3).
+- `rl-gap-4`: Utility: gap: var(--rl-space-4).
+- `rl-gap-6`: Utility: gap: var(--rl-space-6).
+- `rl-gap-8`: Utility: gap: var(--rl-space-8).
+- `rl-grid`: Equal columns that fit the width. data-rl-columns 2, 3, 4, 5 or 6 sets the number it aims at, data-rl-wide the number when the container is at least 60rem wide, data-rl-weights unequal columns, data-rl-span a wider item.
 - `rl-group`: A control and a button or an rl-addon side by side in one outline, for a search or a subscription.
 - `rl-header`: The top bar: brand, navigation and actions on one line, fixed while scrolling. In ristrel-patterns.min.css.
 - `rl-help`: Help text of a field. In rl-field, after the control.
 - `rl-hero`: With rl-media: a hero with a picture, a scrim and a text block. In ristrel-patterns.min.css.
+- `rl-hide-lg-down`: Utility: hidden when the window matches (max-width: calc(64rem - 0.01rem)).
+- `rl-hide-lg-up`: Utility: hidden when the window matches (min-width: 64rem).
+- `rl-hide-md-down`: Utility: hidden when the window matches (max-width: calc(48rem - 0.01rem)).
+- `rl-hide-md-up`: Utility: hidden when the window matches (min-width: 48rem).
+- `rl-hide-sm-down`: Utility: hidden when the window matches (max-width: calc(36rem - 0.01rem)).
+- `rl-hide-sm-up`: Utility: hidden when the window matches (min-width: 36rem).
 - `rl-icon-link`: A link that holds an svg and text, side by side.
 - `rl-input`: The outline of a native input, select or textarea.
+- `rl-items-center`: Utility: align-items: center.
+- `rl-items-end`: Utility: align-items: flex-end.
+- `rl-items-start`: Utility: align-items: flex-start.
+- `rl-justify-between`: Utility: justify-content: space-between.
+- `rl-justify-center`: Utility: justify-content: center.
+- `rl-justify-end`: Utility: justify-content: flex-end.
+- `rl-justify-start`: Utility: justify-content: flex-start.
 - `rl-kbd`: A keyboard key, on kbd.
 - `rl-label`: The label of a field. On a label or a span.
 - `rl-lead`: The paragraph under a display heading, larger and softer. In ristrel-primitives.min.css.
+- `rl-list-group`: A list of rows in a box. A link or button as a row is a target, and aria-current marks the chosen row.
+- `rl-mbe-1`: Utility: margin-block-end: var(--rl-space-1).
+- `rl-mbe-2`: Utility: margin-block-end: var(--rl-space-2).
+- `rl-mbe-3`: Utility: margin-block-end: var(--rl-space-3).
+- `rl-mbe-4`: Utility: margin-block-end: var(--rl-space-4).
+- `rl-mbe-6`: Utility: margin-block-end: var(--rl-space-6).
+- `rl-mbe-8`: Utility: margin-block-end: var(--rl-space-8).
+- `rl-mbs-0`: Utility: margin-block-start: 0.
+- `rl-mbs-1`: Utility: margin-block-start: var(--rl-space-1).
+- `rl-mbs-2`: Utility: margin-block-start: var(--rl-space-2).
+- `rl-mbs-3`: Utility: margin-block-start: var(--rl-space-3).
+- `rl-mbs-4`: Utility: margin-block-start: var(--rl-space-4).
+- `rl-mbs-6`: Utility: margin-block-start: var(--rl-space-6).
+- `rl-mbs-8`: Utility: margin-block-start: var(--rl-space-8).
 - `rl-media`: A picture, video or placeholder that fills its box, with an optional scrim and an rl-overlay layer. In ristrel-overlay.min.css.
 - `rl-menu-button`: The button that opens the menu dialog; it shows only under the collapse width of an rl-header. In ristrel-patterns.min.css.
+- `rl-mie-auto`: Utility: margin-inline-end: auto.
+- `rl-mis-auto`: Utility: margin-inline-start: auto.
+- `rl-muted`: Utility: color: var(--rl-ink-soft).
+- `rl-mx-auto`: Utility: margin-inline: auto.
 - `rl-nav`: A list of places inside nav. The current one carries aria-current.
 - `rl-notice`: A message box. data-rl-tone alert for an error. On a div with role status or alert.
 - `rl-overlay`: The layer of text over an rl-media. In ristrel-overlay.min.css.
+- `rl-p-1`: Utility: padding: var(--rl-space-1).
+- `rl-p-2`: Utility: padding: var(--rl-space-2).
+- `rl-p-3`: Utility: padding: var(--rl-space-3).
+- `rl-p-4`: Utility: padding: var(--rl-space-4).
+- `rl-p-6`: Utility: padding: var(--rl-space-6).
+- `rl-p-8`: Utility: padding: var(--rl-space-8).
 - `rl-page`: A centered column of page width. The content of a page, not a wrapper for bands.
+- `rl-pagination`: A nav of links that are buttons, one per page: aria-current="page" marks the current one.
 - `rl-pill`: A rounded label on a span, a link or a button. With aria-pressed it is a filter. In ristrel-labels.min.css.
 - `rl-placeholder`: A tonal block made from the theme, for a picture that does not exist yet. In rl-ratio, rl-media, rl-card and rl-split. In ristrel-patterns.min.css.
 - `rl-popover`: A native popover panel.
+- `rl-px-1`: Utility: padding-inline: var(--rl-space-1).
+- `rl-px-2`: Utility: padding-inline: var(--rl-space-2).
+- `rl-px-3`: Utility: padding-inline: var(--rl-space-3).
+- `rl-px-4`: Utility: padding-inline: var(--rl-space-4).
+- `rl-px-6`: Utility: padding-inline: var(--rl-space-6).
+- `rl-px-8`: Utility: padding-inline: var(--rl-space-8).
+- `rl-py-1`: Utility: padding-block: var(--rl-space-1).
+- `rl-py-2`: Utility: padding-block: var(--rl-space-2).
+- `rl-py-3`: Utility: padding-block: var(--rl-space-3).
+- `rl-py-4`: Utility: padding-block: var(--rl-space-4).
+- `rl-py-6`: Utility: padding-block: var(--rl-space-6).
+- `rl-py-8`: Utility: padding-block: var(--rl-space-8).
 - `rl-quote`: A block quote at the lead size. In ristrel-primitives.min.css.
 - `rl-range`: A native range slider.
 - `rl-rating`: Five stars filled up to data-rl-value 0 to 5. In ristrel-labels.min.css.
@@ -108,17 +224,23 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-section`: A heading and its content; the heading moves to a column beside the content when it is wide.
 - `rl-sidebar`: Content beside a side column that wraps by its own width. The side column is an aside or a nav.
 - `rl-skip`: A link to the main content that shows when it takes focus. First element of the body.
+- `rl-spinner`: A ring that turns while something loads. Give it role="status" and a label. It stands still with reduced motion.
 - `rl-split`: A picture and a text block side by side, filling the width. data-rl-order reverse puts the picture last. In ristrel-patterns.min.css.
 - `rl-stack`: A vertical list of children with a gap. Its children fill its width: see data-rl-justify.
+- `rl-sticky-top`: Utility: position: sticky; inset-block-start: 0; z-index: var(--rl-header-layer, 10).
 - `rl-stretch`: A box that a link with rl-stretched covers as a whole.
 - `rl-stretched`: The link inside an rl-stretch that covers the whole box.
 - `rl-surface`: A panel with a border and padding. data-rl-elevation 1 to 3 adds a shadow. In ristrel-surfaces.min.css.
-- `rl-table`: A native table with the borders and spacing of the library.
+- `rl-table`: A native table with the borders and spacing of the library. Put it in a div with role="region", tabindex="0" and an aria-label so a wide table scrolls inside the div and not the page.
+- `rl-text-lg`: Utility: font-size: var(--rl-text-lg).
+- `rl-text-sm`: Utility: font-size: var(--rl-text-sm).
 - `rl-tile`: With rl-media: a link that is a picture with its title over it, for a category. In ristrel-patterns.min.css.
 - `rl-tiles`: A ul of rl-media rl-tile links, for categories: a row that scrolls sideways on a phone and a grid from 40rem. Give it tabindex 0 and an aria-label. In ristrel-patterns.min.css.
+- `rl-toast`: A short message that leaves by itself: popover="manual" and role="status". The behavior module's toast() makes one.
 - `rl-toolbar`: A search, the filters and a sort control on one line that wraps. In ristrel-patterns.min.css.
 - `rl-trail`: A breadcrumb trail. On an ol inside nav.
 - `rl-truncate`: One line that ends in an ellipsis instead of wrapping.
+- `rl-visually-hidden`: Utility: position: absolute; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap.
 - `rl-vr`: An empty element that draws a vertical rule between items of an rl-row.
 
 ## Attributes and their values
@@ -126,7 +248,7 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `data-rl-align` (`end`, `start`): start or end on rl-row or rl-grid: aligns the items on the cross axis.
 - `data-rl-anchor` (`end`): end on a child of rl-stack: pushes it to the bottom of the stack, so the actions of cards in a row line up.
 - `data-rl-collapse` (`large`, `small`): small or large on rl-header: the width under which the navigation becomes the menu button. Default 48rem.
-- `data-rl-columns` (`2`, `3`, `4`, `6`): On rl-grid: the number of columns it aims at.
+- `data-rl-columns` (`2`, `3`, `4`, `5`, `6`): On rl-grid: the number of columns it aims at.
 - `data-rl-elevation` (`1`, `2`, `3`): 1, 2 or 3 on any element: a shadow of that height.
 - `data-rl-emphasis` (`quiet`, `solid`): solid or quiet on rl-button: the filled or the plain button.
 - `data-rl-fill` (`plane`): plane on rl-band: the band takes the plane color of the theme.
@@ -143,12 +265,15 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `data-rl-shape` (`large`, `pill`): large or pill on rl-surface: the corner radius.
 - `data-rl-side` (`end`, `start`): start or end on rl-dialog: a side panel on that side.
 - `data-rl-size` (`large`, `small`): small or large on rl-band, rl-avatar and others: a smaller or larger step.
+- `data-rl-span` (`2`, `full`): On a child of rl-grid: 2 makes it two columns wide, full makes it the whole row, once its container is at least 40rem wide.
 - `data-rl-surface` (`glass`): glass on rl-surface: a translucent panel.
 - `data-rl-tabs`: On a ul of links to ids: the behavior module turns it into tabs.
 - `data-rl-theme` (`dark`, `light`): light or dark on html or any element: forces the color scheme of that subtree.
 - `data-rl-tone` (`accent`, `alert`): accent or alert on rl-badge, rl-button and rl-notice: the color of the message.
 - `data-rl-validate`: On a form: the behavior module shows the messages of its fields.
 - `data-rl-value` (`0`, `0.5`, `1`, `1.5`, `2`, `2.5`, `3`, `3.5`, `4`, `4.5`, `5`): 0 to 5 on rl-rating: the number of filled stars.
+- `data-rl-weights` (`1-2`, `1-3`, `2-1`, `3-1`): On rl-grid: 1-2, 2-1, 1-3 or 3-1, two unequal columns once its container is at least 40rem wide. One column below.
+- `data-rl-wide` (`2`, `3`, `4`, `5`, `6`): On rl-grid: 2 to 6, the number of columns it aims at when its container is at least 60rem wide. It overrides data-rl-columns there.
 - `data-rl-width` (`narrow`, `wide`): wide or narrow on rl-page or rl-band: another page width.
 
 ## Looks

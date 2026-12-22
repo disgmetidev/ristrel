@@ -35,14 +35,16 @@ describe('what it reports', () => {
   });
 
   test('a value that is not valid for an attribute lists the valid ones', () => {
-    const r = checkHtml(page('<div class="rl-grid" data-rl-columns="5"></div>'), v).problems.find((p) => p.code === 'invalid-value');
-    assert.match(r.message, /2, 3, 4, 6/);
+    const r = checkHtml(page('<div class="rl-grid" data-rl-columns="7"></div>'), v).problems.find((p) => p.code === 'invalid-value');
+    assert.match(r.message, /2, 3, 4, 5, 6/);
   });
 
   test('the nestings that collapse or double: page in band, band in page, page in page', () => {
     assert.ok(codes(page('<section class="rl-band"><div class="rl-page"></div></section>')).includes('page-in-band'));
     assert.ok(codes(page('<main class="rl-page"><section class="rl-band"></section></main>')).includes('band-in-page'));
     assert.ok(codes(page('<div class="rl-page"><div class="rl-page"></div></div>')).includes('page-in-page'));
+    assert.ok(codes(page('<table class="rl-table"><tr><td>a</td></tr></table>')).includes('table-region'));
+    assert.ok(!codes(page('<div role="region" tabindex="0" aria-label="Orders"><table class="rl-table"><tr><td>a</td></tr></table></div>')).includes('table-region'));
   });
 
   test('a navigation hidden on a narrow window with nothing in its place is an error; a menu button is the replacement', () => {
@@ -64,7 +66,7 @@ describe('what it reports', () => {
   });
 
   test('a utility class that only the generator writes is a warning, not an unknown class', () => {
-    const r = checkHtml(page('<p class="rl-text-lg"></p>'), v).problems;
+    const r = checkHtml(page('<p class="rl-text-2xl"></p>'), v).problems;
     assert.deepEqual(r.map((p) => p.code), ['generated-class']);
   });
 

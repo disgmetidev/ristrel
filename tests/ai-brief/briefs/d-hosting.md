@@ -1,0 +1,3 @@
+# Brief D: game server hosting
+
+Build the home page of VOLTGRID, a game server hosting company, in English. It needs: a header with the brand, navigation and a button to start; a hero with a headline, a short text and two buttons; a block of three benefits (speed, protection, support); plans in three cards with a name, a price per month, a list of features and a button, with a switch between monthly and yearly billing; a table of server locations with the ping and the state of each (online or in maintenance); a list of the games it supports as tags; three questions and answers; and a footer with columns and contact. The page must work in light and dark mode and on a phone. The buttons do not need to do anything real.

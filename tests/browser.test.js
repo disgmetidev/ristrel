@@ -626,7 +626,7 @@ describe('the CommonJS build', () => {
       stop();
       return [Object.keys(module.exports).sort().join(), on, document.querySelector('#box a').getAttribute('role')];
     });
-    assert.deepEqual(roles, ['init,initInvokers,initTabs,initValidation', 'tab', null]);
+    assert.deepEqual(roles, ['init,initInvokers,initScroll,initTabs,initValidation,toast', 'tab', null]);
   }));
 });
 

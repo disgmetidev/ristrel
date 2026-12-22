@@ -1,33 +1,84 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.5.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.6.0.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+```
+
+## A complete page
+
+Start every page from this one: it is valid, it needs nothing else, and it has no CSS of its own.
+
+```html
+<!DOCTYPE html>
+<html lang="en" data-rl-look="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My page</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+</head>
+<body>
+  <main>
+    <section class="rl-band">
+      <h1>My page</h1>
+      <p>Replace this with your content.</p>
+      <div class="rl-row">
+        <a class="rl-button" data-rl-emphasis="solid" href="https://disgmetidev.github.io/ristrel/">Documentation</a>
+      </div>
+    </section>
+  </main>
+  <!-- Optional: tabs, form messages and the command attribute in older browsers.
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    init(document);
+  </script>
+  -->
+</body>
+</html>
 ```
 
 ## Read first
 
 - [Full vocabulary for AIs](https://disgmetidev.github.io/ristrel/llms-full.txt): every class, attribute, value, custom property and file, with the rules.
-- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): eight complete pages with no CSS of their own, each with its own look: a store, an agency, a SaaS landing, a blog, game server hosting, a news site, a cooking site and a dashboard. Their buttons are a simulation; copy the structure, not the demonstration script.
+- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 12 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
 - [Patterns](https://disgmetidev.github.io/ristrel/components/patterns.html): the header, hero, card, catalog, tiles, toolbar, split, features, footer and placeholder.
 - [Installation](https://disgmetidev.github.io/ristrel/docs/installation.html): the files of the package and how to load them.
+- [Layout guide](https://disgmetidev.github.io/ristrel/docs/layout-guide.html): which piece to use, the widths and breakpoints read from the CSS, and how to adapt a component to its container.
+- [Your first page](https://disgmetidev.github.io/ristrel/docs/first-page.html): the starter, then a band, a grid, a form, a menu, a look and dark mode, one step at a time.
+- [Browser support](https://disgmetidev.github.io/ristrel/docs/browsers.html): what each tested engine has and what Ristrel does where a feature is missing.
 - [For AI agents](https://disgmetidev.github.io/ristrel/docs/ai.html): how to give an agent the rules and check what it wrote with `ristrel check`.
+
+## Recipes
+
+Each page is made with `ristrel-all.min.css` only. Its buttons, forms and links are a simulation (`simulation.js` and the notice at the top belong to the demonstration, not to the library). Its photographs are in the repository with their license in ASSETS.md and are not part of the npm package: replace them with pictures you are allowed to use.
+
+Two things agents got wrong without a rule: a class that starts with `rl-` must be in this list, so a hook for a script gets a name without the prefix (or a `data-` attribute) and a thing that shows or hides uses the attribute `hidden`; and a table goes in a `div` with `role="region"`, `tabindex="0"` and an `aria-label`, as in the recipes, so a wide table scrolls inside it. A button that shows only an initial or an icon keeps its visible text inside its `aria-label`.
+
+- [Halftone: agency recipe](https://disgmetidev.github.io/ristrel/recipes/agency.html): A studio or agency: a hero over a picture, projects, a contact form. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/agency.html
+- [Field Notes: blog recipe](https://disgmetidev.github.io/ristrel/recipes/blog.html): A blog or magazine: a featured article, a list, a reading column. Look `editorial`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/blog.html
+- [Frontier Summit: conference](https://disgmetidev.github.io/ristrel/recipes/conference.html): A conference or event: a schedule in tabs, a venue, tickets and registration. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/conference.html
+- [Saltbox: cooking recipe](https://disgmetidev.github.io/ristrel/recipes/cooking.html): A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/cooking.html
+- [Nightclass: online courses](https://disgmetidev.github.io/ristrel/recipes/courses.html): Online courses: a catalog, lessons with a progress bar, plans. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/courses.html
+- [Beacon: dashboard recipe](https://disgmetidev.github.io/ristrel/recipes/dashboard.html): A dashboard: figures that update, a table, side navigation. Look `dark-security`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/dashboard.html
+- [Pixelpit: game server hosting recipe](https://disgmetidev.github.io/ristrel/recipes/hosting.html): Game server hosting: plans with a billing switch, a live status table. Look `dark-dev`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/hosting.html
+- [The Meridian Post: news recipe](https://disgmetidev.github.io/ristrel/recipes/news.html): A news site: a front page with a lead story, sections, a ticker. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/news.html
+- [Ember and Oak: restaurant](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, opening hours, a booking dialog, questions. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
+- [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
+- [Ledgerline: sign in and settings](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
+- [Nova Wear: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a catalog with filters, a bag in a side panel, a product page. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
 
 ## Rules
 
-- Link only the files in the table of files. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
-- Load `ristrel-all.min.css` for a page. It holds the core and every optional file, in layer order, in one request.
-- Do not write CSS for what a class here already does. Look for the class in the list before you write a rule.
+- Link only the files in the table of files, and for a page load `ristrel-all.min.css`: it holds the core and every optional file, in layer order, in one request. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
+- Do not write CSS for what a class here already does. Look for the class in the list before you write a rule. If you need custom CSS, put it in `@layer user` after the Ristrel files, keep it to a few lines and say what it is for. Do not reset margins or box sizing: the stylesheet does it in its own layer.
 - Set the look of the page with `data-rl-look` on `html`. Do not write colors, and do not set `color` or `background` on a Ristrel element.
-- Use `rl-page` for the content of a page, and `rl-band` for each full-width section. Never put `rl-page` inside `rl-band`, and never put `rl-band` inside `rl-page`.
-- Do not reset margins or box sizing globally. The stylesheet does it in its own layer.
-- Do not hide the navigation on a narrow window unless a menu button opens a side panel with the same links. `rl-header` does it with no CSS of yours.
+- Give each full-width section an `rl-band`: it keeps its own centered column. Use `rl-page` only for the content of a page that has no bands. Do not nest one in the other, it adds a second column.
 - Do not invent the address of a picture. Use an address the user gave you, a file that is in the project, or `rl-placeholder`. Every picture has an `alt`, or `role="img"` with an `aria-label` on a placeholder.
 - A child of `rl-stack` fills the line. Add `data-rl-justify="start"`, `center` or `end` to give it its own width on that side.
-- If you need custom CSS, put it in `@layer user` after the Ristrel files and keep it to a few lines. Say what it is for.
 
 ## Check a page
 

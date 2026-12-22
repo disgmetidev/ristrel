@@ -1,0 +1,41 @@
+// The list of recipes (docs/recipes/*.html) for the places that name them: llms.txt, llms-full.txt, the recipes page and the AI guide.
+// What each recipe is for is written here once; the title, the look and the description are read from the page itself.
+import { readdirSync, readFileSync } from 'node:fs';
+
+const dir = new URL('../docs/recipes/', import.meta.url);
+export const SITE = 'https://disgmetidev.github.io/ristrel/';
+export const RAW = 'https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/';
+
+// Page you need -> the recipe to copy.
+export const KINDS = {
+  'store.html': 'An online store: a catalog with filters, a bag in a side panel, a product page',
+  'agency.html': 'A studio or agency: a hero over a picture, projects, a contact form',
+  'saas.html': 'A software product: a landing page with features, pricing and questions',
+  'blog.html': 'A blog or magazine: a featured article, a list, a reading column',
+  'hosting.html': 'Game server hosting: plans with a billing switch, a live status table',
+  'news.html': 'A news site: a front page with a lead story, sections, a ticker',
+  'cooking.html': 'A cooking site: dishes you can filter, a recipe whose quantities follow the servings',
+  'dashboard.html': 'A dashboard: figures that update, a table, side navigation',
+  'restaurant.html': 'A restaurant: a menu in tabs, opening hours, a booking dialog, questions',
+  'courses.html': 'Online courses: a catalog, lessons with a progress bar, plans',
+  'conference.html': 'A conference or event: a schedule in tabs, a venue, tickets and registration',
+  'settings.html': 'Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog',
+};
+
+export function recipeList() {
+  return readdirSync(dir).filter((f) => f.endsWith('.html')).sort().map((name) => {
+    const html = readFileSync(new URL(name, dir), 'utf8');
+    return {
+      name,
+      kind: KINDS[name],
+      look: html.match(/data-rl-look="([^"]+)"/)?.[1],
+      title: html.match(/<title>([^<]+)/)?.[1] ?? name,
+      about: html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '',
+      url: `${SITE}recipes/${name}`,
+      raw: `${RAW}${name}`,
+    };
+  });
+}
+
+// One line per recipe for the AI files: the address of the page, what it is for and its look.
+export const recipeLines = () => recipeList().map((r) => `- [${r.title}](${r.url}): ${r.kind}. Look \`${r.look}\`. Source: ${r.raw}`).join('\n');

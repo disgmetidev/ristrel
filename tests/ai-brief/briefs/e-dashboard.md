@@ -1,0 +1,3 @@
+# Brief E: operations dashboard
+
+Build a one-page dashboard for a small team that runs a delivery service, in English. It needs: a header with the product name, a search and a menu for the account; a side navigation with five sections that becomes a menu on a phone; four figures at the top (orders today, delivered on time, open complaints, average delivery time); a table of the latest twelve orders with number, customer, state, amount and a button to open the order; filters over the table (by state, by date and a search field); a panel with notifications; a form to register a new order in a dialog; and a footer with the date of the last update. The page must work in light and dark mode and on a phone. The buttons do not need to do anything real.
