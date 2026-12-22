@@ -28,7 +28,7 @@ try {
   const [{ filename, files }] = JSON.parse(npm(['pack', '--json', '--pack-destination', work], join(root, 'packages/ristrel')));
   const paths = files.map((entry) => entry.path).sort();
   console.log(`tarball ${filename}, ${paths.length} files:\n  ${paths.join('\n  ')}`);
-  for (const path of paths) assert.match(path, /^(behavior|cli|dist|tokens)\/|^(package\.json|README\.md|LICENSE|CHANGELOG\.md)$/);
+  for (const path of paths) assert.match(path, /^(behavior|cli|dist|tokens)\/|^(package\.json|README\.md|LICENSE|CHANGELOG\.md|llms\.txt|llms-full\.txt)$/);
 
   file('package.json', '{ "name": "consumer", "private": true }\n');
   // The site also draws the icons, so the icon package is packed and installed with the core one.
