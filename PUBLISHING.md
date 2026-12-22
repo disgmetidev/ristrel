@@ -1,106 +1,116 @@
-# Publishing
+# Publishing 0.5.0
 
 State when this file was written (2026-12-22):
 
 | Item | Published | In the repository |
 |---|---|---|
-| `@disgmetidev/ristrel` | 0.4.0 | 0.4.1: only `themes.css` changes |
-| `@disgmetidev/ristrel-icons` | 0.2.0 | 0.2.0, unchanged |
-| Extension `disgmetidev.ristrel` | 0.4.0 or earlier | 0.4.0, unchanged (the themes did not change its data) |
-| `main` on GitHub | df45ad6 | the 0.4.1 work is committed locally, not pushed |
-| Site on `gh-pages` | the 0.4.0 build | rebuilt from this work |
+| `@disgmetidev/ristrel` | 0.4.1 | 0.5.0 (includes the unpublished 0.4.2 changes) |
+| `@disgmetidev/ristrel-icons` | 0.2.0 | 0.2.0, no change since: not published again |
+| Extension `disgmetidev.ristrel` | 0.4.0 | 0.5.0 (data for the pattern classes and the new attributes) |
+| `main` on GitHub | behind | 4 commits ahead, local |
+| Site on `gh-pages` | the 0.4.1 build | rebuilt from this work |
 
-Nothing here has been published by the tools that wrote the code. Every command is yours to run, from the repository root, in this order. Stop at the first error.
+Nothing here has been run by the tools that wrote the code. Every command is yours, from the repository root, in this order: npm first, then the extension, then the site (the site and the extension name 0.5.0 and the new files, which must exist on the CDN first). Stop at the first error. Where a step says CODE, the tool asks you for a one-time code or a token, and you type it.
 
-## 0. The email in the history (decide before the first push)
-
-Every commit made so far carries the author and committer email of an institutional address, and `main` and `gh-pages` are already on GitHub with it. The repository now commits with the GitHub no-reply address (`git config user.email`, set for this repository only). To use the form GitHub shows in Settings, Emails ("Keep my email addresses private"), run `git config user.email "<id>+disgmetidev@users.noreply.github.com"` before committing again.
-
-To rewrite the commits already made, so that no commit shows the old address, from a clean tree:
-
-```powershell
-git filter-branch -f --env-filter "export GIT_AUTHOR_NAME=disgmetidev GIT_AUTHOR_EMAIL=disgmetidev@users.noreply.github.com GIT_COMMITTER_NAME=disgmetidev GIT_COMMITTER_EMAIL=disgmetidev@users.noreply.github.com" -- --all
-```
-```powershell
-git log --all --format="%an <%ae> | %cn <%ce>" | Sort-Object -Unique
-```
-Expected: one line, with the no-reply address.
-
-```powershell
-git push --force-with-lease origin main gh-pages
-```
-
-What this does not remove: a clone, a fork or a cache made earlier keeps the old commits; GitHub keeps commits reachable by their old hash until its own garbage collection (a request to GitHub support removes them sooner); and the registry of npm shows the email of the npm account for versions already published (`npm view @disgmetidev/ristrel maintainers`). That cannot be edited on a published version. For future versions, change the email of the npm account in its settings before publishing. The extension and the packages carry only `disgmetidev` as author.
-
-### Alternative: delete the GitHub repository and upload it again
-
-Cleaner for GitHub: the old commits stop existing there, so no hash, pull request view or cached page of the repository shows the old address. It costs issues, stars, watchers and the Pages settings, and the package pages on npm that point to the repository keep pointing to the same address, which works again once the repository is back with the same name. Clones and forks made before stay as they are.
-
-1. In the browser: Settings of the repository, Danger Zone, Delete this repository. Then create a new empty repository with the same name `ristrel` (no README, no license).
-2. Rewrite the local history as in the command above (`git filter-branch ... -- --all`), or start from one commit if you do not want the old history at all:
-
-```powershell
-git checkout --orphan fresh
-git add -A
-git commit -m "Ristrel 0.4.1"
-git branch -M main
-```
-3. Push to the new repository:
-
-```powershell
-git push -u origin main
-```
-4. The site: in `..\ristrel-pages`, do the same (rewrite with the same `filter-branch` command, or an orphan branch named `gh-pages` with one commit), then `git push -u origin gh-pages`. In the repository Settings, Pages, choose the branch `gh-pages` again.
-5. Check that no commit shows the old address: `git log --all --format="%ae" | Sort-Object -Unique`, and on GitHub open the commits page.
-
-Neither route changes the email that the registry of npm shows for 0.4.0 and for icons 0.2.0: it belongs to the published versions and is not edited, and `npm unpublish` of a version older than 72 hours is not allowed. The only way to stop showing it in the future is to change the email of the npm account (Account, Profile, and set the public email to none) before the next `npm publish`.
-
-## 1. Checks before anything leaves the machine
+## 1. Before anything leaves the machine
 
 ```powershell
 git status --short
 ```
-Expected: nothing listed. The work is in local commits.
+Expected: nothing listed.
 
 ```powershell
 npm test
 ```
-
 ```powershell
 npm run test:package
 ```
-
 ```powershell
 npm pack --dry-run -w packages/ristrel
 ```
+Expected: 34 files, no `diagnosis`, `docs/internal`, `tests` or `.env`.
 
-It lists the stylesheets in `dist`, `behavior`, `cli`, `tokens/tokens.json`, the README, the changelog and the license.
+```powershell
+node -e "for (const f of ['packages/ristrel/package.json','vscode/package.json','web/package.json']) console.log(f, JSON.parse(require('fs').readFileSync(f,'utf8')).version)"
+```
+```powershell
+Select-String -Path package-lock.json -Pattern '"version": "0.5.0"' | Select-Object -First 3
+```
+```powershell
+Select-String -Path README.md,packages/ristrel/README.md,docs/getting-started.md,packages/ristrel/CHANGELOG.md,vscode/CHANGELOG.md -Pattern '0\.5\.0' | Select-Object -First 8
+```
 
-## 2. Push main
+## 2. git
 
 ```powershell
 git push origin main
 ```
-(If you rewrote the history in step 0, this is already done by the force push.)
+```powershell
+git tag -a v0.5.0 -m "Ristrel 0.5.0"
+```
+```powershell
+git push origin v0.5.0
+```
+No tag for the icons package (unchanged) or for the extension.
 
-## 3. npm package
-
-You are asked for the one-time code of your two-factor authentication.
+## 3. npm (CODE: the one-time code of your two-factor authentication)
 
 ```powershell
 npm publish --access public -w packages/ristrel
 ```
 ```powershell
-npm view @disgmetidev/ristrel version
+npm view @disgmetidev/ristrel version dist-tags
 ```
-Expected: 0.4.1. The icons package and the extension do not change and are not published again.
+Expected: 0.5.0 and `latest: 0.5.0`.
 
-## 4. Site
+```powershell
+npm view @disgmetidev/ristrel@0.5.0 dist.fileCount files
+```
+Expected: 34 files, including `llms.txt`, `llms-full.txt`, `cli/check.js` and `dist/ristrel-patterns.min.css`.
 
-The pages load the CDN address of 0.4.1, so this comes after step 3.
+## 4. CDN (read only)
+
+```powershell
+node -e "const f=['ristrel.css','ristrel.min.css','ristrel-all.min.css','ristrel-primitives.css','ristrel-primitives.min.css','ristrel-labels.css','ristrel-labels.min.css','ristrel-surfaces.css','ristrel-surfaces.min.css','ristrel-overlay.css','ristrel-overlay.min.css','ristrel-patterns.css','ristrel-patterns.min.css','ristrel-themes.css','ristrel-themes.min.css','ristrel-utilities.min.css'];(async()=>{for(const n of f){const r=await fetch('https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/'+n);console.log(r.status,n)}for(const p of ['behavior/index.js','tokens/tokens.json','llms.txt','llms-full.txt']){const r=await fetch('https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/'+p);console.log(r.status,p)}})()"
+```
+Expected: 200 on every line. If one is slow to appear, purge it (no login needed) and run it again after a minute:
+
+```powershell
+Invoke-WebRequest -UseBasicParsing https://purge.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-patterns.min.css | Select-Object -ExpandProperty Content
+```
+(Replace the file name for another file. An address without a version, `@latest`, is cached for longer: purge `https://purge.jsdelivr.net/npm/@disgmetidev/ristrel/dist/ristrel-all.min.css` if you use it.)
+
+## 5. Extension (CODE: your Marketplace token and your Open VSX token, typed by you)
+
+The extension changed (data for the pattern classes, `data-rl-justify`, `data-rl-collapse`, `data-rl-hover`, `data-rl-order`; changelog), so it takes the new version 0.5.0, already set in `vscode/package.json` and `vscode/CHANGELOG.md`.
+
+```powershell
+npm run vscode:package
+```
+```powershell
+npx --yes @vscode/vsce@4.1.1 publish --packagePath vscode/ristrel-0.5.0.vsix
+```
+(CODE: `vsce` asks for or reads your Personal Access Token.)
+
+```powershell
+npx --yes ovsx publish vscode/ristrel-0.5.0.vsix
+```
+(CODE: `ovsx` needs your Open VSX token, through `-p` or the `OVSX_PAT` variable that you set yourself.)
+
+## 6. Site
+
+The pages load the CDN address of 0.5.0, so this comes after step 3.
 
 ```powershell
 npm run build -w web
+```
+```powershell
+node -e "const fs=require('fs');const s=fs.readFileSync('web/dist/sitemap.xml','utf8');console.log((s.match(/<loc>/g)||[]).length+' addresses in the sitemap');for (const f of ['llms.txt','llms-full.txt','recipes/index.html','docs/ai.html','lib/dist/ristrel-all.min.css']) console.log(fs.existsSync('web/dist/'+f)?'ok  ':'MISSING', f)"
+```
+Expected: 95 addresses and no line says MISSING.
+
+```powershell
+git -C ..\ristrel-pages config user.email "disgmetidev@users.noreply.github.com"
 ```
 ```powershell
 robocopy web\dist ..\ristrel-pages /MIR /XD .git /XF .git
@@ -113,31 +123,33 @@ git -C ..\ristrel-pages status --short
 git -C ..\ristrel-pages add -A
 ```
 ```powershell
-git -C ..\ristrel-pages commit -m "Publish Ristrel 0.4.1"
+git -C ..\ristrel-pages commit -m "Publish Ristrel 0.5.0"
 ```
 ```powershell
 git -C ..\ristrel-pages push origin gh-pages
 ```
-(The commit in `..\ristrel-pages` uses the identity of that checkout: run `git -C ..\ristrel-pages config user.email "disgmetidev@users.noreply.github.com"` first.)
 
-## 5. Checks after publishing (read only)
+After a minute:
+
+```powershell
+node -e "(async()=>{for(const p of ['llms.txt','llms-full.txt','recipes/','docs/ai.html','components/patterns.html','docs/installation.html']){const r=await fetch('https://disgmetidev.github.io/ristrel/'+p);console.log(r.status,p)}})()"
+```
+Expected: 200 on every line.
+
+## 7. Checks after publishing (read only)
 
 ```powershell
 node scripts/verify-published.js
 ```
-
-It asks the registry for both versions, installs both packages in an empty temporary folder and resolves every export, asks the Marketplace for the version of the extension, requests every page in the sitemap and checks that the home page shows the version.
-
-By hand:
-
-```powershell
-npm view @disgmetidev/ristrel dist-tags
-```
 ```powershell
 npm run links -w web
+```
+```powershell
+npm view @disgmetidev/ristrel dist-tags
 ```
 
 ## If something goes wrong
 
-- A package published by mistake can be deprecated with `npm deprecate`, and unpublished within 72 hours; a published version number is never reused.
-- A site published by mistake is reverted with `git -C ..\ristrel-pages revert HEAD` and a push.
+- A version on npm cannot be replaced. If 0.5.0 has a mistake, fix it and publish 0.5.1.
+- `npm deprecate @disgmetidev/ristrel@0.5.0 "reason"` marks a version without removing it.
+- The site is rebuilt and pushed again as often as needed; nothing else depends on it.
