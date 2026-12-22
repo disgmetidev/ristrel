@@ -1,0 +1,26 @@
+@layer rl.components {
+  /* The panels follow the list as siblings, with no gap, so the baseline can belong to both. */
+  [data-rl-tabs] ~ * { padding-block-start: var(--rl-tabs-panel-space, var(--rl-space-4)); }
+
+  /* Everything below needs the behavior: without it the list stays a row of link buttons. */
+  [data-rl-tabs][role="tablist"] { gap: var(--rl-tabs-gap, var(--rl-space-1)); align-items: flex-end; border-block-end: var(--rl-tabs-baseline-width, var(--rl-edge-base)) solid var(--rl-tabs-baseline, var(--rl-action-border, var(--rl-ink-soft))); }
+  [data-rl-tabs][role="tablist"] > li { display: flex; margin-block-end: calc(-1 * var(--rl-tabs-baseline-width, var(--rl-edge-base))); }
+  [data-rl-tabs][role="tablist"] .rl-button {
+    --_line: transparent;
+    color: var(--rl-tab-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg, var(--rl-muted-bg, var(--rl-plane)));
+    border-block-end-color: var(--rl-tabs-baseline, var(--rl-action-border, var(--rl-ink-soft))); border-end-start-radius: 0; border-end-end-radius: 0; text-decoration: none;
+  }
+  [data-rl-tabs][role="tablist"] .rl-button:hover { --_line: var(--rl-tab-border-hover, var(--rl-field-border, var(--rl-ink-soft))); background: var(--rl-tab-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
+  [data-rl-tabs][role="tablist"] .rl-button:active { background: var(--rl-tab-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
+  [data-rl-tabs][role="tablist"] .rl-button:focus-visible { outline-color: var(--rl-tab-focus-color, var(--rl-focus-color, var(--rl-accent))); }
+  [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] {
+    --_line: var(--rl-tab-border-selected, var(--rl-action-border, var(--rl-ink-soft)));
+    color: var(--rl-tab-fg-selected, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg-selected, var(--rl-ground));
+    border-block-end-color: var(--rl-tab-bg-selected, var(--rl-ground));
+    /* The thicker top edge marks the tab without relying on its color. */
+    border-block-start: var(--rl-edge-strong) solid var(--rl-tab-mark, var(--rl-accent));
+  }
+  @media (forced-colors: active) {
+    [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] { color: HighlightText; background: Highlight; border-block-start-color: Highlight; border-block-end-color: Highlight; }
+  }
+}

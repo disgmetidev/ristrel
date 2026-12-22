@@ -1,0 +1,1426 @@
+{
+  "--rl-color-white": [
+    "primitive",
+    "Palette entry #ffffff; semantic colors point at it"
+  ],
+  "--rl-color-black": [
+    "primitive",
+    "Palette entry #000000; semantic colors point at it"
+  ],
+  "--rl-color-gray-100": [
+    "primitive",
+    "Palette entry #edeef0; semantic colors point at it"
+  ],
+  "--rl-color-gray-300": [
+    "primitive",
+    "Palette entry #b9bdc5; semantic colors point at it"
+  ],
+  "--rl-color-gray-600": [
+    "primitive",
+    "Palette entry #484b51; semantic colors point at it"
+  ],
+  "--rl-color-gray-850": [
+    "primitive",
+    "Palette entry #2a2c31; semantic colors point at it"
+  ],
+  "--rl-color-gray-900": [
+    "primitive",
+    "Palette entry #18191c; semantic colors point at it"
+  ],
+  "--rl-color-teal-300": [
+    "primitive",
+    "Palette entry #55dbe3; semantic colors point at it"
+  ],
+  "--rl-color-teal-700": [
+    "primitive",
+    "Palette entry #00656e; semantic colors point at it"
+  ],
+  "--rl-color-red-300": [
+    "primitive",
+    "Palette entry #ff978d; semantic colors point at it"
+  ],
+  "--rl-color-red-700": [
+    "primitive",
+    "Palette entry #a82015; semantic colors point at it"
+  ],
+  "--rl-font-body": [
+    "primitive",
+    "Font stack of text and controls"
+  ],
+  "--rl-font-heading": [
+    "primitive",
+    "Font stack of headings and captions"
+  ],
+  "--rl-space-1": [
+    "primitive",
+    "Spacing step 0.25rem"
+  ],
+  "--rl-space-2": [
+    "primitive",
+    "Spacing step 0.5rem"
+  ],
+  "--rl-space-3": [
+    "primitive",
+    "Spacing step 0.75rem"
+  ],
+  "--rl-space-4": [
+    "primitive",
+    "Spacing step 1rem"
+  ],
+  "--rl-space-6": [
+    "primitive",
+    "Spacing step 1.5rem"
+  ],
+  "--rl-space-8": [
+    "primitive",
+    "Spacing step 2rem"
+  ],
+  "--rl-text-sm": [
+    "primitive",
+    "Text size 0.875rem"
+  ],
+  "--rl-text-md": [
+    "primitive",
+    "Text size 1rem"
+  ],
+  "--rl-text-lg": [
+    "primitive",
+    "Text size 1.1875rem"
+  ],
+  "--rl-text-xl": [
+    "primitive",
+    "Text size 1.5rem"
+  ],
+  "--rl-text-2xl": [
+    "primitive",
+    "Text size 2.25rem"
+  ],
+  "--rl-weight-regular": [
+    "primitive",
+    "Weight of running text"
+  ],
+  "--rl-weight-strong": [
+    "primitive",
+    "Weight of labels, buttons and headings"
+  ],
+  "--rl-weight-heavy": [
+    "primitive",
+    "Weight of the current page"
+  ],
+  "--rl-leading-tight": [
+    "primitive",
+    "Line height of headings"
+  ],
+  "--rl-leading-body": [
+    "primitive",
+    "Line height of running text"
+  ],
+  "--rl-control-small": [
+    "primitive",
+    "Height of small controls"
+  ],
+  "--rl-control-medium": [
+    "primitive",
+    "Height of controls"
+  ],
+  "--rl-control-large": [
+    "primitive",
+    "Height of large controls"
+  ],
+  "--rl-radius-none": [
+    "primitive",
+    "Square corner"
+  ],
+  "--rl-radius-soft": [
+    "primitive",
+    "Soft corner"
+  ],
+  "--rl-edge-thin": [
+    "primitive",
+    "Line of containers and field outlines"
+  ],
+  "--rl-edge-base": [
+    "primitive",
+    "Line of actions"
+  ],
+  "--rl-edge-field": [
+    "primitive",
+    "Bottom line of a field"
+  ],
+  "--rl-edge-strong": [
+    "primitive",
+    "Bottom line of an invalid field"
+  ],
+  "--rl-focus-width": [
+    "primitive",
+    "Width of the focus ring"
+  ],
+  "--rl-focus-offset": [
+    "primitive",
+    "Space between element and focus ring"
+  ],
+  "--rl-duration-state": [
+    "primitive",
+    "Duration of a state change"
+  ],
+  "--rl-ease-state": [
+    "primitive",
+    "Curve of a state change"
+  ],
+  "--rl-layer-skip": [
+    "primitive",
+    "Stacking order of the focused skip link"
+  ],
+  "--rl-measure-page": [
+    "primitive",
+    "Widest page"
+  ],
+  "--rl-measure-label": [
+    "primitive",
+    "Width of the label column"
+  ],
+  "--rl-measure-field": [
+    "primitive",
+    "Widest field"
+  ],
+  "--rl-measure-grid-min": [
+    "primitive",
+    "Narrowest grid column and default sidebar"
+  ],
+  "--rl-measure-prose": [
+    "primitive",
+    "Longest line of text"
+  ],
+  "--rl-ground": [
+    "semantic",
+    "Page color"
+  ],
+  "--rl-plane": [
+    "semantic",
+    "Second surface: hover, disabled, inactive tab"
+  ],
+  "--rl-ink": [
+    "semantic",
+    "Text and action lines"
+  ],
+  "--rl-ink-soft": [
+    "semantic",
+    "Secondary text and quiet lines"
+  ],
+  "--rl-accent": [
+    "semantic",
+    "Links and focus"
+  ],
+  "--rl-alert": [
+    "semantic",
+    "Errors and destructive actions"
+  ],
+  "--rl-backdrop": [
+    "semantic",
+    "Layer behind a modal"
+  ],
+  "--rl-radius-button": [
+    "semantic",
+    "Corner of actions"
+  ],
+  "--rl-radius-field": [
+    "semantic",
+    "Corner of fields"
+  ],
+  "--rl-text-color": [
+    "semantic",
+    "Text of every component"
+  ],
+  "--rl-link-color": [
+    "semantic",
+    "Links"
+  ],
+  "--rl-focus-color": [
+    "semantic",
+    "Focus ring everywhere"
+  ],
+  "--rl-hover-bg": [
+    "semantic",
+    "Fill under the pointer"
+  ],
+  "--rl-active-bg": [
+    "semantic",
+    "Fill while pressed"
+  ],
+  "--rl-disabled-fg": [
+    "semantic",
+    "Disabled text"
+  ],
+  "--rl-disabled-bg": [
+    "semantic",
+    "Disabled fill"
+  ],
+  "--rl-disabled-border": [
+    "semantic",
+    "Disabled line"
+  ],
+  "--rl-action-border": [
+    "semantic",
+    "Outline of actions and baseline of tabs"
+  ],
+  "--rl-field-border": [
+    "semantic",
+    "Outline of fields"
+  ],
+  "--rl-field-base": [
+    "semantic",
+    "Bottom line of fields"
+  ],
+  "--rl-container-border": [
+    "semantic",
+    "Rules and outlines of containers"
+  ],
+  "--rl-strong-border": [
+    "semantic",
+    "Heavy rules: table head, menu row mark"
+  ],
+  "--rl-raised-bg": [
+    "semantic",
+    "Fill of floating surfaces"
+  ],
+  "--rl-muted-bg": [
+    "semantic",
+    "Fill of notices and inactive tabs"
+  ],
+  "--rl-muted-fg": [
+    "semantic",
+    "Help text and markers"
+  ],
+  "--rl-error-color": [
+    "semantic",
+    "Invalid and alert states"
+  ],
+  "--rl-selected-fg": [
+    "semantic",
+    "Text on a solid fill"
+  ],
+  "--rl-choice-accent": [
+    "component",
+    "Fill of checked boxes and radios"
+  ],
+  "--rl-page-bg": [
+    "component",
+    "Background of the body and themed regions"
+  ],
+  "--rl-body-size": [
+    "component",
+    "Body text size"
+  ],
+  "--rl-body-weight": [
+    "component",
+    "Body text weight"
+  ],
+  "--rl-body-leading": [
+    "component",
+    "Body line height"
+  ],
+  "--rl-heading-color": [
+    "component",
+    "Heading text"
+  ],
+  "--rl-heading-weight": [
+    "component",
+    "Heading weight"
+  ],
+  "--rl-heading-leading": [
+    "component",
+    "Heading line height"
+  ],
+  "--rl-h1-size": [
+    "component",
+    "Size of h1"
+  ],
+  "--rl-h2-size": [
+    "component",
+    "Size of h2"
+  ],
+  "--rl-h3-size": [
+    "component",
+    "Size of h3"
+  ],
+  "--rl-prose-width": [
+    "component",
+    "Longest paragraph line"
+  ],
+  "--rl-link-offset": [
+    "component",
+    "Distance of the link underline"
+  ],
+  "--rl-link-hover-thickness": [
+    "component",
+    "Underline under the pointer"
+  ],
+  "--rl-nav-current-fg": [
+    "component",
+    "Current page text"
+  ],
+  "--rl-nav-current-weight": [
+    "component",
+    "Current page weight"
+  ],
+  "--rl-nav-item-gap": [
+    "component",
+    "Space between vertical navigation items"
+  ],
+  "--rl-nav-target-size": [
+    "component",
+    "Smallest page number or crumb"
+  ],
+  "--rl-page-gap": [
+    "component",
+    "Space between page blocks"
+  ],
+  "--rl-page-width": [
+    "component",
+    "Widest page content"
+  ],
+  "--rl-page-padding-block": [
+    "component",
+    "Space above and below the page"
+  ],
+  "--rl-page-padding-inline": [
+    "component",
+    "Space beside the page"
+  ],
+  "--rl-stack-gap": [
+    "component",
+    "Space in a vertical list"
+  ],
+  "--rl-row-gap": [
+    "component",
+    "Space in a row"
+  ],
+  "--rl-grid-column-min": [
+    "component",
+    "Narrowest grid column"
+  ],
+  "--rl-grid-row-gap": [
+    "component",
+    "Space between grid rows"
+  ],
+  "--rl-grid-column-gap": [
+    "component",
+    "Space between grid columns"
+  ],
+  "--rl-sidebar-width": [
+    "component",
+    "Width of the side column before it wraps"
+  ],
+  "--rl-sidebar-gap": [
+    "component",
+    "Space between content and side column"
+  ],
+  "--rl-sidebar-content-min": [
+    "component",
+    "Content share below which the columns stack"
+  ],
+  "--rl-section-gap": [
+    "component",
+    "Space inside a section"
+  ],
+  "--rl-section-label-width": [
+    "component",
+    "Heading column of a section"
+  ],
+  "--rl-section-column-gap": [
+    "component",
+    "Space after the heading column"
+  ],
+  "--rl-section-heading-offset": [
+    "component",
+    "Drops a section heading to the first label"
+  ],
+  "--rl-button-border": [
+    "component",
+    "Outline of a button"
+  ],
+  "--rl-button-fg": [
+    "component",
+    "Text of a button"
+  ],
+  "--rl-button-height": [
+    "component",
+    "Default height"
+  ],
+  "--rl-button-padding-inline": [
+    "component",
+    "Side padding"
+  ],
+  "--rl-button-weight": [
+    "component",
+    "Text weight"
+  ],
+  "--rl-button-bg": [
+    "component",
+    "Fill at rest"
+  ],
+  "--rl-button-border-width": [
+    "component",
+    "Outline width"
+  ],
+  "--rl-button-radius": [
+    "component",
+    "Corner"
+  ],
+  "--rl-button-duration": [
+    "component",
+    "Duration of the fill change"
+  ],
+  "--rl-button-ease": [
+    "component",
+    "Curve of the fill change"
+  ],
+  "--rl-button-alert-border": [
+    "component",
+    "Outline of the alert tone"
+  ],
+  "--rl-button-alert-fg": [
+    "component",
+    "Text of the alert tone"
+  ],
+  "--rl-button-height-small": [
+    "component",
+    "Small height"
+  ],
+  "--rl-button-padding-small": [
+    "component",
+    "Small side padding"
+  ],
+  "--rl-button-size-small": [
+    "component",
+    "Small text size"
+  ],
+  "--rl-button-height-large": [
+    "component",
+    "Large height"
+  ],
+  "--rl-button-padding-large": [
+    "component",
+    "Large side padding"
+  ],
+  "--rl-button-bg-hover": [
+    "component",
+    "Outline button under the pointer"
+  ],
+  "--rl-button-bg-active": [
+    "component",
+    "Outline button while pressed"
+  ],
+  "--rl-button-fg-selected": [
+    "component",
+    "Text of solid, pressed and current buttons"
+  ],
+  "--rl-button-bg-selected": [
+    "component",
+    "Fill and outline of solid, pressed and current buttons"
+  ],
+  "--rl-button-bg-solid-hover": [
+    "component",
+    "Solid button under the pointer"
+  ],
+  "--rl-button-bg-solid-active": [
+    "component",
+    "Solid button while pressed"
+  ],
+  "--rl-button-fg-disabled": [
+    "component",
+    "Disabled text"
+  ],
+  "--rl-button-bg-disabled": [
+    "component",
+    "Disabled fill"
+  ],
+  "--rl-button-border-disabled": [
+    "component",
+    "Disabled outline"
+  ],
+  "--rl-form-gap": [
+    "component",
+    "Space between fields"
+  ],
+  "--rl-form-label-width": [
+    "component",
+    "Widest label column"
+  ],
+  "--rl-form-column-gap": [
+    "component",
+    "Space after the label column"
+  ],
+  "--rl-field-gap": [
+    "component",
+    "Space between label, control and message"
+  ],
+  "--rl-field-width": [
+    "component",
+    "Widest field"
+  ],
+  "--rl-label-fg": [
+    "component",
+    "Label text"
+  ],
+  "--rl-label-weight": [
+    "component",
+    "Label weight"
+  ],
+  "--rl-message-size": [
+    "component",
+    "Help and error text size"
+  ],
+  "--rl-help-fg": [
+    "component",
+    "Help text"
+  ],
+  "--rl-error-message-fg": [
+    "component",
+    "Error text"
+  ],
+  "--rl-error-weight": [
+    "component",
+    "Error text weight"
+  ],
+  "--rl-input-height": [
+    "component",
+    "Field height"
+  ],
+  "--rl-input-padding-block": [
+    "component",
+    "Padding above and below the value"
+  ],
+  "--rl-input-padding-inline": [
+    "component",
+    "Side padding"
+  ],
+  "--rl-input-fg": [
+    "component",
+    "Value text"
+  ],
+  "--rl-input-bg": [
+    "component",
+    "Field fill"
+  ],
+  "--rl-input-border-width": [
+    "component",
+    "Outline width"
+  ],
+  "--rl-input-border": [
+    "component",
+    "Outline at rest"
+  ],
+  "--rl-input-base-width": [
+    "component",
+    "Bottom line width"
+  ],
+  "--rl-input-base": [
+    "component",
+    "Bottom line at rest"
+  ],
+  "--rl-input-radius": [
+    "component",
+    "Corner"
+  ],
+  "--rl-textarea-height": [
+    "component",
+    "Initial height of a text area"
+  ],
+  "--rl-input-border-hover": [
+    "component",
+    "Outline under the pointer"
+  ],
+  "--rl-input-focus-color": [
+    "component",
+    "Focus ring of a field"
+  ],
+  "--rl-input-border-error": [
+    "component",
+    "Outline when invalid"
+  ],
+  "--rl-input-base-width-error": [
+    "component",
+    "Bottom line when invalid"
+  ],
+  "--rl-input-fg-disabled": [
+    "component",
+    "Disabled value"
+  ],
+  "--rl-input-bg-disabled": [
+    "component",
+    "Disabled fill"
+  ],
+  "--rl-input-border-disabled": [
+    "component",
+    "Disabled outline"
+  ],
+  "--rl-select-list-padding": [
+    "component",
+    "Padding of a list select"
+  ],
+  "--rl-choice-gap": [
+    "component",
+    "Space between box and label"
+  ],
+  "--rl-choice-height": [
+    "component",
+    "Smallest choice row"
+  ],
+  "--rl-choice-size": [
+    "component",
+    "Checkbox and radio size"
+  ],
+  "--rl-dialog-width": [
+    "component",
+    "Widest dialog"
+  ],
+  "--rl-dialog-padding": [
+    "component",
+    "Dialog padding"
+  ],
+  "--rl-dialog-fg": [
+    "component",
+    "Dialog text"
+  ],
+  "--rl-dialog-bg": [
+    "component",
+    "Dialog fill"
+  ],
+  "--rl-dialog-border-width": [
+    "component",
+    "Dialog outline width"
+  ],
+  "--rl-dialog-border": [
+    "component",
+    "Dialog outline"
+  ],
+  "--rl-dialog-backdrop": [
+    "component",
+    "Layer behind the dialog"
+  ],
+  "--rl-drawer-width": [
+    "component",
+    "Drawer width"
+  ],
+  "--rl-drawer-padding": [
+    "component",
+    "Drawer padding"
+  ],
+  "--rl-popover-padding": [
+    "component",
+    "Popover padding"
+  ],
+  "--rl-popover-fg": [
+    "component",
+    "Popover text"
+  ],
+  "--rl-popover-bg": [
+    "component",
+    "Popover fill"
+  ],
+  "--rl-popover-border-width": [
+    "component",
+    "Popover outline width"
+  ],
+  "--rl-popover-border": [
+    "component",
+    "Popover outline"
+  ],
+  "--rl-popover-item-gap": [
+    "component",
+    "Space between items"
+  ],
+  "--rl-popover-offset": [
+    "component",
+    "Distance from the button"
+  ],
+  "--rl-accordion-rule-width": [
+    "component",
+    "Rule width"
+  ],
+  "--rl-accordion-rule-color": [
+    "component",
+    "Rule color"
+  ],
+  "--rl-accordion-height": [
+    "component",
+    "Smallest header"
+  ],
+  "--rl-accordion-padding": [
+    "component",
+    "Header padding"
+  ],
+  "--rl-accordion-fg": [
+    "component",
+    "Header text"
+  ],
+  "--rl-accordion-weight": [
+    "component",
+    "Header weight"
+  ],
+  "--rl-accordion-bg-hover": [
+    "component",
+    "Header under the pointer"
+  ],
+  "--rl-accordion-focus-color": [
+    "component",
+    "Focus ring of a header"
+  ],
+  "--rl-accordion-marker": [
+    "component",
+    "Color of the disclosure chevron"
+  ],
+  "--rl-accordion-content-space": [
+    "component",
+    "Space under open content"
+  ],
+  "--rl-accordion-indent": [
+    "component",
+    "Side padding of header and content"
+  ],
+  "--rl-tabs-panel-space": [
+    "component",
+    "Space between tab list and panel"
+  ],
+  "--rl-tabs-gap": [
+    "component",
+    "Space between tabs"
+  ],
+  "--rl-tabs-baseline-width": [
+    "component",
+    "Baseline width"
+  ],
+  "--rl-tabs-baseline": [
+    "component",
+    "Baseline color"
+  ],
+  "--rl-tab-fg": [
+    "component",
+    "Tab text"
+  ],
+  "--rl-tab-bg": [
+    "component",
+    "Inactive tab fill"
+  ],
+  "--rl-tab-border-hover": [
+    "component",
+    "Tab outline under the pointer"
+  ],
+  "--rl-tab-bg-hover": [
+    "component",
+    "Tab under the pointer"
+  ],
+  "--rl-tab-bg-active": [
+    "component",
+    "Tab while pressed"
+  ],
+  "--rl-tab-focus-color": [
+    "component",
+    "Focus ring of a tab"
+  ],
+  "--rl-tab-border-selected": [
+    "component",
+    "Selected tab outline"
+  ],
+  "--rl-tab-fg-selected": [
+    "component",
+    "Selected tab text"
+  ],
+  "--rl-tab-bg-selected": [
+    "component",
+    "Selected tab and panel join"
+  ],
+  "--rl-table-caption-space": [
+    "component",
+    "Space under the caption"
+  ],
+  "--rl-table-caption-size": [
+    "component",
+    "Caption size"
+  ],
+  "--rl-table-caption-weight": [
+    "component",
+    "Caption weight"
+  ],
+  "--rl-table-cell-padding-block": [
+    "component",
+    "Cell padding above and below"
+  ],
+  "--rl-table-cell-padding-inline": [
+    "component",
+    "Cell side padding"
+  ],
+  "--rl-table-rule-width": [
+    "component",
+    "Row rule width"
+  ],
+  "--rl-table-rule-color": [
+    "component",
+    "Row rule color"
+  ],
+  "--rl-table-head-fg": [
+    "component",
+    "Column heading text"
+  ],
+  "--rl-table-head-weight": [
+    "component",
+    "Column heading weight"
+  ],
+  "--rl-table-head-rule-width": [
+    "component",
+    "Head rule width"
+  ],
+  "--rl-table-head-rule": [
+    "component",
+    "Head rule color"
+  ],
+  "--rl-notice-padding": [
+    "component",
+    "Notice padding"
+  ],
+  "--rl-notice-fg": [
+    "component",
+    "Notice text"
+  ],
+  "--rl-notice-bg": [
+    "component",
+    "Notice fill"
+  ],
+  "--rl-notice-border-width": [
+    "component",
+    "Rule width"
+  ],
+  "--rl-notice-border": [
+    "component",
+    "Rule color"
+  ],
+  "--rl-notice-alert-fg": [
+    "component",
+    "Alert text"
+  ],
+  "--rl-notice-alert-weight": [
+    "component",
+    "Alert text weight"
+  ],
+  "--rl-notice-alert-border": [
+    "component",
+    "Alert rules"
+  ],
+  "--rl-notice-alert-border-width": [
+    "component",
+    "Alert rule width"
+  ],
+  "--rl-skip-offset": [
+    "component",
+    "Distance from the page edges"
+  ],
+  "--rl-skip-padding": [
+    "component",
+    "Padding"
+  ],
+  "--rl-skip-weight": [
+    "component",
+    "Text weight"
+  ],
+  "--rl-skip-fg": [
+    "component",
+    "Text"
+  ],
+  "--rl-skip-bg": [
+    "component",
+    "Fill"
+  ],
+  "--rl-skip-border": [
+    "component",
+    "Outline"
+  ],
+  "--rl-skip-radius": [
+    "component",
+    "Corner"
+  ],
+  "--rl-trail-gap": [
+    "component",
+    "Space after a separator"
+  ],
+  "--rl-trail-separator": [
+    "component",
+    "Separator color"
+  ],
+  "--rl-progress-width": [
+    "component",
+    "Widest bar"
+  ],
+  "--rl-progress-height": [
+    "component",
+    "Bar height"
+  ],
+  "--rl-progress-color": [
+    "component",
+    "Filled part of progress"
+  ],
+  "--rl-popover-min-width": [
+    "component",
+    "Narrowest menu"
+  ],
+  "--rl-popover-row-height": [
+    "component",
+    "Smallest menu row"
+  ],
+  "--rl-popover-row-padding": [
+    "component",
+    "Side padding of a menu row"
+  ],
+  "--rl-popover-row-weight": [
+    "component",
+    "Text weight of a menu row"
+  ],
+  "--rl-popover-row-bg-hover": [
+    "component",
+    "Menu row under the pointer or with focus"
+  ],
+  "--rl-popover-row-bg-active": [
+    "component",
+    "Menu row while pressed"
+  ],
+  "--rl-popover-row-mark": [
+    "component",
+    "Side mark of a menu row"
+  ],
+  "--rl-accordion-mark": [
+    "component",
+    "Start mark of an open section"
+  ],
+  "--rl-tab-mark": [
+    "component",
+    "Top mark of the selected tab"
+  ],
+  "--rl-input-base-focus": [
+    "component",
+    "Bottom line with keyboard focus"
+  ],
+  "--rl-accordion-bg-open": [
+    "component",
+    "Header of an open section"
+  ],
+  "--rl-raised": [
+    "semantic",
+    "Surface above the page: current navigation item and code"
+  ],
+  "--rl-line": [
+    "semantic",
+    "Hairline that separates surfaces; not the edge of a control"
+  ],
+  "--rl-font-code": [
+    "primitive",
+    "Font stack of code and key names"
+  ],
+  "--rl-nav-item-fg": [
+    "component",
+    "Text of a link in a navigation list"
+  ],
+  "--rl-nav-item-padding": [
+    "component",
+    "Inline padding of a link in a navigation list"
+  ],
+  "--rl-nav-item-bg-hover": [
+    "component",
+    "Fill of a pointed link in a navigation list"
+  ],
+  "--rl-nav-item-bg-current": [
+    "component",
+    "Fill of the current link in a navigation list"
+  ],
+  "--rl-nav-mark": [
+    "component",
+    "Bar of the current link in a navigation list"
+  ],
+  "--rl-code-border": [
+    "component",
+    "Hairline around a code block and under its strip"
+  ],
+  "--rl-code-bg": [
+    "component",
+    "Fill behind the code"
+  ],
+  "--rl-code-head-fg": [
+    "component",
+    "Text of the code block strip"
+  ],
+  "--rl-code-head-bg": [
+    "component",
+    "Fill of the code block strip"
+  ],
+  "--rl-code-padding": [
+    "component",
+    "Padding around the code"
+  ],
+  "--rl-kbd-bg": [
+    "component",
+    "Fill of a key name"
+  ],
+  "--rl-kbd-border": [
+    "component",
+    "Frame of a key name"
+  ],
+  "--rl-grid-columns": [
+    "component",
+    "Most columns of a grid with data-rl-columns; set by the attribute"
+  ],
+  "--rl-range-track": [
+    "component",
+    "Line of a range"
+  ],
+  "--rl-range-thumb": [
+    "component",
+    "Handle of a range"
+  ],
+  "--rl-range-height": [
+    "component",
+    "Height of the range control"
+  ],
+  "--rl-range-track-height": [
+    "component",
+    "Thickness of the range line"
+  ],
+  "--rl-range-thumb-size": [
+    "component",
+    "Width and height of the handle"
+  ],
+  "--rl-range-radius": [
+    "component",
+    "Corner of the handle"
+  ],
+  "--rl-ratio": [
+    "component",
+    "Aspect ratio of a box; set by data-rl-ratio"
+  ],
+  "--rl-figure-gap": [
+    "component",
+    "Space between a picture and its caption"
+  ],
+  "--rl-caption-fg": [
+    "component",
+    "Caption text"
+  ],
+  "--rl-caption-size": [
+    "component",
+    "Caption size"
+  ],
+  "--rl-addon-padding": [
+    "component",
+    "Side padding of the text beside a field"
+  ],
+  "--rl-addon-fg": [
+    "component",
+    "Text beside a field"
+  ],
+  "--rl-addon-bg": [
+    "component",
+    "Fill of the text beside a field"
+  ],
+  "--rl-float-height": [
+    "component",
+    "Height of a field with a floating label"
+  ],
+  "--rl-float-padding-top": [
+    "component",
+    "Room above the value for the raised label"
+  ],
+  "--rl-float-fg": [
+    "component",
+    "Label while it rests inside the field"
+  ],
+  "--rl-vr-width": [
+    "component",
+    "Width of a vertical rule"
+  ],
+  "--rl-vr-color": [
+    "component",
+    "Color of a vertical rule"
+  ],
+  "--rl-icon-link-gap": [
+    "component",
+    "Space between the icon and the text of a link"
+  ],
+  "--rl-icon-link-size": [
+    "component",
+    "Size of the icon in a link"
+  ],
+  "--rl-text-display": [
+    "primitive",
+    "Display size, fluid from 2.5rem to 5rem; optional primitives file"
+  ],
+  "--rl-text-lead": [
+    "primitive",
+    "Size of a lead paragraph; optional primitives file"
+  ],
+  "--rl-space-12": [
+    "primitive",
+    "Spacing step 3rem; optional primitives file"
+  ],
+  "--rl-space-24": [
+    "primitive",
+    "Spacing step 6rem; optional primitives file"
+  ],
+  "--rl-space-band": [
+    "semantic",
+    "Vertical padding of a band, fluid from space-12 to space-24"
+  ],
+  "--rl-measure-wide": [
+    "primitive",
+    "Page width with data-rl-width=\"wide\""
+  ],
+  "--rl-measure-narrow": [
+    "primitive",
+    "Page width with data-rl-width=\"narrow\""
+  ],
+  "--rl-radius-large": [
+    "primitive",
+    "Radius of data-rl-shape=\"large\""
+  ],
+  "--rl-radius-pill": [
+    "primitive",
+    "Radius of data-rl-shape=\"pill\""
+  ],
+  "--rl-band-padding": [
+    "component",
+    "Vertical padding of rl-band"
+  ],
+  "--rl-band-gap": [
+    "component",
+    "Space between the children of rl-band"
+  ],
+  "--rl-center-width": [
+    "component",
+    "Width of rl-center"
+  ],
+  "--rl-display-size": [
+    "component",
+    "Font size of rl-display"
+  ],
+  "--rl-display-weight": [
+    "component",
+    "Font weight of rl-display"
+  ],
+  "--rl-display-leading": [
+    "component",
+    "Line height of rl-display"
+  ],
+  "--rl-display-tracking": [
+    "component",
+    "Letter spacing of rl-display"
+  ],
+  "--rl-lead-size": [
+    "component",
+    "Font size of rl-lead"
+  ],
+  "--rl-badge-padding-block": [
+    "component",
+    "Vertical padding of rl-badge"
+  ],
+  "--rl-badge-padding-inline": [
+    "component",
+    "Horizontal padding of rl-badge"
+  ],
+  "--rl-badge-size": [
+    "component",
+    "Font size of rl-badge"
+  ],
+  "--rl-badge-weight": [
+    "component",
+    "Font weight of rl-badge"
+  ],
+  "--rl-badge-fg": [
+    "component",
+    "Text color of rl-badge"
+  ],
+  "--rl-badge-bg": [
+    "component",
+    "Background of rl-badge"
+  ],
+  "--rl-badge-border": [
+    "component",
+    "Border color of rl-badge"
+  ],
+  "--rl-badge-radius": [
+    "component",
+    "Corner radius of rl-badge"
+  ],
+  "--rl-badge-accent-bg": [
+    "component",
+    "Fill of rl-badge with data-rl-tone=\"accent\""
+  ],
+  "--rl-badge-accent-fg": [
+    "component",
+    "Text color of rl-badge with data-rl-tone=\"accent\""
+  ],
+  "--rl-badge-alert-bg": [
+    "component",
+    "Fill of rl-badge with data-rl-tone=\"alert\""
+  ],
+  "--rl-badge-alert-fg": [
+    "component",
+    "Text color of rl-badge with data-rl-tone=\"alert\""
+  ],
+  "--rl-pill-height": [
+    "component",
+    "Minimum height of rl-pill"
+  ],
+  "--rl-pill-padding-inline": [
+    "component",
+    "Horizontal padding of rl-pill"
+  ],
+  "--rl-pill-size": [
+    "component",
+    "Font size of rl-pill"
+  ],
+  "--rl-pill-weight": [
+    "component",
+    "Font weight of rl-pill"
+  ],
+  "--rl-pill-fg": [
+    "component",
+    "Text color of rl-pill"
+  ],
+  "--rl-pill-bg": [
+    "component",
+    "Background of rl-pill"
+  ],
+  "--rl-pill-border": [
+    "component",
+    "Border color of rl-pill"
+  ],
+  "--rl-pill-radius": [
+    "component",
+    "Corner radius of rl-pill"
+  ],
+  "--rl-pill-bg-hover": [
+    "component",
+    "Background of a link or button rl-pill under the pointer"
+  ],
+  "--rl-pill-fg-selected": [
+    "component",
+    "Text color of a pressed or current rl-pill"
+  ],
+  "--rl-pill-bg-selected": [
+    "component",
+    "Fill of a pressed or current rl-pill"
+  ],
+  "--rl-rating-size": [
+    "component",
+    "Height of one star of rl-rating; the rating is five stars wide"
+  ],
+  "--rl-rating-empty-color": [
+    "component",
+    "Color of the outline of rl-rating"
+  ],
+  "--rl-rating-color": [
+    "component",
+    "Color of the filled part of rl-rating"
+  ],
+  "--rl-shadow-1": [
+    "primitive",
+    "Shadow of data-rl-elevation=\"1\": a hairline lift; optional surfaces file"
+  ],
+  "--rl-shadow-2": [
+    "primitive",
+    "Shadow of data-rl-elevation=\"2\": a raised card"
+  ],
+  "--rl-shadow-3": [
+    "primitive",
+    "Shadow of data-rl-elevation=\"3\": a floating panel"
+  ],
+  "--rl-surface-padding": [
+    "component",
+    "Padding of rl-surface"
+  ],
+  "--rl-surface-fg": [
+    "component",
+    "Text color of rl-surface"
+  ],
+  "--rl-surface-bg": [
+    "component",
+    "Background of rl-surface, also the solid fallback of glass"
+  ],
+  "--rl-surface-border": [
+    "component",
+    "Border color of rl-surface"
+  ],
+  "--rl-surface-radius": [
+    "component",
+    "Corner radius of rl-surface; data-rl-shape sets it"
+  ],
+  "--rl-glass-bg": [
+    "component",
+    "Translucent background of a glass surface; default is raised at 80%"
+  ],
+  "--rl-glass-blur": [
+    "component",
+    "Blur radius behind a glass surface"
+  ],
+  "--rl-media-min": [
+    "component",
+    "Minimum height of a media box"
+  ],
+  "--rl-media-fit": [
+    "component",
+    "How the picture fills a media box; default is cover"
+  ],
+  "--rl-media-position": [
+    "component",
+    "Which part of the picture stays in view when it is cropped"
+  ],
+  "--rl-scrim-strength": [
+    "component",
+    "Opacity of the scrim over a picture; the text contrast guarantee holds at the default"
+  ],
+  "--rl-overlay-align": [
+    "component",
+    "Vertical place of the layer over a picture: start, center or end"
+  ],
+  "--rl-overlay-padding": [
+    "component",
+    "Vertical padding of the layer over a picture; the sides follow the page column"
+  ],
+  "--rl-scroll-row-item": [
+    "component",
+    "Width of each item in a scroll row"
+  ],
+  "--rl-scroll-row-gap": [
+    "component",
+    "Space between the items of a scroll row"
+  ],
+  "--rl-on-media-accent": [
+    "component",
+    "Accent color inside a layer over a picture; the default is the accent mixed toward the scrim so that links and solid buttons keep their contrast"
+  ],
+  "--rl-scroll-row-fade": [
+    "component",
+    "Width of the fade at the end of a scroll row that has data-rl-hint=\"fade\""
+  ],
+  "--rl-band-bg": [
+    "component",
+    "Background of a band with data-rl-fill=\"plane\"; default is the plane color"
+  ],
+  "--rl-quote-size": [
+    "component",
+    "Font size of an rl-quote; default is the lead size"
+  ],
+  "--rl-rule-width": [
+    "component",
+    "Thickness of an rl-rule; default is the thin edge"
+  ],
+  "--rl-rule-color": [
+    "component",
+    "Color of an rl-rule; default is the line color"
+  ],
+  "--rl-avatar-size": [
+    "component",
+    "Width and height of an rl-avatar; default is the large control size, 3rem"
+  ],
+  "--rl-avatar-bg": [
+    "component",
+    "Background of an rl-avatar, seen behind initials; default is the plane color"
+  ]
+}

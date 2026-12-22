@@ -1,0 +1,109 @@
+[
+  {
+    "component": "alert",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "button",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [
+      "aria-pressed"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "carousel",
+    "handlesKeys": true,
+    "ariaAndRoleNames": [
+      "aria-current"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "collapse",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [
+      "aria-expanded"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "dropdown",
+    "handlesKeys": true,
+    "ariaAndRoleNames": [
+      "aria-expanded"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "modal",
+    "handlesKeys": true,
+    "ariaAndRoleNames": [
+      "aria-hidden",
+      "aria-modal",
+      "role"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "offcanvas",
+    "handlesKeys": true,
+    "ariaAndRoleNames": [
+      "aria-modal",
+      "role"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "popover",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "scrollspy",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "tab",
+    "handlesKeys": true,
+    "ariaAndRoleNames": [
+      "aria-expanded",
+      "aria-labelledby",
+      "aria-selected",
+      "role"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "toast",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  },
+  {
+    "component": "tooltip",
+    "handlesKeys": false,
+    "ariaAndRoleNames": [
+      "aria-describedby",
+      "aria-label"
+    ],
+    "usesInert": false,
+    "respectsReducedMotion": false
+  }
+]

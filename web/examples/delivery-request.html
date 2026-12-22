@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery request</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-utilities.min.css">
+</head>
+<body>
+<main class="rl-page">
+  <nav aria-label="Breadcrumb">
+    <ol class="rl-row rl-trail">
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="#" aria-current="page">New delivery request</a></li>
+    </ol>
+  </nav>
+  <h1>New delivery request</h1>
+  <p class="rl-notice">Requests sent before 14:00 are confirmed the same day.</p>
+  <form class="rl-form" action="#" data-rl-validate>
+    <h2>Site</h2>
+        <div class="rl-field">
+          <label class="rl-label" for="site">Site name</label>
+          <input class="rl-input" id="site" name="site" required autocomplete="organization" data-rl-message="Enter the name painted at the gate.">
+          <span class="rl-error"></span>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="street">Street</label>
+          <input class="rl-input" id="street" name="street" required autocomplete="street-address" data-rl-message="Enter the street and number.">
+          <span class="rl-error"></span>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="town">Town</label>
+          <input class="rl-input" id="town" name="town" required autocomplete="address-level2" data-rl-message="Enter the town.">
+          <span class="rl-error"></span>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="access">Access</label>
+          <input class="rl-input" id="access" name="access"  aria-describedby="access-help">
+          <span class="rl-help" id="access-help">Width of the gate, overhead cables, slopes.</span>
+        </div>
+    <h2>Person on site</h2>
+        <div class="rl-field">
+          <label class="rl-label" for="contact">Name</label>
+          <input class="rl-input" id="contact" name="contact" required autocomplete="name" data-rl-message="Enter who receives the load.">
+          <span class="rl-error"></span>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="phone">Telephone</label>
+          <input class="rl-input" id="phone" name="phone" type="tel" required autocomplete="tel" data-rl-message="Enter a telephone number.">
+          <span class="rl-error"></span>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="email">Email</label>
+          <input class="rl-input" id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-help" data-rl-message="Enter a full address, such as name@example.com.">
+          <span class="rl-help" id="email-help">The delivery note goes here.</span>
+          <span class="rl-error"></span>
+        </div>
+    <h2>Delivery</h2>
+        <div class="rl-field">
+          <label class="rl-label" for="vehicle">Vehicle</label>
+          <select class="rl-input" id="vehicle" name="vehicle"><option>Flatbed</option><option>Flatbed with crane</option><option>Van</option></select>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="date">Day</label>
+          <input class="rl-input" id="date" name="date" type="date" required data-rl-message="Choose a day.">
+          <span class="rl-error"></span>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="notes">Notes for the driver</label>
+          <textarea class="rl-input" id="notes" name="notes"></textarea>
+        </div>
+        <fieldset class="rl-field">
+          <legend class="rl-label">Conditions</legend>
+          <label class="rl-choice"><input type="checkbox" name="terms" required data-rl-message="Accept the condition to continue."> Someone signs for the load</label>
+          <span class="rl-error"></span>
+        </fieldset>
+        <div class="rl-row">
+          <button class="rl-button" type="submit" data-rl-emphasis="solid">Send request</button>
+          <button class="rl-button" type="reset">Clear</button>
+        </div>
+  </form>
+  <p class="rl-notice" role="status" id="sent" hidden>Request sent. This example stores nothing.</p>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+
+  document.querySelector('form').addEventListener('submit', (event) => {
+    if (!event.currentTarget.checkValidity()) return;
+    event.preventDefault();
+    document.querySelector('#sent').hidden = false;
+  });
+</script>
+</body>
+</html>

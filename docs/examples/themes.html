@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-themes.min.css">
+  <style>.look { padding: var(--rl-space-6); } .soft { color: var(--rl-ink-soft); } .warn { color: var(--rl-alert); }</style>
+</head>
+<body>
+<main class="rl-page rl-stack">
+  <h1>The same page in each look</h1>
+  <p>Each panel sets <code>data-rl-look</code> on itself. The rest of the page keeps the default look.</p>
+  <section class="look rl-stack" data-rl-look="bold-agency" aria-labelledby="h-bold-agency">
+    <h2 id="h-bold-agency">Bold agency: Loud on purpose</h2>
+    <p>Square edges, a heavy heading face, one hot accent.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-bold-agency">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-bold-agency">Name</label><input class="rl-input" id="f-bold-agency" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="editorial" aria-labelledby="h-editorial">
+    <h2 id="h-editorial">Editorial: Set in a serif</h2>
+    <p>Warm paper, a green accent and long lines of text.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-editorial">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-editorial">Name</label><input class="rl-input" id="f-editorial" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="sober-consulting" aria-labelledby="h-sober-consulting">
+    <h2 id="h-sober-consulting">Sober consulting: Plain and exact</h2>
+    <p>Navy on white, small radii, nothing that asks for attention.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-sober-consulting">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-sober-consulting">Name</label><input class="rl-input" id="f-sober-consulting" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="dark-dev" aria-labelledby="h-dark-dev">
+    <h2 id="h-dark-dev">Dark dev: Built to be read at night</h2>
+    <p>A dark page for code, with a monospace heading.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-dark-dev">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-dark-dev">Name</label><input class="rl-input" id="f-dark-dev" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="clean-saas" aria-labelledby="h-clean-saas">
+    <h2 id="h-clean-saas">Clean SaaS: Clean and ready</h2>
+    <p>A teal accent, medium radii, soft shadows and system type.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-clean-saas">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-clean-saas">Name</label><input class="rl-input" id="f-clean-saas" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="dark-security" aria-labelledby="h-dark-security">
+    <h2 id="h-dark-security">Dark security: Always dark</h2>
+    <p>Green on near black, square fields, monospace everywhere.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-dark-security">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-dark-security">Name</label><input class="rl-input" id="f-dark-security" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="warm-craft" aria-labelledby="h-warm-craft">
+    <h2 id="h-warm-craft">Warm craft: Made by hand</h2>
+    <p>A warm ground, an ochre accent and a serif heading with soft corners.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-warm-craft">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-warm-craft">Name</label><input class="rl-input" id="f-warm-craft" name="name" autocomplete="off"></div>
+  </section>
+  <section class="look rl-stack" data-rl-look="playful" aria-labelledby="h-playful">
+    <h2 id="h-playful">Playful: Made to be played with</h2>
+    <p>Pill buttons, a violet accent and rounded fields.</p>
+    <p class="soft">Secondary text in the soft ink color.</p>
+    <p><a href="#h-playful">A link in the accent</a> <span class="warn">and an alert.</span></p>
+    <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Primary</button> <button class="rl-button" type="button">Secondary</button></p>
+    <div class="rl-field"><label class="rl-label" for="f-playful">Name</label><input class="rl-input" id="f-playful" name="name" autocomplete="off"></div>
+  </section>
+</main>
+</body>
+</html>

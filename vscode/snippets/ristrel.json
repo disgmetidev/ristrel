@@ -1,0 +1,253 @@
+{
+  "Ristrel page": {
+    "prefix": "rl:page",
+    "description": "Page wrapper with one section",
+    "body": [
+      "<main class=\"rl-page\">",
+      "  <h1>${1:Title}</h1>",
+      "  <section class=\"rl-section\">",
+      "    <h2>${2:Heading}</h2>",
+      "    $0",
+      "  </section>",
+      "</main>"
+    ]
+  },
+  "Ristrel button": {
+    "prefix": "rl:button",
+    "description": "Button with an emphasis",
+    "body": [
+      "<button class=\"rl-button\" type=\"${1|button,submit,reset|}\"${2| data-rl-emphasis=\"solid\", data-rl-emphasis=\"quiet\", data-rl-tone=\"alert\",|}>${3:Label}</button>"
+    ]
+  },
+  "Ristrel form": {
+    "prefix": "rl:form",
+    "description": "Form with validation and one field",
+    "body": [
+      "<form class=\"rl-form\" action=\"${1:#}\" data-rl-validate>",
+      "  <div class=\"rl-field\">",
+      "    <label class=\"rl-label\" for=\"${2:name}\">${3:Name}</label>",
+      "    <input class=\"rl-input\" id=\"${2:name}\" name=\"${2:name}\" required data-rl-message=\"${4:Enter the name.}\">",
+      "    <span class=\"rl-error\"></span>",
+      "  </div>",
+      "  $0",
+      "  <div class=\"rl-row\">",
+      "    <button class=\"rl-button\" type=\"submit\" data-rl-emphasis=\"solid\">${5:Save}</button>",
+      "  </div>",
+      "</form>"
+    ]
+  },
+  "Ristrel field": {
+    "prefix": "rl:field",
+    "description": "Label, input, help text and error",
+    "body": [
+      "<div class=\"rl-field\">",
+      "  <label class=\"rl-label\" for=\"${1:id}\">${2:Label}</label>",
+      "  <input class=\"rl-input\" id=\"${1:id}\" name=\"${1:id}\" aria-describedby=\"${1:id}-help\">",
+      "  <span class=\"rl-help\" id=\"${1:id}-help\">${3:Help text.}</span>",
+      "  <span class=\"rl-error\"></span>",
+      "</div>"
+    ]
+  },
+  "Ristrel choice": {
+    "prefix": "rl:choice",
+    "description": "Checkbox with its label",
+    "body": [
+      "<label class=\"rl-choice\"><input type=\"checkbox\" name=\"${1:name}\"> ${2:Label}</label>"
+    ]
+  },
+  "Ristrel input group": {
+    "prefix": "rl:group",
+    "description": "Input with a text addon",
+    "body": [
+      "<div class=\"rl-field\">",
+      "  <label class=\"rl-label\" for=\"${1:id}\">${2:Label}</label>",
+      "  <div class=\"rl-group\">",
+      "    <span class=\"rl-addon\" aria-hidden=\"true\">${3:EUR}</span>",
+      "    <input class=\"rl-input\" id=\"${1:id}\" name=\"${1:id}\">",
+      "  </div>",
+      "</div>"
+    ]
+  },
+  "Ristrel floating label": {
+    "prefix": "rl:float",
+    "description": "Input whose label sits inside until there is a value",
+    "body": [
+      "<div class=\"rl-float\">",
+      "  <input class=\"rl-input\" id=\"${1:id}\" name=\"${1:id}\" placeholder=\" \">",
+      "  <label class=\"rl-label\" for=\"${1:id}\">${2:Label}</label>",
+      "</div>"
+    ]
+  },
+  "Ristrel dialog": {
+    "prefix": "rl:dialog",
+    "description": "Modal dialog and the button that opens it",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" command=\"show-modal\" commandfor=\"${1:confirm}\">${2:Open}</button>",
+      "<dialog class=\"rl-dialog\" id=\"${1:confirm}\" aria-labelledby=\"${1:confirm}-title\">",
+      "  <form method=\"dialog\" class=\"rl-stack\">",
+      "    <h2 id=\"${1:confirm}-title\">${3:Title}</h2>",
+      "    <p>${4:Text}</p>",
+      "    <div class=\"rl-row\">",
+      "      <button class=\"rl-button\" data-rl-emphasis=\"solid\" value=\"ok\">${5:Confirm}</button>",
+      "      <button class=\"rl-button\" value=\"cancel\" autofocus>${6:Cancel}</button>",
+      "    </div>",
+      "  </form>",
+      "</dialog>"
+    ]
+  },
+  "Ristrel popover": {
+    "prefix": "rl:popover",
+    "description": "Popover menu and its button",
+    "body": [
+      "<div class=\"rl-row\">",
+      "  <button class=\"rl-button\" type=\"button\" popovertarget=\"${1:actions}\">${2:Actions}</button>",
+      "  <div class=\"rl-popover\" id=\"${1:actions}\" popover>",
+      "    <ul class=\"rl-stack\">",
+      "      <li><button class=\"rl-button\" type=\"button\">${3:Action}</button></li>",
+      "    </ul>",
+      "  </div>",
+      "</div>"
+    ]
+  },
+  "Ristrel tabs": {
+    "prefix": "rl:tabs",
+    "description": "Tabs with two panels",
+    "body": [
+      "<div>",
+      "  <ul class=\"rl-row\" data-rl-tabs aria-label=\"${1:Details}\">",
+      "    <li><a class=\"rl-button\" id=\"tab-${2:first}\" href=\"#${2:first}\">${3:First}</a></li>",
+      "    <li><a class=\"rl-button\" id=\"tab-${4:second}\" href=\"#${4:second}\">${5:Second}</a></li>",
+      "  </ul>",
+      "  <section class=\"rl-stack\" id=\"${2:first}\"><h2>${3:First}</h2>$0</section>",
+      "  <section class=\"rl-stack\" id=\"${4:second}\"><h2>${5:Second}</h2></section>",
+      "</div>"
+    ]
+  },
+  "Ristrel accordion": {
+    "prefix": "rl:accordion",
+    "description": "Accordion items that close each other",
+    "body": [
+      "<details class=\"rl-accordion\" name=\"${1:group}\" open><summary>${2:Question}</summary><p>${3:Answer}</p></details>",
+      "<details class=\"rl-accordion\" name=\"${1:group}\"><summary>${4:Question}</summary><p>${5:Answer}</p></details>"
+    ]
+  },
+  "Ristrel notice": {
+    "prefix": "rl:notice",
+    "description": "Status message",
+    "body": [
+      "<p class=\"rl-notice\"${1| role=\"status\", data-rl-tone=\"alert\" role=\"alert\"|}>${2:Message}</p>"
+    ]
+  },
+  "Ristrel table": {
+    "prefix": "rl:table",
+    "description": "Table inside a scrollable region",
+    "body": [
+      "<div role=\"region\" aria-labelledby=\"${1:table}-title\" tabindex=\"0\">",
+      "  <table class=\"rl-table\">",
+      "    <caption id=\"${1:table}-title\">${2:Caption}</caption>",
+      "    <thead>",
+      "      <tr><th scope=\"col\">${3:Name}</th><th scope=\"col\" class=\"rl-align-end\">${4:Amount}</th></tr>",
+      "    </thead>",
+      "    <tbody>",
+      "      <tr><th scope=\"row\">${5:Row}</th><td class=\"rl-align-end\">${6:0}</td></tr>",
+      "    </tbody>",
+      "  </table>",
+      "</div>"
+    ]
+  },
+  "Ristrel breadcrumb": {
+    "prefix": "rl:trail",
+    "description": "Breadcrumb trail",
+    "body": [
+      "<nav aria-label=\"Breadcrumb\">",
+      "  <ol class=\"rl-row rl-trail\">",
+      "    <li><a href=\"${1:#}\">${2:Home}</a></li>",
+      "    <li><a href=\"#\" aria-current=\"page\">${3:Current}</a></li>",
+      "  </ol>",
+      "</nav>"
+    ]
+  },
+  "Ristrel skip link": {
+    "prefix": "rl:skip",
+    "description": "Skip link, first element of the body",
+    "body": [
+      "<a class=\"rl-skip\" href=\"#main\">Skip to content</a>"
+    ]
+  },
+  "Ristrel grid": {
+    "prefix": "rl:grid",
+    "description": "Equal columns, capped at a number",
+    "body": [
+      "<ul class=\"rl-grid\"${1| data-rl-columns=\"2\", data-rl-columns=\"3\", data-rl-columns=\"4\", data-rl-columns=\"6\",|}>",
+      "  <li>${2:Item}</li>",
+      "  <li>${3:Item}</li>",
+      "</ul>"
+    ]
+  },
+  "Ristrel sidebar": {
+    "prefix": "rl:sidebar",
+    "description": "Content with a side column",
+    "body": [
+      "<div class=\"rl-sidebar\">",
+      "  <div>${1:Content}</div>",
+      "  <aside aria-labelledby=\"${2:summary}\">${3:Side column}</aside>",
+      "</div>"
+    ]
+  },
+  "Ristrel code block": {
+    "prefix": "rl:code",
+    "description": "Code block with a head and a copy button",
+    "body": [
+      "<div class=\"rl-code\">",
+      "  <div class=\"rl-code-head\">",
+      "    <span>${1:JavaScript}</span>",
+      "    <button class=\"rl-button\" type=\"button\" data-rl-emphasis=\"quiet\" data-rl-size=\"small\">Copy</button>",
+      "  </div>",
+      "  <pre tabindex=\"0\" aria-label=\"${2:Example}\"><code>$0</code></pre>",
+      "</div>"
+    ]
+  },
+  "Ristrel aspect ratio": {
+    "prefix": "rl:ratio",
+    "description": "Box with a fixed shape around an image",
+    "body": [
+      "<div class=\"rl-ratio\" data-rl-ratio=\"${1|16x9,4x3,1x1,21x9|}\"><img src=\"${2:image.jpg}\" width=\"${3:640}\" height=\"${4:360}\" alt=\"${5:Description}\"></div>"
+    ]
+  },
+  "Ristrel stretched link": {
+    "prefix": "rl:stretch",
+    "description": "Box whose whole area is one link",
+    "body": [
+      "<article class=\"rl-stretch\">",
+      "  <h2><a class=\"rl-stretched\" href=\"${1:#}\">${2:Title}</a></h2>",
+      "  <p>${3:Text}</p>",
+      "</article>"
+    ]
+  },
+  "Ristrel behavior": {
+    "prefix": "rl:behavior",
+    "description": "Start the behavior module from a CDN",
+    "body": [
+      "<script type=\"module\">",
+      "  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@${1:0.3.1}/behavior/index.js';",
+      "  init();",
+      "</script>"
+    ]
+  },
+  "Ristrel icon": {
+    "prefix": "rl:icon",
+    "description": "Decorative icon from the sprite",
+    "body": [
+      "<svg class=\"rl-icon\" data-rl-size=\"${2|16,20,24,32,text|}\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/sprite.svg#${1:cart}\"/></svg>"
+    ]
+  },
+  "Ristrel icon button": {
+    "prefix": "rl:icon-button",
+    "description": "Button with only an icon and an accessible name",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" aria-label=\"${1:Add to cart}\">",
+      "  <svg class=\"rl-icon\" data-rl-size=\"20\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/sprite.svg#${2:cart-add}\"/></svg>",
+      "</button>$0"
+    ]
+  }
+}

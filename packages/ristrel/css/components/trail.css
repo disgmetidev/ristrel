@@ -1,0 +1,9 @@
+@layer rl.components {
+  .rl-trail > li { display: flex; align-items: center; }
+  .rl-trail > li + li::before {
+    content: "/";
+    /* The empty alternative keeps the separator out of the accessibility tree. */
+    content: "/" / "";
+    margin-inline-end: var(--rl-trail-gap, var(--rl-space-3)); color: var(--rl-trail-separator, var(--rl-muted-fg, var(--rl-ink-soft)));
+  }
+}

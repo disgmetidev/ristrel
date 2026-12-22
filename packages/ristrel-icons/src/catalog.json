@@ -1,0 +1,2636 @@
+{
+ "categories": [
+  {
+   "id": "ui",
+   "label": "Interface and navigation"
+  },
+  {
+   "id": "commerce",
+   "label": "Commerce"
+  },
+  {
+   "id": "payments",
+   "label": "Payments and finance"
+  },
+  {
+   "id": "shipping",
+   "label": "Shipping and logistics"
+  },
+  {
+   "id": "account",
+   "label": "Account and users"
+  },
+  {
+   "id": "forms",
+   "label": "Forms and data"
+  },
+  {
+   "id": "status",
+   "label": "Status and feedback"
+  },
+  {
+   "id": "files",
+   "label": "Files and media"
+  },
+  {
+   "id": "comms",
+   "label": "Communication"
+  },
+  {
+   "id": "games",
+   "label": "Games"
+  },
+  {
+   "id": "tools",
+   "label": "Utilities and tools"
+  }
+ ],
+ "icons": [
+  {
+   "name": "menu",
+   "category": "ui",
+   "aliases": [
+    "hamburger",
+    "burger"
+   ],
+   "tags": [
+    "navigation",
+    "navbar",
+    "bars"
+   ]
+  },
+  {
+   "name": "close",
+   "category": "ui",
+   "aliases": [
+    "dismiss",
+    "cancel",
+    "x"
+   ],
+   "tags": [
+    "cross",
+    "exit",
+    "remove"
+   ]
+  },
+  {
+   "name": "search",
+   "category": "ui",
+   "aliases": [
+    "find",
+    "lens",
+    "magnifier"
+   ],
+   "tags": [
+    "query",
+    "lookup"
+   ]
+  },
+  {
+   "name": "filter",
+   "category": "ui",
+   "aliases": [
+    "funnel"
+   ],
+   "tags": [
+    "refine",
+    "narrow"
+   ]
+  },
+  {
+   "name": "sort",
+   "category": "ui",
+   "aliases": [
+    "order"
+   ],
+   "tags": [
+    "arrange",
+    "reorder"
+   ]
+  },
+  {
+   "name": "sort-ascending",
+   "category": "ui",
+   "aliases": [
+    "sort-up"
+   ],
+   "tags": [
+    "order",
+    "a-z"
+   ]
+  },
+  {
+   "name": "sort-descending",
+   "category": "ui",
+   "aliases": [
+    "sort-down"
+   ],
+   "tags": [
+    "order",
+    "z-a"
+   ]
+  },
+  {
+   "name": "plus",
+   "category": "ui",
+   "aliases": [
+    "add",
+    "new"
+   ],
+   "tags": [
+    "create",
+    "increase"
+   ]
+  },
+  {
+   "name": "minus",
+   "category": "ui",
+   "aliases": [
+    "remove",
+    "subtract"
+   ],
+   "tags": [
+    "decrease",
+    "less"
+   ]
+  },
+  {
+   "name": "home",
+   "category": "ui",
+   "aliases": [
+    "house",
+    "start"
+   ],
+   "tags": [
+    "main",
+    "index"
+   ]
+  },
+  {
+   "name": "external-link",
+   "category": "ui",
+   "aliases": [
+    "open-new",
+    "launch"
+   ],
+   "tags": [
+    "outside",
+    "new-window"
+   ]
+  },
+  {
+   "name": "expand",
+   "category": "ui",
+   "aliases": [
+    "grow",
+    "enlarge"
+   ],
+   "tags": [
+    "bigger",
+    "open"
+   ]
+  },
+  {
+   "name": "collapse",
+   "category": "ui",
+   "aliases": [
+    "shrink",
+    "reduce"
+   ],
+   "tags": [
+    "smaller",
+    "close"
+   ]
+  },
+  {
+   "name": "arrow-up",
+   "category": "ui",
+   "aliases": [],
+   "tags": [
+    "direction",
+    "north"
+   ]
+  },
+  {
+   "name": "arrow-down",
+   "category": "ui",
+   "aliases": [],
+   "tags": [
+    "direction",
+    "south"
+   ]
+  },
+  {
+   "name": "arrow-left",
+   "category": "ui",
+   "aliases": [
+    "back"
+   ],
+   "tags": [
+    "direction",
+    "west",
+    "previous"
+   ]
+  },
+  {
+   "name": "arrow-right",
+   "category": "ui",
+   "aliases": [
+    "forward",
+    "next"
+   ],
+   "tags": [
+    "direction",
+    "east"
+   ]
+  },
+  {
+   "name": "chevron-up",
+   "category": "ui",
+   "aliases": [
+    "caret-up"
+   ],
+   "tags": [
+    "disclosure",
+    "north"
+   ]
+  },
+  {
+   "name": "chevron-down",
+   "category": "ui",
+   "aliases": [
+    "caret-down"
+   ],
+   "tags": [
+    "disclosure",
+    "dropdown",
+    "south"
+   ]
+  },
+  {
+   "name": "chevron-left",
+   "category": "ui",
+   "aliases": [
+    "caret-left"
+   ],
+   "tags": [
+    "disclosure",
+    "west"
+   ]
+  },
+  {
+   "name": "chevron-right",
+   "category": "ui",
+   "aliases": [
+    "caret-right"
+   ],
+   "tags": [
+    "disclosure",
+    "east",
+    "breadcrumb"
+   ]
+  },
+  {
+   "name": "more-horizontal",
+   "category": "ui",
+   "aliases": [
+    "ellipsis",
+    "dots"
+   ],
+   "tags": [
+    "overflow",
+    "options"
+   ]
+  },
+  {
+   "name": "more-vertical",
+   "category": "ui",
+   "aliases": [
+    "kebab"
+   ],
+   "tags": [
+    "overflow",
+    "options"
+   ]
+  },
+  {
+   "name": "refresh",
+   "category": "ui",
+   "aliases": [
+    "reload",
+    "sync"
+   ],
+   "tags": [
+    "update",
+    "repeat"
+   ]
+  },
+  {
+   "name": "undo",
+   "category": "ui",
+   "aliases": [
+    "revert"
+   ],
+   "tags": [
+    "back",
+    "history"
+   ]
+  },
+  {
+   "name": "redo",
+   "category": "ui",
+   "aliases": [],
+   "tags": [
+    "forward",
+    "history"
+   ]
+  },
+  {
+   "name": "maximize",
+   "category": "ui",
+   "aliases": [
+    "fullscreen"
+   ],
+   "tags": [
+    "window",
+    "larger",
+    "fullscreen"
+   ]
+  },
+  {
+   "name": "minimize",
+   "category": "ui",
+   "aliases": [],
+   "tags": [
+    "window",
+    "smaller"
+   ]
+  },
+  {
+   "name": "drag-handle",
+   "category": "ui",
+   "aliases": [
+    "grip",
+    "reorder-handle"
+   ],
+   "tags": [
+    "move",
+    "grab"
+   ]
+  },
+  {
+   "name": "sidebar",
+   "category": "ui",
+   "aliases": [
+    "panel"
+   ],
+   "tags": [
+    "layout",
+    "drawer"
+   ]
+  },
+  {
+   "name": "layout",
+   "category": "ui",
+   "aliases": [
+    "columns",
+    "panes"
+   ],
+   "tags": [
+    "structure",
+    "page"
+   ]
+  },
+  {
+   "name": "zoom-in",
+   "category": "ui",
+   "aliases": [],
+   "tags": [
+    "magnify",
+    "larger"
+   ]
+  },
+  {
+   "name": "zoom-out",
+   "category": "ui",
+   "aliases": [],
+   "tags": [
+    "magnify",
+    "smaller"
+   ]
+  },
+  {
+   "name": "back-to-top",
+   "category": "ui",
+   "aliases": [
+    "scroll-top"
+   ],
+   "tags": [
+    "up",
+    "jump"
+   ]
+  },
+  {
+   "name": "cart",
+   "category": "commerce",
+   "aliases": [
+    "trolley"
+   ],
+   "tags": [
+    "shop",
+    "buy",
+    "checkout"
+   ]
+  },
+  {
+   "name": "cart-add",
+   "category": "commerce",
+   "aliases": [
+    "add-to-cart"
+   ],
+   "tags": [
+    "shop",
+    "plus"
+   ]
+  },
+  {
+   "name": "cart-remove",
+   "category": "commerce",
+   "aliases": [
+    "remove-from-cart"
+   ],
+   "tags": [
+    "shop",
+    "minus"
+   ]
+  },
+  {
+   "name": "bag",
+   "category": "commerce",
+   "aliases": [
+    "shopping-bag"
+   ],
+   "tags": [
+    "shop",
+    "buy"
+   ]
+  },
+  {
+   "name": "basket",
+   "category": "commerce",
+   "aliases": [],
+   "tags": [
+    "shop",
+    "groceries"
+   ]
+  },
+  {
+   "name": "store",
+   "category": "commerce",
+   "aliases": [
+    "shop",
+    "storefront"
+   ],
+   "tags": [
+    "retail",
+    "market"
+   ]
+  },
+  {
+   "name": "tag",
+   "category": "commerce",
+   "aliases": [
+    "price-tag",
+    "label"
+   ],
+   "tags": [
+    "price",
+    "sale"
+   ]
+  },
+  {
+   "name": "discount",
+   "category": "commerce",
+   "aliases": [
+    "offer",
+    "deal"
+   ],
+   "tags": [
+    "percent",
+    "sale"
+   ]
+  },
+  {
+   "name": "favorite",
+   "category": "commerce",
+   "aliases": [
+    "heart",
+    "wishlist",
+    "like"
+   ],
+   "tags": [
+    "save",
+    "love"
+   ]
+  },
+  {
+   "name": "star",
+   "category": "commerce",
+   "aliases": [
+    "rating"
+   ],
+   "tags": [
+    "review",
+    "favorite",
+    "score"
+   ]
+  },
+  {
+   "name": "star-filled",
+   "category": "commerce",
+   "since": "0.2.0",
+   "filled": true,
+   "aliases": [
+    "rating-star"
+   ],
+   "tags": [
+    "review",
+    "favorite",
+    "score",
+    "solid"
+   ]
+  },
+  {
+   "name": "compare",
+   "category": "commerce",
+   "aliases": [
+    "versus"
+   ],
+   "tags": [
+    "difference"
+   ]
+  },
+  {
+   "name": "review",
+   "category": "commerce",
+   "aliases": [
+    "feedback",
+    "comment"
+   ],
+   "tags": [
+    "rating",
+    "opinion"
+   ]
+  },
+  {
+   "name": "refund",
+   "category": "commerce",
+   "aliases": [
+    "money-back"
+   ],
+   "tags": [
+    "return",
+    "payment"
+   ]
+  },
+  {
+   "name": "invoice",
+   "category": "commerce",
+   "aliases": [
+    "bill"
+   ],
+   "tags": [
+    "document",
+    "payment"
+   ]
+  },
+  {
+   "name": "coupon",
+   "category": "commerce",
+   "aliases": [
+    "voucher",
+    "promo"
+   ],
+   "tags": [
+    "code",
+    "discount"
+   ]
+  },
+  {
+   "name": "gift",
+   "category": "commerce",
+   "aliases": [
+    "present"
+   ],
+   "tags": [
+    "reward",
+    "box"
+   ]
+  },
+  {
+   "name": "checkout",
+   "category": "commerce",
+   "aliases": [
+    "pay-now"
+   ],
+   "tags": [
+    "purchase",
+    "finish"
+   ]
+  },
+  {
+   "name": "barcode",
+   "category": "commerce",
+   "aliases": [],
+   "tags": [
+    "scan",
+    "product"
+   ]
+  },
+  {
+   "name": "qr-code",
+   "category": "commerce",
+   "aliases": [
+    "qr"
+   ],
+   "tags": [
+    "scan",
+    "product"
+   ]
+  },
+  {
+   "name": "sale",
+   "category": "commerce",
+   "aliases": [
+    "clearance"
+   ],
+   "tags": [
+    "offer",
+    "low"
+   ]
+  },
+  {
+   "name": "card",
+   "category": "payments",
+   "aliases": [
+    "credit-card",
+    "debit-card"
+   ],
+   "tags": [
+    "payment",
+    "bank"
+   ]
+  },
+  {
+   "name": "wallet",
+   "category": "payments",
+   "aliases": [
+    "purse"
+   ],
+   "tags": [
+    "money",
+    "payment"
+   ]
+  },
+  {
+   "name": "receipt",
+   "category": "payments",
+   "aliases": [
+    "ticket"
+   ],
+   "tags": [
+    "proof",
+    "purchase"
+   ]
+  },
+  {
+   "name": "coin",
+   "category": "payments",
+   "aliases": [
+    "money"
+   ],
+   "tags": [
+    "currency",
+    "cash"
+   ]
+  },
+  {
+   "name": "coins",
+   "category": "payments",
+   "aliases": [
+    "money-stack"
+   ],
+   "tags": [
+    "currency",
+    "savings"
+   ]
+  },
+  {
+   "name": "banknote",
+   "category": "payments",
+   "aliases": [
+    "cash"
+   ],
+   "tags": [
+    "money",
+    "currency"
+   ]
+  },
+  {
+   "name": "card-check",
+   "category": "payments",
+   "aliases": [
+    "secure-payment",
+    "payment-confirmed"
+   ],
+   "tags": [
+    "padlock",
+    "safe"
+   ]
+  },
+  {
+   "name": "transfer",
+   "category": "payments",
+   "aliases": [
+    "send-money"
+   ],
+   "tags": [
+    "bank",
+    "exchange"
+   ]
+  },
+  {
+   "name": "bank",
+   "category": "payments",
+   "aliases": [
+    "institution"
+   ],
+   "tags": [
+    "finance",
+    "building"
+   ]
+  },
+  {
+   "name": "calculator",
+   "category": "payments",
+   "aliases": [],
+   "tags": [
+    "math",
+    "total"
+   ]
+  },
+  {
+   "name": "currency-exchange",
+   "category": "payments",
+   "aliases": [
+    "convert-money"
+   ],
+   "tags": [
+    "rate",
+    "swap"
+   ]
+  },
+  {
+   "name": "box",
+   "category": "shipping",
+   "aliases": [
+    "package",
+    "parcel"
+   ],
+   "tags": [
+    "delivery",
+    "product"
+   ]
+  },
+  {
+   "name": "boxes",
+   "category": "shipping",
+   "aliases": [
+    "packages",
+    "stock"
+   ],
+   "tags": [
+    "inventory",
+    "delivery"
+   ]
+  },
+  {
+   "name": "truck",
+   "category": "shipping",
+   "aliases": [
+    "delivery",
+    "van"
+   ],
+   "tags": [
+    "shipping",
+    "transport"
+   ]
+  },
+  {
+   "name": "location",
+   "category": "shipping",
+   "aliases": [
+    "pin",
+    "marker",
+    "place"
+   ],
+   "tags": [
+    "map",
+    "address"
+   ]
+  },
+  {
+   "name": "map",
+   "category": "shipping",
+   "aliases": [],
+   "tags": [
+    "route",
+    "area"
+   ]
+  },
+  {
+   "name": "route",
+   "category": "shipping",
+   "aliases": [
+    "path",
+    "directions"
+   ],
+   "tags": [
+    "navigation",
+    "trip"
+   ]
+  },
+  {
+   "name": "tracking",
+   "category": "shipping",
+   "aliases": [
+    "track-order"
+   ],
+   "tags": [
+    "status",
+    "delivery"
+   ]
+  },
+  {
+   "name": "warehouse",
+   "category": "shipping",
+   "aliases": [
+    "depot",
+    "storage"
+   ],
+   "tags": [
+    "stock",
+    "building"
+   ]
+  },
+  {
+   "name": "return",
+   "category": "shipping",
+   "aliases": [
+    "send-back"
+   ],
+   "tags": [
+    "refund",
+    "package"
+   ]
+  },
+  {
+   "name": "delivery-clock",
+   "category": "shipping",
+   "aliases": [
+    "eta"
+   ],
+   "tags": [
+    "time",
+    "shipping"
+   ]
+  },
+  {
+   "name": "address",
+   "category": "shipping",
+   "aliases": [
+    "mailbox"
+   ],
+   "tags": [
+    "home",
+    "location"
+   ]
+  },
+  {
+   "name": "globe",
+   "category": "shipping",
+   "aliases": [
+    "world",
+    "international"
+   ],
+   "tags": [
+    "earth",
+    "region"
+   ]
+  },
+  {
+   "name": "compass",
+   "category": "shipping",
+   "aliases": [
+    "navigate"
+   ],
+   "tags": [
+    "direction",
+    "explore"
+   ]
+  },
+  {
+   "name": "plane",
+   "category": "shipping",
+   "aliases": [
+    "air-freight"
+   ],
+   "tags": [
+    "flight",
+    "transport"
+   ]
+  },
+  {
+   "name": "ship",
+   "category": "shipping",
+   "aliases": [
+    "sea-freight",
+    "boat"
+   ],
+   "tags": [
+    "transport",
+    "cargo"
+   ]
+  },
+  {
+   "name": "package-check",
+   "category": "shipping",
+   "aliases": [
+    "delivered"
+   ],
+   "tags": [
+    "box",
+    "done"
+   ]
+  },
+  {
+   "name": "package-open",
+   "category": "shipping",
+   "aliases": [
+    "unbox"
+   ],
+   "tags": [
+    "box",
+    "unpack"
+   ]
+  },
+  {
+   "name": "user",
+   "category": "account",
+   "aliases": [
+    "person",
+    "account"
+   ],
+   "tags": [
+    "profile",
+    "member"
+   ]
+  },
+  {
+   "name": "user-add",
+   "category": "account",
+   "aliases": [
+    "invite"
+   ],
+   "tags": [
+    "profile",
+    "plus"
+   ]
+  },
+  {
+   "name": "user-remove",
+   "category": "account",
+   "aliases": [],
+   "tags": [
+    "profile",
+    "minus"
+   ]
+  },
+  {
+   "name": "users",
+   "category": "account",
+   "aliases": [
+    "group",
+    "team"
+   ],
+   "tags": [
+    "people",
+    "members"
+   ]
+  },
+  {
+   "name": "login",
+   "category": "account",
+   "aliases": [
+    "sign-in"
+   ],
+   "tags": [
+    "enter",
+    "account"
+   ]
+  },
+  {
+   "name": "logout",
+   "category": "account",
+   "aliases": [
+    "sign-out",
+    "exit"
+   ],
+   "tags": [
+    "leave",
+    "account"
+   ]
+  },
+  {
+   "name": "profile",
+   "category": "account",
+   "aliases": [
+    "id"
+   ],
+   "tags": [
+    "account",
+    "details"
+   ]
+  },
+  {
+   "name": "shield",
+   "category": "account",
+   "aliases": [
+    "security",
+    "protect"
+   ],
+   "tags": [
+    "safe",
+    "guard"
+   ]
+  },
+  {
+   "name": "shield-check",
+   "category": "account",
+   "aliases": [
+    "verified-security"
+   ],
+   "tags": [
+    "safe",
+    "confirmed"
+   ]
+  },
+  {
+   "name": "key",
+   "category": "account",
+   "aliases": [
+    "credential"
+   ],
+   "tags": [
+    "access",
+    "password"
+   ]
+  },
+  {
+   "name": "lock",
+   "category": "account",
+   "aliases": [
+    "secure"
+   ],
+   "tags": [
+    "private",
+    "closed"
+   ]
+  },
+  {
+   "name": "unlock",
+   "category": "account",
+   "aliases": [
+    "open-lock"
+   ],
+   "tags": [
+    "private",
+    "open"
+   ]
+  },
+  {
+   "name": "message",
+   "category": "account",
+   "aliases": [
+    "note"
+   ],
+   "tags": [
+    "text",
+    "direct"
+   ]
+  },
+  {
+   "name": "id-card",
+   "category": "account",
+   "aliases": [
+    "badge"
+   ],
+   "tags": [
+    "identity",
+    "document"
+   ]
+  },
+  {
+   "name": "password",
+   "category": "account",
+   "aliases": [
+    "secret"
+   ],
+   "tags": [
+    "login",
+    "hidden"
+   ]
+  },
+  {
+   "name": "at-sign",
+   "category": "account",
+   "aliases": [
+    "mention",
+    "email-address"
+   ],
+   "tags": [
+    "handle"
+   ]
+  },
+  {
+   "name": "calendar",
+   "category": "forms",
+   "aliases": [
+    "date",
+    "schedule"
+   ],
+   "tags": [
+    "day",
+    "month"
+   ]
+  },
+  {
+   "name": "calendar-check",
+   "category": "forms",
+   "aliases": [
+    "booked"
+   ],
+   "tags": [
+    "date",
+    "done"
+   ]
+  },
+  {
+   "name": "clock",
+   "category": "forms",
+   "aliases": [
+    "time",
+    "hour"
+   ],
+   "tags": [
+    "watch",
+    "schedule"
+   ]
+  },
+  {
+   "name": "attach",
+   "category": "forms",
+   "aliases": [
+    "paperclip",
+    "attachment"
+   ],
+   "tags": [
+    "file",
+    "add"
+   ]
+  },
+  {
+   "name": "upload",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "send",
+    "cloud",
+    "file"
+   ]
+  },
+  {
+   "name": "download",
+   "category": "forms",
+   "aliases": [
+    "save-file"
+   ],
+   "tags": [
+    "receive",
+    "file"
+   ]
+  },
+  {
+   "name": "copy",
+   "category": "forms",
+   "aliases": [
+    "duplicate"
+   ],
+   "tags": [
+    "clone",
+    "clipboard"
+   ]
+  },
+  {
+   "name": "paste",
+   "category": "forms",
+   "aliases": [
+    "clipboard"
+   ],
+   "tags": [
+    "insert"
+   ]
+  },
+  {
+   "name": "edit",
+   "category": "forms",
+   "aliases": [
+    "pencil",
+    "write"
+   ],
+   "tags": [
+    "change",
+    "modify"
+   ]
+  },
+  {
+   "name": "trash",
+   "category": "forms",
+   "aliases": [
+    "delete",
+    "bin"
+   ],
+   "tags": [
+    "garbage",
+    "discard"
+   ]
+  },
+  {
+   "name": "save",
+   "category": "forms",
+   "aliases": [
+    "disk"
+   ],
+   "tags": [
+    "store",
+    "keep"
+   ]
+  },
+  {
+   "name": "table",
+   "category": "forms",
+   "aliases": [
+    "spreadsheet"
+   ],
+   "tags": [
+    "rows",
+    "columns",
+    "data"
+   ]
+  },
+  {
+   "name": "bar-chart",
+   "category": "forms",
+   "aliases": [
+    "chart",
+    "graph"
+   ],
+   "tags": [
+    "statistics",
+    "data"
+   ]
+  },
+  {
+   "name": "line-chart",
+   "category": "forms",
+   "aliases": [
+    "trend"
+   ],
+   "tags": [
+    "statistics",
+    "data"
+   ]
+  },
+  {
+   "name": "pie-chart",
+   "category": "forms",
+   "aliases": [
+    "share-chart"
+   ],
+   "tags": [
+    "statistics",
+    "data"
+   ]
+  },
+  {
+   "name": "list",
+   "category": "forms",
+   "aliases": [
+    "bullets"
+   ],
+   "tags": [
+    "items",
+    "rows"
+   ]
+  },
+  {
+   "name": "list-ordered",
+   "category": "forms",
+   "aliases": [
+    "numbered-list"
+   ],
+   "tags": [
+    "items",
+    "steps"
+   ]
+  },
+  {
+   "name": "grid",
+   "category": "forms",
+   "aliases": [
+    "tiles"
+   ],
+   "tags": [
+    "layout",
+    "cells"
+   ]
+  },
+  {
+   "name": "checkbox",
+   "category": "forms",
+   "aliases": [
+    "tick-box"
+   ],
+   "tags": [
+    "form",
+    "option"
+   ]
+  },
+  {
+   "name": "checkbox-checked",
+   "category": "forms",
+   "aliases": [
+    "ticked"
+   ],
+   "tags": [
+    "form",
+    "selected"
+   ]
+  },
+  {
+   "name": "toggle",
+   "category": "forms",
+   "aliases": [
+    "switch"
+   ],
+   "tags": [
+    "form",
+    "on-off"
+   ]
+  },
+  {
+   "name": "sliders",
+   "category": "forms",
+   "aliases": [
+    "adjust",
+    "controls"
+   ],
+   "tags": [
+    "settings",
+    "range"
+   ]
+  },
+  {
+   "name": "import",
+   "category": "forms",
+   "aliases": [
+    "bring-in"
+   ],
+   "tags": [
+    "data",
+    "load"
+   ]
+  },
+  {
+   "name": "export",
+   "category": "forms",
+   "aliases": [
+    "take-out"
+   ],
+   "tags": [
+    "data",
+    "save"
+   ]
+  },
+  {
+   "name": "text",
+   "category": "forms",
+   "aliases": [
+    "type"
+   ],
+   "tags": [
+    "content",
+    "letters"
+   ]
+  },
+  {
+   "name": "bold",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "text",
+    "format"
+   ]
+  },
+  {
+   "name": "italic",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "text",
+    "format"
+   ]
+  },
+  {
+   "name": "underline",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "text",
+    "format"
+   ]
+  },
+  {
+   "name": "align-left",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "text",
+    "paragraph"
+   ]
+  },
+  {
+   "name": "align-center",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "text",
+    "paragraph"
+   ]
+  },
+  {
+   "name": "align-right",
+   "category": "forms",
+   "aliases": [],
+   "tags": [
+    "text",
+    "paragraph"
+   ]
+  },
+  {
+   "name": "link",
+   "category": "forms",
+   "aliases": [
+    "chain",
+    "url"
+   ],
+   "tags": [
+    "connect",
+    "href"
+   ]
+  },
+  {
+   "name": "unlink",
+   "category": "forms",
+   "aliases": [
+    "broken-link"
+   ],
+   "tags": [
+    "disconnect"
+   ]
+  },
+  {
+   "name": "bookmark",
+   "category": "forms",
+   "aliases": [
+    "saved"
+   ],
+   "tags": [
+    "keep",
+    "read-later"
+   ]
+  },
+  {
+   "name": "history",
+   "category": "forms",
+   "aliases": [
+    "recent"
+   ],
+   "tags": [
+    "time",
+    "past"
+   ]
+  },
+  {
+   "name": "success",
+   "category": "status",
+   "aliases": [
+    "done",
+    "ok"
+   ],
+   "tags": [
+    "confirm",
+    "positive"
+   ]
+  },
+  {
+   "name": "error",
+   "category": "status",
+   "aliases": [
+    "failure",
+    "danger"
+   ],
+   "tags": [
+    "problem",
+    "negative"
+   ]
+  },
+  {
+   "name": "warning",
+   "category": "status",
+   "aliases": [
+    "caution",
+    "alert"
+   ],
+   "tags": [
+    "attention",
+    "risk"
+   ]
+  },
+  {
+   "name": "info",
+   "category": "status",
+   "aliases": [
+    "information"
+   ],
+   "tags": [
+    "notice",
+    "detail"
+   ]
+  },
+  {
+   "name": "help",
+   "category": "status",
+   "aliases": [
+    "question",
+    "support"
+   ],
+   "tags": [
+    "faq",
+    "assistance"
+   ]
+  },
+  {
+   "name": "loading",
+   "category": "status",
+   "aliases": [
+    "spinner",
+    "busy"
+   ],
+   "tags": [
+    "wait",
+    "progress"
+   ]
+  },
+  {
+   "name": "blocked",
+   "category": "status",
+   "aliases": [
+    "forbidden",
+    "denied"
+   ],
+   "tags": [
+    "not-allowed",
+    "stop"
+   ]
+  },
+  {
+   "name": "visible",
+   "category": "status",
+   "aliases": [
+    "show",
+    "eye"
+   ],
+   "tags": [
+    "view",
+    "reveal"
+   ]
+  },
+  {
+   "name": "hidden",
+   "category": "status",
+   "aliases": [
+    "hide",
+    "eye-off"
+   ],
+   "tags": [
+    "conceal",
+    "private"
+   ]
+  },
+  {
+   "name": "check",
+   "category": "status",
+   "aliases": [
+    "tick"
+   ],
+   "tags": [
+    "done",
+    "yes"
+   ]
+  },
+  {
+   "name": "check-double",
+   "category": "status",
+   "aliases": [
+    "read"
+   ],
+   "tags": [
+    "done",
+    "twice"
+   ]
+  },
+  {
+   "name": "pending",
+   "category": "status",
+   "aliases": [
+    "waiting"
+   ],
+   "tags": [
+    "queue",
+    "later"
+   ]
+  },
+  {
+   "name": "stop",
+   "category": "status",
+   "aliases": [
+    "halt"
+   ],
+   "tags": [
+    "end",
+    "octagon"
+   ]
+  },
+  {
+   "name": "verified",
+   "category": "status",
+   "aliases": [
+    "trusted"
+   ],
+   "tags": [
+    "badge",
+    "genuine"
+   ]
+  },
+  {
+   "name": "offline",
+   "category": "status",
+   "aliases": [
+    "disconnected"
+   ],
+   "tags": [
+    "network",
+    "off"
+   ]
+  },
+  {
+   "name": "file",
+   "category": "files",
+   "aliases": [
+    "document",
+    "page"
+   ],
+   "tags": [
+    "paper",
+    "doc"
+   ]
+  },
+  {
+   "name": "file-text",
+   "category": "files",
+   "aliases": [
+    "doc",
+    "text-file"
+   ],
+   "tags": [
+    "paper",
+    "words"
+   ]
+  },
+  {
+   "name": "file-add",
+   "category": "files",
+   "aliases": [
+    "new-file"
+   ],
+   "tags": [
+    "document",
+    "plus"
+   ]
+  },
+  {
+   "name": "file-code",
+   "category": "files",
+   "aliases": [
+    "source-file"
+   ],
+   "tags": [
+    "document",
+    "programming"
+   ]
+  },
+  {
+   "name": "file-archive",
+   "category": "files",
+   "aliases": [
+    "zip",
+    "compressed"
+   ],
+   "tags": [
+    "document",
+    "bundle"
+   ]
+  },
+  {
+   "name": "folder",
+   "category": "files",
+   "aliases": [
+    "directory"
+   ],
+   "tags": [
+    "files",
+    "group"
+   ]
+  },
+  {
+   "name": "folder-open",
+   "category": "files",
+   "aliases": [],
+   "tags": [
+    "files",
+    "group"
+   ]
+  },
+  {
+   "name": "folder-add",
+   "category": "files",
+   "aliases": [
+    "new-folder"
+   ],
+   "tags": [
+    "files",
+    "plus"
+   ]
+  },
+  {
+   "name": "image",
+   "category": "files",
+   "aliases": [
+    "picture",
+    "photo"
+   ],
+   "tags": [
+    "media",
+    "gallery"
+   ]
+  },
+  {
+   "name": "gallery",
+   "category": "files",
+   "aliases": [
+    "images",
+    "album"
+   ],
+   "tags": [
+    "media",
+    "photos"
+   ]
+  },
+  {
+   "name": "video",
+   "category": "files",
+   "aliases": [
+    "film",
+    "movie"
+   ],
+   "tags": [
+    "media",
+    "clip"
+   ]
+  },
+  {
+   "name": "audio",
+   "category": "files",
+   "aliases": [
+    "sound",
+    "wave"
+   ],
+   "tags": [
+    "media",
+    "listen"
+   ]
+  },
+  {
+   "name": "music",
+   "category": "files",
+   "aliases": [
+    "song",
+    "note-music"
+   ],
+   "tags": [
+    "media",
+    "listen"
+   ]
+  },
+  {
+   "name": "play",
+   "category": "files",
+   "aliases": [
+    "start-media"
+   ],
+   "tags": [
+    "media",
+    "go"
+   ]
+  },
+  {
+   "name": "pause",
+   "category": "files",
+   "aliases": [],
+   "tags": [
+    "media",
+    "wait"
+   ]
+  },
+  {
+   "name": "media-stop",
+   "category": "files",
+   "aliases": [],
+   "tags": [
+    "media",
+    "end"
+   ]
+  },
+  {
+   "name": "skip-next",
+   "category": "files",
+   "aliases": [
+    "next-track"
+   ],
+   "tags": [
+    "media",
+    "forward"
+   ]
+  },
+  {
+   "name": "skip-previous",
+   "category": "files",
+   "aliases": [
+    "previous-track"
+   ],
+   "tags": [
+    "media",
+    "back"
+   ]
+  },
+  {
+   "name": "camera",
+   "category": "files",
+   "aliases": [
+    "photo-camera"
+   ],
+   "tags": [
+    "media",
+    "capture"
+   ]
+  },
+  {
+   "name": "microphone",
+   "category": "files",
+   "aliases": [
+    "mic",
+    "record-voice"
+   ],
+   "tags": [
+    "media",
+    "voice"
+   ]
+  },
+  {
+   "name": "volume",
+   "category": "files",
+   "aliases": [
+    "speaker",
+    "sound-on"
+   ],
+   "tags": [
+    "media",
+    "loud"
+   ]
+  },
+  {
+   "name": "volume-mute",
+   "category": "files",
+   "aliases": [
+    "mute",
+    "sound-off"
+   ],
+   "tags": [
+    "media",
+    "silent"
+   ]
+  },
+  {
+   "name": "printer",
+   "category": "files",
+   "aliases": [
+    "print"
+   ],
+   "tags": [
+    "document",
+    "paper"
+   ]
+  },
+  {
+   "name": "share",
+   "category": "files",
+   "aliases": [
+    "send-to"
+   ],
+   "tags": [
+    "social",
+    "outward"
+   ]
+  },
+  {
+   "name": "bell",
+   "category": "comms",
+   "aliases": [
+    "notifications",
+    "alert-bell"
+   ],
+   "tags": [
+    "reminder",
+    "alarm"
+   ]
+  },
+  {
+   "name": "bell-off",
+   "category": "comms",
+   "aliases": [
+    "mute-notifications"
+   ],
+   "tags": [
+    "reminder",
+    "silent"
+   ]
+  },
+  {
+   "name": "mail",
+   "category": "comms",
+   "aliases": [
+    "email",
+    "envelope"
+   ],
+   "tags": [
+    "message",
+    "letter"
+   ]
+  },
+  {
+   "name": "mail-open",
+   "category": "comms",
+   "aliases": [
+    "read-mail"
+   ],
+   "tags": [
+    "message",
+    "letter"
+   ]
+  },
+  {
+   "name": "phone",
+   "category": "comms",
+   "aliases": [
+    "call",
+    "telephone"
+   ],
+   "tags": [
+    "contact",
+    "voice"
+   ]
+  },
+  {
+   "name": "chat",
+   "category": "comms",
+   "aliases": [
+    "bubble",
+    "talk"
+   ],
+   "tags": [
+    "message",
+    "conversation"
+   ]
+  },
+  {
+   "name": "comments",
+   "category": "comms",
+   "aliases": [
+    "discussion",
+    "replies"
+   ],
+   "tags": [
+    "messages",
+    "thread"
+   ]
+  },
+  {
+   "name": "megaphone",
+   "category": "comms",
+   "aliases": [
+    "announce",
+    "broadcast"
+   ],
+   "tags": [
+    "promotion",
+    "news"
+   ]
+  },
+  {
+   "name": "send",
+   "category": "comms",
+   "aliases": [
+    "submit-message"
+   ],
+   "tags": [
+    "message",
+    "go"
+   ]
+  },
+  {
+   "name": "inbox",
+   "category": "comms",
+   "aliases": [
+    "received"
+   ],
+   "tags": [
+    "mail",
+    "messages"
+   ]
+  },
+  {
+   "name": "gamepad",
+   "category": "games",
+   "aliases": [
+    "controller"
+   ],
+   "tags": [
+    "play",
+    "console"
+   ]
+  },
+  {
+   "name": "joystick",
+   "category": "games",
+   "aliases": [
+    "stick"
+   ],
+   "tags": [
+    "play",
+    "arcade"
+   ]
+  },
+  {
+   "name": "dice",
+   "category": "games",
+   "aliases": [
+    "die",
+    "random"
+   ],
+   "tags": [
+    "chance",
+    "board"
+   ]
+  },
+  {
+   "name": "trophy",
+   "category": "games",
+   "aliases": [
+    "cup",
+    "winner"
+   ],
+   "tags": [
+    "prize",
+    "champion"
+   ]
+  },
+  {
+   "name": "medal",
+   "category": "games",
+   "aliases": [
+    "award"
+   ],
+   "tags": [
+    "prize",
+    "rank"
+   ]
+  },
+  {
+   "name": "crown",
+   "category": "games",
+   "aliases": [
+    "king",
+    "royal"
+   ],
+   "tags": [
+    "rank",
+    "top"
+   ]
+  },
+  {
+   "name": "sword",
+   "category": "games",
+   "aliases": [
+    "blade"
+   ],
+   "tags": [
+    "fight",
+    "weapon"
+   ]
+  },
+  {
+   "name": "life",
+   "category": "games",
+   "aliases": [
+    "health",
+    "heart-points"
+   ],
+   "tags": [
+    "lives",
+    "hp"
+   ]
+  },
+  {
+   "name": "mana",
+   "category": "games",
+   "aliases": [
+    "magic",
+    "energy"
+   ],
+   "tags": [
+    "power",
+    "points"
+   ]
+  },
+  {
+   "name": "gem",
+   "category": "games",
+   "aliases": [
+    "jewel",
+    "diamond"
+   ],
+   "tags": [
+    "treasure",
+    "currency"
+   ]
+  },
+  {
+   "name": "chest",
+   "category": "games",
+   "aliases": [
+    "treasure-chest"
+   ],
+   "tags": [
+    "loot",
+    "box"
+   ]
+  },
+  {
+   "name": "timer",
+   "category": "games",
+   "aliases": [
+    "stopwatch"
+   ],
+   "tags": [
+    "countdown",
+    "time"
+   ]
+  },
+  {
+   "name": "score",
+   "category": "games",
+   "aliases": [
+    "points"
+   ],
+   "tags": [
+    "result",
+    "number"
+   ]
+  },
+  {
+   "name": "level",
+   "category": "games",
+   "aliases": [
+    "stage"
+   ],
+   "tags": [
+    "progress",
+    "rank"
+   ]
+  },
+  {
+   "name": "ranking",
+   "category": "games",
+   "aliases": [
+    "leaderboard"
+   ],
+   "tags": [
+    "order",
+    "podium"
+   ]
+  },
+  {
+   "name": "target",
+   "category": "games",
+   "aliases": [
+    "aim",
+    "goal"
+   ],
+   "tags": [
+    "bullseye",
+    "objective"
+   ]
+  },
+  {
+   "name": "puzzle",
+   "category": "games",
+   "aliases": [
+    "piece"
+   ],
+   "tags": [
+    "game",
+    "logic"
+   ]
+  },
+  {
+   "name": "flag",
+   "category": "games",
+   "aliases": [
+    "checkpoint"
+   ],
+   "tags": [
+    "goal",
+    "mark"
+   ]
+  },
+  {
+   "name": "hourglass",
+   "category": "games",
+   "aliases": [
+    "sand-timer"
+   ],
+   "tags": [
+    "wait",
+    "time"
+   ]
+  },
+  {
+   "name": "settings",
+   "category": "tools",
+   "aliases": [
+    "gear",
+    "cog",
+    "preferences"
+   ],
+   "tags": [
+    "options",
+    "configure"
+   ]
+  },
+  {
+   "name": "tools",
+   "category": "tools",
+   "aliases": [
+    "toolbox",
+    "repair"
+   ],
+   "tags": [
+    "fix",
+    "maintenance"
+   ]
+  },
+  {
+   "name": "battery",
+   "category": "tools",
+   "aliases": [
+    "power-level"
+   ],
+   "tags": [
+    "energy",
+    "device"
+   ]
+  },
+  {
+   "name": "battery-charging",
+   "category": "tools",
+   "aliases": [
+    "charging"
+   ],
+   "tags": [
+    "energy",
+    "device"
+   ]
+  },
+  {
+   "name": "wifi",
+   "category": "tools",
+   "aliases": [
+    "wireless"
+   ],
+   "tags": [
+    "network",
+    "signal"
+   ]
+  },
+  {
+   "name": "bluetooth",
+   "category": "tools",
+   "aliases": [],
+   "tags": [
+    "wireless",
+    "device"
+   ]
+  },
+  {
+   "name": "cloud",
+   "category": "tools",
+   "aliases": [],
+   "tags": [
+    "storage",
+    "weather"
+   ]
+  },
+  {
+   "name": "cloud-upload",
+   "category": "tools",
+   "aliases": [],
+   "tags": [
+    "storage",
+    "send"
+   ]
+  },
+  {
+   "name": "cloud-download",
+   "category": "tools",
+   "aliases": [],
+   "tags": [
+    "storage",
+    "receive"
+   ]
+  },
+  {
+   "name": "code",
+   "category": "tools",
+   "aliases": [
+    "source"
+   ],
+   "tags": [
+    "programming",
+    "brackets"
+   ]
+  },
+  {
+   "name": "terminal",
+   "category": "tools",
+   "aliases": [
+    "console",
+    "shell"
+   ],
+   "tags": [
+    "command",
+    "line"
+   ]
+  },
+  {
+   "name": "screen",
+   "category": "tools",
+   "aliases": [
+    "monitor",
+    "display"
+   ],
+   "tags": [
+    "desktop",
+    "device"
+   ]
+  },
+  {
+   "name": "mobile",
+   "category": "tools",
+   "aliases": [
+    "smartphone"
+   ],
+   "tags": [
+    "phone",
+    "device"
+   ]
+  },
+  {
+   "name": "tablet",
+   "category": "tools",
+   "aliases": [],
+   "tags": [
+    "device",
+    "screen"
+   ]
+  },
+  {
+   "name": "laptop",
+   "category": "tools",
+   "aliases": [
+    "notebook"
+   ],
+   "tags": [
+    "computer",
+    "device"
+   ]
+  },
+  {
+   "name": "sun",
+   "category": "tools",
+   "aliases": [
+    "light-theme",
+    "day"
+   ],
+   "tags": [
+    "theme",
+    "bright"
+   ]
+  },
+  {
+   "name": "moon",
+   "category": "tools",
+   "aliases": [
+    "dark-theme",
+    "night"
+   ],
+   "tags": [
+    "theme",
+    "dark"
+   ]
+  },
+  {
+   "name": "contrast",
+   "category": "tools",
+   "aliases": [
+    "theme"
+   ],
+   "tags": [
+    "display",
+    "color"
+   ]
+  },
+  {
+   "name": "language",
+   "category": "tools",
+   "aliases": [
+    "translate",
+    "i18n"
+   ],
+   "tags": [
+    "locale",
+    "text"
+   ]
+  },
+  {
+   "name": "accessibility",
+   "category": "tools",
+   "aliases": [
+    "a11y"
+   ],
+   "tags": [
+    "inclusive",
+    "people"
+   ]
+  },
+  {
+   "name": "keyboard",
+   "category": "tools",
+   "aliases": [],
+   "tags": [
+    "input",
+    "device"
+   ]
+  },
+  {
+   "name": "database",
+   "category": "tools",
+   "aliases": [
+    "data-store"
+   ],
+   "tags": [
+    "storage",
+    "records"
+   ]
+  },
+  {
+   "name": "server",
+   "category": "tools",
+   "aliases": [
+    "host"
+   ],
+   "tags": [
+    "machine",
+    "network"
+   ]
+  },
+  {
+   "name": "power",
+   "category": "tools",
+   "aliases": [
+    "on-off"
+   ],
+   "tags": [
+    "switch",
+    "energy"
+   ]
+  },
+  {
+   "name": "plug",
+   "category": "tools",
+   "aliases": [
+    "connect"
+   ],
+   "tags": [
+    "socket",
+    "power"
+   ]
+  },
+  {
+   "name": "bug",
+   "category": "tools",
+   "aliases": [
+    "issue"
+   ],
+   "tags": [
+    "defect",
+    "debug"
+   ]
+  },
+  {
+   "name": "branch",
+   "category": "tools",
+   "aliases": [
+    "fork"
+   ],
+   "tags": [
+    "version",
+    "code"
+   ]
+  },
+  {
+   "name": "idea",
+   "category": "tools",
+   "aliases": [
+    "bulb",
+    "tip"
+   ],
+   "tags": [
+    "light",
+    "suggestion"
+   ]
+  },
+  {
+   "name": "bolt",
+   "category": "tools",
+   "aliases": [
+    "flash",
+    "lightning"
+   ],
+   "tags": [
+    "fast",
+    "energy"
+   ]
+  }
+ ]
+}

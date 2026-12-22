@@ -1,0 +1,8 @@
+@layer rl.components {
+  .rl-dialog { inline-size: min(var(--rl-dialog-width, 28rem), 100% - var(--rl-space-8)); padding: var(--rl-dialog-padding, var(--rl-space-6)); color: var(--rl-dialog-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-dialog-bg, var(--rl-raised-bg, var(--rl-ground))); border: var(--rl-dialog-border-width, var(--rl-edge-thin)) solid var(--rl-dialog-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-dialog::backdrop { background: var(--rl-dialog-backdrop, var(--rl-backdrop)); }
+  /* A drawer is the same modal, full height against one side. */
+  .rl-dialog[data-rl-side] { inline-size: min(var(--rl-drawer-width, 22rem), 100% - var(--rl-space-8)); block-size: 100%; max-block-size: 100%; margin-block: 0; padding: var(--rl-drawer-padding, var(--rl-space-6)); border-block: 0; overflow-y: auto; }
+  .rl-dialog[data-rl-side="start"] { margin-inline: 0 auto; border-inline-start: 0; }
+  .rl-dialog[data-rl-side="end"] { margin-inline: auto 0; border-inline-end: 0; }
+}

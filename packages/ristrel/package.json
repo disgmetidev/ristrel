@@ -1,0 +1,89 @@
+{
+  "name": "@disgmetidev/ristrel",
+  "version": "0.4.1",
+  "description": "CSS components and a small behavior module built on native HTML.",
+  "keywords": [
+    "css",
+    "components",
+    "accessibility",
+    "design-tokens",
+    "native-html"
+  ],
+  "author": "disgmetidev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/disgmetidev/ristrel.git",
+    "directory": "packages/ristrel"
+  },
+  "homepage": "https://disgmetidev.github.io/ristrel/",
+  "type": "module",
+  "exports": {
+    "./css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel.css"
+    },
+    "./css/min": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel.min.css"
+    },
+    "./utilities.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-utilities.min.css"
+    },
+    "./tokens.json": "./tokens/tokens.json",
+    "./behavior": {
+      "import": {
+        "types": "./behavior/index.d.ts",
+        "default": "./behavior/index.js"
+      },
+      "require": {
+        "types": "./behavior/index.d.cts",
+        "default": "./dist/behavior.cjs"
+      }
+    },
+    "./primitives.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-primitives.min.css"
+    },
+    "./labels.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-labels.min.css"
+    },
+    "./surfaces.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-surfaces.min.css"
+    },
+    "./overlay.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-overlay.min.css"
+    },
+    "./themes.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-themes.min.css"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ristrel": "cli/ristrel.js"
+  },
+  "files": [
+    "behavior",
+    "cli",
+    "dist",
+    "tokens/tokens.json",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build.js"
+  }
+}

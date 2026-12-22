@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Handbook</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-utilities.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#article">Skip to content</a>
+<div class="rl-page">
+  <nav aria-label="Breadcrumb">
+    <ol class="rl-row rl-trail">
+      <li><a href="orders.html">Yard</a></li>
+      <li><a href="#article" aria-current="page">Receiving timber</a></li>
+    </ol>
+  </nav>
+  <div class="rl-sidebar">
+    <nav aria-label="Handbook">
+      <ul class="rl-stack">
+        <li><a href="#article" aria-current="page">Receiving timber</a></li>
+        <li><a href="#checks">What to check</a></li>
+        <li><a href="#moisture">Moisture</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+    <main class="rl-stack" id="article">
+      <h1>Receiving timber</h1>
+      <p class="rl-text-lg">Check a load before the driver leaves. A fault found later is hard to prove.</p>
+      <h2 id="checks">What to check</h2>
+      <p>Count the lengths against the delivery note. Look at both ends of each pack for splits, and at the faces for blue stain. Write what you find on the note before signing it.</p>
+      <p>Stack on bearers at least 100 mm off the ground, with sticks between the layers, and cover the top only.</p>
+      <h2 id="moisture">Moisture</h2>
+      <div role="region" tabindex="0" aria-labelledby="caption">
+        <table class="rl-table">
+          <caption id="caption">Usual moisture at delivery</caption>
+          <thead><tr><th scope="col">Grade</th><th scope="col">Use</th><th scope="col" class="rl-align-end">Percent</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Green</th><td>Framing that dries in place</td><td class="rl-align-end">above 30</td></tr>
+            <tr><th scope="row">Air dried</th><td>Outdoor joinery</td><td class="rl-align-end">18 to 22</td></tr>
+            <tr><th scope="row">Kiln dried</th><td>Indoor joinery</td><td class="rl-align-end">8 to 14</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 id="questions">Questions</h2>
+      <div>
+        <details class="rl-accordion" name="faq"><summary>A pack is short. Do I sign?</summary><p>Sign, and write the shortage next to your signature.</p></details>
+        <details class="rl-accordion" name="faq"><summary>It is raining. Can it wait outside?</summary><p>For a day, on bearers and covered on top. Open sides let it breathe.</p></details>
+      </div>
+    </main>
+  </div>
+</div>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

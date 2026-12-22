@@ -1,0 +1,17 @@
+{
+  "name": "ristrel-benchmarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit": "node audit/run.js"
+  },
+  "devDependencies": {
+    "@popperjs/core": "2.11.8",
+    "bootstrap": "5.3.9",
+    "esbuild": "0.28.2",
+    "postcss": "8.5.35",
+    "postcss-selector-parser": "7.2.1",
+    "sass": "2.2.0",
+    "sass-v1": "npm:sass@1.109.0"
+  }
+}

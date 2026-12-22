@@ -1,0 +1,20 @@
+@layer rl.components {
+  /* Helpers that no component owns. */
+  .rl-clearfix::after { content: ""; display: block; clear: both; }
+  .rl-truncate { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rl-vr { align-self: stretch; flex: none; inline-size: var(--rl-vr-width, var(--rl-edge-thin)); min-block-size: 1em; background: var(--rl-vr-color, var(--rl-line)); }
+  .rl-icon-link { display: inline-flex; align-items: center; gap: var(--rl-icon-link-gap, var(--rl-space-2)); }
+  .rl-icon-link > svg { flex: none; inline-size: var(--rl-icon-link-size, 1em); block-size: var(--rl-icon-link-size, 1em); }
+  /* The link covers the whole box that holds it, so a card is one target. */
+  .rl-stretch { position: relative; }
+  .rl-stretched::after { content: ""; position: absolute; inset: 0; }
+  .rl-stretched:focus-visible { outline: 0; }
+  .rl-stretch:has(.rl-stretched:focus-visible) { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  /* A box that keeps its shape while its content scales. */
+  .rl-ratio { aspect-ratio: var(--rl-ratio, 16 / 9); overflow: hidden; }
+  .rl-ratio > :is(img, video, iframe, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .rl-ratio[data-rl-ratio="1x1"] { --rl-ratio: 1 / 1; }
+  .rl-ratio[data-rl-ratio="4x3"] { --rl-ratio: 4 / 3; }
+  .rl-ratio[data-rl-ratio="16x9"] { --rl-ratio: 16 / 9; }
+  .rl-ratio[data-rl-ratio="21x9"] { --rl-ratio: 21 / 9; }
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popover</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Popover</h1>
+  <div class="rl-row">
+    <button class="rl-button" type="button" id="open" popovertarget="actions">Order actions</button>
+    <div class="rl-popover" id="actions" popover>
+      <ul class="rl-stack">
+        <li><button class="rl-button" type="button">Duplicate order</button></li>
+        <li><button class="rl-button" type="button">Print order</button></li>
+        <li><a class="rl-button" href="#">Download invoice</a></li>
+      </ul>
+    </div>
+  </div>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

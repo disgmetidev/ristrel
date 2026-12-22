@@ -1,0 +1,6 @@
+scripts/**
+tests/**
+.vscodeignore
+*.vsix
+.vscode/**
+images/**

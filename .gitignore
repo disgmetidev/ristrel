@@ -1,0 +1,27 @@
+node_modules/
+benchmarks/results/focus/
+packages/ristrel/dist/
+.browsers/
+web/dist/
+web/dist-next/
+web/captures-next/
+*.vsix
+packages/ristrel-icons/preview/
+packages/ristrel-icons/dist/
+
+# Output of the diagnosis scripts: logs and pictures that the scripts rebuild
+diagnosis/phase0/captures/
+diagnosis/extension-themes/
+.claude/
+
+# Secrets and local credentials: never committed
+.env
+.env.*
+!.env.example
+.npmrc
+*.log
+*.token
+*.pem
+*.key
+.vsce
+.ovsx

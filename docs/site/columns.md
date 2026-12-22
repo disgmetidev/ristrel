@@ -1,0 +1,52 @@
+# Columns
+
+`rl-grid` makes as many columns as fit, each at least `--rl-grid-column-min` wide. `data-rl-columns` caps the number.
+
+## Equal columns
+
+```html
+<ul class="rl-grid" data-rl-columns="3">
+  <li><h2>North yard</h2><p>Open 7:00 to 17:00</p></li>
+  <li><h2>Harbour yard</h2><p>Open 8:00 to 16:00</p></li>
+  <li><h2>Hill mill</h2><p>Open 7:30 to 15:30</p></li>
+  <li><h2>Station depot</h2><p>Open 6:00 to 14:00</p></li>
+</ul>
+```
+
+`data-rl-columns` takes `2`, `3`, `4` or `6`. The grid never makes columns narrower than the minimum: where three would be too narrow it makes two, and then one. There is no breakpoint and no media query.
+
+## The minimum
+
+Set the minimum on the grid or on any ancestor.
+
+```css
+.catalog { --rl-grid-column-min: 12rem; }
+```
+
+## Four columns
+
+A cap is a maximum, not a promise. Four columns need four minimums and three gaps: at the default minimum of 16rem and gap of 1.5rem, that is 68.5rem. The content of `rl-page` is at most 62rem wide, so a page of four equal cards shows three columns and a fourth card alone on the next row. Lower the minimum so that four fit: with 12rem they need 52.5rem.
+
+```css
+.catalog { --rl-grid-column-min: 12rem; }
+```
+
+## Without a cap
+
+```html
+<ul class="rl-grid">
+  <li><h2>Oak</h2><p>Boards</p></li>
+  <li><h2>Pine</h2><p>Offcuts</p></li>
+  <li><h2>Ash</h2><p>Planks</p></li>
+</ul>
+```
+
+{{properties:grid}}
+
+## Limits
+
+Every column has the same width. There is no class that makes one item wider than another and no offset. For a main column with a side column use [Sidebar](sidebar.md).
+
+## Related
+
+[Gutters](gutters.md), [Grid](grid.md), [Containers](containers.md).

@@ -1,0 +1,628 @@
+# Decisions
+
+Each entry: problem, simplest option tried, verifiable advantage, cost, removal condition.
+
+## D1. One npm package, `ristrel`, with subpath exports
+
+Status: proposed; not yet explicitly approved.
+
+- Problem: tokens, CSS, behavior, and the utility CLI have to be installed and versioned together.
+- Simplest option: one package. It is sufficient, so no split.
+- Advantage: one version, so CSS and behavior cannot drift; one publish command; no `@ristrel`
+  organization; `npm install ristrel` matches Bootstrap's single install.
+- Cost: a CSS-only user downloads the JavaScript and CLI files into `node_modules`. The browser does
+  not load them, because no CSS entry point references JavaScript.
+- Removal condition: split when a part needs a runtime or peer dependency, or when framework adapters
+  are approved (each adapter would be its own package).
+
+Planned layout: `packages/ristrel/{tokens,css,behavior,cli}`, with exports `ristrel/css`,
+`ristrel/tokens.json`, `ristrel/behavior` and the `ristrel` bin. The VS Code extension lives in its own
+folder and is not an npm package.
+
+Rejected: `@ristrel/tokens`, `@ristrel/css`, `@ristrel/behavior`, `@ristrel/cli`. Four versions to keep
+compatible and an organization to create, with no user who benefits today.
+
+## D2. Scripted audit in `benchmarks/`
+
+- Problem: every comparison with Bootstrap has to be reproducible.
+- Simplest option: measure by hand and write the numbers down. Not reproducible.
+- Advantage: `npm run audit` regenerates every figure in AUDIT.md.
+- Cost: 8 development dependencies (see DEVDEPS.md) and about 300 lines of script. Nothing is published.
+- Removal condition: the project stops publishing comparisons.
+
+Rejected: parsing CSS with regular expressions (wrong counts on nested functions and selectors);
+downloading Playwright browsers (the installed Edge is enough for the audit); auditing the Bootstrap
+documentation site (the package is the object of the audit).
+
+## D3. Generated specimens in `design/` (removed, see D33)
+
+- Problem: three directions have to be compared on identical content and checked the same way.
+- Simplest option: six hand-written HTML files. Content drifts between them.
+- Advantage: one markup source; contrast, overflow, and axe checks with `npm run check`.
+- Cost: four scripts, no new dependencies (uses those in `benchmarks/`). Nothing published.
+- Removal condition: delete once a direction is chosen and the stage 2 specimen replaces it.
+
+## D4. Prefix `rl`
+
+Status: proposed.
+
+- Problem: class, attribute, and property names must not collide with the host page.
+- Simplest option: no prefix. Collides.
+- Advantage: two letters; no known UI library uses it.
+- Cost: 3 characters per name.
+- Removal condition: a widely used library with `rl-` is found before 0.1.0.
+
+## D5. System font stacks, no web fonts
+
+Status: proposed.
+
+- Problem: type has to be defined without runtime bytes.
+- Simplest option: `system-ui`. Gives no identity and resolves to the same face as most sites.
+- Advantage: 0 font bytes and no layout shift, against a self-hosted font. No advantage over Bootstrap, whose default is also a system stack.
+- Cost: rendering differs per operating system.
+- Removal condition: the chosen identity cannot survive the fallbacks.
+
+## D6. No custom elements
+
+Status: proposed. Reasons in ARCHITECTURE.md.
+
+## D7. Direction and grammar
+
+Status: approved 2026-12-20. Contour identity, Column structure, grammar A
+(`class="rl-button" data-rl-tone="alert"`). D1, D4, D5 and D6 are in use.
+
+## D8. Layout: `rl-page`, `rl-section`, `rl-stack`, `rl-row`, `rl-grid`
+
+- Problem: the label-column structure and the three spacing patterns every example needs.
+- Simplest option: utilities only. Cannot express a heading that moves to a column by container width.
+- Advantage: no breakpoint classes; 483 bytes gzip against 5,920 for Bootstrap's grid file
+  (the form's subgrid rules are in form.css and not in the 483).
+- Cost: 5 classes.
+- Removal condition: a class that no example or site page uses.
+- `rl-grid` measured in `docs/examples/grid.html`: 132 bytes of CSS against 11,584 for Bootstrap's
+  grid partials, 25 class names against 30, 31 more bytes of markup.
+
+Use: `rl-section` for a heading and its content; `rl-form` for labelled fields; `rl-row` for items of
+natural width; `rl-stack` for a vertical list; `rl-grid` for equal items that reflow by their own width.
+
+## D9. Button
+
+- Problem: actions, links that act as actions, tabs and popover items need one operable shape.
+- Simplest option: unstyled `button`. No outline, so no affordance.
+- Advantage: one component covers four uses; selected, pressed and current share one look.
+- Cost: `rl-button`, `data-rl-emphasis`, `data-rl-tone`, `data-rl-size`.
+- Removal condition: none while any component is operable.
+
+## D10. Form controls and validation
+
+- Problem: native messages disappear and are not styled; Bootstrap leaves `aria-invalid` and
+  `aria-describedby` to the author.
+- Simplest option: `:user-invalid` only. No persistent message, so not enough.
+- Advantage: 3 invalid fields marked and focus on the first one, against 0 with Bootstrap's documented
+  script (`benchmarks/results/compare.json`). Labels align by subgrid with no column classes.
+- Cost: `rl-form`, `rl-field`, `rl-label`, `rl-help`, `rl-error`, `rl-input`, `rl-choice`,
+  `data-rl-validate`, `data-rl-message`; 1 behavior file.
+- Removal condition: HTML gains styleable, persistent validation messages.
+
+## D11. Dialog
+
+- Problem: a modal confirmation.
+- Simplest option: native `dialog` with `command`. Sufficient where supported.
+- Advantage: opens without JavaScript in current Edge; Bootstrap's does not.
+- Cost: `rl-dialog` and a fallback file for browsers without invoker commands (Baseline since 2025-12).
+- Removal condition: the fallback goes when invoker commands are widely available (mid 2028).
+
+## D12. Popover (covers the dropdown)
+
+- Problem: a short list of actions behind one button.
+- Simplest option: native `popover` with `popovertarget`. Sufficient: no script.
+- Advantage: works without JavaScript; Escape, outside click and focus return come from the browser.
+- Cost: `rl-popover`. Without anchor positioning (before Chrome 129, Firefox 147, Safari 26) it opens centered.
+- Removal condition: native popover needs no styling.
+
+Not an ARIA `menu`: it is a disclosure of ordinary buttons and links, moved through with Tab. A menu
+role promises arrow keys and type-ahead that a site action list does not need.
+
+## D13. Tabs
+
+- Problem: no native element.
+- Simplest option: headings and in-page links. It is what renders without JavaScript.
+- Advantage: content stays reachable without JavaScript; Bootstrap hides the inactive pane.
+- Cost: `data-rl-tabs`, one behavior file, no CSS of its own.
+- Removal condition: HTML gains a tab element.
+
+## D14. Accordion
+
+- Problem: collapsible sections.
+- Simplest option: native `details`. Sufficient: no script.
+- Advantage: works without JavaScript.
+- Cost: `rl-accordion` (outline and spacing only).
+- Removal condition: the default `details` rendering meets the outline rule.
+
+## D15. Utilities and CLI
+
+- Problem: one-off spacing and alignment without a custom rule.
+- Simplest option: a static file. Kept for CDN use; the CLI emits only the classes found.
+- Advantage: values come from the tokens; 1.4 kB minified for the whole set.
+- Cost: families gap, margin-block-start, padding, text size, text align, muted, visually hidden;
+  one CLI command.
+- Removal condition: a family no example or site page uses. None is used by the examples except gap.
+- Stage 3: cut from 34 classes to the 3 an example uses. A new one needs a use first.
+
+## D16. No primitive color tier
+
+- Problem: the brief asks for primitive, semantic and component tiers.
+- Decision: primitives are the scales (space, text, size, radius, edge, duration). Each color role
+  holds its two values directly.
+- Reason: a primitive per color would be one alias with one consumer.
+- Removal condition: two roles need the same color value.
+
+## D17. Test and build scripts
+
+- Problem: tokens, CSS and behavior have to be checked together.
+- Simplest option: `node:test` plus small scripts. Used as is; no bundler or minifier dependency.
+- Advantage: `npm test` and `npm run benchmark`.
+- Cost: build, contrast, consistency, surface and serve scripts.
+- Removal condition: per script, when nothing calls it.
+
+## D18. `esbuild` and `playwright-old` as development dependencies
+
+- Problem: a fair size comparison needs Bootstrap imported per module; the fallbacks need browsers
+  that really lack the features.
+- Simplest option: concatenating Bootstrap's files by hand, and deleting the property in the test. The
+  first does not measure what an application ships; the second is not a real browser without it.
+- Advantage: subset figures from one bundler for both libraries; two real older engines.
+- Cost: two pinned packages and about 0.5 GB of browser builds for `npm run test:engines`.
+- Removal condition: `esbuild` when no size is compared; `playwright-old` when those versions are no
+  longer worth declaring.
+
+## D19. Validation messages
+
+- Problem: messages came from the browser, in its language, inside a page in another language.
+- Simplest option: the `title` attribute. It also shows a tooltip and does not replace the message.
+- Advantage: English by default, `data-rl-message` per field, `messages` option per validity state.
+- Cost: one attribute and one option.
+- Removal condition: the platform lets a page choose the language of native messages.
+
+## D20. Three surfaces
+
+- Problem: fields, buttons, tabs and accordion headers had the same outline.
+- Simplest option: change the radius only. Already the case, and not enough to tell them apart.
+- Advantage: action, field and container differ in shape (DESIGN.md).
+- Cost: two edge tokens.
+- Removal condition: none while the identity is Contour.
+
+## D21. `rl-table`
+
+- Problem: order lines are unreadable without cell spacing and row rules.
+- Simplest option: unstyled `table`. Columns run together.
+- Advantage: 117 bytes gzip; the scroll wrapper is a native region, not a class.
+- Cost: 1 class.
+- Removal condition: no example or site page has tabular data.
+
+## D22. `rl-notice`
+
+- Problem: a result or form-level error must stand apart from running text.
+- Simplest option: a paragraph. It does not stand apart.
+- Advantage: 28 bytes gzip, no script; Bootstrap's alert ships a dismiss plugin.
+- Cost: 1 class, the existing `alert` tone.
+- Removal condition: no page reports a result.
+
+## D23. `rl-skip`
+
+- Problem: WCAG 2.4.1 on pages with repeated navigation.
+- Simplest option: a visible link. Takes space on every page.
+- Advantage: 91 bytes gzip.
+- Cost: 1 class.
+- Removal condition: the platform offers a native bypass.
+
+## D24. `rl-trail`
+
+- Problem: without separators a breadcrumb does not read as a path.
+- Simplest option: typed slashes in the markup. They are announced.
+- Advantage: 38 bytes gzip; separators are silent.
+- Cost: 1 class.
+- Removal condition: no page has a breadcrumb.
+
+## D25. Current page rule
+
+- Problem: the current page looked like any other link.
+- Simplest option: native markup alone. No visible state.
+- Advantage: 31 bytes gzip, no name; serves pagination too.
+- Cost: one selector that depends on `nav` and on the link having no class.
+- Removal condition: browsers style `aria-current`.
+
+## D26. Local engine builds
+
+- Problem: engine results could not be reproduced on the same machine.
+- Simplest option: document the two install commands. One of them installed the wrong version.
+- Advantage: `npm run setup:engines` fetches the pinned builds into `.browsers/`.
+- Cost: two scripts and about 1 GB ignored by git.
+- Removal condition: one Playwright version is enough.
+
+## D27. `rl-sidebar`
+
+- Problem: content beside a side column needed a rule written by every application (117 bytes).
+- Simplest option: `rl-grid`. It only makes equal columns.
+- Advantage: 4 class names on the example against 8; same 506 bytes of markup as Bootstrap; no
+  breakpoint, so it works inside any container. Its rules are 296 bytes minified against 11,584 of
+  Bootstrap's grid-only build.
+- Cost: 1 class, 3 rules, 3 hooks. The side column must be an `aside` or `nav`.
+- Removal condition: no page has two unequal columns.
+
+## D28. Three levels of custom property (replaces D16)
+
+- Problem: theming meant overriding rules; the brief asks for primitive, semantic and component levels.
+- Simplest option: declare every value on `:root`. A value set on a subtree then never reaches a component.
+- Advantage: primitives and base roles are declared; everything else is a hook, `var(--rl-name, default)`,
+  so it applies to any subtree and costs no declaration. `scripts/variables.js` fails on a property that
+  is unused, undefined, undocumented or given two defaults.
+- Cost: 241 names to keep stable; 936 bytes gzip (core CSS would be 3,330 without the hooks). Before this
+  change there were 41. The count is not a quality measure.
+- Discarded: a property per size and state combination (names grow as sizes times states), shadow tokens
+  (there are no shadows), breakpoint properties (queries cannot read them), success and warning colors
+  (no component uses them), motion for the drawer (it does not move), zero spacing and private tone
+  properties (`--_line`, `--_text`).
+- Removal condition: a hook that no theme sets may be removed in a major version.
+
+## D29. Drawer as a dialog variant
+
+- Problem: GAPS.md.
+- Simplest option: document six application rules on `dialog`. Each project rewrites them, including the
+  writing-direction sides.
+- Advantage: no script; 377 bytes of rules against Bootstrap's 780 gzip CSS and 604 gzip JavaScript.
+- Cost: 1 data attribute, 2 hooks.
+- Removal condition: browsers give `dialog` a side placement.
+
+## D30. `progress` and `meter` sizing
+
+- Problem: the native bars were short and unrelated to their labels.
+- Simplest option: leave them native.
+- Advantage: width of a field, readable height, ink fill. No class.
+- Cost: one `:where` rule, 3 hooks.
+- Removal condition: the native default is readable.
+
+## D31. Design pass from references
+
+- Problem: weak heading hierarchy, no pressed state, no hover on solid buttons or fields, small page
+  number targets, table off the text line, skip link showing text behind it.
+- Simplest option: change token values only. Does not add the missing states.
+- Advantage: DESIGN-REFERENCES.md gives the principle behind each change.
+- Cost: part of the growth of core CSS.
+- Removal condition: none; it is the current design.
+
+## D32. Size budget raised from 4,096 to 5,120 bytes gzip
+
+- Problem: hooks, states, the drawer and the sidebar take core CSS to 4,266 bytes.
+- Simplest option: cut hooks until it fits. It removes about 170 gzip bytes per 45 names and leaves
+  components that cannot be themed.
+- Advantage: the limit still fails the build before the CSS doubles.
+- Cost: core CSS is 58% larger than in stage 3 (2,694).
+- Removal condition: lower it if hooks are removed.
+- Accepted on 2026-12-20 for now; set to the measured value at packaging. Core CSS is 4,571 bytes.
+
+## D33. Stage 1 directions
+
+Three specimens were built and compared. `design/` was removed after this record.
+
+| Direction | Character | Verdict |
+|---|---|---|
+| Contour | System sans with condensed DIN headings, black and white with a teal accent; 2px outline actions, 6px radius against square fields | Chosen for identity: the shape alone says what is pressed, typed in or only read |
+| Column | Charter serif, blue-grey ground, violet accent, square 1px edges; headings and labels in one column | Its identity was discarded: square 1px edges made actions and fields look alike. Its column structure was kept |
+| Joinery | Humanist sans, green-grey palette, joined edges between controls | Discarded: joined controls tie spacing to adjacency, which breaks when a row wraps |
+
+## D34. Menu rows
+
+- Problem: outlined buttons inside an outlined box read heavier than a list of actions.
+- Simplest option: smaller gaps between buttons. The double outline stays.
+- Advantage: no new class or markup; the container decides. Rows are 32px, state visible without outline.
+- Cost: one contextual selector on `.rl-popover li > .rl-button`; 7 hooks.
+- Removal condition: the popover stops being used for actions.
+
+## D35. Density, chevrons and the open section
+
+- Problem: fields of 44px against Bootstrap's 38, a disclosure marker that was easy to miss, and a menu
+  trigger that looked like any button.
+- Simplest option: smaller text. Rejected: body text stays 16px.
+- Advantage: order screen about 180px shorter at 1280px; no new public class.
+- Cost: `--rl-control-medium` changes from 40 to 36px; the `space-12` step and its utilities are removed
+  (nothing used the step once page gaps became 32px); the native `summary` marker is replaced.
+- Removal condition: none; it is the current design.
+
+## D36. The site
+
+- Problem: the documentation is Markdown in the repository; a person choosing the library needs to see it run.
+- Simplest option: the repository view on GitHub. It renders no demo.
+- Advantage: every demo, code block and capture comes from the files the tests run.
+- Cost: a generator, a Markdown subset, one stylesheet and two modules to maintain; 150 captures in the repository.
+- Removal condition: the examples can be run from the documentation without a build.
+
+Pages, each with the reason it exists:
+
+| Page | Reason | Removed when |
+|---|---|---|
+| Home | One running screen and the measured comparison | never |
+| Getting started | Install, first page, theming | never |
+| Docs | One list of the reference pages | the side navigation is enough for readers |
+| Component pages and overview | Reference per component | the component is removed |
+| Layouts, utilities | Public classes that are not components | the classes are removed |
+| Examples (4) | A long form, a filtered table, a checkout and a reading page: four different mixes of components | one adds no component mix |
+| Design system, custom properties | Theming reference | never |
+| Accessibility | What was and was not checked | never |
+| Limitations, changelog, about | Facts a reader needs before adopting | never |
+| 404 | GitHub Pages serves it for unknown addresses | never |
+
+Rejected: a playground (the demos and custom properties cover it), a Markdown dependency (the subset in use
+is small), Lighthouse as a devDependency (page weight and axe are tested; no performance score is claimed).
+
+## D37. Accent means link, focus, primary and current
+
+- Problem: black outlines on every action competed, and color said nothing about the main action or position.
+- Simplest option: keep the ink identity. Rejected by the art director after the before and after captures.
+- Advantage: one primary action stands out; current tab and open section are found at a glance.
+- Cost: accent now has four meanings; a theme that changes `--rl-accent` changes links and buttons together;
+  `--rl-action-border` no longer changes the fill of solid buttons (`--rl-button-bg-selected` does).
+  Three new component properties. CSS budget set to the measured 4,653 bytes.
+- Removal condition: users confuse primary buttons with links.
+
+## D38. Packaging
+
+- Problem: the library has to install from npm in ESM, CommonJS, TypeScript and plain HTML.
+- Simplest option: ESM only. Node 18 cannot `require()` it.
+- Added: `dist/behavior.cjs` made by the build from the same sources, two declaration files for the behavior,
+  an empty one for the stylesheets (TypeScript 7 rejects the import without it), `prepack`.
+- Advantage: `npm run test:package` installs the tarball and runs each use.
+- Cost: a small source transform in the build; declarations are maintained by hand.
+- Removal condition: drop the CommonJS file when Node 18 support is dropped.
+- Name: `@disgmetidev/ristrel`, because a scope cannot be taken by someone else. The command stays `ristrel`;
+  documentation calls it with the full name so that `npx` never fetches an unrelated package.
+
+Rejected: a build tool or `tsc` to emit CommonJS and types (a dependency for one file); framework adapters
+(not approved); a `.` export (no single entry is right for both CSS and JavaScript).
+
+
+## D39. Tonal surfaces, navigation list, quiet action, code block (0.2.0)
+
+- Problem: a documentation screen with a sidebar, a contents list and many code blocks was mostly underlines
+  and boxes. The art director chose the direction "Plano": tonal surfaces, navigation that does not depend on
+  an underline, one strong moment.
+- Simplest option: site-only CSS. Rejected for the four parts below, because each is used by application
+  screens too (a sidebar menu, a tertiary action, a snippet with its language).
+- Added: semantic colors `raised` and `line`; `font-code`; `rl-nav`; `data-rl-emphasis="quiet"`; `rl-code`,
+  `rl-code-head`, `rl-kbd`. 15 properties, all in VARIABLES.md.
+- Principle changed: a link is no longer always underlined and a button no longer always has an outline. Inside
+  `rl-nav` the list says they are links and the current one has a 3px bar as well as a fill; the quiet action
+  has no outline until pointed at. The default for plain links and buttons is unchanged. See DESIGN.md.
+- Cost: core CSS 4,653 to 4,953 bytes gzip; 15 properties; the package is 0.2.0 because 0.1.0 is published.
+- Removal condition: no application screen uses `rl-nav` or the quiet action after two releases.
+
+## D40. CSS budget for 0.2.0
+
+The minified and gzipped library CSS went from 4,653 B to 4,953 B. Marginal gzip cost of each addition, measured
+by building without it: `rl-nav` 102 B, `rl-code` and `rl-kbd` 141 B, the quiet action 23 B, the new tokens
+(raised surface, line, code font) 43 B. The sum is 309 B, which matches the 300 B difference within gzip noise.
+The ceiling in `tests/unit.test.js` is 4,990 B: the real value plus 37 B of margin. It is raised only by a
+decision recorded here.
+
+## D41. Site fonts and logo
+
+Four faces are shipped: Sans 400 and 600, Condensed 600 and Mono 400 (81,304 B, was 96,892 B). Mono 600 was
+dropped because no text of the site uses it; Condensed 600 is kept because it is the heading face of the identity.
+Three are preloaded (Sans 400 and 600, Condensed 600); Mono 400 is below the first line of code and loads on need.
+Fallback faces made of Arial with `size-adjust` match the widths of the real ones, which brought the layout shift
+with fonts held back 600 ms from 0.040 to 0.002 or less (`node web/src/fonts.js`).
+The header logo is one cached file drawn through `<use>`: it removes 1,461 B gzip from every page for a 1,422 B
+file fetched once. The ink is `currentColor` and the bar reads `--logo-bar`, which is `--rl-accent`; in dark that
+is `#4FD6DE` for both, so the logo and the accent are one value.
+
+## D42. Documentation pages follow the inventory
+
+A page exists only when the library has the feature today. Inventory taken from `packages/ristrel/css`, the
+generator and the registry: form controls `rl-input` (input, textarea, select) and `rl-choice` (checkbox, radio),
+with label, help and error; helpers `rl-visually-hidden`, the `hidden` rule, the focus ring, `rl-stack`, `rl-row`,
+`rl-skip`, `rl-muted`; layers `rl.reset`, `rl.tokens`, `rl.layout`, `rl.components`, `rl.utilities`; one `z-index`
+(`--rl-layer-skip`); logical properties only; container queries at 36rem (form) and 44rem (section) and no
+width media query; base styles for `h1` to `h3`, `p`, `a`, `nav` and the focus ring.
+
+Not documented because they do not exist: images and figures, range, input group, floating label, display and flex
+utilities, truncation, vertical rule. They are listed in `docs/LIMITATIONS.md`.
+
+Tables and numbers on the new reference pages (queries, containers, layers, weights, utilities, properties) are written
+from the built stylesheet, the tokens and the generator, not typed. The prose is in `docs/site/`.
+
+Finding: `rl-form` and `rl-section` place their columns by the width of the container around them, since a rule
+inside `@container` measures the nearest ancestor container of the element it styles. Outside `rl-page`, or another
+container, they keep one column. It is documented and tested (`web/tests/next.test.js`), and not changed in the
+library.
+
+Right-to-left: the stylesheet has no physical left or right property (test). `web/src/rtl-checks.js` lists what is
+tested with `dir="rtl"`; the Writing direction page prints that list and `web/tests/rtl.test.js` runs it.
+
+## D43. Components, helpers and utilities added in 0.3.0
+
+Added because the documentation had no page for them and the library had no way to do them: `rl-range`, `rl-group` with
+`rl-addon`, `rl-float`, base styles for `img`, `video`, `figure` and `figcaption`, `data-rl-columns` on `rl-grid`, and the
+helpers `rl-clearfix`, `rl-truncate`, `rl-vr`, `rl-icon-link`, `rl-stretch` with `rl-stretched`, and `rl-ratio`. The utility generator went from
+31 to 143 classes in 18 groups, all derived from the tokens. Not added: Sass, because the library is CSS and custom properties; shadows
+beyond one flat offset line, because the identity is flat.
+- Cost: core CSS 4,953 to 5,889 bytes gzip. Marginal cost measured by building without each file: range 198, group 128,
+  float 165, helpers 259; the rest is the columns rule and the media base styles. The ceiling in `tests/unit.test.js` is 5,930 B.
+- A raised floating label is 14px, like help text, and is exempt from the 16px body text test.
+- `overflow-wrap: break-word` on `body`: a long word in a heading no longer overflows the page at 200% text size.
+- The code head wraps, so the Copy button no longer leaves the box at 200% text size.
+- Removal condition: no application screen uses a helper after two releases.
+
+## D44. Visual Studio Code extension
+
+Problem: a project that uses Ristrel gets no help in the editor. The names are many (36 component and layout classes, 143 utilities, 10 data
+attributes, 287 custom properties), a typo in one gives no error, and the documentation is a browser tab away.
+- Simplest option tried first: a `.code-snippets` file with the names. It completes nothing inside a class attribute, documents nothing
+  and checks nothing, so it does not cover the problem.
+- Built: completion, hover, snippets and diagnostics in `vscode/`, plain CommonJS with no build step and no dependency. The source is
+  about 25 KB; the packaged `.vsix` is 30 KB, of which the generated names are 80 KB uncompressed.
+- The names are generated from the package sources by `vscode/scripts/generate-data.mjs` (surface, custom property registry,
+  utility generator, documentation sentences). A test fails when `vscode/data/ristrel.json` is stale, and another when a public name
+  is missing from it, so the extension cannot describe a name that does not exist or miss one that does.
+- Version sync: the data carries the Ristrel version it was generated from. At run time the installed package is read as text
+  (`package.json` and `dist/ristrel.css`); nothing from it is run, so the extension works in an untrusted workspace. A different
+  installed version lowers diagnostics to information and says so.
+- Pure functions (`markup.js`, `diagnose.js`, `suggest.js`, `installed.js`) hold the logic; the VS Code modules only call them. This is
+  what lets 66 unit tests run in Node, plus 9 checks in a real extension host (`vscode/tests/host/run.js`, VS Code 1.151.1).
+- `@vscode/vsce` is run through `npx` at a fixed version and is not installed in the repository, so no dependency was added.
+- Found while building: `data-rl-message` is a public name that `scripts/surface.js` missed, because the script reads it as
+  `dataset.rlMessage`. `surface.js` now reads those, and SURFACE.md lists 10 data attributes instead of 9.
+- Cost: 14 source files and 7 test files to maintain; data regeneration at each release of the package (`npm run vscode:data`).
+- Removal condition: no release of the extension is installed by anyone one year after it is published, or the Marketplace policy
+  stops allowing the publisher.
+
+## D45. Images of the extension, and a page that promotes it
+
+- Context: the extension had no pictures, and the site, the npm page and the repository did not mention it.
+- Decision: the images are real captures of Visual Studio Code 1.151.1 running the extension on a throwaway profile
+  (`vscode/scripts/capture-demo.mjs`, driven by an extension-host script and a window capture script), seven PNG stills (`capture-demo.mjs`) and a 50 second film (`film-demo.mjs`: the window is recorded with `ffmpeg` while the
+  editor is typed into at the pace of a person; title card, captions and closing card are added; the film becomes a 15 fps GIF). They are kept in `vscode/images/`, not shipped in the `.vsix` (`.vscodeignore`), and the
+  Marketplace and npm READMEs point to them by absolute address in the repository. The site copies them to `assets/editor/`.
+- The site page `docs/editor.html` and a band on the home page promote the extension, as the owner asked. Each reason on the page
+  is something the tests or the captures show; limits are listed on the same page. This departs from the earlier rule of no
+  marketing wording on the site; claims stay verifiable.
+- Snippet prefix changed from `rl-` to `rl:` because a snippet named like a class appeared next to that class in a class value, and
+  Emmet took the first place. Snippets come from the completion provider only, so no language can be unknown to the manifest.
+- Cost: the GIF and stills go stale when the interface of the extension changes; run the capture again then. The capture needs
+  Windows, `code` and `ffmpeg` on the path and takes the foreground while it runs.
+- Removal condition: the images no longer match the extension for one release.
+
+## D46. Own icon set as a separate package
+
+- Context: the site and the library had no icons, and a hand-drawn identity was wanted for them.
+- Decision: a new workspace package `@disgmetidev/ristrel-icons` (`packages/ristrel-icons`, version 0.1.0). 230 icons drawn from scratch
+  with one rule, checked by `scripts/validate.mjs`: horizontal, vertical and 45 degree segments only, whole-number coordinates, centerlines
+  inside 3 and 21 on the 24 grid, stroke 2 with butt caps and miter joins. Round shapes are octagons. `star` is the single exception and is
+  listed in the validator. The core library was not changed: the icons have their own stylesheet (`rl-icon`, `data-rl-size` 16/20/24/32,
+  `--rl-icon-size`, `--rl-icon-stroke`) and the core CSS weight is the same.
+- Outputs, all generated by `scripts/build.mjs` from `src/icons/*.svg` and `src/catalog.json`: individual SVG, one sprite, an ES module
+  with one export per icon (`<camelName>Icon`, so reserved words such as `import` are valid) and a small `svg()` function, and `icons.json`,
+  which is the one source of the Icons page, the search index and the future extension.
+- The site draws icons from one cached file, `assets/icons.svg`, not from a copy inside every page: the sprite is 5.5 kB gzip and is
+  fetched once for the whole site; inlining it would add that to each HTML page and make it uncacheable. The Icons page works without
+  JavaScript (full list as links); JavaScript adds filters, size and stroke, and a dialog that copies and downloads.
+- Not decided here, left to the owner: whether the editor support for icons joins the existing extension or is a second one.
+- Cost: 230 drawings to maintain by hand; every new icon must pass the validator and have a catalog entry.
+- Removal condition: the set is not used by the site or by any project after one year.
+
+## D47. Icon support joins the existing extension
+
+- Context: D46 left open whether editor support for icons is part of the existing extension or a second one.
+- Decision: it is part of `disgmetidev.ristrel` (0.3.0). The icon data is generated from `packages/ristrel-icons/dist/icons.json` into
+  `vscode/data/icons.json` by `npm run vscode:data`, and a test fails when the file is stale. One install gives class, attribute, property
+  and icon support, and the extension keeps no dependency on the icon package being installed in the project.
+- Added: icon completion after the `#` of a sprite reference and in an import of the icon package, hover with a drawing, `Ristrel: Insert icon`,
+  `Ristrel: Show icon gallery` (a webview with a strict content security policy and no network), two snippets and two settings.
+- 0.3.1 fixed the gallery in high contrast themes (buttons had no border) and was run in Visual Studio Code 1.90.0, the version in
+  `engines.vscode`, in addition to 1.151.1. Both passed the 12 host checks.
+- Cost: the .vsix is 50,514 B, 18,553 B more than 0.2.1 (31,961 B), and every release of the icon set needs a release of the extension.
+- Removal condition: a project needs icon support without the class support, or the extension's size becomes a complaint.
+
+## D48. Optional primitives in the same package, behind a size gate
+
+- Context: the diagnosis of three marketing pages (`diagnosis/phase0/REPORT.md`) found that the core has no display size, no band that spans the window with its content in the page column, no centered block and no portrait ratios. Pages need them; most projects do not.
+- Decision: the pieces live in `css/primitives.css` and ship as `@disgmetidev/ristrel/primitives.css` (`dist/ristrel-primitives.min.css`) inside the same package. The core file does not contain them. Every property they add is in `tokens/properties.json` and `docs/VARIABLES.md`, and their names are in the surface list and the editor data. Icons stay a separate package. Templates will live in the repository, not on npm.
+- Size gate: `tests/core-size.json` records the gzip size of `ristrel.min.css` and a unit test fails when it grows; the test also checks that the core holds none of the primitives. 0.4.0 raised it from 5,889 to 5,893 bytes, by two fixes (links in a vertical `nav` list reach 32 px; a button in `rl-group` follows `--rl-radius-field`). Raising it again needs a changelog line.
+- Radius: Plano keeps its radii (field square, button 6 px). `data-rl-shape="large|pill"` changes buttons and fields of a subtree with the existing variables; other themes will do the same.
+- Fonts: system stacks stay the default. Self-hosted fonts, if any, will be an option outside the main package.
+- Versions: core 0.4.0, extension 0.4.0 (its data is generated from the same sources), icons unchanged until the filled star of Phase 2.
+- Removal condition: the primitives file is merged into the core only if the size gate is raised on purpose and the changelog says why; it is dropped if no template or project uses it.
+
+## D49. Badge, pill and rating as a second optional file; the first filled icon
+
+- Context: the marketing pages of the diagnosis need a status label, a rounded filter or tag and a star rating. The core must not grow (D48).
+- Decision: they live in `css/labels.css`, shipped as `@disgmetidev/ristrel/labels.css`, separate from `primitives.css` so a project takes only what it uses. Both files are built by the same loop in `scripts/build.js` from `optionalSources`. The badge is square by default (Plano keeps its radii); the pill is round by its own property.
+- Rating: five stars drawn as CSS masks, an outline layer and a filled layer cut at `data-rl-value` (0 to 5, half steps). Empty and full differ by shape, not only by tone, so the value survives forced colors and low vision. It is display only; the author gives it `role="img"` and a label. A test fails if the star path in `labels.css` differs from `star-filled.svg`.
+- Icons 0.2.0: `star-filled`, the first icon with a fill (`fill="currentColor"` on the path, never on the `svg`, because `rl-icon` sets `fill: none`). The validator allows a fill only for names in its `FILLED` map, `icons.json` marks `"filled": true`, and `svg(path, { filled: true })` writes it. 231 icons.
+- Cost: labels file 3,648 B minified, 1,094 B gzip (the data-URI stars and eleven value rules are most of it); a duplicated star path in CSS kept equal by a test; every future filled icon needs an entry in `FILLED`.
+- Removal condition: if a project needs interactive ratings or fractional stars, the rating moves to a form component and this one is dropped.
+
+## D50. Surface primitives as a third optional file
+
+- Context: step 3 of the roadmap in `diagnosis/phase0/REPORT.md`: surface, elevation, pill radius and glass, about 0.5 KB.
+- Decision: `css/surfaces.css` (`@disgmetidev/ristrel/surfaces.css`, 1,465 B, 503 B gzip). The pill radius already exists as `--rl-radius-pill` and `data-rl-shape` (D48), so it is not repeated; a panel takes `large` for both attribute values. Elevation is an attribute for any element, with three shadows in the token layer, each with a light and a dark value.
+- Glass: raised at 80% plus `backdrop-filter`, with a prefixed copy fixed at 12px because the WebKit 18.2 build drops a `var()` inside the prefixed property (its unprefixed form is not supported there). The 80% is the limit at which the ink color reaches 4.5:1 over black or white behind it in both modes; a test does that arithmetic. Solid fallbacks: `@supports not (backdrop-filter)`, `prefers-reduced-transparency` and forced colors.
+- Found while testing: Edge on the author's Windows machine reports `prefers-reduced-transparency: reduce` (the system transparency setting is off), so the first run showed the fallback. Tests now set the preference they need through the devtools protocol in Chromium.
+- Cost: a third file to know about; every file adds a line to the extension data. Roadmap step 2 (overlay, media fill, scroll row) is not done.
+- Removal condition: if no template uses glass, it is removed and the file keeps panel and elevation.
+
+## D51. Overlay, media fill and scroll row as a fourth optional file
+
+- Context: step 2 of the roadmap in `diagnosis/phase0/REPORT.md`: layering and media primitives, about 0.6 KB. Glass (D50) also needs a picture behind it to be shown.
+- Decision: `css/overlay.css` (`@disgmetidev/ristrel/overlay.css`, 1,509 B, 627 B gzip; a unit test fails above 700 B gzip). It is named `overlay` and not `media` because the component page `media` already documents the base styles of images. `rl-media` is a grid whose children share one cell (picture, scrim as `::after`, `rl-overlay` layer), so no absolute positioning is used and the box grows with its text.
+- Scrim: dark, light or a bottom gradient, 0.65 strength. The box takes the matching `color-scheme`, so `light-dark()` tokens follow the scrim. The ink color reaches 4.5:1 against the worst picture (pure white behind dark, pure black behind light); the test does that arithmetic from the computed colors. Accent and buttons inside the layer are not covered and the page says so. Forced colors remove the scrim and give the layer Canvas and CanvasText.
+- Glass over a picture is now measured: a test takes a screenshot of a black and white picture behind a glass panel and requires the edge behind the panel to be less than half as sharp as outside it.
+- Scroll row: a grid with flow by column, fixed item width, `scroll-snap-type: x proximity`. It needs `tabindex="0"` and a name from the author.
+- Amendment (after the first review): the layer text now starts at the page column (the band formula for its side padding), the accent inside the layer is mixed 70% toward the scrim and can be replaced with `--rl-on-media-accent`, and a scroll row takes `data-rl-hint="fade"`. The file grew from 627 to 973 B gzip; the declared limit is now 1,000 B. Dark-only themes need a fixed label color on the solid button inside a light scrim, so the layer sets `--rl-button-fg-selected` to black or white.
+- Cost: a fourth file to know about; the example uses SVG pictures drawn for the page, not photographs.
+- Removal condition: if no template uses the scroll row or the scrim, they are dropped and the file keeps the media fill.
+
+## D52. Themes as a fifth optional file, generated from JSON
+
+- Context: step 4 of the roadmap in `diagnosis/phase0/REPORT.md`: a theme layer with roles and a set of themes, about 0.3 KB each. The personalities are the ones the author listed, reworked after review: "SaaS clean" and "contained AI" merged into `clean-saas`, "lively startup" folded into `playful`, and `warm-craft` and `playful` added. Names and `data-rl-look` values are in English.
+- Decision: `tokens/themes.json` is the source; `scripts/build.js` renders `css/themes.css` and ships it as `@disgmetidev/ristrel/themes.css`. The selector is `data-rl-look`, separate from `data-rl-theme` (light or dark), so a look and a scheme combine. A look sets the eight existing color roles, optional fonts and radii; it adds no custom property and no component rule. It lives in the token layer, so any component property and `data-rl-shape` still win.
+- Roles: no new roles (success, warning, a second accent) yet. The core palette has none, and adding them changes the core; left for a later step if a template needs them.
+- Checks: `scripts/themes.js` verifies the same pairs as `scripts/contrast.js` for each theme in both modes; a unit test fails on a theme that falls under 4.5:1 or lacks a role; browser tests read the computed colors of each theme, on hover and pressed too, and the 3:1 edges.
+- Dark-only themes (`dark-dev`, `dark-security`) set `color-scheme: dark` and repeat their palette in both slots of `light-dark()`.
+- Size: 4,293 B minified, 1,200 B gzip for all eight (about 150 B each, because gzip shares the structure); declared limit 400 B per theme and 3 KB for the file.
+- Fonts: system stacks only. The same look differs between operating systems; only Windows has been seen.
+- Distinction rule, measured by `scripts/themes.js` and a unit test: two themes fail together when their accents are under 30 degrees of hue apart (light or dark) and their buttons have the same radius class (square, slight, small, medium, large, pill). The alert must be at least 40 degrees of hue from the accent, light and dark. The soft ink is at least 4.5:1 on ground, plane and raised. A failing pair is fixed by changing a theme, never by relaxing the rule.
+- The themes page lists the themes of the build, with their numbers, from `tokens/themes.json`; no page writes a count by hand.
+- Cost: a fifth file; two themes without a light version; the themes differ by accent, radius and type, not by structure.
+- Removal condition: a theme that no template uses is deleted from the JSON; the file goes if none is used.
+
+## D53. Blocks as recipes: markup that is tested, with no new CSS
+
+- Context: step 5 of the roadmap in `diagnosis/phase0/REPORT.md`: header, hero, card, product card, stats, pricing, footer and search widget built only from steps 1 to 4. CSS only if three templates need it.
+- Decision: eleven recipes (header, hero, search, stats, product, split, card, pricing, testimonials, drawer header, footer) live in `docs/examples/blocks.html`, between `recipe` comments, on one page of a fictional timber yard. `docs/site/blocks.md` repeats each one under its own heading. No CSS was added: the file for each step already covers what the recipes need.
+- Guards: a unit test fails if a recipe uses a class or data attribute the stylesheets do not have, and if the page and the example differ after whitespace is collapsed. Browser tests check the landmarks, the scrim on every picture with text, the button alignment, three statistics in one row, the rating labels, the stretched link, the plans, the footer navigation names and the drawer (opens, Escape, focus returns). The example also goes through the axe, overflow and light/dark checks of every example.
+- Amendment: cards in a grid do take equal heights (a grid stretches its items). `data-rl-anchor="end"` anchors the action at the bottom, `data-rl-fill="plane"` gives tonal bands, `data-rl-theme="dark"` a dark band, `rl-quote` unindents quotes, `data-rl-hint="fade"` shows that a row continues. Pictures are SVG made by code (grain by feTurbulence, light by gradients); they do not replace photographs.
+- Gaps left open, because none has three users yet: the action cannot be pushed to the end of a header row; no vertical centering in a grid; no menu switches between a row and a drawer by width. They are listed on the page.
+- Cost: the page and the example must be regenerated together (the page was written from the example by a script in the scratch folder, not kept in the repository; the test only detects drift).
+- Removal condition: a recipe that no template uses is deleted from both.
+
+## D54. Avatar, rule, orphan span, hint fallback, caps per optional file
+
+- Context: review of the Hill Mill example after D53. A round crop was listed as a gap, a card could stand alone in a two-column row, the rule between rows did not draw, and the edge hint needed a defined behavior where scroll timelines do not exist.
+- Decision: `rl-avatar` (primitives.css) is a round box with a size from the control tokens (`small` 2rem, default 3rem, `large` 4.5rem) and `--rl-avatar-size` for any other. It holds initials in a `span` or an `img`. `rl-rule` gives the `hr` a line, because the reset removes its border. `data-rl-orphan="span"` on `rl-grid` spans an odd last item over both columns while the window is under 31rem; it assumes the two columns that `--rl-grid-column-min: 9rem` makes in a grid that fills the page column. A first version used a container query on the grid; WebKit 18.2 collapsed the tracks of an auto-fit grid that is a size container (four tests failed there), so it was replaced by a media query. The edge hint keeps a static fade where `animation-timeline` is missing, and pads the end of the row by the fade width so the last item is not under it.
+- Weight: primitives went from 857 to 1,139 B gzip over this step (rule and quote about 47 B, avatar and orphan span about 235 B); overlay from 973 to 989 B. The core did not change (5,893 B).
+- Caps: every optional file has its own cap in `tests/unit.test.js` (primitives 1,200, labels 1,150, surfaces 600, overlay 1,000, themes 1,300 B gzip). Primitives has the highest headroom used because it now holds eight unrelated pieces; each is used by the blocks page. Raising a cap needs a reason here.
+- Assets: `ASSETS.md` lists each generated picture with its seed and license and has a table, and a folder (`docs/photos/`), for photographs with rights. A unit test fails if an example picture is not listed.
+- Pictures are generated by `scripts/blocks/page.mjs` and the page by `scripts/blocks/doc.mjs`; they are kept in the repository, which removes the cost noted in D53.
+- Cost: a media query tied to a number (31rem) that follows from `--rl-grid-column-min` and the page padding, and that reads the window, not the grid; a project with another minimum or a narrower grid writes its own rule.
+
+## D55. Site shell: five groups, library titles, light code blocks, one tab stop in the icon grid
+
+- Decision: the side navigation has five groups (Getting started, Customize, Layout, Components, Reference). Pages keep the finer group they are written in; it only orders them inside a group. The page title is `rl-display`, the display scale of the library (`clamp(2.5rem, 1.25rem + 5vw, 5rem)`), so the site uses what it ships. The primitives file is loaded by the site for that reason.
+- Code blocks stay light in light mode. The mockup draws them dark in both modes. Measured in this build: the light palette reaches at least 6.59:1 on the block surface and 5.35:1 on the strip above it; the dark palette used in dark mode reaches at least 6.75:1 and 7.88:1. A dark palette for blocks on a light page is kept in `web/src/code-dark-palette.json`, not used by the site, and every color of it is measured against its background by `web/tests/next.test.js` (lowest value 7.58:1, the comment color; text 15.15:1). Using it later is one custom property block.
+- Why light: one palette per mode keeps the tokens of the code (tag, attribute, string, keyword, comment, number, function, variable) tied to the page colors, so a person who changes the theme variables of the site changes the code too. The cost is less visual weight than the mockup.
+- Blocks on the Installation page wrap (`data-wrap`): every line shows whole, with its indent. A block that is not marked still scrolls, is a tab stop, has a name and a hint (web/tests/next.test.js, "whatever scrolls sideways").
+- Icons: the selected icon is shown in a panel (a sticky column when wide, a sheet when narrow) instead of a dialog, so the choice stays beside the grid. Category is a native select when narrow and buttons when wide. The grid is one tab stop and the arrows move inside it (roving tabindex); without JavaScript every icon is a link and a tab stop. Size is a property of the preview and of what is copied; stroke applies to the whole grid as well. The color control of the interaction list is not built.
+
+## D57. Themes 0.4.1: tokens that make the looks differ, a minimum hue distance, a placeholder
+
+- Context: in 0.4.0 the eight panels looked alike. The notice, the bottom line of a field, the shadows and the headings were the same in every theme; `clean-saas` was 27 degrees of hue from `sober-consulting`; the placeholder color was left to each browser.
+- Decision: a theme in `tokens/themes.json` may carry `edge` (field, base), `notice` (from, tint, rule, width), `shadow` (soft, hard, none), `density` (a factor on the spacing steps 2, 3, 4, 6, 8), `heading` (weight, leading, h1, h2, display size, weight, leading and tracking) and `body` (leading, measure). `scripts/theme-core.js` writes them as existing custom properties; nothing is added to the core, no selector is added, and the Theme builder output is unchanged for a theme without these keys.
+- The registry scan (`scripts/variables.js`) leaves `themes.css` out of the files where a property is declared: a look sets values for properties that other files define.
+- Notice: the fill is the source color (accent, or soft ink) mixed into the plane at `tint` percent, the rule the same color mixed into the ground at `rule` percent, computed the way `color-mix(in srgb)` does. A test holds text and alert text on the fill at 4.5:1 and the rule on the ground at 3:1 in both modes, and a browser test reads the computed colors.
+- Placeholder: `[data-rl-look] ::placeholder` is the soft ink at full opacity, in the layer of the themes. It is in the shared sheet (`LOOK_RULES`), so the Theme builder export has it too. Without a look the core leaves the placeholder to the browser; that is in the roadmap, not changed here.
+- Hue: the least distance between two accents is 30 degrees in light and in dark, whatever the radius (before: only for equal radius classes). The accents moved to meet it; the table is on the themes page, read from the build. Fixed pairs were `editorial` and `dark-security` (11 degrees), `sober-consulting` and `dark-dev` (22) and `sober-consulting` and `clean-saas` (27). The lowest distance now is 31 degrees: eight accents cannot be spread evenly in the arc left once the alert red is kept 40 degrees away, so the other looks differ by radius, type, shadow and spacing.
+- Fonts: the stacks stay system stacks. The page documents that they differ by platform and tests the examples at 320 px with only the generic family. Contrast does not depend on the face.
+- Weight: `ristrel-themes.min.css` went from 1,200 to the figure the build prints, under a cap of 2,400 B (the unit test for the optional files; the older limit of 3 KB for the whole file stays). Each theme block is under 600 B gzip. The cause is the new values, about eighteen lines for each theme.
+- The themes page has an example for each theme with its own CSS file (`web/src/theme-samples.css`, budget 2,000 B gzip, measured by a test), a script (`themes-page.js`, budget 1,200 B) and six pictures drawn by `web/src/theme-images.js`, listed in `ASSETS.md`. The site sets its own look on the page, so a stage returns to the library defaults for what the site sets and a theme does not (fonts, weight, action and field borders).
+- Not covered: the examples are checked in Edge, Firefox and WebKit but not with a screen reader; a picture does not follow the look; the tests were written after the code, not before.
+
+## D56. Theme builder: one seed, derived roles, the build's own color code
+
+- Decision: the Theme builder derives a whole theme from one seed color in OKLCH (neutrals tinted by a fifth of the seed chroma up to 0.02, accent and alert moved in lightness until each pair reaches 4.5:1, chroma reduced when the color leaves sRGB). The page tells the person when their color changed ("Your color #X became #Y").
+- The color code lives in `scripts/theme-core.js` without imports. `scripts/themes.js` (the build) and the page load the same file, so the block the page exports is the block the build writes. A test runs 213 seeds (13 adverse: yellow, near white, near black, pure red, blue and green, greys, zero chroma; 200 from a fixed generator) with three option sets in Node and in each engine and compares the output byte for byte.
+- The alert is chosen by the real hue gap (40 degrees, HSL hue as `separationFailures` measures it) against the accent in both modes; a grey accent has no hue to avoid and is exempt.
+- Non-text contrast: control borders and the focus ring are drawn with ink-soft and accent in the core, so holding those two at 4.5:1 on every surface also holds the 3:1. The divider line is not held to a ratio and the page says so.
+- Export is off (aria-disabled, with the failing pair named in a live region) while any pair is under 4.5:1, which only a manual role adjustment can cause. A seed that is not a color shows an error in an assertive live region.
+- Weight: builder-page.js 1,776 B and theme-core.js 3,237 B gzip, 5,013 B together, under the 6,144 B limit a test enforces. The copies served to the browser lose whole-line comments and indentation; the sources are the ones read and tested.
+- Without JavaScript the page shows a notice and the eight themes with their CSS. The preview panels are inert: they are an illustration, not controls.
+- Not covered: the text color on a photograph under a scrim (the overlay file has its own guarantee), and any font load, since the fonts are system stacks.

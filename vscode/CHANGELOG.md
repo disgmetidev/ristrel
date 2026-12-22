@@ -1,0 +1,61 @@
+# Changelog
+
+## 0.4.0
+
+Names are those of Ristrel 0.4.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.
+
+- Completion, hover and checks know the classes, attributes and properties of `primitives.css`: `rl-band`, `rl-center`, `rl-display`, `rl-lead`, `data-rl-width`, `data-rl-shape`, `data-rl-align`, the portrait ratios and 17 properties; and of `labels.css`: `rl-badge`, `rl-pill`, `rl-rating`, `data-rl-value` and 26 properties; and of `surfaces.css`: `rl-surface`, `data-rl-elevation`, `data-rl-surface` and 9 properties; and of `overlay.css`: `rl-media`, `rl-overlay`, `rl-scroll-row`, `data-rl-scrim` and 8 properties; and of `themes.css`: `data-rl-look` with its eight values.
+- Completion, hover and checks know `rl-avatar`, `rl-rule`, `rl-quote`, `data-rl-orphan`, `data-rl-hint` and their properties.
+- The icon `star-filled` (231 icons now), with its drawing in hover and the gallery.
+- The demo film no longer says the icon gallery has a search; it shows what the gallery does: copy the name, the markup or the SVG, or insert.
+
+## 0.3.1
+
+Names are those of Ristrel 0.3.1. Icons are those of @disgmetidev/ristrel-icons 0.1.0.
+
+- The icon gallery keeps its buttons visible in the high contrast themes: they have a border, and the icon cells fall back to the contrast border when the theme has no panel border.
+- The gallery shows keyboard focus on its buttons and its search box.
+- The extension was run in Visual Studio Code 1.90.0, the version in `engines.vscode`, and its 12 host checks passed.
+- The demo film shows the icon features.
+
+## 0.3.0
+
+Names are those of Ristrel 0.3.1. Icons are those of @disgmetidev/ristrel-icons 0.1.0.
+
+- Icon completion after the # of a sprite reference and inside an import from the icon package, with a drawing of each icon. Aliases and tags are searched.
+- Hover on an icon name or an exported name shows its drawing.
+- Commands `Ristrel: Insert icon` (a picker with drawings) and `Ristrel: Show icon gallery` (a panel with search and copy, offline).
+- Snippets `rl:icon` and `rl:icon-button`.
+- Settings `ristrel.icons.insertAs` and `ristrel.icons.spritePath`.
+- `rl-icon`, the icon sizes of `data-rl-size`, `--rl-icon-size` and `--rl-icon-stroke` are known names. `rl-icon` is not reported when the installed core package lacks it, because it belongs to the icon package.
+- `Ristrel: Open documentation` on an icon name opens it on the Icons page.
+
+## 0.2.1
+
+No change to the code. The README has a new 50 second film of the extension at work.
+
+## 0.2.0
+
+Names are those of Ristrel 0.3.1, which has the same names as 0.3.0.
+
+- Snippet prefixes are now `rl:` (`rl:form`, `rl:button`), so a snippet is never listed next to a class of the same name inside a class attribute.
+- Snippets come from the completion list, first and preselected, so Emmet does not take their place. They are no longer declared in the manifest.
+- A class, attribute or property that is the start of a known name is not reported while the cursor is on it.
+- Images of the extension at work in the README.
+
+## 0.1.1
+
+Names are still those of Ristrel 0.3.0.
+
+- Fixed: the Features tab reported "Unknown language" for the snippets of vue, svelte, astro, twig, nunjucks, liquid, erb and ejs. Snippets are now contributed for html, php, handlebars and razor, and offered by the completion provider in the other languages.
+
+## 0.1.0
+
+First release. Names are those of Ristrel 0.3.0.
+
+- Completion of `rl-` classes, `data-rl-*` attributes and their values, and `--rl-*` custom properties.
+- Hover text for every one of those names, taken from the package documentation, with a link to its page.
+- Snippets for the components, prefixed `rl-`.
+- Diagnostics for names Ristrel does not have, with a quick fix to the closest name.
+- Reads the Ristrel package installed in the project and reports when its version differs from the one the extension was built for.
+- Commands: open documentation, open example, show version, check open files again.

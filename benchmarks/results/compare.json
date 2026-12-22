@@ -1,0 +1,291 @@
+{
+  "browser": "159.0.4402.72",
+  "ristrel": {
+    "css": {
+      "raw": 30611,
+      "gzip": 5893,
+      "brotli": 5215
+    },
+    "js": {
+      "raw": 4006,
+      "gzip": 1637,
+      "brotli": 1409
+    },
+    "markup": {
+      "screen": {
+        "lines": 85,
+        "elements": 79,
+        "bytes": 3775,
+        "classNames": 52
+      },
+      "form": {
+        "lines": 34,
+        "elements": 29,
+        "bytes": 1598,
+        "classNames": 26
+      }
+    },
+    "customPropertiesDeclared": 67,
+    "themeSwitchMs": 0.4,
+    "axeViolations": {
+      "light": {
+        "initial": [],
+        "invalid form": [],
+        "open dialog": [],
+        "open menu": []
+      },
+      "dark": {
+        "initial": [],
+        "invalid form": [],
+        "open dialog": [],
+        "open menu": []
+      }
+    },
+    "behavior": {
+      "controlsExposedAsInvalidByChromium": 3,
+      "invalidMessagesInDescriptions": 3,
+      "controlsWithAriaInvalidAttribute": 3,
+      "focusMovedToFirstInvalid": true,
+      "dialogTakesFocus": true,
+      "dialogReturnsFocus": true,
+      "arrowKeysSwitchTabs": true
+    },
+    "withoutJavaScript": {
+      "menuOpens": true,
+      "dialogOpens": true,
+      "accordionOpens": true,
+      "billingContentReachable": true
+    },
+    "importsWithoutDom": true,
+    "customPropertiesSettable": 356
+  },
+  "bootstrap": {
+    "css": {
+      "raw": 232360,
+      "gzip": 30691,
+      "brotli": 22775
+    },
+    "js": {
+      "raw": 80669,
+      "gzip": 23859,
+      "brotli": 21202
+    },
+    "markup": {
+      "screen": {
+        "lines": 113,
+        "elements": 97,
+        "bytes": 5817,
+        "classNames": 133
+      },
+      "form": {
+        "lines": 51,
+        "elements": 37,
+        "bytes": 1932,
+        "classNames": 53
+      }
+    },
+    "customPropertiesDeclared": 449,
+    "themeSwitchMs": 0.3,
+    "axeViolations": {
+      "light": {
+        "initial": [],
+        "invalid form": [],
+        "open dialog": [],
+        "open menu": []
+      },
+      "dark": {
+        "initial": [],
+        "invalid form": [],
+        "open dialog": [],
+        "open menu": []
+      }
+    },
+    "behavior": {
+      "controlsExposedAsInvalidByChromium": 1,
+      "invalidMessagesInDescriptions": 0,
+      "controlsWithAriaInvalidAttribute": 0,
+      "focusMovedToFirstInvalid": false,
+      "dialogTakesFocus": true,
+      "dialogReturnsFocus": true,
+      "arrowKeysSwitchTabs": true
+    },
+    "withoutJavaScript": {
+      "menuOpens": false,
+      "dialogOpens": false,
+      "accordionOpens": false,
+      "billingContentReachable": false
+    },
+    "importsWithoutDom": false
+  },
+  "bootstrapSubset": {
+    "css": {
+      "raw": 96240,
+      "gzip": 15260,
+      "brotli": 12092
+    },
+    "js": {
+      "raw": 62627,
+      "gzip": 19261,
+      "brotli": 17128
+    },
+    "markup": {
+      "screen": {
+        "lines": 113,
+        "elements": 97,
+        "bytes": 5817,
+        "classNames": 133
+      },
+      "form": {
+        "lines": 51,
+        "elements": 37,
+        "bytes": 1932,
+        "classNames": 53
+      }
+    },
+    "customPropertiesDeclared": 254,
+    "themeSwitchMs": 0.3,
+    "axeViolations": {
+      "light": {
+        "initial": [],
+        "invalid form": [],
+        "open dialog": [],
+        "open menu": []
+      },
+      "dark": {
+        "initial": [],
+        "invalid form": [],
+        "open dialog": [],
+        "open menu": []
+      }
+    },
+    "behavior": {
+      "controlsExposedAsInvalidByChromium": 1,
+      "invalidMessagesInDescriptions": 0,
+      "controlsWithAriaInvalidAttribute": 0,
+      "focusMovedToFirstInvalid": false,
+      "dialogTakesFocus": true,
+      "dialogReturnsFocus": true,
+      "arrowKeysSwitchTabs": true
+    },
+    "withoutJavaScript": {
+      "menuOpens": false,
+      "dialogOpens": false,
+      "accordionOpens": false,
+      "billingContentReachable": false
+    }
+  },
+  "subsetPixelsDifferingFromFull": {
+    "320": 4,
+    "1280": 4
+  },
+  "bootstrapEquivalentsCss": {
+    "raw": 118416,
+    "gzip": 18032,
+    "brotli": 14092
+  },
+  "grid": {
+    "ristrelGridRuleBytes": 225,
+    "bootstrapGridOnlyCss": {
+      "raw": 11584,
+      "gzip": 1615,
+      "brotli": 1030
+    },
+    "bootstrapGridDistCss": {
+      "raw": 51789,
+      "gzip": 5920,
+      "brotli": 2840
+    },
+    "ristrel": {
+      "elements": 37,
+      "bytes": 1235,
+      "classNames": 25,
+      "columnsAt": {
+        "320": 1,
+        "768": 2,
+        "1280": 3
+      }
+    },
+    "bootstrap": {
+      "elements": 37,
+      "bytes": 1204,
+      "classNames": 30,
+      "columnsAt": {
+        "320": 1,
+        "768": 2,
+        "1280": 3
+      }
+    }
+  },
+  "sidebar": {
+    "ristrelSidebarRuleBytes": 296,
+    "bootstrapGridOnlyCss": {
+      "raw": 11584,
+      "gzip": 1615,
+      "brotli": 1030
+    },
+    "ristrel": {
+      "elements": 11,
+      "bytes": 506,
+      "classNames": 4,
+      "sidebarWidthAt": {
+        "320": 288,
+        "768": 256,
+        "1280": 256
+      }
+    },
+    "bootstrap": {
+      "elements": 11,
+      "bytes": 506,
+      "classNames": 8,
+      "sidebarWidthAt": {
+        "320": 320,
+        "768": 240,
+        "1280": 380
+      }
+    }
+  },
+  "bootstrapEquivalentsJs": {
+    "raw": 66543,
+    "gzip": 19865,
+    "brotli": 17679
+  },
+  "drawer": {
+    "ristrelRuleBytes": 377,
+    "ristrelMarkup": {
+      "elements": 16,
+      "bytes": 863,
+      "classNames": 11
+    },
+    "bootstrapMarkup": {
+      "elements": 19,
+      "bytes": 1217,
+      "classNames": 25
+    }
+  },
+  "candidateCostsOverSubset": {
+    "badge": {
+      "cssGzip": 121,
+      "jsGzip": 0
+    },
+    "tooltip": {
+      "cssGzip": 514,
+      "jsGzip": 3387
+    },
+    "toast": {
+      "cssGzip": 322,
+      "jsGzip": 573
+    },
+    "drawer": {
+      "cssGzip": 780,
+      "jsGzip": 604
+    },
+    "spinner": {
+      "cssGzip": 248,
+      "jsGzip": 0
+    },
+    "pagination": {
+      "cssGzip": 377,
+      "jsGzip": 0
+    }
+  }
+}

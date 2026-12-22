@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap equivalents</title>
+  <link rel="icon" href="data:,">
+  <!-- Written for this comparison from the v5.3 documentation; these are not Bootstrap's own pages. -->
+  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#content">Skip to content</a>
+<main class="container py-4" id="content">
+  <h1>Bootstrap equivalents</h1>
+  <nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="#">Catalogue</a></li>
+      <li class="breadcrumb-item"><a href="#">Softwood</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Douglas fir</li>
+    </ol>
+  </nav>
+  <div class="table-responsive">
+    <table class="table">
+      <caption class="caption-top">Lines on order 2041</caption>
+      <thead><tr><th scope="col">Timber</th><th scope="col">Section</th><th scope="col" class="text-end">Price</th></tr></thead>
+      <tbody><tr><th scope="row">Douglas fir</th><td>47 x 100</td><td class="text-end">126.00</td></tr></tbody>
+    </table>
+  </div>
+  <div class="alert alert-success" role="status">Delivery saved. The driver receives it today.</div>
+  <div class="alert alert-danger" role="alert">The order was not sent: the yard is closed until Monday.</div>
+  <button class="btn btn-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#filters" aria-controls="filters">Filter orders</button>
+</main>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="filters" aria-labelledby="filters-title">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title h5" id="filters-title">Filter orders</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <fieldset class="mb-3">
+      <legend class="form-label fs-6">Status</legend>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="draft"><label class="form-check-label" for="draft">Draft</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="sent"><label class="form-check-label" for="sent">Sent to the yard</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="delivered"><label class="form-check-label" for="delivered">Delivered</label></div>
+    </fieldset>
+    <button class="btn btn-primary" type="button" data-bs-dismiss="offcanvas">Apply filters</button>
+    <button class="btn btn-secondary" type="button" data-bs-dismiss="offcanvas">Cancel</button>
+  </div>
+</div>
+<script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

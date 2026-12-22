@@ -1,0 +1,12 @@
+@layer rl.components {
+  /* A field with something fixed beside it: a unit, a prefix or an action. The pieces share one outline. */
+  .rl-group { display: flex; align-items: stretch; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-group > * { flex: none; min-block-size: var(--rl-input-height, var(--rl-control-medium)); }
+  .rl-group > .rl-input { flex: 1 1 auto; min-inline-size: 0; }
+  .rl-group > select.rl-input { flex: none; inline-size: auto; }
+  .rl-group > :not(:first-child) { margin-inline-start: calc(var(--rl-edge-thin) * -1); border-start-start-radius: 0; border-end-start-radius: 0; }
+  .rl-group > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .rl-group > .rl-button { --rl-button-radius: var(--rl-radius-field); }
+  /* Text that is not typed in: it takes the surface of the page, and the same heavy base line as the field. */
+  .rl-addon { display: flex; align-items: center; padding-inline: var(--rl-addon-padding, var(--rl-space-3)); color: var(--rl-addon-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-addon-bg, var(--rl-muted-bg, var(--rl-plane))); border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-ink-soft))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-ink-soft))); white-space: nowrap; }
+}

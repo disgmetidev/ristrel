@@ -1,0 +1,223 @@
+{
+  "name": "ristrel",
+  "displayName": "Ristrel",
+  "description": "Completion, hover documentation, snippets, diagnostics and an icon picker for the Ristrel CSS library.",
+  "version": "0.4.0",
+  "publisher": "disgmetidev",
+  "license": "MIT",
+  "author": "disgmetidev",
+  "homepage": "https://disgmetidev.github.io/ristrel/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/disgmetidev/ristrel.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/disgmetidev/ristrel/issues"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Snippets",
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "ristrel",
+    "css",
+    "intellisense",
+    "autocomplete",
+    "design-tokens",
+    "class",
+    "snippets",
+    "icons",
+    "svg"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:html",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:astro",
+    "onLanguage:php",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:markdown",
+    "onLanguage:mdx",
+    "onLanguage:handlebars",
+    "onLanguage:twig",
+    "onLanguage:nunjucks",
+    "onLanguage:liquid",
+    "onLanguage:razor",
+    "onLanguage:erb",
+    "onLanguage:ejs",
+    "onLanguage:css",
+    "onLanguage:scss",
+    "onLanguage:less"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Reading the installed package needs local files. The bundled names work everywhere."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "ristrel.openDocs",
+        "title": "Open documentation",
+        "category": "Ristrel"
+      },
+      {
+        "command": "ristrel.openExample",
+        "title": "Open example",
+        "category": "Ristrel"
+      },
+      {
+        "command": "ristrel.showVersion",
+        "title": "Show version",
+        "category": "Ristrel"
+      },
+      {
+        "command": "ristrel.refresh",
+        "title": "Check open files again",
+        "category": "Ristrel"
+      },
+      {
+        "command": "ristrel.insertIcon",
+        "title": "Insert icon",
+        "category": "Ristrel"
+      },
+      {
+        "command": "ristrel.showIcons",
+        "title": "Show icon gallery",
+        "category": "Ristrel"
+      }
+    ],
+    "configuration": {
+      "title": "Ristrel",
+      "properties": {
+        "ristrel.diagnostics": {
+          "type": "string",
+          "enum": [
+            "off",
+            "information",
+            "warning",
+            "error"
+          ],
+          "default": "warning",
+          "markdownDescription": "How to report names that Ristrel does not have: classes that start with `rl-`, `data-rl-*` attributes and values, and `--rl-*` custom properties."
+        },
+        "ristrel.classAttributes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "class",
+            "className",
+            ":class",
+            "class:list",
+            "ngClass"
+          ],
+          "markdownDescription": "Attributes whose value is a list of classes. Completion and diagnostics read the quoted strings inside them."
+        },
+        "ristrel.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "html",
+            "vue",
+            "svelte",
+            "astro",
+            "php",
+            "javascriptreact",
+            "typescriptreact",
+            "javascript",
+            "typescript",
+            "markdown",
+            "mdx",
+            "handlebars",
+            "twig",
+            "nunjucks",
+            "liquid",
+            "razor",
+            "erb",
+            "ejs",
+            "css",
+            "scss",
+            "less"
+          ],
+          "markdownDescription": "Language identifiers the extension works in. Reload the window after changing it."
+        },
+        "ristrel.icons.insertAs": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "sprite",
+            "inline",
+            "module"
+          ],
+          "default": "auto",
+          "markdownDescription": "What Insert icon writes. `sprite` is an `svg` with a `use` that points to the sprite, `inline` is the whole SVG, `module` is `svg(nameIcon)` for the ES module. `auto` writes `module` in JavaScript and TypeScript files and `sprite` elsewhere."
+        },
+        "ristrel.icons.spritePath": {
+          "type": "string",
+          "default": "/sprite.svg",
+          "markdownDescription": "The address of the sprite file in your site, used by the `sprite` form of Insert icon."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[html]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      },
+      "[vue]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      },
+      "[svelte]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      },
+      "[astro]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      },
+      "[javascriptreact]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      },
+      "[typescriptreact]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      },
+      "[php]": {
+        "editor.quickSuggestions": {
+          "strings": "on"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "data": "node scripts/generate-data.mjs",
+    "icon": "node scripts/make-icon.mjs",
+    "package": "npx --yes @vscode/vsce@4.1.1 package"
+  }
+}

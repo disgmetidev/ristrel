@@ -1,0 +1,356 @@
+{
+  "browser": "159.0.4402.55",
+  "modal": {
+    "role": "dialog",
+    "ariaModal": "true",
+    "nativeDialog": false,
+    "focusInside": true,
+    "behindIsInert": false,
+    "tabOrder": [
+      "inside:btn-close",
+      "inside:Close",
+      "inside:btn-close",
+      "inside:Close",
+      "inside:btn-close",
+      "inside:Close"
+    ],
+    "focusReachesPageBehind": false,
+    "escapeCloses": true,
+    "focusReturns": true
+  },
+  "offcanvas": {
+    "role": "dialog",
+    "ariaModal": "true",
+    "nativeDialog": false,
+    "focusInside": true,
+    "behindIsInert": false,
+    "tabOrder": [
+      "inside:btn-close",
+      "inside:Link",
+      "inside:btn-close",
+      "inside:Link",
+      "inside:btn-close",
+      "inside:Link"
+    ],
+    "focusReachesPageBehind": false,
+    "escapeCloses": true,
+    "focusReturns": true
+  },
+  "dropdown": {
+    "expanded": "true",
+    "menuRole": null,
+    "hasPopup": null,
+    "focusAfterEnter": "trigger",
+    "after ArrowDown": "Alpha",
+    "after ArrowDown x2": "Bravo",
+    "after End": "Bravo",
+    "after Home": "Bravo",
+    "after c": "Bravo",
+    "escapeCloses": true,
+    "focusReturns": true
+  },
+  "tabs": {
+    "initial": {
+      "focus": "t1",
+      "selected": "t1",
+      "tabindex": [
+        null,
+        "-1",
+        "-1"
+      ]
+    },
+    "ArrowRight": {
+      "focus": "t2",
+      "selected": "t2",
+      "tabindex": [
+        "-1",
+        null,
+        "-1"
+      ]
+    },
+    "End": {
+      "focus": "t3",
+      "selected": "t3",
+      "tabindex": [
+        "-1",
+        "-1",
+        null
+      ]
+    },
+    "Home": {
+      "focus": "t1",
+      "selected": "t1",
+      "tabindex": [
+        null,
+        "-1",
+        "-1"
+      ]
+    }
+  },
+  "accordion": {
+    "focusAfterArrowDown": "trigger",
+    "nativeDetails": false,
+    "expandedAfterEnter": "false"
+  },
+  "tooltip": {
+    "shown": true,
+    "describedBy": true,
+    "escapeDismisses": false
+  },
+  "popover": {
+    "shown": true,
+    "describedBy": true,
+    "escapeDismisses": false
+  },
+  "carousel": {
+    "autoplays with no-preference": true,
+    "hasPauseControl": false,
+    "ariaLive": null,
+    "autoplays with reduce": true
+  },
+  "validation": {
+    "ariaInvalid": null,
+    "ariaDescribedby": null,
+    "messageVisible": true
+  },
+  "runtimeTheming": {
+    "button": {
+      "before": "rgb(13, 110, 253)",
+      "after": "rgb(13, 110, 253)",
+      "follows": false
+    },
+    "link": {
+      "before": "rgb(13, 110, 253)",
+      "after": "rgb(13, 110, 253)",
+      "follows": false
+    },
+    "checkbox": {
+      "before": "rgb(13, 110, 253)",
+      "after": "rgb(13, 110, 253)",
+      "follows": false
+    },
+    "navPill": {
+      "before": "rgb(13, 110, 253)",
+      "after": "rgb(13, 110, 253)",
+      "follows": false
+    },
+    "progressBar": {
+      "before": "rgb(13, 110, 253)",
+      "after": "rgb(13, 110, 253)",
+      "follows": false
+    },
+    "pagination": {
+      "before": "rgb(13, 110, 253)",
+      "after": "rgb(13, 110, 253)",
+      "follows": false
+    }
+  },
+  "darkMode": {
+    "light": {
+      "background": "rgb(255, 255, 255)",
+      "colorScheme": "normal"
+    },
+    "systemDark": {
+      "background": "rgb(255, 255, 255)",
+      "colorScheme": "normal"
+    },
+    "attributeDark": {
+      "background": "rgb(33, 37, 41)",
+      "colorScheme": "dark"
+    }
+  },
+  "focus": {
+    "button": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "rgba(49, 132, 253, 0.5) 0px 0px 0px 4px",
+      "borderColor": "rgb(10, 88, 202)",
+      "restingBorder": "rgb(13, 110, 253)",
+      "ringContrastOnWhite": 1.84,
+      "borderChangeContrast": 1.43,
+      "size": "72x38"
+    },
+    "input": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px",
+      "borderColor": "rgb(134, 183, 254)",
+      "restingBorder": "rgb(222, 226, 230)",
+      "ringContrastOnWhite": 1.41,
+      "borderChangeContrast": 1.58,
+      "size": "1232x38"
+    },
+    "check": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px",
+      "borderColor": "rgb(134, 183, 254)",
+      "restingBorder": "rgb(222, 226, 230)",
+      "ringContrastOnWhite": 1.41,
+      "borderChangeContrast": 1.58,
+      "size": "16x16"
+    },
+    "close": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "rgba(13, 110, 253, 0.25) 0px 0px 0px 4px",
+      "borderColor": "rgb(0, 0, 0)",
+      "restingBorder": "rgb(0, 0, 0)",
+      "ringContrastOnWhite": 1.41,
+      "borderChangeContrast": 1,
+      "size": "24x24"
+    }
+  },
+  "focusForcedColors": {
+    "button": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "none",
+      "borderColor": "rgb(55, 0, 110)",
+      "restingBorder": "rgb(0, 0, 0)",
+      "ringContrastOnWhite": null,
+      "borderChangeContrast": 1.39,
+      "size": "72x38"
+    },
+    "input": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "none",
+      "borderColor": "rgb(55, 0, 110)",
+      "restingBorder": "rgb(0, 0, 0)",
+      "ringContrastOnWhite": null,
+      "borderChangeContrast": 1.39,
+      "size": "1232x38"
+    },
+    "check": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "none",
+      "borderColor": "rgb(55, 0, 110)",
+      "restingBorder": "rgb(0, 0, 0)",
+      "ringContrastOnWhite": null,
+      "borderChangeContrast": 1.39,
+      "size": "16x16"
+    },
+    "close": {
+      "visible": true,
+      "outline": "none",
+      "boxShadow": "none",
+      "borderColor": "rgb(55, 0, 110)",
+      "restingBorder": "rgb(0, 0, 0)",
+      "ringContrastOnWhite": null,
+      "borderChangeContrast": 1.39,
+      "size": "24x24"
+    }
+  },
+  "contrastLight": [
+    {
+      "element": "Outline warning",
+      "ratio": 1.63,
+      "foreground": "#ffc107",
+      "background": "#ffffff"
+    },
+    {
+      "element": "Text warning",
+      "ratio": 1.63,
+      "foreground": "#ffc107",
+      "background": "#ffffff"
+    },
+    {
+      "element": "Outline info",
+      "ratio": 1.95,
+      "foreground": "#0dcaf0",
+      "background": "#ffffff"
+    },
+    {
+      "element": "Text info",
+      "ratio": 1.95,
+      "foreground": "#0dcaf0",
+      "background": "#ffffff"
+    },
+    {
+      "element": "Outline light",
+      "ratio": 1.05,
+      "foreground": "#f8f9fa",
+      "background": "#ffffff"
+    },
+    {
+      "element": "Text light",
+      "ratio": 1.05,
+      "foreground": "#f8f9fa",
+      "background": "#ffffff"
+    },
+    {
+      "element": "Tertiary",
+      "ratio": 3.12,
+      "foreground": "#909294",
+      "background": "#ffffff"
+    }
+  ],
+  "contrastDark": [
+    {
+      "element": "Outline primary",
+      "ratio": 3.42,
+      "foreground": "#0d6efd",
+      "background": "#212529"
+    },
+    {
+      "element": "Text primary",
+      "ratio": 3.42,
+      "foreground": "#0d6efd",
+      "background": "#212529"
+    },
+    {
+      "element": "Outline secondary",
+      "ratio": 3.28,
+      "foreground": "#6c757d",
+      "background": "#212529"
+    },
+    {
+      "element": "Text secondary",
+      "ratio": 3.28,
+      "foreground": "#6c757d",
+      "background": "#212529"
+    },
+    {
+      "element": "Outline success",
+      "ratio": 3.4,
+      "foreground": "#198754",
+      "background": "#212529"
+    },
+    {
+      "element": "Text success",
+      "ratio": 3.4,
+      "foreground": "#198754",
+      "background": "#212529"
+    },
+    {
+      "element": "Outline danger",
+      "ratio": 3.4,
+      "foreground": "#dc3545",
+      "background": "#212529"
+    },
+    {
+      "element": "Text danger",
+      "ratio": 3.4,
+      "foreground": "#dc3545",
+      "background": "#212529"
+    },
+    {
+      "element": "Tertiary",
+      "ratio": 4.09,
+      "foreground": "#808488",
+      "background": "#212529"
+    }
+  ],
+  "rtl": {
+    "ltrSheetInRtlDocument": {
+      "marginLeft": "16px",
+      "marginRight": "0px"
+    },
+    "rtlSheetInRtlDocument": {
+      "marginLeft": "0px",
+      "marginRight": "16px"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "target": "bootstrap",
+    "imports": false,
+    "error": "ReferenceError: document is not defined"
+  },
+  {
+    "target": "bootstrap/js/dist/modal.js",
+    "imports": false,
+    "error": "ReferenceError: document is not defined"
+  },
+  {
+    "target": "bootstrap/js/dist/collapse.js",
+    "imports": false,
+    "error": "ReferenceError: document is not defined"
+  },
+  {
+    "target": "bootstrap/js/dist/tab.js",
+    "imports": false,
+    "error": "ReferenceError: document is not defined"
+  }
+]

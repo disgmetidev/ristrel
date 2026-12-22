@@ -1,0 +1,4154 @@
+{
+ "ristrel": "0.4.1",
+ "site": "https://disgmetidev.github.io/ristrel/",
+ "classes": [
+  {
+   "name": "rl-accordion",
+   "kind": "component",
+   "text": "`details.rl-accordion` > `summary` and content.",
+   "title": "Accordion",
+   "page": "components/accordion.html"
+  },
+  {
+   "name": "rl-addon",
+   "kind": "component",
+   "text": "`rl-group` holds a field with `rl-addon` text or a button beside it, in one outline.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-avatar",
+   "kind": "component",
+   "text": "`rl-avatar` is a round box for a person: initials in a `span`, or a photograph in an `img`, which is cropped to the circle.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-badge",
+   "kind": "component",
+   "text": "`rl-badge` is a short boxed label on a `span`.",
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
+   "name": "rl-band",
+   "kind": "component",
+   "text": "The sides of the layer follow the page column: its text starts where an `rl-page` or `rl-band` text starts, at any window width.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "name": "rl-button",
+   "kind": "component",
+   "text": "Use a `button` element; use a link with `rl-button` only when it navigates.",
+   "title": "Button",
+   "page": "components/button.html"
+  },
+  {
+   "name": "rl-center",
+   "kind": "component",
+   "text": "`rl-center` narrows a block to the measure of prose and centers it.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-choice",
+   "kind": "component",
+   "text": "A checkbox or radio goes in `rl-choice`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-clearfix",
+   "kind": "component",
+   "text": "`rl-clearfix` on a box that contains floated children.",
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-code",
+   "kind": "component",
+   "text": "`div.rl-code` > `div.rl-code-head` and `pre` > `code`.",
+   "title": "Code block and key",
+   "page": "components/code.html"
+  },
+  {
+   "name": "rl-code-head",
+   "kind": "component",
+   "text": "`div.rl-code` > `div.rl-code-head` and `pre` > `code`.",
+   "title": "Code block and key",
+   "page": "components/code.html"
+  },
+  {
+   "name": "rl-dialog",
+   "kind": "component",
+   "text": "`dialog.rl-dialog` with `aria-labelledby`, usually holding `form method=\"dialog\"`.",
+   "title": "Dialog and drawer",
+   "page": "components/dialog.html"
+  },
+  {
+   "name": "rl-display",
+   "kind": "component",
+   "text": "`rl-display` is a large heading and `rl-lead` is the paragraph under it.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-error",
+   "kind": "component",
+   "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-field",
+   "kind": "component",
+   "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-float",
+   "kind": "component",
+   "text": "`rl-float` holds a field and its label, with the label inside the field until there is a value.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-form",
+   "kind": "component",
+   "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-grid",
+   "kind": "component",
+   "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-group",
+   "kind": "component",
+   "text": "`rl-group` holds a field with `rl-addon` text or a button beside it, in one outline.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-help",
+   "kind": "component",
+   "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-icon-link",
+   "kind": "component",
+   "text": "`rl-icon-link` holds an `svg` and text.",
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-input",
+   "kind": "component",
+   "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-kbd",
+   "kind": "component",
+   "text": "A key is `kbd.rl-kbd`.",
+   "title": "Code block and key",
+   "page": "components/code.html"
+  },
+  {
+   "name": "rl-label",
+   "kind": "component",
+   "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-lead",
+   "kind": "component",
+   "text": "`rl-display` is a large heading and `rl-lead` is the paragraph under it.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-media",
+   "kind": "component",
+   "text": "`rl-media` is the box.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "name": "rl-nav",
+   "kind": "component",
+   "text": "`rl-nav` styles a list of places without underlines.",
+   "title": "Navigation and pagination",
+   "page": "components/navigation.html"
+  },
+  {
+   "name": "rl-notice",
+   "kind": "component",
+   "text": "`rl-notice` on a `p` or `div`.",
+   "title": "Notice",
+   "page": "components/notice.html"
+  },
+  {
+   "name": "rl-overlay",
+   "kind": "component",
+   "text": "The picture, the scrim and the `rl-overlay` layer all sit in the same grid cell, so the box is as tall as the picture or its minimum height, whichever is larger, and grows if the layer has more text than that.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "name": "rl-page",
+   "kind": "component",
+   "text": "`rl-page` wraps the content.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-pill",
+   "kind": "component",
+   "text": "`rl-pill` is a rounded label on a `span`, an `a` or a `button`.",
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
+   "name": "rl-popover",
+   "kind": "component",
+   "text": "`button popovertarget=\"id\"` and `div.rl-popover[popover]` holding buttons in an `rl-stack`.",
+   "title": "Popover",
+   "page": "components/popover.html"
+  },
+  {
+   "name": "rl-quote",
+   "kind": "component",
+   "text": "`rl-quote` is a block quote at the lead size, without the indent the browser gives it.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-range",
+   "kind": "component",
+   "text": "`rl-range` is a slider.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "rl-rating",
+   "kind": "component",
+   "text": "`rl-rating` is five stars drawn by the stylesheet, filled up to `data-rl-value`.",
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
+   "name": "rl-ratio",
+   "kind": "component",
+   "text": "`rl-ratio` fixes the shape of a box.",
+   "title": "Media",
+   "page": "components/media.html"
+  },
+  {
+   "name": "rl-row",
+   "kind": "component",
+   "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-rule",
+   "kind": "component",
+   "text": "`rl-rule` is a thin line for an `hr`: the reset removes the border of `hr`, so a bare `hr` draws nothing.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-scroll-row",
+   "kind": "component",
+   "text": "`data-rl-hint=\"fade\"` on `rl-scroll-row`: the end of the row fades while there is more to scroll to.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "name": "rl-section",
+   "kind": "component",
+   "text": "`rl-section` holds a heading and its content.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-sidebar",
+   "kind": "component",
+   "text": "`rl-sidebar` holds two children: the content and an `aside` or `nav`, which is the side column.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-skip",
+   "kind": "component",
+   "text": "`a.rl-skip href=\"#main\"` as the first element of `body`;",
+   "title": "Skip link",
+   "page": "components/skip-link.html"
+  },
+  {
+   "name": "rl-stack",
+   "kind": "component",
+   "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-stretch",
+   "kind": "component",
+   "text": "`rl-stretch` holds a link with `rl-stretched`; the link covers the whole box.",
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-stretched",
+   "kind": "component",
+   "text": "`rl-stretch` holds a link with `rl-stretched`; the link covers the whole box.",
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-surface",
+   "kind": "component",
+   "text": "`rl-surface` is a bordered panel with padding, on a `section`, `div`, `article` or `li`.",
+   "title": "Surfaces",
+   "page": "components/surfaces.html"
+  },
+  {
+   "name": "rl-table",
+   "kind": "component",
+   "text": "`table.rl-table` with `caption`, `thead` and `th scope`.",
+   "title": "Table",
+   "page": "components/table.html"
+  },
+  {
+   "name": "rl-trail",
+   "kind": "component",
+   "text": "`nav aria-label=\"Breadcrumb\"` > `ol.rl-row.rl-trail` > `li` > `a`.",
+   "title": "Breadcrumb",
+   "page": "components/breadcrumb.html"
+  },
+  {
+   "name": "rl-truncate",
+   "kind": "component",
+   "text": "`rl-truncate` on a block with one line of text.",
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-vr",
+   "kind": "component",
+   "text": "`rl-vr` is an empty element between items of a `rl-row`.",
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-gap-0",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: 0",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-0",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: 0",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-0",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: 0",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: var(--rl-space-2)",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "gap: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbs-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-start: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-p-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-text-sm",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-size: var(--rl-text-sm)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-text-md",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-size: var(--rl-text-md)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-text-lg",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-size: var(--rl-text-lg)",
+   "static": true,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-text-xl",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-size: var(--rl-text-xl)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-text-2xl",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-size: var(--rl-text-2xl)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-align-start",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "text-align: start",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-align-center",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "text-align: center",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-align-end",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "text-align: end",
+   "static": true,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-muted",
+   "kind": "utility",
+   "category": "Colors",
+   "declaration": "color: var(--rl-ink-soft)",
+   "static": false,
+   "page": "docs/utilities-colors.html"
+  },
+  {
+   "name": "rl-visually-hidden",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap",
+   "static": false,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-gap-x-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "column-gap: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-y-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "row-gap: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbe-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-end: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-px-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-inline: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-py-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-block: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-x-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "column-gap: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-y-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "row-gap: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbe-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-end: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-px-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-inline: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-py-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-block: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-x-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "column-gap: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-y-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "row-gap: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbe-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-end: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-px-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-inline: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-py-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-block: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-x-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "column-gap: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-y-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "row-gap: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbe-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-end: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-px-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-inline: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-py-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-block: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-x-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "column-gap: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-y-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "row-gap: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbe-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-end: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-px-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-inline: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-py-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-block: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-x-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "column-gap: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-gap-y-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "row-gap: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mbe-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-block-end: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-px-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-inline: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-py-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "padding-block: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-weight-regular",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-weight: var(--rl-weight-regular)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-weight-strong",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-weight: var(--rl-weight-strong)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-weight-heavy",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "font-weight: var(--rl-weight-heavy)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-leading-tight",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "line-height: var(--rl-leading-tight)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-leading-body",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "line-height: var(--rl-leading-body)",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-text-nowrap",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "white-space: nowrap",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-text-break",
+   "kind": "utility",
+   "category": "Text",
+   "declaration": "overflow-wrap: anywhere",
+   "static": false,
+   "page": "docs/utilities-text.html"
+  },
+  {
+   "name": "rl-d-block",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: block",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-d-inline",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: inline",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-d-inline-block",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: inline-block",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-d-flex",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: flex",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-d-inline-flex",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: inline-flex",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-d-grid",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: grid",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-d-none",
+   "kind": "utility",
+   "category": "Display",
+   "declaration": "display: none",
+   "static": false,
+   "page": "docs/utilities-display.html"
+  },
+  {
+   "name": "rl-flex-row",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "flex-direction: row",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-flex-column",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "flex-direction: column",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-flex-wrap",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "flex-wrap: wrap",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-flex-nowrap",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "flex-wrap: nowrap",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-flex-grow",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "flex-grow: 1",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-flex-none",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "flex: none",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-justify-start",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "justify-content: flex-start",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-justify-center",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "justify-content: center",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-justify-end",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "justify-content: flex-end",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-justify-between",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "justify-content: space-between",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-items-start",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "align-items: flex-start",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-items-center",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "align-items: center",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-items-end",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "align-items: flex-end",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-items-stretch",
+   "kind": "utility",
+   "category": "Flex",
+   "declaration": "align-items: stretch",
+   "static": false,
+   "page": "docs/utilities-flex.html"
+  },
+  {
+   "name": "rl-float-start",
+   "kind": "utility",
+   "category": "Float",
+   "declaration": "float: inline-start",
+   "static": false,
+   "page": "docs/utilities-float.html"
+  },
+  {
+   "name": "rl-float-end",
+   "kind": "utility",
+   "category": "Float",
+   "declaration": "float: inline-end",
+   "static": false,
+   "page": "docs/utilities-float.html"
+  },
+  {
+   "name": "rl-float-none",
+   "kind": "utility",
+   "category": "Float",
+   "declaration": "float: none",
+   "static": false,
+   "page": "docs/utilities-float.html"
+  },
+  {
+   "name": "rl-w-full",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "inline-size: 100%",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-w-auto",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "inline-size: auto",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-h-full",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "block-size: 100%",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-h-auto",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "block-size: auto",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-min-w-0",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "min-inline-size: 0",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-max-w-prose",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "max-inline-size: var(--rl-measure-prose)",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-max-w-field",
+   "kind": "utility",
+   "category": "Sizing",
+   "declaration": "max-inline-size: var(--rl-measure-field)",
+   "static": false,
+   "page": "docs/utilities-sizing.html"
+  },
+  {
+   "name": "rl-border",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border: var(--rl-edge-thin) solid var(--rl-line)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-border-0",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border: 0",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-border-block-start",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border-block-start: var(--rl-edge-thin) solid var(--rl-line)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-border-block-end",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border-block-end: var(--rl-edge-thin) solid var(--rl-line)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-border-inline-start",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border-inline-start: var(--rl-edge-thin) solid var(--rl-line)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-border-inline-end",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border-inline-end: var(--rl-edge-thin) solid var(--rl-line)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-rounded-none",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border-radius: var(--rl-radius-none)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-rounded-soft",
+   "kind": "utility",
+   "category": "Borders",
+   "declaration": "border-radius: var(--rl-radius-soft)",
+   "static": false,
+   "page": "docs/utilities-borders.html"
+  },
+  {
+   "name": "rl-shadow",
+   "kind": "utility",
+   "category": "Shadows",
+   "declaration": "box-shadow: 0 var(--rl-edge-base) 0 var(--rl-line)",
+   "static": false,
+   "page": "docs/utilities-shadows.html"
+  },
+  {
+   "name": "rl-shadow-none",
+   "kind": "utility",
+   "category": "Shadows",
+   "declaration": "box-shadow: none",
+   "static": false,
+   "page": "docs/utilities-shadows.html"
+  },
+  {
+   "name": "rl-opacity-0",
+   "kind": "utility",
+   "category": "Opacity",
+   "declaration": "opacity: 0",
+   "static": false,
+   "page": "docs/utilities-opacity.html"
+  },
+  {
+   "name": "rl-opacity-50",
+   "kind": "utility",
+   "category": "Opacity",
+   "declaration": "opacity: 0.5",
+   "static": false,
+   "page": "docs/utilities-opacity.html"
+  },
+  {
+   "name": "rl-opacity-100",
+   "kind": "utility",
+   "category": "Opacity",
+   "declaration": "opacity: 1",
+   "static": false,
+   "page": "docs/utilities-opacity.html"
+  },
+  {
+   "name": "rl-overflow-auto",
+   "kind": "utility",
+   "category": "Overflow",
+   "declaration": "overflow: auto",
+   "static": false,
+   "page": "docs/utilities-overflow.html"
+  },
+  {
+   "name": "rl-overflow-hidden",
+   "kind": "utility",
+   "category": "Overflow",
+   "declaration": "overflow: hidden",
+   "static": false,
+   "page": "docs/utilities-overflow.html"
+  },
+  {
+   "name": "rl-overflow-visible",
+   "kind": "utility",
+   "category": "Overflow",
+   "declaration": "overflow: visible",
+   "static": false,
+   "page": "docs/utilities-overflow.html"
+  },
+  {
+   "name": "rl-overflow-x-auto",
+   "kind": "utility",
+   "category": "Overflow",
+   "declaration": "overflow-x: auto",
+   "static": false,
+   "page": "docs/utilities-overflow.html"
+  },
+  {
+   "name": "rl-position-static",
+   "kind": "utility",
+   "category": "Position",
+   "declaration": "position: static",
+   "static": false,
+   "page": "docs/utilities-position.html"
+  },
+  {
+   "name": "rl-position-relative",
+   "kind": "utility",
+   "category": "Position",
+   "declaration": "position: relative",
+   "static": false,
+   "page": "docs/utilities-position.html"
+  },
+  {
+   "name": "rl-position-absolute",
+   "kind": "utility",
+   "category": "Position",
+   "declaration": "position: absolute",
+   "static": false,
+   "page": "docs/utilities-position.html"
+  },
+  {
+   "name": "rl-position-sticky",
+   "kind": "utility",
+   "category": "Position",
+   "declaration": "position: sticky",
+   "static": false,
+   "page": "docs/utilities-position.html"
+  },
+  {
+   "name": "rl-inset-0",
+   "kind": "utility",
+   "category": "Position",
+   "declaration": "inset: 0",
+   "static": false,
+   "page": "docs/utilities-position.html"
+  },
+  {
+   "name": "rl-pointer-none",
+   "kind": "utility",
+   "category": "Interactions",
+   "declaration": "pointer-events: none",
+   "static": false,
+   "page": "docs/utilities-interactions.html"
+  },
+  {
+   "name": "rl-pointer-auto",
+   "kind": "utility",
+   "category": "Interactions",
+   "declaration": "pointer-events: auto",
+   "static": false,
+   "page": "docs/utilities-interactions.html"
+  },
+  {
+   "name": "rl-select-none",
+   "kind": "utility",
+   "category": "Interactions",
+   "declaration": "user-select: none",
+   "static": false,
+   "page": "docs/utilities-interactions.html"
+  },
+  {
+   "name": "rl-select-all",
+   "kind": "utility",
+   "category": "Interactions",
+   "declaration": "user-select: all",
+   "static": false,
+   "page": "docs/utilities-interactions.html"
+  },
+  {
+   "name": "rl-cursor-pointer",
+   "kind": "utility",
+   "category": "Interactions",
+   "declaration": "cursor: pointer",
+   "static": false,
+   "page": "docs/utilities-interactions.html"
+  },
+  {
+   "name": "rl-fit-cover",
+   "kind": "utility",
+   "category": "Object fit",
+   "declaration": "object-fit: cover",
+   "static": false,
+   "page": "docs/utilities-object-fit.html"
+  },
+  {
+   "name": "rl-fit-contain",
+   "kind": "utility",
+   "category": "Object fit",
+   "declaration": "object-fit: contain",
+   "static": false,
+   "page": "docs/utilities-object-fit.html"
+  },
+  {
+   "name": "rl-fit-fill",
+   "kind": "utility",
+   "category": "Object fit",
+   "declaration": "object-fit: fill",
+   "static": false,
+   "page": "docs/utilities-object-fit.html"
+  },
+  {
+   "name": "rl-fit-none",
+   "kind": "utility",
+   "category": "Object fit",
+   "declaration": "object-fit: none",
+   "static": false,
+   "page": "docs/utilities-object-fit.html"
+  },
+  {
+   "name": "rl-valign-baseline",
+   "kind": "utility",
+   "category": "Vertical align",
+   "declaration": "vertical-align: baseline",
+   "static": false,
+   "page": "docs/utilities-vertical-align.html"
+  },
+  {
+   "name": "rl-valign-top",
+   "kind": "utility",
+   "category": "Vertical align",
+   "declaration": "vertical-align: top",
+   "static": false,
+   "page": "docs/utilities-vertical-align.html"
+  },
+  {
+   "name": "rl-valign-middle",
+   "kind": "utility",
+   "category": "Vertical align",
+   "declaration": "vertical-align: middle",
+   "static": false,
+   "page": "docs/utilities-vertical-align.html"
+  },
+  {
+   "name": "rl-valign-bottom",
+   "kind": "utility",
+   "category": "Vertical align",
+   "declaration": "vertical-align: bottom",
+   "static": false,
+   "page": "docs/utilities-vertical-align.html"
+  },
+  {
+   "name": "rl-visible",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "visibility: visible",
+   "static": false,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-invisible",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "visibility: hidden",
+   "static": false,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-z-auto",
+   "kind": "utility",
+   "category": "Z-index",
+   "declaration": "z-index: auto",
+   "static": false,
+   "page": "docs/utilities-z-index.html"
+  },
+  {
+   "name": "rl-z-skip",
+   "kind": "utility",
+   "category": "Z-index",
+   "declaration": "z-index: var(--rl-layer-skip)",
+   "static": false,
+   "page": "docs/utilities-z-index.html"
+  },
+  {
+   "name": "rl-text-ink",
+   "kind": "utility",
+   "category": "Colors",
+   "declaration": "color: var(--rl-ink)",
+   "static": false,
+   "page": "docs/utilities-colors.html"
+  },
+  {
+   "name": "rl-text-alert",
+   "kind": "utility",
+   "category": "Colors",
+   "declaration": "color: var(--rl-alert)",
+   "static": false,
+   "page": "docs/utilities-colors.html"
+  },
+  {
+   "name": "rl-bg-ground",
+   "kind": "utility",
+   "category": "Background",
+   "declaration": "background-color: var(--rl-ground)",
+   "static": false,
+   "page": "docs/utilities-background.html"
+  },
+  {
+   "name": "rl-bg-plane",
+   "kind": "utility",
+   "category": "Background",
+   "declaration": "background-color: var(--rl-plane)",
+   "static": false,
+   "page": "docs/utilities-background.html"
+  },
+  {
+   "name": "rl-bg-raised",
+   "kind": "utility",
+   "category": "Background",
+   "declaration": "background-color: var(--rl-raised)",
+   "static": false,
+   "page": "docs/utilities-background.html"
+  }
+ ],
+ "attributes": [
+  {
+   "name": "data-rl-align",
+   "values": [
+    "end",
+    "start"
+   ],
+   "text": "`data-rl-align=\"start\"` or `\"end\"` on `rl-row` or `rl-grid`: items align to the start or the end of the cross axis, so a button lines up with the bottom of a field.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-anchor",
+   "values": [
+    "end"
+   ],
+   "text": "`data-rl-anchor=\"end\"` on a child of `rl-stack`: the child goes to the bottom of the stack when the stack is taller than its content.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-columns",
+   "values": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "text": "`rl-grid` with `data-rl-columns=\"2\"`, `\"3\"`, `\"4\"` or `\"6\"` makes at most that many columns.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "data-rl-elevation",
+   "values": [
+    "1",
+    "2",
+    "3"
+   ],
+   "text": "`data-rl-elevation` adds a shadow to any element, not only to a surface.",
+   "title": "Surfaces",
+   "page": "components/surfaces.html"
+  },
+  {
+   "name": "data-rl-emphasis",
+   "values": [
+    "quiet",
+    "solid"
+   ],
+   "text": "`data-rl-emphasis=\"quiet\"`: no outline or fill until pointed at, for tertiary actions such as Copy.",
+   "title": "Button",
+   "page": "components/button.html"
+  },
+  {
+   "name": "data-rl-fill",
+   "values": [
+    "plane"
+   ],
+   "text": "`data-rl-fill=\"plane\"` on `rl-band`: the band takes the plane color, a quiet tone against the ground.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-hint",
+   "values": [
+    "fade"
+   ],
+   "text": "`data-rl-hint=\"fade\"` on `rl-scroll-row`: the end of the row fades while there is more to scroll to.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "name": "data-rl-look",
+   "values": [
+    "bold-agency",
+    "clean-saas",
+    "dark-dev",
+    "dark-security",
+    "editorial",
+    "playful",
+    "sober-consulting",
+    "warm-craft"
+   ],
+   "text": "`data-rl-look` goes on `html`, `body` or any element, and the look applies to everything inside it.",
+   "title": "Themes",
+   "page": "components/themes.html"
+  },
+  {
+   "name": "data-rl-message",
+   "values": [],
+   "text": "`data-rl-message` on a control sets its message.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "data-rl-orphan",
+   "values": [
+    "span"
+   ],
+   "text": "`data-rl-orphan=\"span\"` on `rl-grid`: while the window is under 31rem wide, an odd last item takes both columns, so no item stands alone in a row.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-ratio",
+   "values": [
+    "16x9",
+    "1x1",
+    "21x9",
+    "2x3",
+    "3x4",
+    "4x3",
+    "4x5",
+    "9x16"
+   ],
+   "text": "`data-rl-ratio` on `rl-ratio`: `1x1`, `4x3`, `16x9` (the default), `21x9`.",
+   "title": "Media",
+   "page": "components/media.html"
+  },
+  {
+   "name": "data-rl-scrim",
+   "values": [
+    "bottom",
+    "dark",
+    "light"
+   ],
+   "text": "`data-rl-scrim=\"dark\"`: a dark veil over the whole picture, with light text.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "name": "data-rl-shape",
+   "values": [
+    "large",
+    "pill"
+   ],
+   "text": "`data-rl-shape=\"large\"` or `\"pill\"` on any element: its buttons and fields take a larger radius.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-side",
+   "values": [
+    "end",
+    "start"
+   ],
+   "text": "`data-rl-side=\"end\"` or `\"start\"` makes a drawer: full height, against that side of the writing direction.",
+   "title": "Dialog and drawer",
+   "page": "components/dialog.html"
+  },
+  {
+   "name": "data-rl-size",
+   "values": [
+    "large",
+    "small"
+   ],
+   "text": "`data-rl-size=\"small\"` or `\"large\"`.",
+   "title": "Button",
+   "page": "components/button.html"
+  },
+  {
+   "name": "data-rl-surface",
+   "values": [
+    "glass"
+   ],
+   "text": "`data-rl-surface=\"glass\"`: a background that is the raised color at 80%, with the content behind it blurred.",
+   "title": "Surfaces",
+   "page": "components/surfaces.html"
+  },
+  {
+   "name": "data-rl-tabs",
+   "values": [],
+   "text": "One wrapper with no gap holding `ul.rl-row[data-rl-tabs]` with links to ids, then the panels as siblings.",
+   "title": "Tabs",
+   "page": "components/tabs.html"
+  },
+  {
+   "name": "data-rl-theme",
+   "values": [
+    "dark",
+    "light"
+   ],
+   "text": "For a dark band, put `data-rl-theme=\"dark\"` on the band.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-tone",
+   "values": [
+    "accent",
+    "alert"
+   ],
+   "text": "`data-rl-tone=\"alert\"` for destructive actions.",
+   "title": "Button",
+   "page": "components/button.html"
+  },
+  {
+   "name": "data-rl-validate",
+   "values": [],
+   "text": "`data-rl-validate` on the form turns the script on.",
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "name": "data-rl-value",
+   "values": [
+    "0",
+    "0.5",
+    "1",
+    "1.5",
+    "2",
+    "2.5",
+    "3",
+    "3.5",
+    "4",
+    "4.5",
+    "5"
+   ],
+   "text": "`rl-rating` is five stars drawn by the stylesheet, filled up to `data-rl-value`.",
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
+   "name": "data-rl-width",
+   "values": [
+    "narrow",
+    "wide"
+   ],
+   "text": "`data-rl-width=\"wide\"` or `\"narrow\"` on `rl-page` or `rl-band`: a wider or narrower column.",
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  }
+ ],
+ "properties": [
+  {
+   "name": "--rl-color-white",
+   "level": "primitive",
+   "effect": "Palette entry #ffffff; semantic colors point at it",
+   "value": "#ffffff"
+  },
+  {
+   "name": "--rl-color-black",
+   "level": "primitive",
+   "effect": "Palette entry #000000; semantic colors point at it",
+   "value": "#000000"
+  },
+  {
+   "name": "--rl-color-gray-100",
+   "level": "primitive",
+   "effect": "Palette entry #edeef0; semantic colors point at it",
+   "value": "#edeef0"
+  },
+  {
+   "name": "--rl-color-gray-300",
+   "level": "primitive",
+   "effect": "Palette entry #b9bdc5; semantic colors point at it",
+   "value": "#b9bdc5"
+  },
+  {
+   "name": "--rl-color-gray-600",
+   "level": "primitive",
+   "effect": "Palette entry #484b51; semantic colors point at it",
+   "value": "#484b51"
+  },
+  {
+   "name": "--rl-color-gray-850",
+   "level": "primitive",
+   "effect": "Palette entry #2a2c31; semantic colors point at it",
+   "value": "#2a2c31"
+  },
+  {
+   "name": "--rl-color-gray-900",
+   "level": "primitive",
+   "effect": "Palette entry #18191c; semantic colors point at it",
+   "value": "#18191c"
+  },
+  {
+   "name": "--rl-color-teal-300",
+   "level": "primitive",
+   "effect": "Palette entry #55dbe3; semantic colors point at it",
+   "value": "#55dbe3"
+  },
+  {
+   "name": "--rl-color-teal-700",
+   "level": "primitive",
+   "effect": "Palette entry #00656e; semantic colors point at it",
+   "value": "#00656e"
+  },
+  {
+   "name": "--rl-color-red-300",
+   "level": "primitive",
+   "effect": "Palette entry #ff978d; semantic colors point at it",
+   "value": "#ff978d"
+  },
+  {
+   "name": "--rl-color-red-700",
+   "level": "primitive",
+   "effect": "Palette entry #a82015; semantic colors point at it",
+   "value": "#a82015"
+  },
+  {
+   "name": "--rl-font-body",
+   "level": "primitive",
+   "effect": "Font stack of text and controls",
+   "value": "Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif"
+  },
+  {
+   "name": "--rl-font-heading",
+   "level": "primitive",
+   "effect": "Font stack of headings and captions",
+   "value": "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif"
+  },
+  {
+   "name": "--rl-space-1",
+   "level": "primitive",
+   "effect": "Spacing step 0.25rem",
+   "value": "0.25rem"
+  },
+  {
+   "name": "--rl-space-2",
+   "level": "primitive",
+   "effect": "Spacing step 0.5rem",
+   "value": "0.5rem"
+  },
+  {
+   "name": "--rl-space-3",
+   "level": "primitive",
+   "effect": "Spacing step 0.75rem",
+   "value": "0.75rem"
+  },
+  {
+   "name": "--rl-space-4",
+   "level": "primitive",
+   "effect": "Spacing step 1rem",
+   "value": "1rem"
+  },
+  {
+   "name": "--rl-space-6",
+   "level": "primitive",
+   "effect": "Spacing step 1.5rem",
+   "value": "1.5rem"
+  },
+  {
+   "name": "--rl-space-8",
+   "level": "primitive",
+   "effect": "Spacing step 2rem",
+   "value": "2rem"
+  },
+  {
+   "name": "--rl-text-sm",
+   "level": "primitive",
+   "effect": "Text size 0.875rem",
+   "value": "0.875rem"
+  },
+  {
+   "name": "--rl-text-md",
+   "level": "primitive",
+   "effect": "Text size 1rem",
+   "value": "1rem"
+  },
+  {
+   "name": "--rl-text-lg",
+   "level": "primitive",
+   "effect": "Text size 1.1875rem",
+   "value": "1.1875rem"
+  },
+  {
+   "name": "--rl-text-xl",
+   "level": "primitive",
+   "effect": "Text size 1.5rem",
+   "value": "1.5rem"
+  },
+  {
+   "name": "--rl-text-2xl",
+   "level": "primitive",
+   "effect": "Text size 2.25rem",
+   "value": "2.25rem"
+  },
+  {
+   "name": "--rl-weight-regular",
+   "level": "primitive",
+   "effect": "Weight of running text",
+   "value": "400"
+  },
+  {
+   "name": "--rl-weight-strong",
+   "level": "primitive",
+   "effect": "Weight of labels, buttons and headings",
+   "value": "600"
+  },
+  {
+   "name": "--rl-weight-heavy",
+   "level": "primitive",
+   "effect": "Weight of the current page",
+   "value": "700"
+  },
+  {
+   "name": "--rl-leading-tight",
+   "level": "primitive",
+   "effect": "Line height of headings",
+   "value": "1.2"
+  },
+  {
+   "name": "--rl-leading-body",
+   "level": "primitive",
+   "effect": "Line height of running text",
+   "value": "1.5"
+  },
+  {
+   "name": "--rl-control-small",
+   "level": "primitive",
+   "effect": "Height of small controls",
+   "value": "2rem"
+  },
+  {
+   "name": "--rl-control-medium",
+   "level": "primitive",
+   "effect": "Height of controls",
+   "value": "2.25rem"
+  },
+  {
+   "name": "--rl-control-large",
+   "level": "primitive",
+   "effect": "Height of large controls",
+   "value": "3rem"
+  },
+  {
+   "name": "--rl-radius-none",
+   "level": "primitive",
+   "effect": "Square corner",
+   "value": "0"
+  },
+  {
+   "name": "--rl-radius-soft",
+   "level": "primitive",
+   "effect": "Soft corner",
+   "value": "6px"
+  },
+  {
+   "name": "--rl-edge-thin",
+   "level": "primitive",
+   "effect": "Line of containers and field outlines",
+   "value": "1px"
+  },
+  {
+   "name": "--rl-edge-base",
+   "level": "primitive",
+   "effect": "Line of actions",
+   "value": "2px"
+  },
+  {
+   "name": "--rl-edge-field",
+   "level": "primitive",
+   "effect": "Bottom line of a field",
+   "value": "3px"
+  },
+  {
+   "name": "--rl-edge-strong",
+   "level": "primitive",
+   "effect": "Bottom line of an invalid field",
+   "value": "4px"
+  },
+  {
+   "name": "--rl-focus-width",
+   "level": "primitive",
+   "effect": "Width of the focus ring",
+   "value": "3px"
+  },
+  {
+   "name": "--rl-focus-offset",
+   "level": "primitive",
+   "effect": "Space between element and focus ring",
+   "value": "3px"
+  },
+  {
+   "name": "--rl-duration-state",
+   "level": "primitive",
+   "effect": "Duration of a state change",
+   "value": "120ms"
+  },
+  {
+   "name": "--rl-ease-state",
+   "level": "primitive",
+   "effect": "Curve of a state change",
+   "value": "ease-out"
+  },
+  {
+   "name": "--rl-layer-skip",
+   "level": "primitive",
+   "effect": "Stacking order of the focused skip link",
+   "value": "1"
+  },
+  {
+   "name": "--rl-measure-page",
+   "level": "primitive",
+   "effect": "Widest page",
+   "value": "64rem"
+  },
+  {
+   "name": "--rl-measure-label",
+   "level": "primitive",
+   "effect": "Width of the label column",
+   "value": "12rem"
+  },
+  {
+   "name": "--rl-measure-field",
+   "level": "primitive",
+   "effect": "Widest field",
+   "value": "32rem"
+  },
+  {
+   "name": "--rl-measure-grid-min",
+   "level": "primitive",
+   "effect": "Narrowest grid column and default sidebar",
+   "value": "16rem"
+  },
+  {
+   "name": "--rl-measure-prose",
+   "level": "primitive",
+   "effect": "Longest line of text",
+   "value": "70ch"
+  },
+  {
+   "name": "--rl-ground",
+   "level": "semantic",
+   "effect": "Page color",
+   "value": "light-dark(var(--rl-color-white), var(--rl-color-gray-900))"
+  },
+  {
+   "name": "--rl-plane",
+   "level": "semantic",
+   "effect": "Second surface: hover, disabled, inactive tab",
+   "value": "light-dark(var(--rl-color-gray-100), var(--rl-color-gray-850))"
+  },
+  {
+   "name": "--rl-ink",
+   "level": "semantic",
+   "effect": "Text and action lines",
+   "value": "light-dark(var(--rl-color-black), var(--rl-color-white))"
+  },
+  {
+   "name": "--rl-ink-soft",
+   "level": "semantic",
+   "effect": "Secondary text and quiet lines",
+   "value": "light-dark(var(--rl-color-gray-600), var(--rl-color-gray-300))"
+  },
+  {
+   "name": "--rl-accent",
+   "level": "semantic",
+   "effect": "Links and focus",
+   "value": "light-dark(var(--rl-color-teal-700), var(--rl-color-teal-300))"
+  },
+  {
+   "name": "--rl-alert",
+   "level": "semantic",
+   "effect": "Errors and destructive actions",
+   "value": "light-dark(var(--rl-color-red-700), var(--rl-color-red-300))"
+  },
+  {
+   "name": "--rl-backdrop",
+   "level": "semantic",
+   "effect": "Layer behind a modal",
+   "value": "rgb(0 0 0 / 0.6)"
+  },
+  {
+   "name": "--rl-radius-button",
+   "level": "semantic",
+   "effect": "Corner of actions",
+   "value": "var(--rl-radius-soft)"
+  },
+  {
+   "name": "--rl-radius-field",
+   "level": "semantic",
+   "effect": "Corner of fields",
+   "value": "var(--rl-radius-none)"
+  },
+  {
+   "name": "--rl-text-color",
+   "level": "semantic",
+   "effect": "Text of every component",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-link-color",
+   "level": "semantic",
+   "effect": "Links",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-focus-color",
+   "level": "semantic",
+   "effect": "Focus ring everywhere",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-hover-bg",
+   "level": "semantic",
+   "effect": "Fill under the pointer",
+   "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-active-bg",
+   "level": "semantic",
+   "effect": "Fill while pressed",
+   "value": "color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground))"
+  },
+  {
+   "name": "--rl-disabled-fg",
+   "level": "semantic",
+   "effect": "Disabled text",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-disabled-bg",
+   "level": "semantic",
+   "effect": "Disabled fill",
+   "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-disabled-border",
+   "level": "semantic",
+   "effect": "Disabled line",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-action-border",
+   "level": "semantic",
+   "effect": "Outline of actions and baseline of tabs",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-field-border",
+   "level": "semantic",
+   "effect": "Outline of fields",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-field-base",
+   "level": "semantic",
+   "effect": "Bottom line of fields",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-container-border",
+   "level": "semantic",
+   "effect": "Rules and outlines of containers",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-strong-border",
+   "level": "semantic",
+   "effect": "Heavy rules: table head, menu row mark",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-raised-bg",
+   "level": "semantic",
+   "effect": "Fill of floating surfaces",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-muted-bg",
+   "level": "semantic",
+   "effect": "Fill of notices and inactive tabs",
+   "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-muted-fg",
+   "level": "semantic",
+   "effect": "Help text and markers",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-error-color",
+   "level": "semantic",
+   "effect": "Invalid and alert states",
+   "value": "var(--rl-alert)"
+  },
+  {
+   "name": "--rl-selected-fg",
+   "level": "semantic",
+   "effect": "Text on a solid fill",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-choice-accent",
+   "level": "component",
+   "effect": "Fill of checked boxes and radios",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-page-bg",
+   "level": "component",
+   "effect": "Background of the body and themed regions",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-body-size",
+   "level": "component",
+   "effect": "Body text size",
+   "value": "var(--rl-text-md)"
+  },
+  {
+   "name": "--rl-body-weight",
+   "level": "component",
+   "effect": "Body text weight",
+   "value": "var(--rl-weight-regular)"
+  },
+  {
+   "name": "--rl-body-leading",
+   "level": "component",
+   "effect": "Body line height",
+   "value": "var(--rl-leading-body)"
+  },
+  {
+   "name": "--rl-heading-color",
+   "level": "component",
+   "effect": "Heading text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-heading-weight",
+   "level": "component",
+   "effect": "Heading weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-heading-leading",
+   "level": "component",
+   "effect": "Heading line height",
+   "value": "var(--rl-leading-tight)"
+  },
+  {
+   "name": "--rl-h1-size",
+   "level": "component",
+   "effect": "Size of h1",
+   "value": "var(--rl-text-2xl)"
+  },
+  {
+   "name": "--rl-h2-size",
+   "level": "component",
+   "effect": "Size of h2",
+   "value": "var(--rl-text-xl)"
+  },
+  {
+   "name": "--rl-h3-size",
+   "level": "component",
+   "effect": "Size of h3",
+   "value": "var(--rl-text-lg)"
+  },
+  {
+   "name": "--rl-prose-width",
+   "level": "component",
+   "effect": "Longest paragraph line",
+   "value": "var(--rl-measure-prose)"
+  },
+  {
+   "name": "--rl-link-offset",
+   "level": "component",
+   "effect": "Distance of the link underline",
+   "value": "0.2em"
+  },
+  {
+   "name": "--rl-link-hover-thickness",
+   "level": "component",
+   "effect": "Underline under the pointer",
+   "value": "var(--rl-edge-base)"
+  },
+  {
+   "name": "--rl-nav-current-fg",
+   "level": "component",
+   "effect": "Current page text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-nav-current-weight",
+   "level": "component",
+   "effect": "Current page weight",
+   "value": "var(--rl-weight-heavy)"
+  },
+  {
+   "name": "--rl-nav-item-gap",
+   "level": "component",
+   "effect": "Space between vertical navigation items",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-nav-target-size",
+   "level": "component",
+   "effect": "Smallest page number or crumb",
+   "value": "var(--rl-control-small)"
+  },
+  {
+   "name": "--rl-page-gap",
+   "level": "component",
+   "effect": "Space between page blocks",
+   "value": "var(--rl-space-8)"
+  },
+  {
+   "name": "--rl-page-width",
+   "level": "component",
+   "effect": "Widest page content",
+   "value": "var(--rl-measure-wide)"
+  },
+  {
+   "name": "--rl-page-padding-block",
+   "level": "component",
+   "effect": "Space above and below the page",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-page-padding-inline",
+   "level": "component",
+   "effect": "Space beside the page",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-stack-gap",
+   "level": "component",
+   "effect": "Space in a vertical list",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-row-gap",
+   "level": "component",
+   "effect": "Space in a row",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-grid-column-min",
+   "level": "component",
+   "effect": "Narrowest grid column",
+   "value": "var(--rl-measure-grid-min)"
+  },
+  {
+   "name": "--rl-grid-row-gap",
+   "level": "component",
+   "effect": "Space between grid rows",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-grid-column-gap",
+   "level": "component",
+   "effect": "Space between grid columns",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-sidebar-width",
+   "level": "component",
+   "effect": "Width of the side column before it wraps",
+   "value": "var(--rl-measure-grid-min)"
+  },
+  {
+   "name": "--rl-sidebar-gap",
+   "level": "component",
+   "effect": "Space between content and side column",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-sidebar-content-min",
+   "level": "component",
+   "effect": "Content share below which the columns stack",
+   "value": "60%"
+  },
+  {
+   "name": "--rl-section-gap",
+   "level": "component",
+   "effect": "Space inside a section",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-section-label-width",
+   "level": "component",
+   "effect": "Heading column of a section",
+   "value": "var(--rl-measure-label)"
+  },
+  {
+   "name": "--rl-section-column-gap",
+   "level": "component",
+   "effect": "Space after the heading column",
+   "value": "var(--rl-space-8)"
+  },
+  {
+   "name": "--rl-section-heading-offset",
+   "level": "component",
+   "effect": "Drops a section heading to the first label",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-button-border",
+   "level": "component",
+   "effect": "Outline of a button",
+   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-button-fg",
+   "level": "component",
+   "effect": "Text of a button",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-button-height",
+   "level": "component",
+   "effect": "Default height",
+   "value": "var(--rl-control-medium)"
+  },
+  {
+   "name": "--rl-button-padding-inline",
+   "level": "component",
+   "effect": "Side padding",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-button-weight",
+   "level": "component",
+   "effect": "Text weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-button-bg",
+   "level": "component",
+   "effect": "Fill at rest",
+   "value": "transparent"
+  },
+  {
+   "name": "--rl-button-border-width",
+   "level": "component",
+   "effect": "Outline width",
+   "value": "var(--rl-edge-base)"
+  },
+  {
+   "name": "--rl-button-radius",
+   "level": "component",
+   "effect": "Corner",
+   "value": "var(--rl-radius-field)"
+  },
+  {
+   "name": "--rl-button-duration",
+   "level": "component",
+   "effect": "Duration of the fill change",
+   "value": "var(--rl-duration-state)"
+  },
+  {
+   "name": "--rl-button-ease",
+   "level": "component",
+   "effect": "Curve of the fill change",
+   "value": "var(--rl-ease-state)"
+  },
+  {
+   "name": "--rl-button-alert-border",
+   "level": "component",
+   "effect": "Outline of the alert tone",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-button-alert-fg",
+   "level": "component",
+   "effect": "Text of the alert tone",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-button-height-small",
+   "level": "component",
+   "effect": "Small height",
+   "value": "var(--rl-control-small)"
+  },
+  {
+   "name": "--rl-button-padding-small",
+   "level": "component",
+   "effect": "Small side padding",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-button-size-small",
+   "level": "component",
+   "effect": "Small text size",
+   "value": "var(--rl-text-sm)"
+  },
+  {
+   "name": "--rl-button-height-large",
+   "level": "component",
+   "effect": "Large height",
+   "value": "var(--rl-control-large)"
+  },
+  {
+   "name": "--rl-button-padding-large",
+   "level": "component",
+   "effect": "Large side padding",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-button-bg-hover",
+   "level": "component",
+   "effect": "Outline button under the pointer",
+   "value": "var(--rl-hover-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-button-bg-active",
+   "level": "component",
+   "effect": "Outline button while pressed",
+   "value": "var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))"
+  },
+  {
+   "name": "--rl-button-fg-selected",
+   "level": "component",
+   "effect": "Text of solid, pressed and current buttons",
+   "value": "var(--_on)"
+  },
+  {
+   "name": "--rl-button-bg-selected",
+   "level": "component",
+   "effect": "Fill and outline of solid, pressed and current buttons",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-button-bg-solid-hover",
+   "level": "component",
+   "effect": "Solid button under the pointer",
+   "value": "color-mix(in srgb, var(--_line) 84%, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-button-bg-solid-active",
+   "level": "component",
+   "effect": "Solid button while pressed",
+   "value": "color-mix(in srgb, var(--_line) 70%, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-button-fg-disabled",
+   "level": "component",
+   "effect": "Disabled text",
+   "value": "var(--rl-disabled-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-button-bg-disabled",
+   "level": "component",
+   "effect": "Disabled fill",
+   "value": "var(--rl-disabled-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-button-border-disabled",
+   "level": "component",
+   "effect": "Disabled outline",
+   "value": "var(--rl-disabled-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-form-gap",
+   "level": "component",
+   "effect": "Space between fields",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-form-label-width",
+   "level": "component",
+   "effect": "Widest label column",
+   "value": "var(--rl-measure-label)"
+  },
+  {
+   "name": "--rl-form-column-gap",
+   "level": "component",
+   "effect": "Space after the label column",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-field-gap",
+   "level": "component",
+   "effect": "Space between label, control and message",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-field-width",
+   "level": "component",
+   "effect": "Widest field",
+   "value": "var(--rl-measure-field)"
+  },
+  {
+   "name": "--rl-label-fg",
+   "level": "component",
+   "effect": "Label text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-label-weight",
+   "level": "component",
+   "effect": "Label weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-message-size",
+   "level": "component",
+   "effect": "Help and error text size",
+   "value": "var(--rl-text-sm)"
+  },
+  {
+   "name": "--rl-help-fg",
+   "level": "component",
+   "effect": "Help text",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-error-message-fg",
+   "level": "component",
+   "effect": "Error text",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-error-weight",
+   "level": "component",
+   "effect": "Error text weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-input-height",
+   "level": "component",
+   "effect": "Field height",
+   "value": "var(--rl-control-medium)"
+  },
+  {
+   "name": "--rl-input-padding-block",
+   "level": "component",
+   "effect": "Padding above and below the value",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-input-padding-inline",
+   "level": "component",
+   "effect": "Side padding",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-input-fg",
+   "level": "component",
+   "effect": "Value text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-input-bg",
+   "level": "component",
+   "effect": "Field fill",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-input-border-width",
+   "level": "component",
+   "effect": "Outline width",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-input-border",
+   "level": "component",
+   "effect": "Outline at rest",
+   "value": "var(--rl-field-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-input-base-width",
+   "level": "component",
+   "effect": "Bottom line width",
+   "value": "var(--rl-edge-field)"
+  },
+  {
+   "name": "--rl-input-base",
+   "level": "component",
+   "effect": "Bottom line at rest",
+   "value": "var(--rl-field-base, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-input-radius",
+   "level": "component",
+   "effect": "Corner",
+   "value": "var(--rl-radius-field)"
+  },
+  {
+   "name": "--rl-textarea-height",
+   "level": "component",
+   "effect": "Initial height of a text area",
+   "value": "4.5rem"
+  },
+  {
+   "name": "--rl-input-border-hover",
+   "level": "component",
+   "effect": "Outline under the pointer",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-input-focus-color",
+   "level": "component",
+   "effect": "Focus ring of a field",
+   "value": "var(--rl-focus-color, var(--rl-accent))"
+  },
+  {
+   "name": "--rl-input-border-error",
+   "level": "component",
+   "effect": "Outline when invalid",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-input-base-width-error",
+   "level": "component",
+   "effect": "Bottom line when invalid",
+   "value": "var(--rl-edge-strong)"
+  },
+  {
+   "name": "--rl-input-fg-disabled",
+   "level": "component",
+   "effect": "Disabled value",
+   "value": "var(--rl-disabled-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-input-bg-disabled",
+   "level": "component",
+   "effect": "Disabled fill",
+   "value": "var(--rl-disabled-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-input-border-disabled",
+   "level": "component",
+   "effect": "Disabled outline",
+   "value": "var(--rl-disabled-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-select-list-padding",
+   "level": "component",
+   "effect": "Padding of a list select",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-choice-gap",
+   "level": "component",
+   "effect": "Space between box and label",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-choice-height",
+   "level": "component",
+   "effect": "Smallest choice row",
+   "value": "var(--rl-control-small)"
+  },
+  {
+   "name": "--rl-choice-size",
+   "level": "component",
+   "effect": "Checkbox and radio size",
+   "value": "1.25rem"
+  },
+  {
+   "name": "--rl-dialog-width",
+   "level": "component",
+   "effect": "Widest dialog",
+   "value": "28rem"
+  },
+  {
+   "name": "--rl-dialog-padding",
+   "level": "component",
+   "effect": "Dialog padding",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-dialog-fg",
+   "level": "component",
+   "effect": "Dialog text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-dialog-bg",
+   "level": "component",
+   "effect": "Dialog fill",
+   "value": "var(--rl-raised-bg, var(--rl-ground))"
+  },
+  {
+   "name": "--rl-dialog-border-width",
+   "level": "component",
+   "effect": "Dialog outline width",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-dialog-border",
+   "level": "component",
+   "effect": "Dialog outline",
+   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-dialog-backdrop",
+   "level": "component",
+   "effect": "Layer behind the dialog",
+   "value": "var(--rl-backdrop)"
+  },
+  {
+   "name": "--rl-drawer-width",
+   "level": "component",
+   "effect": "Drawer width",
+   "value": "22rem"
+  },
+  {
+   "name": "--rl-drawer-padding",
+   "level": "component",
+   "effect": "Drawer padding",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-popover-padding",
+   "level": "component",
+   "effect": "Popover padding",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-popover-fg",
+   "level": "component",
+   "effect": "Popover text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-popover-bg",
+   "level": "component",
+   "effect": "Popover fill",
+   "value": "var(--rl-raised-bg, var(--rl-ground))"
+  },
+  {
+   "name": "--rl-popover-border-width",
+   "level": "component",
+   "effect": "Popover outline width",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-popover-border",
+   "level": "component",
+   "effect": "Popover outline",
+   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-popover-item-gap",
+   "level": "component",
+   "effect": "Space between items",
+   "value": "0"
+  },
+  {
+   "name": "--rl-popover-offset",
+   "level": "component",
+   "effect": "Distance from the button",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-accordion-rule-width",
+   "level": "component",
+   "effect": "Rule width",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-accordion-rule-color",
+   "level": "component",
+   "effect": "Rule color",
+   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-accordion-height",
+   "level": "component",
+   "effect": "Smallest header",
+   "value": "var(--rl-control-medium)"
+  },
+  {
+   "name": "--rl-accordion-padding",
+   "level": "component",
+   "effect": "Header padding",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-accordion-fg",
+   "level": "component",
+   "effect": "Header text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-accordion-weight",
+   "level": "component",
+   "effect": "Header weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-accordion-bg-hover",
+   "level": "component",
+   "effect": "Header under the pointer",
+   "value": "var(--rl-hover-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-accordion-focus-color",
+   "level": "component",
+   "effect": "Focus ring of a header",
+   "value": "var(--rl-focus-color, var(--rl-accent))"
+  },
+  {
+   "name": "--rl-accordion-marker",
+   "level": "component",
+   "effect": "Color of the disclosure chevron",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-accordion-content-space",
+   "level": "component",
+   "effect": "Space under open content",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-accordion-indent",
+   "level": "component",
+   "effect": "Side padding of header and content",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-tabs-panel-space",
+   "level": "component",
+   "effect": "Space between tab list and panel",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-tabs-gap",
+   "level": "component",
+   "effect": "Space between tabs",
+   "value": "var(--rl-space-1)"
+  },
+  {
+   "name": "--rl-tabs-baseline-width",
+   "level": "component",
+   "effect": "Baseline width",
+   "value": "var(--rl-edge-base)"
+  },
+  {
+   "name": "--rl-tabs-baseline",
+   "level": "component",
+   "effect": "Baseline color",
+   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-tab-fg",
+   "level": "component",
+   "effect": "Tab text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-tab-bg",
+   "level": "component",
+   "effect": "Inactive tab fill",
+   "value": "var(--rl-muted-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-tab-border-hover",
+   "level": "component",
+   "effect": "Tab outline under the pointer",
+   "value": "var(--rl-field-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-tab-bg-hover",
+   "level": "component",
+   "effect": "Tab under the pointer",
+   "value": "var(--rl-hover-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-tab-bg-active",
+   "level": "component",
+   "effect": "Tab while pressed",
+   "value": "var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))"
+  },
+  {
+   "name": "--rl-tab-focus-color",
+   "level": "component",
+   "effect": "Focus ring of a tab",
+   "value": "var(--rl-focus-color, var(--rl-accent))"
+  },
+  {
+   "name": "--rl-tab-border-selected",
+   "level": "component",
+   "effect": "Selected tab outline",
+   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-tab-fg-selected",
+   "level": "component",
+   "effect": "Selected tab text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-tab-bg-selected",
+   "level": "component",
+   "effect": "Selected tab and panel join",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-table-caption-space",
+   "level": "component",
+   "effect": "Space under the caption",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-table-caption-size",
+   "level": "component",
+   "effect": "Caption size",
+   "value": "var(--rl-text-lg)"
+  },
+  {
+   "name": "--rl-table-caption-weight",
+   "level": "component",
+   "effect": "Caption weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-table-cell-padding-block",
+   "level": "component",
+   "effect": "Cell padding above and below",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-table-cell-padding-inline",
+   "level": "component",
+   "effect": "Cell side padding",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-table-rule-width",
+   "level": "component",
+   "effect": "Row rule width",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-table-rule-color",
+   "level": "component",
+   "effect": "Row rule color",
+   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-table-head-fg",
+   "level": "component",
+   "effect": "Column heading text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-table-head-weight",
+   "level": "component",
+   "effect": "Column heading weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-table-head-rule-width",
+   "level": "component",
+   "effect": "Head rule width",
+   "value": "var(--rl-edge-base)"
+  },
+  {
+   "name": "--rl-table-head-rule",
+   "level": "component",
+   "effect": "Head rule color",
+   "value": "var(--rl-strong-border, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-notice-padding",
+   "level": "component",
+   "effect": "Notice padding",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-notice-fg",
+   "level": "component",
+   "effect": "Notice text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-notice-bg",
+   "level": "component",
+   "effect": "Notice fill",
+   "value": "var(--rl-muted-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-notice-border-width",
+   "level": "component",
+   "effect": "Rule width",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-notice-border",
+   "level": "component",
+   "effect": "Rule color",
+   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-notice-alert-fg",
+   "level": "component",
+   "effect": "Alert text",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-notice-alert-weight",
+   "level": "component",
+   "effect": "Alert text weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-notice-alert-border",
+   "level": "component",
+   "effect": "Alert rules",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-notice-alert-border-width",
+   "level": "component",
+   "effect": "Alert rule width",
+   "value": "var(--rl-edge-base)"
+  },
+  {
+   "name": "--rl-skip-offset",
+   "level": "component",
+   "effect": "Distance from the page edges",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-skip-padding",
+   "level": "component",
+   "effect": "Padding",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-skip-weight",
+   "level": "component",
+   "effect": "Text weight",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-skip-fg",
+   "level": "component",
+   "effect": "Text",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-skip-bg",
+   "level": "component",
+   "effect": "Fill",
+   "value": "var(--rl-raised-bg, var(--rl-ground))"
+  },
+  {
+   "name": "--rl-skip-border",
+   "level": "component",
+   "effect": "Outline",
+   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-skip-radius",
+   "level": "component",
+   "effect": "Corner",
+   "value": "var(--rl-radius-button)"
+  },
+  {
+   "name": "--rl-trail-gap",
+   "level": "component",
+   "effect": "Space after a separator",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-trail-separator",
+   "level": "component",
+   "effect": "Separator color",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-progress-width",
+   "level": "component",
+   "effect": "Widest bar",
+   "value": "var(--rl-measure-field)"
+  },
+  {
+   "name": "--rl-progress-height",
+   "level": "component",
+   "effect": "Bar height",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-progress-color",
+   "level": "component",
+   "effect": "Filled part of progress",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-popover-min-width",
+   "level": "component",
+   "effect": "Narrowest menu",
+   "value": "12rem"
+  },
+  {
+   "name": "--rl-popover-row-height",
+   "level": "component",
+   "effect": "Smallest menu row",
+   "value": "var(--rl-control-small)"
+  },
+  {
+   "name": "--rl-popover-row-padding",
+   "level": "component",
+   "effect": "Side padding of a menu row",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-popover-row-weight",
+   "level": "component",
+   "effect": "Text weight of a menu row",
+   "value": "var(--rl-weight-regular)"
+  },
+  {
+   "name": "--rl-popover-row-bg-hover",
+   "level": "component",
+   "effect": "Menu row under the pointer or with focus",
+   "value": "var(--rl-hover-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-popover-row-bg-active",
+   "level": "component",
+   "effect": "Menu row while pressed",
+   "value": "var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))"
+  },
+  {
+   "name": "--rl-popover-row-mark",
+   "level": "component",
+   "effect": "Side mark of a menu row",
+   "value": "var(--rl-strong-border, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-accordion-mark",
+   "level": "component",
+   "effect": "Start mark of an open section",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-tab-mark",
+   "level": "component",
+   "effect": "Top mark of the selected tab",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-input-base-focus",
+   "level": "component",
+   "effect": "Bottom line with keyboard focus",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-accordion-bg-open",
+   "level": "component",
+   "effect": "Header of an open section",
+   "value": "var(--rl-muted-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-raised",
+   "level": "semantic",
+   "effect": "Surface above the page: current navigation item and code",
+   "value": "light-dark(var(--rl-color-white), var(--rl-color-gray-900))"
+  },
+  {
+   "name": "--rl-line",
+   "level": "semantic",
+   "effect": "Hairline that separates surfaces; not the edge of a control",
+   "value": "light-dark(var(--rl-color-gray-300), var(--rl-color-gray-600))"
+  },
+  {
+   "name": "--rl-font-code",
+   "level": "primitive",
+   "effect": "Font stack of code and key names",
+   "value": "ui-monospace, Consolas, Menlo, monospace"
+  },
+  {
+   "name": "--rl-nav-item-fg",
+   "level": "component",
+   "effect": "Text of a link in a navigation list",
+   "value": "var(--rl-text-color, var(--rl-ink))"
+  },
+  {
+   "name": "--rl-nav-item-padding",
+   "level": "component",
+   "effect": "Inline padding of a link in a navigation list",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-nav-item-bg-hover",
+   "level": "component",
+   "effect": "Fill of a pointed link in a navigation list",
+   "value": "var(--rl-hover-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-nav-item-bg-current",
+   "level": "component",
+   "effect": "Fill of the current link in a navigation list",
+   "value": "var(--rl-raised)"
+  },
+  {
+   "name": "--rl-nav-mark",
+   "level": "component",
+   "effect": "Bar of the current link in a navigation list",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-code-border",
+   "level": "component",
+   "effect": "Hairline around a code block and under its strip",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-code-bg",
+   "level": "component",
+   "effect": "Fill behind the code",
+   "value": "var(--rl-raised)"
+  },
+  {
+   "name": "--rl-code-head-fg",
+   "level": "component",
+   "effect": "Text of the code block strip",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-code-head-bg",
+   "level": "component",
+   "effect": "Fill of the code block strip",
+   "value": "var(--rl-muted-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-code-padding",
+   "level": "component",
+   "effect": "Padding around the code",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-kbd-bg",
+   "level": "component",
+   "effect": "Fill of a key name",
+   "value": "var(--rl-raised)"
+  },
+  {
+   "name": "--rl-kbd-border",
+   "level": "component",
+   "effect": "Frame of a key name",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-grid-columns",
+   "level": "component",
+   "effect": "Most columns of a grid with data-rl-columns; set by the attribute",
+   "value": "2"
+  },
+  {
+   "name": "--rl-range-track",
+   "level": "component",
+   "effect": "Line of a range",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-range-thumb",
+   "level": "component",
+   "effect": "Handle of a range",
+   "value": "var(--rl-disabled-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-range-height",
+   "level": "component",
+   "effect": "Height of the range control",
+   "value": "var(--rl-control-medium)"
+  },
+  {
+   "name": "--rl-range-track-height",
+   "level": "component",
+   "effect": "Thickness of the range line",
+   "value": "var(--rl-edge-strong)"
+  },
+  {
+   "name": "--rl-range-thumb-size",
+   "level": "component",
+   "effect": "Width and height of the handle",
+   "value": "1.25rem"
+  },
+  {
+   "name": "--rl-range-radius",
+   "level": "component",
+   "effect": "Corner of the handle",
+   "value": "var(--rl-radius-none)"
+  },
+  {
+   "name": "--rl-ratio",
+   "level": "component",
+   "effect": "Aspect ratio of a box; set by data-rl-ratio",
+   "value": "1 / 1"
+  },
+  {
+   "name": "--rl-figure-gap",
+   "level": "component",
+   "effect": "Space between a picture and its caption",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-caption-fg",
+   "level": "component",
+   "effect": "Caption text",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-caption-size",
+   "level": "component",
+   "effect": "Caption size",
+   "value": "var(--rl-text-sm)"
+  },
+  {
+   "name": "--rl-addon-padding",
+   "level": "component",
+   "effect": "Side padding of the text beside a field",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-addon-fg",
+   "level": "component",
+   "effect": "Text beside a field",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-addon-bg",
+   "level": "component",
+   "effect": "Fill of the text beside a field",
+   "value": "var(--rl-muted-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-float-height",
+   "level": "component",
+   "effect": "Height of a field with a floating label",
+   "value": "calc(var(--rl-control-large) + var(--rl-space-2))"
+  },
+  {
+   "name": "--rl-float-padding-top",
+   "level": "component",
+   "effect": "Room above the value for the raised label",
+   "value": "calc(var(--rl-space-4) + var(--rl-space-1))"
+  },
+  {
+   "name": "--rl-float-fg",
+   "level": "component",
+   "effect": "Label while it rests inside the field",
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
+  },
+  {
+   "name": "--rl-vr-width",
+   "level": "component",
+   "effect": "Width of a vertical rule",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-vr-color",
+   "level": "component",
+   "effect": "Color of a vertical rule",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-icon-link-gap",
+   "level": "component",
+   "effect": "Space between the icon and the text of a link",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-icon-link-size",
+   "level": "component",
+   "effect": "Size of the icon in a link",
+   "value": "1em"
+  },
+  {
+   "name": "--rl-text-display",
+   "level": "primitive",
+   "effect": "Display size, fluid from 2.5rem to 5rem; optional primitives file",
+   "value": "clamp(2.5rem, 1.25rem + 5vw, 5rem)"
+  },
+  {
+   "name": "--rl-text-lead",
+   "level": "primitive",
+   "effect": "Size of a lead paragraph; optional primitives file",
+   "value": "1.25rem"
+  },
+  {
+   "name": "--rl-space-12",
+   "level": "primitive",
+   "effect": "Spacing step 3rem; optional primitives file",
+   "value": "3rem"
+  },
+  {
+   "name": "--rl-space-24",
+   "level": "primitive",
+   "effect": "Spacing step 6rem; optional primitives file",
+   "value": "6rem"
+  },
+  {
+   "name": "--rl-space-band",
+   "level": "semantic",
+   "effect": "Vertical padding of a band, fluid from space-12 to space-24",
+   "value": "clamp(var(--rl-space-12), 2rem + 6vw, var(--rl-space-24))"
+  },
+  {
+   "name": "--rl-measure-wide",
+   "level": "primitive",
+   "effect": "Page width with data-rl-width=\"wide\"",
+   "value": "80rem"
+  },
+  {
+   "name": "--rl-measure-narrow",
+   "level": "primitive",
+   "effect": "Page width with data-rl-width=\"narrow\"",
+   "value": "44rem"
+  },
+  {
+   "name": "--rl-radius-large",
+   "level": "primitive",
+   "effect": "Radius of data-rl-shape=\"large\"",
+   "value": "12px"
+  },
+  {
+   "name": "--rl-radius-pill",
+   "level": "primitive",
+   "effect": "Radius of data-rl-shape=\"pill\"",
+   "value": "999px"
+  },
+  {
+   "name": "--rl-band-padding",
+   "level": "component",
+   "effect": "Vertical padding of rl-band",
+   "value": "var(--rl-space-12)"
+  },
+  {
+   "name": "--rl-band-gap",
+   "level": "component",
+   "effect": "Space between the children of rl-band",
+   "value": "var(--rl-page-gap, var(--rl-space-8))"
+  },
+  {
+   "name": "--rl-center-width",
+   "level": "component",
+   "effect": "Width of rl-center",
+   "value": "var(--rl-measure-prose)"
+  },
+  {
+   "name": "--rl-display-size",
+   "level": "component",
+   "effect": "Font size of rl-display",
+   "value": "var(--rl-text-display)"
+  },
+  {
+   "name": "--rl-display-weight",
+   "level": "component",
+   "effect": "Font weight of rl-display",
+   "value": "var(--rl-weight-heavy)"
+  },
+  {
+   "name": "--rl-display-leading",
+   "level": "component",
+   "effect": "Line height of rl-display",
+   "value": "var(--rl-leading-tight)"
+  },
+  {
+   "name": "--rl-display-tracking",
+   "level": "component",
+   "effect": "Letter spacing of rl-display",
+   "value": "-0.02em"
+  },
+  {
+   "name": "--rl-lead-size",
+   "level": "component",
+   "effect": "Font size of rl-lead",
+   "value": "var(--rl-text-lead)"
+  },
+  {
+   "name": "--rl-badge-padding-block",
+   "level": "component",
+   "effect": "Vertical padding of rl-badge",
+   "value": "0.125rem"
+  },
+  {
+   "name": "--rl-badge-padding-inline",
+   "level": "component",
+   "effect": "Horizontal padding of rl-badge",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-badge-size",
+   "level": "component",
+   "effect": "Font size of rl-badge",
+   "value": "var(--rl-text-sm)"
+  },
+  {
+   "name": "--rl-badge-weight",
+   "level": "component",
+   "effect": "Font weight of rl-badge",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-badge-fg",
+   "level": "component",
+   "effect": "Text color of rl-badge",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-badge-bg",
+   "level": "component",
+   "effect": "Background of rl-badge",
+   "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-badge-border",
+   "level": "component",
+   "effect": "Border color of rl-badge",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-badge-radius",
+   "level": "component",
+   "effect": "Corner radius of rl-badge",
+   "value": "var(--rl-radius-none)"
+  },
+  {
+   "name": "--rl-badge-accent-bg",
+   "level": "component",
+   "effect": "Fill of rl-badge with data-rl-tone=\"accent\"",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-badge-accent-fg",
+   "level": "component",
+   "effect": "Text color of rl-badge with data-rl-tone=\"accent\"",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-badge-alert-bg",
+   "level": "component",
+   "effect": "Fill of rl-badge with data-rl-tone=\"alert\"",
+   "value": "var(--rl-alert)"
+  },
+  {
+   "name": "--rl-badge-alert-fg",
+   "level": "component",
+   "effect": "Text color of rl-badge with data-rl-tone=\"alert\"",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-pill-height",
+   "level": "component",
+   "effect": "Minimum height of rl-pill",
+   "value": "var(--rl-control-small)"
+  },
+  {
+   "name": "--rl-pill-padding-inline",
+   "level": "component",
+   "effect": "Horizontal padding of rl-pill",
+   "value": "var(--rl-space-3)"
+  },
+  {
+   "name": "--rl-pill-size",
+   "level": "component",
+   "effect": "Font size of rl-pill",
+   "value": "var(--rl-text-sm)"
+  },
+  {
+   "name": "--rl-pill-weight",
+   "level": "component",
+   "effect": "Font weight of rl-pill",
+   "value": "var(--rl-weight-strong)"
+  },
+  {
+   "name": "--rl-pill-fg",
+   "level": "component",
+   "effect": "Text color of rl-pill",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-pill-bg",
+   "level": "component",
+   "effect": "Background of rl-pill",
+   "value": "transparent"
+  },
+  {
+   "name": "--rl-pill-border",
+   "level": "component",
+   "effect": "Border color of rl-pill",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-pill-radius",
+   "level": "component",
+   "effect": "Corner radius of rl-pill",
+   "value": "var(--rl-radius-pill, 999px)"
+  },
+  {
+   "name": "--rl-pill-bg-hover",
+   "level": "component",
+   "effect": "Background of a link or button rl-pill under the pointer",
+   "value": "var(--rl-hover-bg, var(--rl-plane))"
+  },
+  {
+   "name": "--rl-pill-fg-selected",
+   "level": "component",
+   "effect": "Text color of a pressed or current rl-pill",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-pill-bg-selected",
+   "level": "component",
+   "effect": "Fill of a pressed or current rl-pill",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-rating-size",
+   "level": "component",
+   "effect": "Height of one star of rl-rating; the rating is five stars wide",
+   "value": "1.25rem"
+  },
+  {
+   "name": "--rl-rating-empty-color",
+   "level": "component",
+   "effect": "Color of the outline of rl-rating",
+   "value": "var(--rl-ink-soft)"
+  },
+  {
+   "name": "--rl-rating-color",
+   "level": "component",
+   "effect": "Color of the filled part of rl-rating",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-shadow-1",
+   "level": "primitive",
+   "effect": "Shadow of data-rl-elevation=\"1\": a hairline lift; optional surfaces file",
+   "value": "0 1px 2px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5))"
+  },
+  {
+   "name": "--rl-shadow-2",
+   "level": "primitive",
+   "effect": "Shadow of data-rl-elevation=\"2\": a raised card",
+   "value": "0 4px 12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5))"
+  },
+  {
+   "name": "--rl-shadow-3",
+   "level": "primitive",
+   "effect": "Shadow of data-rl-elevation=\"3\": a floating panel",
+   "value": "0 12px 32px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.6))"
+  },
+  {
+   "name": "--rl-surface-padding",
+   "level": "component",
+   "effect": "Padding of rl-surface",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-surface-fg",
+   "level": "component",
+   "effect": "Text color of rl-surface",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-surface-bg",
+   "level": "component",
+   "effect": "Background of rl-surface, also the solid fallback of glass",
+   "value": "var(--rl-raised)"
+  },
+  {
+   "name": "--rl-surface-border",
+   "level": "component",
+   "effect": "Border color of rl-surface",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-surface-radius",
+   "level": "component",
+   "effect": "Corner radius of rl-surface; data-rl-shape sets it",
+   "value": "var(--rl-radius-large, 12px)"
+  },
+  {
+   "name": "--rl-glass-bg",
+   "level": "component",
+   "effect": "Translucent background of a glass surface; default is raised at 80%",
+   "value": "color-mix(in srgb, var(--rl-raised) 80%, transparent)"
+  },
+  {
+   "name": "--rl-glass-blur",
+   "level": "component",
+   "effect": "Blur radius behind a glass surface",
+   "value": "12px"
+  },
+  {
+   "name": "--rl-media-min",
+   "level": "component",
+   "effect": "Minimum height of a media box",
+   "value": "20rem"
+  },
+  {
+   "name": "--rl-media-fit",
+   "level": "component",
+   "effect": "How the picture fills a media box; default is cover",
+   "value": "cover"
+  },
+  {
+   "name": "--rl-media-position",
+   "level": "component",
+   "effect": "Which part of the picture stays in view when it is cropped",
+   "value": "center"
+  },
+  {
+   "name": "--rl-scrim-strength",
+   "level": "component",
+   "effect": "Opacity of the scrim over a picture; the text contrast guarantee holds at the default",
+   "value": "0.65"
+  },
+  {
+   "name": "--rl-overlay-align",
+   "level": "component",
+   "effect": "Vertical place of the layer over a picture: start, center or end",
+   "value": "end"
+  },
+  {
+   "name": "--rl-overlay-padding",
+   "level": "component",
+   "effect": "Vertical padding of the layer over a picture; the sides follow the page column",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-scroll-row-item",
+   "level": "component",
+   "effect": "Width of each item in a scroll row",
+   "value": "16rem"
+  },
+  {
+   "name": "--rl-scroll-row-gap",
+   "level": "component",
+   "effect": "Space between the items of a scroll row",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-on-media-accent",
+   "level": "component",
+   "effect": "Accent color inside a layer over a picture; the default is the accent mixed toward the scrim so that links and solid buttons keep their contrast",
+   "value": "var(--_accent)"
+  },
+  {
+   "name": "--rl-scroll-row-fade",
+   "level": "component",
+   "effect": "Width of the fade at the end of a scroll row that has data-rl-hint=\"fade\"",
+   "value": "3rem"
+  },
+  {
+   "name": "--rl-band-bg",
+   "level": "component",
+   "effect": "Background of a band with data-rl-fill=\"plane\"; default is the plane color",
+   "value": "var(--rl-plane)"
+  },
+  {
+   "name": "--rl-quote-size",
+   "level": "component",
+   "effect": "Font size of an rl-quote; default is the lead size",
+   "value": "var(--rl-text-lead)"
+  },
+  {
+   "name": "--rl-rule-width",
+   "level": "component",
+   "effect": "Thickness of an rl-rule; default is the thin edge",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-rule-color",
+   "level": "component",
+   "effect": "Color of an rl-rule; default is the line color",
+   "value": "var(--rl-line)"
+  },
+  {
+   "name": "--rl-avatar-size",
+   "level": "component",
+   "effect": "Width and height of an rl-avatar; default is the large control size, 3rem",
+   "value": "var(--_step, var(--rl-control-large))"
+  },
+  {
+   "name": "--rl-avatar-bg",
+   "level": "component",
+   "effect": "Background of an rl-avatar, seen behind initials; default is the plane color",
+   "value": "var(--rl-plane)"
+  }
+ ],
+ "pages": [
+  {
+   "title": "Accordion",
+   "page": "components/accordion.html"
+  },
+  {
+   "title": "Approach",
+   "page": "docs/approach.html"
+  },
+  {
+   "title": "Base styles",
+   "page": "docs/base-styles.html"
+  },
+  {
+   "title": "Blocks",
+   "page": "docs/blocks.html"
+  },
+  {
+   "title": "Breadcrumb",
+   "page": "components/breadcrumb.html"
+  },
+  {
+   "title": "Breakpoints and container queries",
+   "page": "docs/breakpoints.html"
+  },
+  {
+   "title": "Browsers and devices",
+   "page": "docs/browsers.html"
+  },
+  {
+   "title": "Button",
+   "page": "components/button.html"
+  },
+  {
+   "title": "Checks and radios",
+   "page": "forms/checks-and-radios.html"
+  },
+  {
+   "title": "Clearfix",
+   "page": "docs/helpers-clearfix.html"
+  },
+  {
+   "title": "Code block and key",
+   "page": "components/code.html"
+  },
+  {
+   "title": "Color modes",
+   "page": "docs/color-modes.html"
+  },
+  {
+   "title": "Columns",
+   "page": "docs/columns.html"
+  },
+  {
+   "title": "Containers",
+   "page": "docs/containers.html"
+  },
+  {
+   "title": "Customize",
+   "page": "docs/customize.html"
+  },
+  {
+   "title": "Dialog and drawer",
+   "page": "components/dialog.html"
+  },
+  {
+   "title": "Editor extension",
+   "page": "docs/editor.html"
+  },
+  {
+   "title": "Figures",
+   "page": "docs/figures.html"
+  },
+  {
+   "title": "Floating labels",
+   "page": "forms/floating-labels.html"
+  },
+  {
+   "title": "Focus ring",
+   "page": "docs/helpers-focus.html"
+  },
+  {
+   "title": "Form",
+   "page": "components/form.html"
+  },
+  {
+   "title": "Form layout",
+   "page": "forms/layout.html"
+  },
+  {
+   "title": "Forms overview",
+   "page": "forms/overview.html"
+  },
+  {
+   "title": "Grid",
+   "page": "docs/grid.html"
+  },
+  {
+   "title": "Gutters",
+   "page": "docs/gutters.html"
+  },
+  {
+   "title": "Helper classes",
+   "page": "components/helper-classes.html"
+  },
+  {
+   "title": "Helpers",
+   "page": "docs/helpers.html"
+  },
+  {
+   "title": "Icon link",
+   "page": "docs/helpers-icon-link.html"
+  },
+  {
+   "title": "Images",
+   "page": "docs/images.html"
+  },
+  {
+   "title": "Input group",
+   "page": "forms/input-group.html"
+  },
+  {
+   "title": "JavaScript",
+   "page": "docs/javascript.html"
+  },
+  {
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
+   "title": "Layers and z-index",
+   "page": "docs/layers.html"
+  },
+  {
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "title": "Media",
+   "page": "components/media.html"
+  },
+  {
+   "title": "Navigation and pagination",
+   "page": "components/navigation.html"
+  },
+  {
+   "title": "Notice",
+   "page": "components/notice.html"
+  },
+  {
+   "title": "Optimize",
+   "page": "docs/optimize.html"
+  },
+  {
+   "title": "Overlay",
+   "page": "components/overlay.html"
+  },
+  {
+   "title": "Page and sections",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "title": "Popover",
+   "page": "components/popover.html"
+  },
+  {
+   "title": "Primitives",
+   "page": "components/primitives.html"
+  },
+  {
+   "title": "Progress and meter",
+   "page": "components/progress.html"
+  },
+  {
+   "title": "Range",
+   "page": "forms/range.html"
+  },
+  {
+   "title": "Ratio",
+   "page": "docs/helpers-ratio.html"
+  },
+  {
+   "title": "Select",
+   "page": "forms/select.html"
+  },
+  {
+   "title": "Sidebar",
+   "page": "docs/sidebar.html"
+  },
+  {
+   "title": "Skip link",
+   "page": "components/skip-link.html"
+  },
+  {
+   "title": "Stretched link",
+   "page": "docs/helpers-stretched.html"
+  },
+  {
+   "title": "Surfaces",
+   "page": "components/surfaces.html"
+  },
+  {
+   "title": "Table",
+   "page": "components/table.html"
+  },
+  {
+   "title": "Tabs",
+   "page": "components/tabs.html"
+  },
+  {
+   "title": "Text fields",
+   "page": "forms/text-fields.html"
+  },
+  {
+   "title": "Text truncation",
+   "page": "docs/helpers-truncate.html"
+  },
+  {
+   "title": "Themes",
+   "page": "components/themes.html"
+  },
+  {
+   "title": "Theming",
+   "page": "docs/theming.html"
+  },
+  {
+   "title": "Typography",
+   "page": "docs/typography.html"
+  },
+  {
+   "title": "Using icons",
+   "page": "docs/icons.html"
+  },
+  {
+   "title": "Utilities",
+   "page": "docs/utilities.html"
+  },
+  {
+   "title": "Validation",
+   "page": "forms/validation.html"
+  },
+  {
+   "title": "Vertical rule",
+   "page": "docs/helpers-vr.html"
+  },
+  {
+   "title": "Visually hidden",
+   "page": "docs/helpers-hidden.html"
+  },
+  {
+   "title": "Writing direction",
+   "page": "docs/rtl.html"
+  }
+ ],
+ "examples": [
+  "accordion",
+  "blocks",
+  "button",
+  "code",
+  "dialog",
+  "drawer",
+  "fields",
+  "form",
+  "grid",
+  "helpers",
+  "labels",
+  "media",
+  "native",
+  "nav",
+  "navigation",
+  "notice",
+  "overlay",
+  "popover",
+  "primitives",
+  "screen",
+  "select",
+  "sidebar",
+  "skip",
+  "surfaces",
+  "table",
+  "tabs",
+  "themes"
+ ]
+}

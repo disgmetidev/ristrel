@@ -1,0 +1,28 @@
+@layer rl.layout {
+  .rl-page { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-page-gap, var(--rl-space-8)); max-inline-size: var(--rl-page-width, var(--rl-measure-page)); margin-inline: auto; padding-block: var(--rl-page-padding-block, var(--rl-space-6)); padding-inline: var(--rl-page-padding-inline, var(--rl-space-4)); }
+  .rl-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-stack-gap, var(--rl-space-4)); }
+  .rl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-row-gap, var(--rl-space-3)); }
+  :is(ul, ol):is(.rl-row, .rl-stack, .rl-grid) { margin: 0; padding: 0; list-style: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--rl-grid-column-min, var(--rl-measure-grid-min)), 100%), 1fr)); gap: var(--rl-grid-row-gap, var(--rl-space-6)) var(--rl-grid-column-gap, var(--rl-space-6)); }
+  /* At most this many columns, and fewer when each would be narrower than the minimum. */
+  .rl-grid[data-rl-columns] { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--rl-grid-column-min, var(--rl-measure-grid-min)), (100% - (var(--rl-grid-columns) - 1) * var(--rl-grid-column-gap, var(--rl-space-6))) / var(--rl-grid-columns))), 1fr)); }
+  .rl-grid[data-rl-columns="2"] { --rl-grid-columns: 2; }
+  .rl-grid[data-rl-columns="3"] { --rl-grid-columns: 3; }
+  .rl-grid[data-rl-columns="4"] { --rl-grid-columns: 4; }
+  .rl-grid[data-rl-columns="6"] { --rl-grid-columns: 6; }
+
+  /* Content beside a side column. It wraps by its own width: no breakpoint, either order. */
+  .rl-sidebar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--rl-sidebar-gap, var(--rl-space-6)); }
+  .rl-sidebar > * { flex: 999999 1 0; min-inline-size: var(--rl-sidebar-content-min, 60%); }
+  .rl-sidebar > :is(aside, nav) { flex: 1 1 var(--rl-sidebar-width, var(--rl-measure-grid-min)); min-inline-size: 0; }
+
+  /* A section is a heading and its content. The heading moves to a shared label column when there is room. */
+  .rl-section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-section-gap, var(--rl-space-3)); }
+  .rl-section > * { min-inline-size: 0; }
+  @container (min-width: 44rem) {
+    .rl-section { grid-template-columns: var(--rl-section-label-width, var(--rl-measure-label)) minmax(0, 1fr); column-gap: var(--rl-section-column-gap, var(--rl-space-8)); }
+    .rl-section > * { grid-column: 2; }
+    /* The padding lines the heading up with the first label beside it. */
+    .rl-section > :is(h1, h2, h3):first-child { grid-column: 1; grid-row: 1; padding-block-start: var(--rl-section-heading-offset, var(--rl-space-1)); }
+  }
+}

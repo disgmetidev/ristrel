@@ -1,0 +1,59 @@
+# Changelog
+
+## 0.4.1
+
+Only `themes.css` changes (1,200 B gzip to the size in `docs/internal/DECISIONS.md` D57). The main stylesheet and the behavior module are the same as in 0.4.0.
+
+- Themes: each theme now sets the bottom line of a field (`--rl-edge-field`: 3px in `bold-agency` and `sober-consulting`, 1 to 2px in the others), the fill, rule and rule width of a notice, a shadow style (soft, hard or none), a spacing density, and the weight, leading and size of headings. They are values of existing custom properties; no class or selector is added.
+- Themes: the notice no longer has the same fill and rule in every theme. Its text and alert text reach 4.5:1 on the fill and its rule reaches 3:1 on the ground, in light and in dark.
+- Themes: a placeholder inside `data-rl-look` takes the soft ink at full opacity, so it reaches 4.5:1 on ground, plane and raised. Before, it was the color each browser picks.
+- Themes: the accents of `clean-saas` (teal), `dark-dev` (violet-blue), `dark-security` (green), `warm-craft` (ochre) and, by a few degrees, the other four moved so that no two accents are under 30 degrees of hue apart, in light and in dark, whatever their radii are. Every contrast pair of 0.4.0 still holds.
+- Themes: `editorial` gets a line height of 1.7 and a measure of 62 characters; `playful` a hard offset shadow and thicker button edges; `bold-agency` very heavy, tight headings; `dark-security` and `dark-dev` thin edges and tighter spacing.
+- The documentation site shows one example of its own for each theme, from another line of work, with the values of the theme beside it.
+
+## 0.4.0
+
+- The documentation site has a Theme builder: one seed color to the eight roles in light and in dark, with the 28 contrast checks (14 pairs, two modes), CSS and JSON export and a link that holds the settings. It is a page of the site, not part of the package.
+- New optional file `@disgmetidev/ristrel/primitives.css` (`dist/ristrel-primitives.min.css`). The main stylesheet does not contain it: it is the same size as it would be without these pieces, apart from the two fixes below. Contents of `primitives.css`: `rl-band`, `rl-center`, `rl-display`, `rl-lead`; `data-rl-width`, `data-rl-shape`, `data-rl-align`; portrait ratios `3x4`, `4x5`, `2x3`, `9x16`; 17 custom properties.
+- New optional file `@disgmetidev/ristrel/labels.css` (`dist/ristrel-labels.min.css`): `rl-badge` with `data-rl-tone` `accent` or `alert`, `rl-pill` for a filter, a tag or a link, and `rl-rating` with `data-rl-value` from 0 to 5 in half steps; 26 custom properties. The star of the rating is the drawing of `star-filled` from the icon package 0.2.0, used as a mask, so the file needs no icon package.
+- New optional file `@disgmetidev/ristrel/surfaces.css` (`dist/ristrel-surfaces.min.css`, 503 B gzip): `rl-surface`, `data-rl-elevation` 1 to 3 on any element, `data-rl-surface="glass"` with a solid fallback for reduced transparency, engines without blur and forced colors; 9 custom properties.
+- New optional file `@disgmetidev/ristrel/overlay.css` (`dist/ristrel-overlay.min.css`, 973 B gzip): `rl-media` (a picture that fills its box), `rl-overlay` (a layer over it), `data-rl-scrim` `dark`, `light` or `bottom` with a text contrast of 4.5:1 over the worst picture, `rl-scroll-row` with an optional edge fade (`data-rl-hint="fade"`), and `--rl-on-media-accent` for the accent inside the layer; 10 custom properties. The layer text starts at the page column.
+- New optional file `@disgmetidev/ristrel/themes.css` (`dist/ristrel-themes.min.css`, 1,200 B gzip): `data-rl-look` with themes named in English (`bold-agency`, `editorial`, `sober-consulting`, `dark-dev`, `clean-saas`, `dark-security`, `warm-craft`, `playful`), each keeping the contrast pairs of the core palette in light and dark. No two share an accent family (under 30 degrees of hue) and a radius class, and the alert color is at least 40 degrees of hue from the accent. It sets existing properties and adds none. The source is `tokens/themes.json`.
+- Fix: links in a vertical list inside `nav` (`rl-stack`) are 32 px high, like the ones in an `rl-row`. They were 19 px.
+- Fix: a button inside `rl-group` takes its radius from `--rl-radius-field`, like the fields next to it. With the default tokens nothing changes.
+- `primitives.css` also holds `rl-avatar` (a round box for initials or a photograph, 3rem by default, `data-rl-size` `small` or `large`, `--rl-avatar-size`, `--rl-avatar-bg`), `rl-rule` (a visible `hr`), `rl-quote`, `data-rl-fill="plane"`, `data-rl-anchor="end"` and `data-rl-orphan="span"` (an odd last item of a two-column grid takes both columns). Where `animation-timeline` does not exist, `data-rl-hint="fade"` in `overlay.css` keeps its static fade and pads the end of the row so the last item scrolls clear of it.
+- Documented: fourteen block recipes (header, header with a drawer menu, hero, search widget, statistics, product card, split section, card, pricing, testimonials with and without an avatar, editorial list, full-bleed gallery, footer) on the Blocks page, with a working example. They use only the shipped files and add no CSS. `scripts/blocks/` regenerates the example and the page; `ASSETS.md` lists every picture.
+- Documented: `--rl-grid-column-min` with the four-column case, and the two places for a project's own CSS (outside any layer, or a layer `rl.user` declared last).
+- A test fails when the gzip size of `ristrel.min.css` grows past the recorded one (`tests/core-size.json`). Core CSS 5,889 to 5,893 bytes gzip.
+
+## 0.3.1
+
+No change to the CSS or the behavior module. The README describes the Visual Studio Code extension, and the pinned CDN addresses point to this version.
+
+## 0.3.0
+
+- Range (`rl-range`), input group (`rl-group`, `rl-addon`) and floating label (`rl-float`).
+- Base styles for `img`, `video`, `figure` and `figcaption`; `data-rl-columns` on `rl-grid`.
+- Helpers: `rl-clearfix`, `rl-truncate`, `rl-vr`, `rl-icon-link`, `rl-stretch` with `rl-stretched`, `rl-ratio` with `data-rl-ratio`.
+- The utilities generator writes 143 classes in 18 groups, up from 31: display, flex, float, sizing, borders, shadows,
+  opacity, overflow, position, interactions, object fit, vertical align, visibility, z-index, colors and background,
+  and more spacing, text and weight classes. The static file still has the same three.
+- `overflow-wrap: break-word` on `body`; the head of a code block wraps at large text sizes.
+- 21 new custom properties. Core CSS 4,953 to 5,889 bytes gzip.
+- The README shows how to load the files from a CDN.
+
+## 0.2.0
+
+- Quiet button (`data-rl-emphasis="quiet"`), navigation list (`rl-nav`), code block (`rl-code`,
+  `rl-code-head`) and key (`rl-kbd`).
+- Tokens `raised`, `line` and `font-code`.
+
+## 0.1.0
+
+First release.
+
+- Components on native elements: accordion, breadcrumb, button, dialog and drawer, form, navigation,
+  notice, popover menu, progress, skip link, table and tabs.
+- Layout classes, custom properties at three levels and light and dark from the system.
+- A utilities generator (`ristrel utilities`).
+- A behavior module for tabs, form messages and `command` buttons, as ESM and CommonJS, with types.

@@ -1,0 +1,10 @@
+@layer rl.components {
+  /* A slider drawn as a heavy line with a square handle. Both engines get the same rules, written twice because one invalid selector drops a whole rule. */
+  .rl-range { appearance: none; font: inherit; inline-size: 100%; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); block-size: var(--rl-range-height, var(--rl-control-medium)); margin: 0; background: transparent; cursor: pointer; }
+  .rl-range::-webkit-slider-runnable-track { block-size: var(--rl-range-track-height, var(--rl-edge-strong)); background: var(--rl-range-track, var(--rl-ink-soft)); border: 0; }
+  .rl-range::-moz-range-track { block-size: var(--rl-range-track-height, var(--rl-edge-strong)); background: var(--rl-range-track, var(--rl-ink-soft)); border: 0; }
+  .rl-range::-webkit-slider-thumb { appearance: none; inline-size: var(--rl-range-thumb-size, 1.25rem); block-size: var(--rl-range-thumb-size, 1.25rem); margin-block-start: calc((var(--rl-range-track-height, var(--rl-edge-strong)) - var(--rl-range-thumb-size, 1.25rem)) / 2); background: var(--rl-range-thumb, var(--rl-ink)); border: var(--rl-edge-base) solid var(--rl-ground); border-radius: var(--rl-range-radius, var(--rl-radius-none)); }
+  .rl-range::-moz-range-thumb { inline-size: var(--rl-range-thumb-size, 1.25rem); block-size: var(--rl-range-thumb-size, 1.25rem); background: var(--rl-range-thumb, var(--rl-ink)); border: var(--rl-edge-base) solid var(--rl-ground); border-radius: var(--rl-range-radius, var(--rl-radius-none)); box-sizing: border-box; }
+  .rl-range:hover { --rl-range-track: var(--rl-ink); }
+  .rl-range:disabled { cursor: not-allowed; --rl-range-track: var(--rl-disabled-border, var(--rl-ink-soft)); --rl-range-thumb: var(--rl-disabled-fg, var(--rl-ink-soft)); }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-utilities.min.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Checkout</h1>
+  <nav aria-label="Order steps">
+    <ol class="rl-row">
+      <li><a href="#timber" aria-current="step">1. Timber</a></li>
+      <li><a href="#delivery">2. Delivery</a></li>
+      <li><a href="#confirm">3. Confirm</a></li>
+    </ol>
+  </nav>
+  <div class="rl-sidebar">
+    <div class="rl-stack">
+      <section class="rl-stack" id="timber">
+        <h2>Timber</h2>
+        <form class="rl-form" action="#delivery">
+          <div class="rl-field">
+            <label class="rl-label" for="species">Species</label>
+            <select class="rl-input" id="species"><option>Douglas fir</option><option>European oak</option><option>Larch</option></select>
+          </div>
+          <div class="rl-field">
+            <label class="rl-label" for="lengths">Lengths</label>
+            <input class="rl-input" id="lengths" type="number" min="1" value="24">
+          </div>
+          <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid">Continue to delivery</button></div>
+        </form>
+      </section>
+      <section class="rl-stack" id="delivery" hidden>
+        <h2>Delivery</h2>
+        <form class="rl-form" action="#confirm">
+          <fieldset class="rl-field">
+            <legend class="rl-label">How</legend>
+            <label class="rl-choice"><input type="radio" name="how" checked> To the site</label>
+            <label class="rl-choice"><input type="radio" name="how"> Collect at the yard</label>
+          </fieldset>
+          <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid">Continue to confirmation</button></div>
+        </form>
+      </section>
+      <section class="rl-stack" id="confirm" hidden>
+        <h2>Confirm</h2>
+        <p>Cut timber cannot be returned.</p>
+        <div><button class="rl-button" type="button" data-rl-emphasis="solid" command="show-modal" commandfor="pay">Place order</button></div>
+      </section>
+    </div>
+    <aside class="rl-stack" aria-labelledby="summary">
+      <h2 id="summary">Summary</h2>
+      <p>430.00 before delivery.</p>
+      <p>Prices hold until 8 January.</p>
+    </aside>
+  </div>
+</main>
+<dialog class="rl-dialog" id="pay" aria-labelledby="pay-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="pay-title">Place the order?</h2>
+    <p>This example sends nothing and takes no payment.</p>
+    <div class="rl-row">
+      <button class="rl-button" data-rl-emphasis="solid" value="yes">Place order</button>
+      <button class="rl-button" autofocus value="no">Go back</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+
+  const sections = [...document.querySelectorAll('section[id]')];
+  const show = () => {
+    const current = sections.find((section) => `#${section.id}` === location.hash) ?? sections[0];
+    for (const section of sections) section.hidden = section !== current;
+    for (const link of document.querySelectorAll('nav a')) {
+      if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  addEventListener('hashchange', show);
+  show();
+  for (const form of document.querySelectorAll('section form')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      location.hash = form.getAttribute('action');
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "files": [
+    {
+      "file": "dist/css/bootstrap-grid.css",
+      "raw": 70323,
+      "gzip": 6614,
+      "brotli": 3478
+    },
+    {
+      "file": "dist/css/bootstrap-grid.min.css",
+      "raw": 51789,
+      "gzip": 5920,
+      "brotli": 2840
+    },
+    {
+      "file": "dist/css/bootstrap-grid.rtl.css",
+      "raw": 70397,
+      "gzip": 6617,
+      "brotli": 3479
+    },
+    {
+      "file": "dist/css/bootstrap-grid.rtl.min.css",
+      "raw": 51864,
+      "gzip": 5923,
+      "brotli": 2790
+    },
+    {
+      "file": "dist/css/bootstrap-reboot.css",
+      "raw": 12162,
+      "gzip": 3387,
+      "brotli": 2904
+    },
+    {
+      "file": "dist/css/bootstrap-reboot.min.css",
+      "raw": 10211,
+      "gzip": 3222,
+      "brotli": 2796
+    },
+    {
+      "file": "dist/css/bootstrap-reboot.rtl.css",
+      "raw": 12155,
+      "gzip": 3377,
+      "brotli": 2885
+    },
+    {
+      "file": "dist/css/bootstrap-reboot.rtl.min.css",
+      "raw": 10283,
+      "gzip": 3253,
+      "brotli": 2798
+    },
+    {
+      "file": "dist/css/bootstrap-utilities.css",
+      "raw": 107938,
+      "gzip": 11815,
+      "brotli": 7815
+    },
+    {
+      "file": "dist/css/bootstrap-utilities.min.css",
+      "raw": 85457,
+      "gzip": 11004,
+      "brotli": 6996
+    },
+    {
+      "file": "dist/css/bootstrap-utilities.rtl.css",
+      "raw": 107806,
+      "gzip": 11759,
+      "brotli": 7787
+    },
+    {
+      "file": "dist/css/bootstrap-utilities.rtl.min.css",
+      "raw": 85386,
+      "gzip": 10983,
+      "brotli": 6902
+    },
+    {
+      "file": "dist/css/bootstrap.css",
+      "raw": 280620,
+      "gzip": 32976,
+      "brotli": 24503
+    },
+    {
+      "file": "dist/css/bootstrap.min.css",
+      "raw": 232360,
+      "gzip": 30691,
+      "brotli": 22775
+    },
+    {
+      "file": "dist/css/bootstrap.rtl.css",
+      "raw": 279835,
+      "gzip": 32813,
+      "brotli": 24384
+    },
+    {
+      "file": "dist/css/bootstrap.rtl.min.css",
+      "raw": 232468,
+      "gzip": 30718,
+      "brotli": 22895
+    },
+    {
+      "file": "dist/js/bootstrap.bundle.js",
+      "raw": 208346,
+      "gzip": 44166,
+      "brotli": 36407
+    },
+    {
+      "file": "dist/js/bootstrap.bundle.min.js",
+      "raw": 80669,
+      "gzip": 23859,
+      "brotli": 21202
+    },
+    {
+      "file": "dist/js/bootstrap.esm.js",
+      "raw": 136815,
+      "gzip": 28869,
+      "brotli": 23910
+    },
+    {
+      "file": "dist/js/bootstrap.esm.min.js",
+      "raw": 74072,
+      "gzip": 18556,
+      "brotli": 16287
+    },
+    {
+      "file": "dist/js/bootstrap.js",
+      "raw": 146417,
+      "gzip": 29567,
+      "brotli": 24389
+    },
+    {
+      "file": "dist/js/bootstrap.min.js",
+      "raw": 60800,
+      "gzip": 16614,
+      "brotli": 14868
+    }
+  ],
+  "popperMin": {
+    "raw": 20122,
+    "gzip": 7353,
+    "brotli": 6630
+  }
+}

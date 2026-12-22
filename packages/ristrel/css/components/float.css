@@ -1,0 +1,8 @@
+@layer rl.components {
+  /* The label sits inside the field and moves up when there is a value or focus. Needs placeholder=" " on the field, which :placeholder-shown reads. */
+  .rl-float { position: relative; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-float > .rl-input { min-block-size: var(--rl-float-height, calc(var(--rl-control-large) + var(--rl-space-2))); padding-block: var(--rl-float-padding-top, calc(var(--rl-space-4) + var(--rl-space-1))) var(--rl-space-1); }
+  .rl-float > .rl-label { position: absolute; inset-inline: var(--rl-input-padding-inline, var(--rl-space-3)); inset-block-start: 50%; translate: 0 -50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; color: var(--rl-float-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-weight: var(--rl-weight-regular); transition: inset-block-start var(--rl-duration-state) var(--rl-ease-state), translate var(--rl-duration-state) var(--rl-ease-state), font-size var(--rl-duration-state) var(--rl-ease-state); }
+  .rl-float > .rl-input:is(:focus, :not(:placeholder-shown)) ~ .rl-label { inset-block-start: var(--rl-space-1); translate: 0 0; font-size: var(--rl-text-sm); line-height: var(--rl-leading-tight); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
+  .rl-float > .rl-input::placeholder { color: transparent; }
+}

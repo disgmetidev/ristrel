@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drawer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Drawer</h1>
+  <div><button class="rl-button" type="button" id="open" command="show-modal" commandfor="filters">Filter orders</button></div>
+</main>
+<dialog class="rl-dialog" data-rl-side="end" id="filters" aria-labelledby="filters-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="filters-title">Filter orders</h2>
+    <fieldset class="rl-field">
+      <legend class="rl-label">Status</legend>
+      <label class="rl-choice"><input type="checkbox" name="status" value="draft" autofocus> Draft</label>
+      <label class="rl-choice"><input type="checkbox" name="status" value="sent"> Sent to the yard</label>
+      <label class="rl-choice"><input type="checkbox" name="status" value="delivered"> Delivered</label>
+    </fieldset>
+    <div class="rl-row">
+      <button class="rl-button" data-rl-emphasis="solid" value="apply">Apply filters</button>
+      <button class="rl-button" value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

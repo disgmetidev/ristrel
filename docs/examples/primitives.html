@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primitives</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-primitives.min.css">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-surfaces.min.css">
+</head>
+<body>
+<main>
+  <section class="rl-band" aria-labelledby="top">
+    <h1 id="top" class="rl-display">Timber, cut to order</h1>
+    <p class="rl-lead">Oak, pine and ash from three yards, planed on the day you collect.</p>
+    <p class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="#narrow">Order a cut</a><a class="rl-button" href="#shapes">See the yards</a></p>
+  </section>
+  <section class="rl-band" data-rl-theme="dark" data-rl-size="small" aria-labelledby="narrow">
+    <h2 id="narrow" class="rl-center">A centered column</h2>
+    <div class="rl-center rl-stack">
+      <p>The band spans the window and its content lines up with a page of the same width. <code>rl-center</code> narrows a block to the measure of prose and centers it.</p>
+      <p>Set <code>--rl-center-width</code> to change the width of one block.</p>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-width="narrow" aria-labelledby="shapes">
+    <h2 id="shapes">Rounder controls</h2>
+    <form class="rl-stack" data-rl-shape="pill" action="#">
+      <div class="rl-field"><label class="rl-label" for="where">Delivery town</label><div class="rl-group"><input class="rl-input" id="where" autocomplete="address-level2"><button class="rl-button" data-rl-emphasis="solid" type="submit">Check</button></div></div>
+      <div class="rl-field"><label class="rl-label" for="note">Note for the driver</label><textarea class="rl-input" id="note"></textarea></div>
+    </form>
+  </section>
+  <section class="rl-band" aria-labelledby="yards">
+    <h2 id="yards">Portrait pictures</h2>
+    <ul class="rl-grid" data-rl-columns="3" data-rl-align="end">
+      <li class="rl-stack"><div class="rl-ratio" data-rl-ratio="3x4"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23e8e3d8'/%3E%3Cpath d='M0 330 L90 190 L160 270 L230 150 L300 300 V400 H0Z' fill='%237a6a4d'/%3E%3C/svg%3E" width="300" height="400" alt="Pine stacked against a wall"></div><p>North yard, 3 by 4</p></li>
+      <li class="rl-stack"><div class="rl-ratio" data-rl-ratio="4x5"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23d8e8dc'/%3E%3Cpath d='M0 330 L90 190 L160 270 L230 150 L300 300 V400 H0Z' fill='%234d7a5a'/%3E%3C/svg%3E" width="300" height="400" alt="Ash boards under a roof"></div><p>Hill mill, 4 by 5</p></li>
+      <li class="rl-stack"><div class="rl-ratio" data-rl-ratio="2x3"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23e8d8d8'/%3E%3Cpath d='M0 330 L90 190 L160 270 L230 150 L300 300 V400 H0Z' fill='%237a4d4d'/%3E%3C/svg%3E" width="300" height="400" alt="Oak beams at the quay"></div><p>Harbour yard, 2 by 3</p></li>
+    </ul>
+  </section>
+  <section class="rl-band" data-rl-fill="plane" aria-labelledby="plans">
+    <h2 id="plans">Equal height, action at the bottom</h2>
+    <ul class="rl-grid" data-rl-columns="3">
+      <li class="rl-surface rl-stack"><h3>Short</h3><p>One line.</p><p data-rl-anchor="end"><a class="rl-button" href="#plans">Choose</a></p></li>
+      <li class="rl-surface rl-stack"><h3>Longer</h3><p>A description that takes several lines, so this panel is taller than the one before it and the others have to follow it.</p><p data-rl-anchor="end"><a class="rl-button" href="#plans">Choose</a></p></li>
+      <li class="rl-surface rl-stack"><h3>Middle</h3><p>Two lines of text in this panel.</p><p data-rl-anchor="end"><a class="rl-button" href="#plans">Choose</a></p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

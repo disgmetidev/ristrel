@@ -1,0 +1,66 @@
+# Labels
+
+A badge for a status, a pill for a filter or a tag, and a rating of stars, in a file of their own.
+
+Example: [labels.html](../examples/labels.html).
+
+## Anatomy
+
+`ristrel-labels.min.css` is imported after the main stylesheet. The main stylesheet does not contain it.
+
+```css
+@import '@disgmetidev/ristrel/css/min';
+@import '@disgmetidev/ristrel/labels.css';
+
+.product { --rl-rating-size: 1rem; }
+```
+
+`rl-badge` is a short boxed label on a `span`. `rl-pill` is a rounded label on a `span`, an `a` or a `button`. `rl-rating` is five stars drawn by the stylesheet, filled up to `data-rl-value`.
+
+```html
+<span class="rl-badge" data-rl-tone="accent">In stock</span>
+<button class="rl-pill" type="button" aria-pressed="true">1.2 m</button>
+<span class="rl-rating" role="img" aria-label="Rated 4.5 out of 5" data-rl-value="4.5"></span>
+```
+
+## Variants
+
+- `data-rl-tone` on `rl-badge`: `accent` or `alert`. Without it the badge is a quiet box.
+- `data-rl-value` on `rl-rating`: `0` to `5` in steps of `0.5`.
+
+## States
+
+- A pill that is a link or a button changes its background under the pointer.
+- `aria-pressed="true"` on a button pill, or `aria-current` on a link pill, fills it. The pressed state is also a change of text color, not only of fill.
+- Keyboard focus uses the focus ring of the main stylesheet.
+
+## Properties
+
+Set on any ancestor: `--rl-badge-*`, `--rl-pill-*`, `--rl-rating-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md). A pill takes its radius from `--rl-pill-radius`, then from `--rl-radius-pill` of [Primitives](primitives.md), then 999px.
+
+## Tokens
+
+`plane`, `ground`, `ink`, `ink-soft`, `accent`, `alert`, `edge-thin`, `text-sm`, `space-2`, `space-3`, `control-small`.
+
+## Accessibility
+
+- A badge is text. Its meaning is in the words ("Last 3"), not in the color. In forced colors the border stays.
+- A rating has no text of its own. Give it `role="img"` and an `aria-label` that says the value and the scale, and show the number and the count next to it, as the example does.
+- A pill that filters or toggles needs `aria-pressed`. A pill that is a link to the current page needs `aria-current`. A plain `span` pill is a label and nothing more.
+- A pill is at least 32 px high. The stars of a rating are not controls: there is no way to set a rating here.
+- Contrast of the badge tones and the selected pill is the contrast of `ground` on `accent` and on `alert`, checked in both modes.
+
+## Keyboard
+
+Pills that are links or buttons use the keys of a link or a button. Nothing else here takes focus.
+
+## Limitations
+
+- A rating shows a value. It does not collect one: for a form field use radio buttons.
+- The star is a mask, so it is one color. Each half step is drawn as a cut through a star, not as a half star.
+- A pill does not close, truncate or wrap its text in a special way.
+- The filled star is also the icon `star-filled` of `@disgmetidev/ristrel-icons` 0.2.0; the rating does not need the icon package.
+
+## Related
+
+[Primitives](primitives.md), [Button](button.md).

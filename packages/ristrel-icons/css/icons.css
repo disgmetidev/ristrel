@@ -1,0 +1,28 @@
+/* Ristrel icons. One class, four sizes, one stroke width; the color is the text color. */
+:root {
+  --rl-icon-size: 1.5rem;
+  --rl-icon-stroke: 2;
+}
+
+.rl-icon {
+  flex: none;
+  inline-size: var(--rl-icon-size);
+  block-size: var(--rl-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--rl-icon-stroke);
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke-miterlimit: 4;
+  vertical-align: middle;
+}
+
+.rl-icon[data-rl-size="16"] { --rl-icon-size: 1rem; }
+.rl-icon[data-rl-size="20"] { --rl-icon-size: 1.25rem; }
+.rl-icon[data-rl-size="24"] { --rl-icon-size: 1.5rem; }
+.rl-icon[data-rl-size="32"] { --rl-icon-size: 2rem; }
+
+/* Next to text, the icon takes the size of the text. */
+.rl-icon[data-rl-size="text"] { --rl-icon-size: 1em; }
+
+/* Forced colors need no rule: the stroke is currentColor, and the browser sets the text color. */

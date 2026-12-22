@@ -1,0 +1,8 @@
+@layer rl.components {
+  /* A block of code under a strip that names the language and holds its actions. */
+  .rl-code { border: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); background: var(--rl-code-bg, var(--rl-raised)); min-inline-size: 0; }
+  .rl-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rl-space-3); padding-inline: var(--rl-space-3) var(--rl-space-1); min-block-size: var(--rl-control-medium); font-size: var(--rl-text-sm); color: var(--rl-code-head-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-code-head-bg, var(--rl-muted-bg, var(--rl-plane))); border-block-end: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); }
+  .rl-code pre { margin: 0; padding: var(--rl-code-padding, var(--rl-space-3)); overflow: auto; }
+  .rl-code code, .rl-kbd { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
+  .rl-kbd { padding-inline: var(--rl-space-1); background: var(--rl-kbd-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-kbd-border, var(--rl-line)); border-block-end-width: var(--rl-edge-base); }
+}

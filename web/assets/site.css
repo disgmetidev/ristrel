@@ -1,0 +1,51 @@
+/* Layout of the documentation site. Controls and colors come from the library; this file only places them. */
+body { --rl-page-width: 80rem; }
+
+.site-header { padding-block: var(--rl-space-3); padding-inline: var(--rl-space-4); border-block-end: var(--rl-edge-thin) solid var(--rl-ink-soft); }
+.site-header nav ul { gap: var(--rl-space-3); }
+.brand { color: var(--rl-ink); text-decoration: none; font-family: var(--rl-font-heading); font-size: var(--rl-text-xl); font-weight: var(--rl-weight-strong); }
+.search { position: relative; margin-inline-start: auto; inline-size: min(100%, 18rem); flex: 1 1 10rem; }
+.search ul { position: absolute; z-index: var(--rl-layer-skip); inset-inline: 0; margin: 0; padding: var(--rl-space-1) 0; list-style: none; background: var(--rl-ground); border: var(--rl-edge-thin) solid var(--rl-ink-soft); }
+.search [role="option"] { padding: var(--rl-space-1) var(--rl-space-3); border-inline-start: var(--rl-edge-field) solid transparent; cursor: pointer; }
+.search [role="option"]:is([aria-selected="true"], :hover) { background: var(--rl-plane); border-inline-start-color: var(--rl-ink); }
+.visually-hidden { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The side navigation is a popover: a panel on demand when narrow, a column when wide. No script needed. */
+#site-nav { padding: var(--rl-space-6); color: var(--rl-ink); background: var(--rl-ground); border: var(--rl-edge-thin) solid var(--rl-ink-soft); }
+#site-nav:popover-open { position: fixed; inset-block: 0; inset-inline: 0 auto; block-size: 100%; margin: 0; overflow-y: auto; }
+#site-nav h2 { font-size: var(--rl-text-md); margin-block: var(--rl-space-4) var(--rl-space-1); }
+#site-nav ul { margin: 0; padding: 0; list-style: none; }
+.menu-button { display: inline-flex; }
+/* The side navigation holds the same links. */
+.site-header nav { display: none; }
+@media (min-width: 62rem) {
+  .menu-button { display: none; }
+  .site-header nav { display: block; }
+  #site-nav, #site-nav:popover-open { display: block; position: static; inline-size: auto; block-size: auto; margin: 0; padding: 0; overflow: visible; border: 0; background: transparent; }
+  .rl-sidebar { --rl-sidebar-width: 12rem; }
+}
+
+main { min-inline-size: 0; }
+.content { overflow-wrap: break-word; }
+.content > * + * { margin-block-start: var(--rl-space-3); }
+.content > h2 { margin-block-start: var(--rl-space-8); }
+.content > h3 { margin-block-start: var(--rl-space-6); }
+.content li + li { margin-block-start: var(--rl-space-1); }
+.toc ul { margin: 0; padding: 0; list-style: none; font-size: var(--rl-text-sm); }
+.toc a { display: inline-block; min-block-size: 1.5rem; }
+/* The contents follow the title in the source; with room they move to a column of their own. */
+@media (min-width: 80rem) {
+  .content:has(> .toc) { display: grid; grid-template-columns: minmax(0, 1fr) 12rem; column-gap: var(--rl-space-6); }
+  .content:has(> .toc) > * { grid-column: 1; min-inline-size: 0; }
+  .content > .toc { grid-column: 2; grid-row: 1 / span 200; position: sticky; inset-block-start: var(--rl-space-4); align-self: start; margin: 0; }
+}
+
+code { font-family: ui-monospace, Consolas, Menlo, monospace; font-size: var(--rl-text-sm); }
+.code { display: grid; gap: var(--rl-space-1); justify-items: end; }
+.code pre { justify-self: stretch; margin: 0; padding: var(--rl-space-3); overflow: auto; max-block-size: 28rem; background: var(--rl-plane); }
+[role="region"] { overflow-x: auto; }
+.demo { display: block; inline-size: 100%; block-size: 28rem; border: var(--rl-edge-thin) solid var(--rl-ink-soft); }
+.shots img { display: block; max-inline-size: 100%; block-size: auto; border: var(--rl-edge-thin) solid var(--rl-ink-soft); }
+.shots figure { margin: 0; }
+.shots figcaption { font-size: var(--rl-text-sm); color: var(--rl-ink-soft); }
+.site-footer { padding: var(--rl-space-6) var(--rl-space-4); border-block-start: var(--rl-edge-thin) solid var(--rl-ink-soft); font-size: var(--rl-text-sm); }

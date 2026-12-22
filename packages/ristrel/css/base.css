@@ -1,0 +1,26 @@
+@layer rl.reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  :root { color-scheme: light dark; accent-color: var(--rl-choice-accent, var(--rl-ink)); }
+  [data-rl-theme="light"] { color-scheme: light; }
+  [data-rl-theme="dark"] { color-scheme: dark; }
+  body, [data-rl-theme] { color: var(--rl-text-color, var(--rl-ink)); background: var(--rl-page-bg, var(--rl-ground)); }
+  body { margin: 0; font-family: var(--rl-font-body); font-size: var(--rl-body-size, var(--rl-text-md)); font-weight: var(--rl-body-weight, var(--rl-weight-regular)); line-height: var(--rl-body-leading, var(--rl-leading-body)); overflow-wrap: break-word; }
+  h1, h2, h3 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-strong)); font-stretch: condensed; line-height: var(--rl-heading-leading, var(--rl-leading-tight)); text-wrap: balance; }
+  h1 { font-size: var(--rl-h1-size, var(--rl-text-2xl)); }
+  h2 { font-size: var(--rl-h2-size, var(--rl-text-xl)); }
+  h3 { font-size: var(--rl-h3-size, var(--rl-text-lg)); }
+  p { margin: 0; max-inline-size: var(--rl-prose-width, var(--rl-measure-prose)); text-wrap: pretty; }
+  a { color: var(--rl-link-color, var(--rl-accent)); text-underline-offset: var(--rl-link-offset, 0.2em); }
+  a:hover { text-decoration-thickness: var(--rl-link-hover-thickness, var(--rl-edge-base)); }
+  /* The page or step you are on is not something to operate, so it loses the link treatment. */
+  nav a[aria-current]:not([aria-current="false"], [class]) { color: var(--rl-nav-current-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-nav-current-weight, var(--rl-weight-heavy)); text-decoration: none; }
+  nav .rl-stack { gap: var(--rl-nav-item-gap, var(--rl-space-2)); }
+  /* Page numbers and crumbs are short words; give them room to be hit. */
+  nav :is(.rl-row, .rl-stack) > li > a:not([class]) { display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--rl-nav-target-size, var(--rl-control-small)); min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); }
+  /* Media shrink with their box and keep their proportions; a figure is a picture and its caption. */
+  :where(img, video) { max-inline-size: 100%; block-size: auto; }
+  figure { display: grid; gap: var(--rl-figure-gap, var(--rl-space-2)); margin: 0; }
+  figcaption { color: var(--rl-caption-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-size: var(--rl-caption-size, var(--rl-text-sm)); }
+  :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+}

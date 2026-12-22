@@ -1,0 +1,119 @@
+# Getting started
+
+## Install
+
+Install from npm, then import the stylesheet with a bundler or link the minified file.
+
+```sh
+npm install @disgmetidev/ristrel
+```
+
+Or build it from the repository with `npm ci` and `npm run build`, and use the files in
+`packages/ristrel/`.
+
+## Stylesheet
+
+With a bundler:
+
+```js
+import '@disgmetidev/ristrel/css';
+```
+
+Without one, copy `dist/ristrel.min.css` and link it:
+
+```html fragment
+<link rel="stylesheet" href="ristrel.min.css">
+```
+
+## Behavior
+
+> Behavior is optional. Without JavaScript the links and every panel stay usable.
+
+Tabs, form error messages and `command` buttons in older browsers need the module. Nothing runs on import.
+
+```js
+import { init } from '@disgmetidev/ristrel/behavior';
+const stop = init(document);
+```
+
+`stop()` restores the markup.
+
+## From a CDN
+
+Another way to use it, with no install and no build: jsDelivr serves every package of npm at an address made of the package, the version and the file.
+
+```text
+https://cdn.jsdelivr.net/npm/package@version/file
+```
+
+For Ristrel the package is `@disgmetidev/ristrel`, with its scope. Link the stylesheet and, if the page needs tabs, form messages or `command` buttons in older browsers, load the module:
+
+```html fragment
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/dist/ristrel.min.css">
+
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/behavior/index.js';
+  init(document);
+</script>
+```
+
+| File | Address after `@disgmetidev/ristrel@0.4.1/` |
+|---|---|
+| Stylesheet, minified | `dist/ristrel.min.css` |
+| Stylesheet, readable | `dist/ristrel.css` |
+| Three utility classes | `dist/ristrel-utilities.min.css` |
+| Behavior module | `behavior/index.js` |
+| Tokens | `tokens/tokens.json` |
+
+Pin the version, as above: a version that is published does not change. `@0` takes the latest 0.x and no version takes the latest, which can change what the page looks like. The root of the package, `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.4.1/`, lists its files.
+
+The address works once the version is on npm. A version published a few minutes ago may answer 404 for a short time.
+
+The CDN gives the same files as the package. The utility classes beyond the three of the static file are written by the generator, which needs Node; see [Utilities generator](utilities.md).
+
+## Minimal page
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order</title>
+  <link rel="stylesheet" href="ristrel.min.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Order 2041</h1>
+  <button class="rl-button" type="button"
+    data-rl-emphasis="solid">Send order</button>
+</main>
+</body>
+</html>
+```
+
+## Names
+
+Classes are components (`rl-button`), data attributes are variants (`data-rl-tone="alert"`), and state comes
+from native attributes (`disabled`, `open`, `aria-current`).
+
+## Theming
+
+Set a custom property on any element; see [custom properties](VARIABLES.md).
+
+```css
+.billing { --rl-button-radius: 0; --rl-link-color: var(--rl-ink); }
+```
+
+The page follows the system color scheme. `data-rl-theme="light"` or `"dark"` on any element overrides it.
+
+## Utilities
+
+```sh
+npx @disgmetidev/ristrel utilities src --out src/utilities.css
+```
+
+## Browser support
+
+The test suite runs in Edge (Chromium), Firefox 162.0.1 and 132.0, and WebKit 27.2 and 18.2. Older versions
+are not tested. See [limitations](LIMITATIONS.md).

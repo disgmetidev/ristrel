@@ -1,0 +1,21 @@
+{
+  "name": "ristrel-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../scripts/build.js && node ../packages/ristrel-icons/scripts/build.mjs && node src/build.js dist",
+    "serve": "node scripts/serve.js",
+    "links": "node scripts/check-links.js",
+    "screenshots": "node ../scripts/build.js && node scripts/screenshots.js && node src/build.js dist",
+    "check": "node scripts/check-screenshots.js"
+  },
+  "dependencies": {
+    "@disgmetidev/ristrel": "0.4.1",
+    "@disgmetidev/ristrel-icons": "0.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "5.3.1"
+  }
+}

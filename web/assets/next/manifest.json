@@ -1,0 +1,127 @@
+{
+ "library": "0.1.0",
+ "engine": "chromium 159.0.4402.72",
+ "date": "2026-12-20",
+ "shots": [
+  {
+   "file": "form-default-320-light.webp",
+   "example": "form.html",
+   "state": "default",
+   "width": 320,
+   "height": 709,
+   "theme": "light",
+   "bytes": 13780,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-invalid-320-light.webp",
+   "example": "form.html",
+   "state": "invalid",
+   "width": 320,
+   "height": 805,
+   "theme": "light",
+   "bytes": 21646,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-default-320-dark.webp",
+   "example": "form.html",
+   "state": "default",
+   "width": 320,
+   "height": 709,
+   "theme": "dark",
+   "bytes": 13538,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-invalid-320-dark.webp",
+   "example": "form.html",
+   "state": "invalid",
+   "width": 320,
+   "height": 805,
+   "theme": "dark",
+   "bytes": 20750,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-default-768-light.webp",
+   "example": "form.html",
+   "state": "default",
+   "width": 768,
+   "height": 600,
+   "theme": "light",
+   "bytes": 13886,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-invalid-768-light.webp",
+   "example": "form.html",
+   "state": "invalid",
+   "width": 768,
+   "height": 600,
+   "theme": "light",
+   "bytes": 21742,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-default-768-dark.webp",
+   "example": "form.html",
+   "state": "default",
+   "width": 768,
+   "height": 600,
+   "theme": "dark",
+   "bytes": 13652,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-invalid-768-dark.webp",
+   "example": "form.html",
+   "state": "invalid",
+   "width": 768,
+   "height": 600,
+   "theme": "dark",
+   "bytes": 21218,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-default-1280-light.webp",
+   "example": "form.html",
+   "state": "default",
+   "width": 1280,
+   "height": 600,
+   "theme": "light",
+   "bytes": 16194,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-invalid-1280-light.webp",
+   "example": "form.html",
+   "state": "invalid",
+   "width": 1280,
+   "height": 607,
+   "theme": "light",
+   "bytes": 24170,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-default-1280-dark.webp",
+   "example": "form.html",
+   "state": "default",
+   "width": 1280,
+   "height": 600,
+   "theme": "dark",
+   "bytes": 16148,
+   "hash": "e0a92f8dc21067e1"
+  },
+  {
+   "file": "form-invalid-1280-dark.webp",
+   "example": "form.html",
+   "state": "invalid",
+   "width": 1280,
+   "height": 607,
+   "theme": "dark",
+   "bytes": 23360,
+   "hash": "e0a92f8dc21067e1"
+  }
+ ]
+}

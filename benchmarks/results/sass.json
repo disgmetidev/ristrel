@@ -1,0 +1,22 @@
+[
+  {
+    "version": "1.109.0",
+    "compiled": true,
+    "warnings": {
+      "import": 87,
+      "if-function": 83,
+      "global-builtin": 154,
+      "color-functions": 6
+    }
+  },
+  {
+    "version": "2.2.0",
+    "compiled": false,
+    "warnings": {
+      "import": 41,
+      "if-function": 8,
+      "global-builtin": 9
+    },
+    "error": "Undefined operation \"red(#0d6efd) > 0\"."
+  }
+]

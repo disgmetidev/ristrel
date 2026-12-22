@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order 2041</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+<main class="container py-4">
+  <header class="d-flex flex-wrap gap-3 align-items-center mb-4">
+    <strong>Timber orders</strong><a href="#">Catalogue</a><a href="#">Invoices</a>
+    <button class="btn btn-sm btn-secondary" type="button" id="theme">Switch light or dark</button>
+  </header>
+  <section class="mb-4">
+    <h1 class="h2">Order 2041</h1>
+    <p>Draft. Prices hold until 8 January.</p>
+    <ul class="nav nav-tabs" role="tablist" aria-label="Order details">
+      <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-delivery" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#delivery" aria-controls="delivery" aria-selected="true">Delivery</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" id="tab-billing" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#billing" aria-controls="billing" aria-selected="false">Billing</button></li>
+    </ul>
+  </section>
+  <div class="tab-content mb-4">
+    <section class="tab-pane fade show active" id="delivery" role="tabpanel" aria-labelledby="tab-delivery" tabindex="0">
+      <h2 class="h4">Delivery</h2>
+    <form action="#" class="needs-validation" novalidate>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="name">Name</label>
+        <div class="col-sm-9">
+          <input class="form-control" id="name" name="name" required autocomplete="name">
+          <div class="invalid-feedback">Enter a name.</div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="email">Delivery contact</label>
+        <div class="col-sm-9">
+          <input class="form-control" id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-help">
+          <div class="form-text" id="email-help">The driver confirms by email.</div>
+          <div class="invalid-feedback">Enter a full address, such as name@example.com.</div>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="yard">Yard</label>
+        <div class="col-sm-9">
+          <select class="form-select" id="yard" name="yard"><option>North</option><option>Harbour</option></select>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="notes">Notes for the driver</label>
+        <div class="col-sm-9">
+          <textarea class="form-control" id="notes" name="notes"></textarea>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="account">Account</label>
+        <div class="col-sm-9">
+          <input class="form-control" id="account" value="HT-20931" disabled>
+        </div>
+      </div>
+      <fieldset class="row mb-3">
+        <legend class="col-form-label col-sm-3 pt-0">Confirmation</legend>
+        <div class="col-sm-9">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+            <label class="form-check-label" for="terms">Cut timber cannot be returned</label>
+            <div class="invalid-feedback">Accept the condition to continue.</div>
+          </div>
+        </div>
+      </fieldset>
+      <div class="row">
+        <div class="col-sm-9 offset-sm-3 d-flex gap-2">
+          <button class="btn btn-primary" type="submit">Save delivery</button>
+          <button class="btn btn-secondary" type="reset">Clear</button>
+        </div>
+      </div>
+    </form>
+    </section>
+    <section class="tab-pane fade" id="billing" role="tabpanel" aria-labelledby="tab-billing" tabindex="0">
+      <h2 class="h4">Billing</h2>
+      <p>Invoice to the account on file, due in 30 days.</p>
+    </section>
+  </div>
+  <section class="mb-4">
+    <h2 class="h4">Supplier terms</h2>
+    <div class="accordion" id="terms-list">
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#term1" aria-expanded="true" aria-controls="term1">Returns</button></h3>
+        <div id="term1" class="accordion-collapse collapse show" data-bs-parent="#terms-list"><div class="accordion-body">Uncut stock can be returned within 14 days.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#term2" aria-expanded="false" aria-controls="term2">Delivery charges</button></h3>
+        <div id="term2" class="accordion-collapse collapse" data-bs-parent="#terms-list"><div class="accordion-body">Free above 200. Otherwise 18 per drop.</div></div>
+      </div>
+      <div class="accordion-item">
+        <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#term3" aria-expanded="false" aria-controls="term3">Cutting tolerance</button></h3>
+        <div id="term3" class="accordion-collapse collapse" data-bs-parent="#terms-list"><div class="accordion-body">Lengths are cut to within 3 mm.</div></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2 class="h4">Order</h2>
+    <div class="d-flex flex-wrap gap-2">
+      <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="actions-toggle" data-bs-toggle="dropdown" aria-expanded="false">Order actions</button>
+        <ul class="dropdown-menu">
+          <li><button class="dropdown-item" type="button">Duplicate order</button></li>
+          <li><button class="dropdown-item" type="button">Print order</button></li>
+        </ul>
+      </div>
+      <button class="btn btn-danger" type="button" id="open" data-bs-toggle="modal" data-bs-target="#confirm">Cancel order</button>
+    </div>
+  </section>
+</main>
+<div class="modal fade" id="confirm" tabindex="-1" aria-labelledby="confirm-title" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h1 class="modal-title fs-5" id="confirm-title">Cancel order 2041?</h1><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body"><p>The supplier has not cut it yet, so there is no charge. You cannot reopen a cancelled order.</p></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep order</button><button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel order</button></div>
+    </div>
+  </div>
+</div>
+<script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Validation script from the Bootstrap documentation.
+  for (const form of document.querySelectorAll('.needs-validation')) {
+    form.addEventListener('submit', (event) => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    });
+  }
+  document.getElementById('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    root.dataset.bsTheme = root.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>

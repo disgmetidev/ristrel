@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quote</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Quote</h1>
+  <form class="rl-form" action="#">
+    <div class="rl-field">
+      <label class="rl-label" for="pallets">Pallets</label>
+      <input class="rl-range" id="pallets" name="pallets" type="range" min="1" max="20" value="8" aria-describedby="pallets-help">
+      <p class="rl-help" id="pallets-help">Between 1 and 20 pallets.</p>
+    </div>
+    <div class="rl-field">
+      <label class="rl-label" for="budget">Budget in euros</label>
+      <div class="rl-group">
+        <span class="rl-addon" aria-hidden="true">EUR</span>
+        <input class="rl-input" id="budget" name="budget" type="number" min="0" inputmode="decimal" aria-describedby="budget-unit">
+        <span class="rl-addon" id="budget-unit">per pallet</span>
+      </div>
+    </div>
+    <div class="rl-field">
+      <label class="rl-label" for="order-search">Find an order</label>
+      <div class="rl-group">
+        <input class="rl-input" id="order-search" name="order" type="search" placeholder="Order number">
+        <button class="rl-button" type="button">Search</button>
+      </div>
+    </div>
+    <div class="rl-float">
+      <input class="rl-input" id="contact-name" name="name" placeholder=" " autocomplete="name">
+      <label class="rl-label" for="contact-name">Contact name</label>
+    </div>
+    <div class="rl-float">
+      <input class="rl-input" id="contact-email" name="email" type="email" placeholder=" " autocomplete="email" value="yard@example.com">
+      <label class="rl-label" for="contact-email">Contact email</label>
+    </div>
+  </form>
+</main>
+</body>
+</html>

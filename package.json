@@ -1,0 +1,34 @@
+{
+  "name": "ristrel-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "benchmarks",
+    "web"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node packages/ristrel-icons/scripts/build.mjs && node --test --test-concurrency=1 \"tests/*.test.js\" \"web/tests/*.test.js\" \"vscode/tests/*.test.js\"",
+    "setup:engines": "node scripts/setup-engines.js",
+    "test:engines": "node scripts/build.js && node scripts/test-engines.js",
+    "serve": "node scripts/serve.js",
+    "variables": "node scripts/variables.js",
+    "audit:bootstrap": "npm run audit -w benchmarks",
+    "benchmark": "node scripts/build.js && node benchmarks/compare/run.js",
+    "site": "npm run build -w web",
+    "site:serve": "npm run serve -w web",
+    "test:package": "node scripts/build.js && node scripts/test-package.js",
+    "vscode:data": "node vscode/scripts/generate-data.mjs",
+    "vscode:test": "node --test --test-concurrency=1 \"vscode/tests/*.test.js\"",
+    "vscode:package": "npm run package --prefix vscode",
+    "vscode:host": "node vscode/tests/host/run.js",
+    "test:icons": "node --test tests/icons.test.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1",
+    "playwright-old": "npm:playwright-core@1.49.1",
+    "typescript": "7.1.2"
+  }
+}

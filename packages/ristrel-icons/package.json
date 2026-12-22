@@ -1,0 +1,47 @@
+{
+  "name": "@disgmetidev/ristrel-icons",
+  "version": "0.2.0",
+  "description": "Outline icons for Ristrel: 24 by 24, only horizontal, vertical and 45 degree lines, as SVG files, a sprite and an ES module.",
+  "keywords": [
+    "icons",
+    "svg",
+    "sprite",
+    "ristrel",
+    "outline-icons"
+  ],
+  "author": "disgmetidev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/disgmetidev/ristrel.git",
+    "directory": "packages/ristrel-icons"
+  },
+  "homepage": "https://disgmetidev.github.io/ristrel/icons/",
+  "bugs": "https://github.com/disgmetidev/ristrel/issues",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./css": "./css/icons.css",
+    "./sprite.svg": "./dist/sprite.svg",
+    "./icons.json": "./dist/icons.json",
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "css",
+    "ICON-DESIGN.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && node scripts/build.mjs",
+    "prepack": "npm run build"
+  }
+}

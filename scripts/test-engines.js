@@ -1,0 +1,20 @@
+// Browser tests in Firefox and WebKit, current and pre-invoker-command builds.
+// Needs `npm run setup:engines` once.
+import { spawnSync } from 'node:child_process';
+import { browsersPath, engines, engineSets } from './engines.js';
+
+const summary = [];
+for (const set of engineSets) {
+  for (const engine of engines) {
+    const { browserVersion, revision } = set.pinned[engine];
+    const label = `${engine} ${browserVersion} (build ${revision}${set.old ? ', older' : ''})`;
+    console.log(`\n== ${label}`);
+    const run = spawnSync(process.execPath, ['--test', '--test-concurrency=1', 'tests/browser.test.js', 'tests/direction.test.js', 'web/tests/site.test.js', 'web/tests/next.test.js', 'web/tests/rtl.test.js'], {
+      stdio: 'inherit',
+      env: { ...process.env, PLAYWRIGHT_BROWSERS_PATH: browsersPath, BROWSER: engine, OLD_ENGINES: set.old },
+    });
+    summary.push(`${run.status === 0 ? 'passed' : 'FAILED'}  ${label}`);
+  }
+}
+console.log(`\n${summary.join('\n')}`);
+process.exitCode = summary.some((line) => line.startsWith('FAILED')) ? 1 : 0;

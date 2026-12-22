@@ -1,0 +1,28 @@
+// Only what the two comparison pages use, following Bootstrap's "Lean Sass imports" guide.
+@import "functions";
+@import "variables";
+@import "variables-dark";
+@import "maps";
+@import "mixins";
+@import "utilities";
+@import "root";
+@import "reboot";
+@import "type";
+@import "containers";
+@import "grid";
+@import "forms";
+@import "buttons";
+@import "transitions";
+@import "dropdown";
+@import "nav";
+@import "accordion";
+@import "close";
+@import "modal";
+
+$keep: "display", "flex-wrap", "gap", "align-items", "margin-bottom", "padding-y", "padding-top", "font-size";
+@each $name, $definition in $utilities {
+  @if not index($keep, $name) {
+    $utilities: map-remove($utilities, $name);
+  }
+}
+@import "utilities/api";

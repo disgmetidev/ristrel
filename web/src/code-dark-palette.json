@@ -1,0 +1,17 @@
+{
+  "note": "A dark palette for code blocks, for use on a light page. Not used by the site: see D55. Every color is measured against the block background by web/tests/next.test.js.",
+  "background": "#11161a",
+  "headBackground": "#1a2126",
+  "colors": {
+    "text": "#e8ebe8",
+    "label": "#adb5b9",
+    "tag": "#55dbe3",
+    "attr": "#f0b072",
+    "string": "#93d99d",
+    "keyword": "#cfa6f5",
+    "comment": "#a1a8b0",
+    "number": "#f0a0e0",
+    "function": "#8fb5ff",
+    "variable": "#ff9f8a"
+  }
+}
