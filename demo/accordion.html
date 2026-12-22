@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accordion</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Accordion</h1>
+  <section class="rl-section">
+    <h2>Supplier terms</h2>
+    <div>
+      <details class="rl-accordion" name="terms" open><summary>Returns</summary><p>Uncut stock can be returned within 14 days.</p></details>
+      <details class="rl-accordion" name="terms"><summary>Delivery charges</summary><p>Free above 200. Otherwise 18 per drop.</p></details>
+      <details class="rl-accordion" name="terms"><summary>Cutting tolerance</summary><p>Lengths are cut to within 3 mm.</p></details>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badges, pills and ratings</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-primitives.min.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-labels.min.css">
+</head>
+<body>
+<main class="rl-page rl-stack">
+  <h1>Oak boards</h1>
+  <p class="rl-row">
+    <span class="rl-badge">New</span>
+    <span class="rl-badge" data-rl-tone="accent">In stock</span>
+    <span class="rl-badge" data-rl-tone="alert">Last 3</span>
+  </p>
+  <p class="rl-row">
+    <span class="rl-rating" role="img" aria-label="Rated 4.5 out of 5" data-rl-value="4.5"></span>
+    <span>4.5 from 38 reviews</span>
+  </p>
+  <p class="rl-row">
+    <span class="rl-rating" role="img" aria-label="Rated 2 out of 5" data-rl-value="2"></span>
+    <span>2 from 3 reviews</span>
+  </p>
+  <h2 id="filter">Length</h2>
+  <ul class="rl-row" aria-labelledby="filter">
+    <li><button class="rl-pill" type="button" aria-pressed="true">1.2 m</button></li>
+    <li><button class="rl-pill" type="button" aria-pressed="false">2.4 m</button></li>
+    <li><button class="rl-pill" type="button" aria-pressed="false">3.0 m</button></li>
+  </ul>
+  <p class="rl-row"><a class="rl-pill" href="#filter" aria-current="page">Boards</a><a class="rl-pill" href="#filter">Beams</a><span class="rl-pill">Offcuts</span></p>
+</main>
+</body>
+</html>

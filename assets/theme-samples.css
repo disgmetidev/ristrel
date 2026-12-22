@@ -1,0 +1,36 @@
+/* The themes page: the CSS of the examples and of their cards. Budget: 2,000 B gzip, measured by web/tests/next.test.js.
+   The examples are written with Ristrel classes; this file only lays them out. */
+@layer rl.tokens {
+  /* The site sets its own look on the page. A stage goes back to the library defaults for what the site sets and a theme does not. */
+  .tx-stage {
+    --rl-font-body: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+    --rl-font-heading: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif;
+    --rl-weight-heavy: 700; --rl-action-border: initial; --rl-field-border: initial; --rl-field-base: initial; --rl-hover-bg: initial;
+  }
+}
+.tx { display: grid; gap: var(--rl-space-3); margin-block-start: var(--rl-space-8); scroll-margin-block-start: 5rem; }
+.tx h3 { margin: 0; }
+.tx-shows, .tx-card-name span { color: var(--rl-ink-soft); }
+.tx-chips { display: none; gap: var(--rl-space-2); }
+[data-js] .tx-chips { display: flex; }
+.tx-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-4); }
+.tx-stage { min-inline-size: 0; padding: var(--rl-space-6); border: var(--rl-edge-thin) solid var(--rl-line); }
+.tx-stage h4, .tx-stage h5 { margin: 0; font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-strong)); line-height: var(--rl-heading-leading, var(--rl-leading-tight)); text-wrap: balance; }
+.tx-stage h4:not(.rl-display) { font-size: var(--rl-h1-size, var(--rl-text-2xl)); }
+.tx-stage h5 { font-size: var(--rl-h3-size, var(--rl-text-lg)); }
+.tx-stage img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.tx-wide { aspect-ratio: 16 / 6; overflow: hidden; }
+.tx-meta, .tx-brand { font-size: var(--rl-text-sm); color: var(--rl-ink-soft); }
+.tx-num { text-align: end; }
+.tx-pull { margin: 0; padding-inline-start: var(--rl-space-4); border-inline-start: var(--rl-edge-strong) solid var(--rl-accent); }
+.tx-product { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-6); }
+.tx-stage ul, .tx-stage ol { margin: 0; padding-inline-start: 1.25rem; }
+.tx-card { min-inline-size: 0; padding: var(--rl-space-4); border: var(--rl-edge-thin) solid var(--rl-line); font-size: var(--rl-text-sm); }
+.tx-card-name { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--rl-space-2); }
+.tx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--rl-space-3) var(--rl-space-4); margin: 0; }
+.tx-card .rl-code pre { max-block-size: 9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tx-facts dt { color: var(--rl-ink-soft); }
+.tx-facts dd { margin: 0; overflow-wrap: anywhere; }
+.tx-link { margin: 0; }
+@media (min-width: 40rem) { .tx-product { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+@media (max-width: 47.9rem), (pointer: coarse) { .tx-chips .rl-button { min-block-size: 2.75rem; } }

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dialog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Dialog</h1>
+  <div class="rl-row"><button class="rl-button" type="button" id="open" data-rl-tone="alert" command="show-modal" commandfor="confirm">Cancel order</button></div>
+</main>
+<dialog class="rl-dialog" id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="confirm-title">Cancel order 2041?</h2>
+    <p>The supplier has not cut it yet, so there is no charge. You cannot reopen a cancelled order.</p>
+    <div class="rl-row">
+      <button class="rl-button" data-rl-emphasis="solid" data-rl-tone="alert" value="cancel">Cancel order</button>
+      <button class="rl-button" value="keep" autofocus>Keep order</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

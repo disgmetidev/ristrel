@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selection lists</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Selection lists</h1>
+  <div class="rl-field">
+    <label class="rl-label" for="species">Timber</label>
+    <select class="rl-input" id="species"><option>Douglas fir</option><option>European oak</option><option>Larch</option></select>
+  </div>
+  <div class="rl-field">
+    <label class="rl-label" for="yards">Yards that may deliver</label>
+    <select class="rl-input" id="yards" multiple size="4" aria-describedby="yards-help">
+      <option selected>North yard</option><option>Harbour yard</option><option>Hill mill</option><option>Station depot</option>
+    </select>
+    <span class="rl-help" id="yards-help">Hold Ctrl or Command to choose several.</span>
+  </div>
+  <fieldset class="rl-field">
+    <legend class="rl-label">Cuts</legend>
+    <label class="rl-choice"><input type="checkbox" checked> Cut to length</label>
+    <label class="rl-choice"><input type="checkbox"> Planed</label>
+  </fieldset>
+</main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+@layer rl.reset,rl.tokens,rl.layout,rl.components,rl.utilities;@layer rl.utilities{.rl-gap-2{gap:var(--rl-space-2)}.rl-text-lg{font-size:var(--rl-text-lg)}.rl-align-end{text-align:end}}

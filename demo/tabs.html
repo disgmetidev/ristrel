@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Tabs</h1>
+  <div>
+  <ul class="rl-row" id="tabs" data-rl-tabs aria-label="Order details">
+    <li><a class="rl-button" id="tab-delivery" href="#delivery">Delivery</a></li>
+    <li><a class="rl-button" id="tab-billing" href="#billing">Billing</a></li>
+    <li><a class="rl-button" id="tab-history" href="#history">History</a></li>
+  </ul>
+  <section class="rl-stack" id="delivery"><h2>Delivery</h2><p>Thursday, between 8 and 12, to the site address.</p></section>
+  <section class="rl-stack" id="billing"><h2>Billing</h2><p>Invoice to the account on file, due in 30 days.</p></section>
+  <section class="rl-stack" id="history"><h2>History</h2><p>Draft created on 14 December.</p></section>
+  </div>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

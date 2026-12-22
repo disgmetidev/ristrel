@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-base="/ristrel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limitations, ristrel</title>
+<link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.js = '';</script>
+<script>// Runs in the head before the first paint, so a stored theme never flashes.
+try {
+  const theme = localStorage.getItem('ristrel-theme');
+  if (theme) document.documentElement.dataset.rlTheme = theme;
+} catch {}
+</script>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ristrel/lib/ristrel.min.css">
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-primitives.min.css">
+<link rel="stylesheet" href="/ristrel/assets/site.css">
+
+
+
+
+<script type="module" src="/ristrel/assets/site.js"></script>
+
+
+
+
+</head>
+<body>
+<a class="rl-skip" href="#content">Skip to content</a>
+<header class="top">
+<button type="button" class="rl-button narrow" data-rl-emphasis="quiet" data-rl-size="small" popovertarget="side">Menu</button>
+<a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
+<nav class="rl-nav wide" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html" aria-current="page">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<button type="button" class="find" id="open-search" aria-haspopup="dialog"><svg class="narrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 11l4 4M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z"/></svg><span class="narrow hidden-text">Search</span><span class="wide">Search</span><kbd class="rl-kbd wide">Ctrl K</kbd></button>
+<a class="wide plain" href="https://github.com/disgmetidev/ristrel">Repository</a>
+<span class="version wide">0.4.1</span>
+<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
+</header>
+<div class="rl-sidebar docs"><nav id="side" class="rl-nav" popover aria-label="Documentation"><div class="rail">
+<div class="in-menu"><h2>ristrel 0.4.1</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul></div>
+<h2>Getting started</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul>
+<h2>Customize</h2><ul class="rl-stack"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul>
+<h2>Layout</h2><ul class="rl-stack"><li><a href="/ristrel/docs/page-and-sections.html">Page and sections</a></li><li><a href="/ristrel/docs/grid.html">Grid</a></li><li><a href="/ristrel/docs/sidebar.html">Sidebar</a></li><li><a href="/ristrel/docs/breakpoints.html">Breakpoints and container queries</a></li><li><a href="/ristrel/docs/containers.html">Containers</a></li><li><a href="/ristrel/docs/columns.html">Columns</a></li><li><a href="/ristrel/docs/gutters.html">Gutters</a></li><li><a href="/ristrel/docs/layers.html">Layers and z-index</a></li><li><a href="/ristrel/docs/rtl.html">Writing direction</a></li><li><a href="/ristrel/docs/base-styles.html">Base styles</a></li><li><a href="/ristrel/docs/typography.html">Typography</a></li><li><a href="/ristrel/docs/images.html">Images</a></li><li><a href="/ristrel/docs/blocks.html">Blocks</a></li><li><a href="/ristrel/docs/figures.html">Figures</a></li></ul>
+<h2>Components</h2><ul class="rl-stack"><li><a href="/ristrel/components/accordion.html">Accordion</a></li><li><a href="/ristrel/components/breadcrumb.html">Breadcrumb</a></li><li><a href="/ristrel/components/button.html">Button</a></li><li><a href="/ristrel/components/code.html">Code block and key</a></li><li><a href="/ristrel/components/dialog.html">Dialog and drawer</a></li><li><a href="/ristrel/components/form.html">Form</a></li><li><a href="/ristrel/components/helper-classes.html">Helper classes</a></li><li><a href="/ristrel/components/labels.html">Labels</a></li><li><a href="/ristrel/components/media.html">Media</a></li><li><a href="/ristrel/components/navigation.html">Navigation and pagination</a></li><li><a href="/ristrel/components/notice.html">Notice</a></li><li><a href="/ristrel/components/overlay.html">Overlay</a></li><li><a href="/ristrel/components/popover.html">Popover</a></li><li><a href="/ristrel/components/primitives.html">Primitives</a></li><li><a href="/ristrel/components/progress.html">Progress and meter</a></li><li><a href="/ristrel/components/skip-link.html">Skip link</a></li><li><a href="/ristrel/components/surfaces.html">Surfaces</a></li><li><a href="/ristrel/components/table.html">Table</a></li><li><a href="/ristrel/components/tabs.html">Tabs</a></li><li><a href="/ristrel/components/themes.html">Themes</a></li><li><a href="/ristrel/forms/overview.html">Forms overview</a></li><li><a href="/ristrel/forms/text-fields.html">Text fields</a></li><li><a href="/ristrel/forms/select.html">Select</a></li><li><a href="/ristrel/forms/checks-and-radios.html">Checks and radios</a></li><li><a href="/ristrel/forms/range.html">Range</a></li><li><a href="/ristrel/forms/input-group.html">Input group</a></li><li><a href="/ristrel/forms/floating-labels.html">Floating labels</a></li><li><a href="/ristrel/forms/layout.html">Form layout</a></li><li><a href="/ristrel/forms/validation.html">Validation</a></li><li><a href="/ristrel/docs/helpers.html">Overview</a></li><li><a href="/ristrel/docs/helpers-focus.html">Focus ring</a></li><li><a href="/ristrel/docs/helpers-hidden.html">Visually hidden</a></li><li><a href="/ristrel/docs/helpers-clearfix.html">Clearfix</a></li><li><a href="/ristrel/docs/helpers-icon-link.html">Icon link</a></li><li><a href="/ristrel/docs/helpers-ratio.html">Ratio</a></li><li><a href="/ristrel/docs/helpers-stretched.html">Stretched link</a></li><li><a href="/ristrel/docs/helpers-truncate.html">Text truncation</a></li><li><a href="/ristrel/docs/helpers-vr.html">Vertical rule</a></li></ul>
+<h2>Reference</h2><ul class="rl-stack"><li><a href="/ristrel/docs/icons.html">Using icons</a></li><li><a href="/ristrel/docs/utilities.html">Utilities generator</a></li><li><a href="/ristrel/docs/utilities-static.html">Static file</a></li><li><a href="/ristrel/docs/utilities-spacing.html">Spacing</a></li><li><a href="/ristrel/docs/utilities-text.html">Text</a></li><li><a href="/ristrel/docs/utilities-display.html">Display</a></li><li><a href="/ristrel/docs/utilities-flex.html">Flex</a></li><li><a href="/ristrel/docs/utilities-float.html">Float</a></li><li><a href="/ristrel/docs/utilities-sizing.html">Sizing</a></li><li><a href="/ristrel/docs/utilities-borders.html">Borders</a></li><li><a href="/ristrel/docs/utilities-shadows.html">Shadows</a></li><li><a href="/ristrel/docs/utilities-opacity.html">Opacity</a></li><li><a href="/ristrel/docs/utilities-overflow.html">Overflow</a></li><li><a href="/ristrel/docs/utilities-position.html">Position</a></li><li><a href="/ristrel/docs/utilities-interactions.html">Interactions</a></li><li><a href="/ristrel/docs/utilities-object-fit.html">Object fit</a></li><li><a href="/ristrel/docs/utilities-vertical-align.html">Vertical align</a></li><li><a href="/ristrel/docs/utilities-visibility.html">Visibility</a></li><li><a href="/ristrel/docs/utilities-z-index.html">Z-index</a></li><li><a href="/ristrel/docs/utilities-colors.html">Colors</a></li><li><a href="/ristrel/docs/utilities-background.html">Background</a></li><li><a href="/ristrel/docs/limitations.html" aria-current="page">Limitations</a></li><li><a href="/ristrel/docs/design.html">Design</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul>
+</div></nav><main id="content" tabindex="-1"><div class="reading">
+<header class="title rl-stack"><p class="crumb">Docs / Reference</p><h1 class="rl-display">Limitations</h1></header>
+<nav class="toc rl-nav" aria-label="On this page"><div><h2>On this page</h2><ul class="rl-stack"><li><a href="#popover-placement">Popover placement</a></li><li><a href="#grid">Grid</a></li><li><a href="#components">Components</a></li><li><a href="#content-and-forms">Content and forms</a></li><li><a href="#writing-direction">Writing direction</a></li><li><a href="#testing">Testing</a></li></ul></div></nav>
+<article class="content">
+<h2 id="popover-placement">Popover placement</h2>
+<p>A popover is placed next to its button from these versions. Source: MDN browser compatibility data (<code>@mdn/browser-compat-data</code> 8.1.14), retrieved 2026-12-20.</p>
+<div role="region" tabindex="0" aria-label="Popover placement, table 1"><table class="rl-table"><thead><tr><th scope="col">Engine</th><th scope="col">Anchors from</th><th scope="col"><code>position-area</code></th><th scope="col">Implicit anchor (<code>position-anchor: auto</code>)</th></tr></thead><tbody><tr><td>Blink (Chrome, Edge)</td><td>129</td><td>129</td><td>127</td></tr><tr><td>Gecko (Firefox)</td><td>147</td><td>147</td><td>147</td></tr><tr><td>WebKit (Safari)</td><td>26</td><td>26</td><td>26</td></tr></tbody></table></div>
+<p>In earlier versions the popover opens centered in the viewport. This is a usable fallback, not a failure: it opens, takes keyboard focus, closes with Escape or an outside click and returns focus. It does not look connected to its button. There is no positioning script.</p>
+<p>MDN dates Baseline for CSS anchor positioning as a whole to 2026-12-08. That date includes values that Ristrel does not use.</p>
+<h2 id="grid">Grid</h2>
+<p><code>rl-grid</code> makes equal columns and reflows them by the width of its container. Compared with a column grid with per-breakpoint classes it does not:</p>
+<ul><li>set an explicit column count per breakpoint;</li><li>make columns of different widths, except content beside one side column with <code>rl-sidebar</code>;</li><li>offset or reorder columns;</li><li>set a different gutter per breakpoint.</li></ul>
+<h2 id="components">Components</h2>
+<ul><li>Each <code>rl-form</code> sizes its own label column. Labels line up across groups only inside one form.</li><li>Two behaviors need the script: tabs and form error messages. Without it the tab links scroll to sections and the browser reports errors in its own language.</li><li>Components emit no custom events and expose no methods.</li><li>The breadcrumb separator uses CSS alternative text so that it is not announced. Browsers older than Chrome 77, Firefox 128 or Safari 17.4 announce it.</li><li><code>meter</code> is not styled. It keeps the colors of the browser.</li></ul>
+<h2 id="content-and-forms">Content and forms</h2>
+<ul><li><code>blockquote</code>, <code>hr</code>, lists in running text, <code>h4</code> to <code>h6</code>, <code>picture</code> and galleries have no style. They keep the style of the browser. Images, video and figures have only the base styles described under Media.</li><li><code>rl-range</code> draws no filled part and no value. A floating label longer than its field is cut with an ellipsis, and the raised label is 14 px.</li><li>An <code>rl-form</code> or an <code>rl-section</code> places its columns by the width of the container around it. Outside <code>rl-page</code>, or another element with <code>container-type: inline-size</code>, it keeps one column at any width.</li><li>The utilities cover one property each, without variants for the pointer, focus or width. There is no utility for grid tracks, transforms, filters or animation, and the shadow is one flat line.</li></ul>
+<h2 id="writing-direction">Writing direction</h2>
+<p>The stylesheet uses logical properties and contains no physical left or right. Right-to-left is tested for a form, a section, a table, a navigation list, tabs and a drawer. The other components are not mirrored one by one in tests.</p>
+<h2 id="testing">Testing</h2>
+<ul><li>No screen reader test has been run. Scripts are in <code>docs/a11y/</code>.</li><li>Not tested on touch devices or on Safari for Apple hardware. WebKit was tested as its Windows build.</li><li>Forced colors are emulated in Chromium only.</li><li>Touch targets: a button or a text field at the default size is 36 px high, on a phone too. WCAG 2.2 AA (2.5.8) asks for 24 px and this meets it. <code>data-rl-size=&quot;large&quot;</code> is 48 px, and the documentation site raises its own controls to 44 px on a phone with its own CSS. A rule for coarse pointers is not in the library.</li><li>The Theme builder on the site holds every text pair of a theme at 4.5:1. The color of text over a photograph is covered only by the scrim of <code>overlay.css</code>, and a font is never loaded by a theme.</li></ul>
+<p class="meta edit"><a href="https://github.com/disgmetidev/ristrel/edit/main/docs/LIMITATIONS.md">Edit this page in the repository</a></p>
+<nav aria-label="Previous and next" class="rl-row pager"><a class="step" href="/ristrel/docs/utilities-background.html" rel="prev"><span>Previous</span><strong>Background</strong></a><a class="step" href="/ristrel/docs/design.html" rel="next"><span>Next</span><strong>Design</strong></a></nav></article>
+</div></main></div>
+<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
+<h2 id="find-title">Search</h2>
+<label class="rl-label" for="query">Pages and headings</label>
+<input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+<ul id="results" role="listbox" aria-label="Results"></ul>
+<p class="hidden-text" id="count" role="status"></p>
+<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
+</div></dialog>
+<p class="hidden-text" id="said" role="status"></p>
+<footer class="foot"><div class="foot-in">
+<div class="foot-about"><a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p></div>
+<nav aria-label="Docs"><h2>Docs</h2><ul><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
+<nav aria-label="Library"><h2>Library</h2><ul><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
+<nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+</div><p class="foot-end">ristrel 0.4.1. Sizes and versions on this site are read from the build.</p></footer>
+</body>
+</html>

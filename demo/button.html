@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Button</h1>
+  <section class="rl-section">
+    <h2>Emphasis and tone</h2>
+    <div class="rl-row">
+      <button class="rl-button" type="button" data-rl-emphasis="solid">Send order</button>
+      <button class="rl-button" type="button">Save draft</button>
+      <button class="rl-button" type="button" data-rl-tone="alert">Remove line</button>
+      <button class="rl-button" type="button" data-rl-emphasis="solid" data-rl-tone="alert">Cancel order</button>
+    </div>
+  </section>
+  <section class="rl-section">
+    <h2>Size</h2>
+    <div class="rl-row">
+      <button class="rl-button" type="button" data-rl-size="small">Small</button>
+      <button class="rl-button" type="button">Default</button>
+      <button class="rl-button" type="button" data-rl-size="large">Large</button>
+    </div>
+  </section>
+  <section class="rl-section">
+    <h2>States</h2>
+    <div class="rl-row">
+      <button class="rl-button" type="button" disabled>Disabled</button>
+      <button class="rl-button" type="button" aria-pressed="true">Pressed</button>
+      <a class="rl-button" href="#">Link as button</a>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

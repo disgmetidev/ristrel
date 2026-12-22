@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order 2041</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <header class="rl-row">
+    <strong>Timber orders</strong><a href="#">Catalogue</a><a href="#">Invoices</a>
+    <button class="rl-button" type="button" id="theme" data-rl-size="small">Switch light or dark</button>
+  </header>
+  <section class="rl-section">
+    <h1>Order 2041</h1>
+    <p>Draft. Prices hold until 8 January.</p>
+  </section>
+  <div>
+    <ul class="rl-row" data-rl-tabs aria-label="Order details">
+      <li><a class="rl-button" href="#delivery">Delivery</a></li>
+      <li><a class="rl-button" href="#billing">Billing</a></li>
+    </ul>
+  <section class="rl-section" id="delivery">
+    <h2>Delivery</h2>
+    <form class="rl-form" action="#" data-rl-validate>
+      <div class="rl-field">
+        <label class="rl-label" for="name">Name</label>
+        <input class="rl-input" id="name" name="name" required data-rl-message="Enter the name for the delivery note." autocomplete="name">
+        <span class="rl-error"></span>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="email">Delivery contact</label>
+        <input class="rl-input" id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-help" data-rl-message="Enter a full address, such as name@example.com.">
+        <span class="rl-help" id="email-help">The driver confirms by email.</span>
+        <span class="rl-error"></span>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="yard">Yard</label>
+        <select class="rl-input" id="yard" name="yard"><option>North</option><option>Harbour</option></select>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="notes">Notes for the driver</label>
+        <textarea class="rl-input" id="notes" name="notes"></textarea>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="account">Account</label>
+        <input class="rl-input" id="account" value="HT-20931" disabled>
+      </div>
+      <fieldset class="rl-field">
+        <legend class="rl-label">Confirmation</legend>
+        <label class="rl-choice"><input type="checkbox" id="terms" name="terms" required data-rl-message="Accept the condition to continue."> Cut timber cannot be returned</label>
+        <span class="rl-error"></span>
+      </fieldset>
+      <div class="rl-row">
+        <button class="rl-button" type="submit" data-rl-emphasis="solid">Save delivery</button>
+        <button class="rl-button" type="reset">Clear</button>
+      </div>
+    </form>
+  </section>
+  <section class="rl-section" id="billing">
+    <h2>Billing</h2>
+    <p>Invoice to the account on file, due in 30 days.</p>
+  </section>
+  </div>
+  <section class="rl-section">
+    <h2>Supplier terms</h2>
+    <div>
+      <details class="rl-accordion" name="terms" open><summary>Returns</summary><p>Uncut stock can be returned within 14 days.</p></details>
+      <details class="rl-accordion" name="terms"><summary>Delivery charges</summary><p>Free above 200. Otherwise 18 per drop.</p></details>
+      <details class="rl-accordion" name="terms"><summary>Cutting tolerance</summary><p>Lengths are cut to within 3 mm.</p></details>
+    </div>
+  </section>
+  <section class="rl-section">
+    <h2>Order</h2>
+    <div class="rl-row">
+      <button class="rl-button" type="button" popovertarget="actions">Order actions</button>
+      <div class="rl-popover" id="actions" popover>
+        <ul class="rl-stack"><li><button class="rl-button" type="button">Duplicate order</button></li><li><button class="rl-button" type="button">Print order</button></li></ul>
+      </div>
+      <button class="rl-button" type="button" id="open" data-rl-tone="alert" command="show-modal" commandfor="confirm">Cancel order</button>
+    </div>
+  </section>
+</main>
+<dialog class="rl-dialog" id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="confirm-title">Cancel order 2041?</h2>
+    <p>The supplier has not cut it yet, so there is no charge. You cannot reopen a cancelled order.</p>
+    <div class="rl-row">
+      <button class="rl-button" data-rl-emphasis="solid" data-rl-tone="alert" value="cancel">Cancel order</button>
+      <button class="rl-button" value="keep" autofocus>Keep order</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  document.getElementById('theme').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.rlTheme ? root.dataset.rlTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.rlTheme = dark ? 'light' : 'dark';
+  });
+</script>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;
+
+@layer rl.tokens {
+  :root {
+    --rl-color-white: #ffffff;
+    --rl-color-black: #000000;
+    --rl-color-gray-100: #edeef0;
+    --rl-color-gray-300: #b9bdc5;
+    --rl-color-gray-600: #484b51;
+    --rl-color-gray-850: #2a2c31;
+    --rl-color-gray-900: #18191c;
+    --rl-color-teal-300: #55dbe3;
+    --rl-color-teal-700: #00656e;
+    --rl-color-red-300: #ff978d;
+    --rl-color-red-700: #a82015;
+    --rl-ground: light-dark(var(--rl-color-white), var(--rl-color-gray-900));
+    --rl-plane: light-dark(var(--rl-color-gray-100), var(--rl-color-gray-850));
+    --rl-raised: light-dark(var(--rl-color-white), var(--rl-color-gray-900));
+    --rl-line: light-dark(var(--rl-color-gray-300), var(--rl-color-gray-600));
+    --rl-ink: light-dark(var(--rl-color-black), var(--rl-color-white));
+    --rl-ink-soft: light-dark(var(--rl-color-gray-600), var(--rl-color-gray-300));
+    --rl-accent: light-dark(var(--rl-color-teal-700), var(--rl-color-teal-300));
+    --rl-alert: light-dark(var(--rl-color-red-700), var(--rl-color-red-300));
+    --rl-backdrop: rgb(0 0 0 / 0.6);
+    --rl-font-body: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+    --rl-font-heading: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif;
+    --rl-font-code: ui-monospace, Consolas, Menlo, monospace;
+    --rl-space-1: 0.25rem;
+    --rl-space-2: 0.5rem;
+    --rl-space-3: 0.75rem;
+    --rl-space-4: 1rem;
+    --rl-space-6: 1.5rem;
+    --rl-space-8: 2rem;
+    --rl-text-sm: 0.875rem;
+    --rl-text-md: 1rem;
+    --rl-text-lg: 1.1875rem;
+    --rl-text-xl: 1.5rem;
+    --rl-text-2xl: 2.25rem;
+    --rl-weight-regular: 400;
+    --rl-weight-strong: 600;
+    --rl-weight-heavy: 700;
+    --rl-leading-tight: 1.2;
+    --rl-leading-body: 1.5;
+    --rl-control-small: 2rem;
+    --rl-control-medium: 2.25rem;
+    --rl-control-large: 3rem;
+    --rl-radius-none: 0;
+    --rl-radius-soft: 6px;
+    --rl-radius-button: var(--rl-radius-soft);
+    --rl-radius-field: var(--rl-radius-none);
+    --rl-edge-thin: 1px;
+    --rl-edge-base: 2px;
+    --rl-edge-field: 3px;
+    --rl-edge-strong: 4px;
+    --rl-focus-width: 3px;
+    --rl-focus-offset: 3px;
+    --rl-duration-state: 120ms;
+    --rl-ease-state: ease-out;
+    --rl-layer-skip: 1;
+    --rl-measure-page: 64rem;
+    --rl-measure-label: 12rem;
+    --rl-measure-field: 32rem;
+    --rl-measure-grid-min: 16rem;
+    --rl-measure-prose: 70ch;
+  }
+  @media (prefers-contrast: more) { :root { --rl-ink-soft: var(--rl-ink); --rl-edge-thin: 2px; --rl-edge-base: 3px; --rl-edge-field: 4px; --rl-edge-strong: 5px; } }
+  @media (prefers-reduced-motion: reduce) { :root { --rl-duration-state: 0s; } }
+}
+
+@layer rl.reset {
+  *, ::before, ::after { box-sizing: border-box; }
+  :root { color-scheme: light dark; accent-color: var(--rl-choice-accent, var(--rl-ink)); }
+  [data-rl-theme="light"] { color-scheme: light; }
+  [data-rl-theme="dark"] { color-scheme: dark; }
+  body, [data-rl-theme] { color: var(--rl-text-color, var(--rl-ink)); background: var(--rl-page-bg, var(--rl-ground)); }
+  body { margin: 0; font-family: var(--rl-font-body); font-size: var(--rl-body-size, var(--rl-text-md)); font-weight: var(--rl-body-weight, var(--rl-weight-regular)); line-height: var(--rl-body-leading, var(--rl-leading-body)); overflow-wrap: break-word; }
+  h1, h2, h3 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-strong)); font-stretch: condensed; line-height: var(--rl-heading-leading, var(--rl-leading-tight)); text-wrap: balance; }
+  h1 { font-size: var(--rl-h1-size, var(--rl-text-2xl)); }
+  h2 { font-size: var(--rl-h2-size, var(--rl-text-xl)); }
+  h3 { font-size: var(--rl-h3-size, var(--rl-text-lg)); }
+  p { margin: 0; max-inline-size: var(--rl-prose-width, var(--rl-measure-prose)); text-wrap: pretty; }
+  a { color: var(--rl-link-color, var(--rl-accent)); text-underline-offset: var(--rl-link-offset, 0.2em); }
+  a:hover { text-decoration-thickness: var(--rl-link-hover-thickness, var(--rl-edge-base)); }
+  /* The page or step you are on is not something to operate, so it loses the link treatment. */
+  nav a[aria-current]:not([aria-current="false"], [class]) { color: var(--rl-nav-current-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-nav-current-weight, var(--rl-weight-heavy)); text-decoration: none; }
+  nav .rl-stack { gap: var(--rl-nav-item-gap, var(--rl-space-2)); }
+  /* Page numbers and crumbs are short words; give them room to be hit. */
+  nav :is(.rl-row, .rl-stack) > li > a:not([class]) { display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--rl-nav-target-size, var(--rl-control-small)); min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); }
+  /* Media shrink with their box and keep their proportions; a figure is a picture and its caption. */
+  :where(img, video) { max-inline-size: 100%; block-size: auto; }
+  figure { display: grid; gap: var(--rl-figure-gap, var(--rl-space-2)); margin: 0; }
+  figcaption { color: var(--rl-caption-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-size: var(--rl-caption-size, var(--rl-text-sm)); }
+  :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
+}
+
+@layer rl.layout {
+  .rl-page { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-page-gap, var(--rl-space-8)); max-inline-size: var(--rl-page-width, var(--rl-measure-page)); margin-inline: auto; padding-block: var(--rl-page-padding-block, var(--rl-space-6)); padding-inline: var(--rl-page-padding-inline, var(--rl-space-4)); }
+  .rl-stack { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-stack-gap, var(--rl-space-4)); }
+  .rl-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--rl-row-gap, var(--rl-space-3)); }
+  :is(ul, ol):is(.rl-row, .rl-stack, .rl-grid) { margin: 0; padding: 0; list-style: none; }
+  .rl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--rl-grid-column-min, var(--rl-measure-grid-min)), 100%), 1fr)); gap: var(--rl-grid-row-gap, var(--rl-space-6)) var(--rl-grid-column-gap, var(--rl-space-6)); }
+  /* At most this many columns, and fewer when each would be narrower than the minimum. */
+  .rl-grid[data-rl-columns] { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--rl-grid-column-min, var(--rl-measure-grid-min)), (100% - (var(--rl-grid-columns) - 1) * var(--rl-grid-column-gap, var(--rl-space-6))) / var(--rl-grid-columns))), 1fr)); }
+  .rl-grid[data-rl-columns="2"] { --rl-grid-columns: 2; }
+  .rl-grid[data-rl-columns="3"] { --rl-grid-columns: 3; }
+  .rl-grid[data-rl-columns="4"] { --rl-grid-columns: 4; }
+  .rl-grid[data-rl-columns="6"] { --rl-grid-columns: 6; }
+
+  /* Content beside a side column. It wraps by its own width: no breakpoint, either order. */
+  .rl-sidebar { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--rl-sidebar-gap, var(--rl-space-6)); }
+  .rl-sidebar > * { flex: 999999 1 0; min-inline-size: var(--rl-sidebar-content-min, 60%); }
+  .rl-sidebar > :is(aside, nav) { flex: 1 1 var(--rl-sidebar-width, var(--rl-measure-grid-min)); min-inline-size: 0; }
+
+  /* A section is a heading and its content. The heading moves to a shared label column when there is room. */
+  .rl-section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-section-gap, var(--rl-space-3)); }
+  .rl-section > * { min-inline-size: 0; }
+  @container (min-width: 44rem) {
+    .rl-section { grid-template-columns: var(--rl-section-label-width, var(--rl-measure-label)) minmax(0, 1fr); column-gap: var(--rl-section-column-gap, var(--rl-space-8)); }
+    .rl-section > * { grid-column: 2; }
+    /* The padding lines the heading up with the first label beside it. */
+    .rl-section > :is(h1, h2, h3):first-child { grid-column: 1; grid-row: 1; padding-block-start: var(--rl-section-heading-offset, var(--rl-space-1)); }
+  }
+}
+
+@layer rl.components {
+  /* --_ properties hold the current tone; they are private and may change. */
+  .rl-button {
+    --_line: var(--rl-button-border, var(--rl-action-border, var(--rl-ink-soft)));
+    --_text: var(--rl-button-fg, var(--rl-text-color, var(--rl-ink)));
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--rl-space-2);
+    min-block-size: var(--rl-button-height, var(--rl-control-medium)); padding-block: 0; padding-inline: var(--rl-button-padding-inline, var(--rl-space-4));
+    font: inherit; font-weight: var(--rl-button-weight, var(--rl-weight-strong)); text-decoration: none; text-underline-offset: 0.25em; cursor: pointer;
+    color: var(--_text); background: var(--rl-button-bg, transparent);
+    border: var(--rl-button-border-width, var(--rl-edge-base)) solid var(--_line); border-radius: var(--rl-button-radius, var(--rl-radius-button));
+    transition: background-color var(--rl-button-duration, var(--rl-duration-state)) var(--rl-button-ease, var(--rl-ease-state));
+  }
+  .rl-button[data-rl-tone="alert"] { --_line: var(--rl-button-alert-border, var(--rl-error-color, var(--rl-alert))); --_text: var(--rl-button-alert-fg, var(--rl-error-color, var(--rl-alert))); }
+  .rl-button[data-rl-size="small"] { min-block-size: var(--rl-button-height-small, var(--rl-control-small)); padding-inline: var(--rl-button-padding-small, var(--rl-space-3)); font-size: var(--rl-button-size-small, var(--rl-text-sm)); }
+  .rl-button[data-rl-size="large"] { min-block-size: var(--rl-button-height-large, var(--rl-control-large)); padding-inline: var(--rl-button-padding-large, var(--rl-space-6)); }
+  /* The quiet action: no outline and no fill until it is pointed at. Forced colors still draw its border. */
+  .rl-button[data-rl-emphasis="quiet"] { --_line: transparent; }
+  .rl-button[popovertarget]::after { content: ""; inline-size: 0.4em; block-size: 0.4em; margin-block-end: 0.2em; border: solid currentColor; border-width: 0 var(--rl-edge-base) var(--rl-edge-base) 0; transform: rotate(45deg); }
+  .rl-button:hover { background: var(--rl-button-bg-hover, var(--rl-hover-bg, var(--rl-plane))); text-decoration: underline; }
+  .rl-button[data-rl-emphasis="quiet"]:hover { text-decoration: none; }
+  .rl-button:active { background: var(--rl-button-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
+
+  /* Primary, selected, pressed and current look the same: solid, in accent. A link is underlined text; this is a box. */
+  .rl-button:is([data-rl-emphasis="solid"], [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):not([data-rl-tone]) { --_line: var(--rl-button-bg-selected, var(--rl-accent)); }
+  .rl-button:is([data-rl-emphasis="solid"], [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+    color: var(--rl-button-fg-selected, var(--rl-selected-fg, var(--rl-ground))); background: var(--_line);
+  }
+  .rl-button[data-rl-emphasis="solid"]:hover { background: var(--rl-button-bg-solid-hover, color-mix(in srgb, var(--_line) 84%, var(--rl-ink))); }
+  .rl-button[data-rl-emphasis="solid"]:active { background: var(--rl-button-bg-solid-active, color-mix(in srgb, var(--_line) 70%, var(--rl-ink))); }
+  .rl-button.rl-button:is(:disabled, [aria-disabled="true"]) {
+    color: var(--rl-button-fg-disabled, var(--rl-disabled-fg, var(--rl-ink-soft))); background: var(--rl-button-bg-disabled, var(--rl-disabled-bg, var(--rl-plane))); border-color: var(--rl-button-border-disabled, var(--rl-disabled-border, var(--rl-ink-soft)));
+    border-style: dashed; text-decoration: none; cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    .rl-button:is([data-rl-emphasis="solid"], [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+      forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight;
+    }
+    .rl-button.rl-button:is(:disabled, [aria-disabled="true"]) { color: GrayText; border-color: GrayText; }
+  }
+}
+
+@layer rl.components {
+  /* Labels share one column sized to the longest one: subgrid, no per-field widths. */
+  .rl-form { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
+  .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: 0; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-label { padding: 0; color: var(--rl-label-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
+  .rl-help, .rl-error { font-size: var(--rl-message-size, var(--rl-text-sm)); }
+  .rl-help { color: var(--rl-help-fg, var(--rl-muted-fg, var(--rl-ink-soft))); }
+  .rl-error { color: var(--rl-error-message-fg, var(--rl-error-color, var(--rl-alert))); font-weight: var(--rl-error-weight, var(--rl-weight-strong)); }
+  .rl-error:empty { display: none; }
+  .rl-input {
+    inline-size: 100%; min-block-size: var(--rl-input-height, var(--rl-control-medium)); padding-block: var(--rl-input-padding-block, var(--rl-space-1)); padding-inline: var(--rl-input-padding-inline, var(--rl-space-3));
+    font: inherit; color: var(--rl-input-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-input-bg, var(--rl-ground));
+    /* A field: a thin outline all round and a heavy bottom border to write on. */
+    border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-ink-soft))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-ink-soft))); border-radius: var(--rl-input-radius, var(--rl-radius-field));
+  }
+  textarea.rl-input { min-block-size: var(--rl-textarea-height, 4.5rem); resize: vertical; }
+  .rl-input:where(:hover:not(:disabled)) { border-color: var(--rl-input-border-hover, var(--rl-ink)); }
+  .rl-input:focus-visible { outline-color: var(--rl-input-focus-color, var(--rl-focus-color, var(--rl-accent))); border-block-end-color: var(--rl-input-base-focus, var(--rl-accent)); }
+  .rl-input:is(:user-invalid, [aria-invalid="true"]) {
+    border-color: var(--rl-input-border-error, var(--rl-error-color, var(--rl-alert))); border-block-end-width: var(--rl-input-base-width-error, var(--rl-edge-strong));
+    padding-block-end: calc(var(--rl-input-padding-block, var(--rl-space-1)) - var(--rl-input-base-width-error, var(--rl-edge-strong)) + var(--rl-input-base-width, var(--rl-edge-field)));
+  }
+  /* Disabled keeps the whole outline, even and dashed: nothing to write on. */
+  .rl-input:disabled {
+    color: var(--rl-input-fg-disabled, var(--rl-disabled-fg, var(--rl-ink-soft))); background: var(--rl-input-bg-disabled, var(--rl-disabled-bg, var(--rl-plane))); border-color: var(--rl-input-border-disabled, var(--rl-disabled-border, var(--rl-ink-soft))); border-style: dashed;
+    border-block-end-width: var(--rl-input-border-width, var(--rl-edge-thin)); padding-block-end: calc(var(--rl-input-padding-block, var(--rl-space-1)) + var(--rl-input-base-width, var(--rl-edge-field)) - var(--rl-input-border-width, var(--rl-edge-thin))); cursor: not-allowed;
+  }
+  select.rl-input:is([multiple], [size]) { padding-block: var(--rl-select-list-padding, var(--rl-space-1)); }
+  .rl-choice { display: flex; align-items: center; gap: var(--rl-choice-gap, var(--rl-space-2)); min-block-size: var(--rl-choice-height, var(--rl-control-small)); }
+  .rl-choice input { inline-size: var(--rl-choice-size, 1.25rem); block-size: var(--rl-choice-size, 1.25rem); margin: 0; flex: none; }
+  @container (min-width: 36rem) {
+    .rl-form { grid-template-columns: fit-content(var(--rl-form-label-width, var(--rl-measure-label))) minmax(0, var(--rl-field-width, var(--rl-measure-field))); column-gap: var(--rl-form-column-gap, var(--rl-space-4)); }
+    .rl-form > * { grid-column: 2; }
+    /* column-gap: normal takes the gap of the form; any other value would shift the subgrid tracks. */
+    .rl-form > .rl-field { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: normal; max-inline-size: none; }
+    .rl-form > .rl-field > * { grid-column: 2; }
+    .rl-form > .rl-field > .rl-label { grid-column: 1; grid-row: 1; padding-block-start: var(--rl-input-padding-block, var(--rl-space-1)); }
+    /* A legend cannot be a grid item, so a fieldset keeps its own single column. */
+    .rl-form > fieldset.rl-field { grid-column: 2; grid-template-columns: minmax(0, 1fr); }
+    .rl-form > fieldset.rl-field > * { grid-column: 1; }
+  }
+}
+
+@layer rl.components {
+  .rl-dialog { inline-size: min(var(--rl-dialog-width, 28rem), 100% - var(--rl-space-8)); padding: var(--rl-dialog-padding, var(--rl-space-6)); color: var(--rl-dialog-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-dialog-bg, var(--rl-raised-bg, var(--rl-ground))); border: var(--rl-dialog-border-width, var(--rl-edge-thin)) solid var(--rl-dialog-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-dialog::backdrop { background: var(--rl-dialog-backdrop, var(--rl-backdrop)); }
+  /* A drawer is the same modal, full height against one side. */
+  .rl-dialog[data-rl-side] { inline-size: min(var(--rl-drawer-width, 22rem), 100% - var(--rl-space-8)); block-size: 100%; max-block-size: 100%; margin-block: 0; padding: var(--rl-drawer-padding, var(--rl-space-6)); border-block: 0; overflow-y: auto; }
+  .rl-dialog[data-rl-side="start"] { margin-inline: 0 auto; border-inline-start: 0; }
+  .rl-dialog[data-rl-side="end"] { margin-inline: auto 0; border-inline-end: 0; }
+}
+
+@layer rl.components {
+  .rl-popover { padding: var(--rl-popover-padding, var(--rl-space-1)) 0; color: var(--rl-popover-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-popover-bg, var(--rl-raised-bg, var(--rl-ground))); border: var(--rl-popover-border-width, var(--rl-edge-thin)) solid var(--rl-popover-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-popover { min-inline-size: var(--rl-popover-min-width, 12rem); }
+  .rl-popover > .rl-stack { gap: var(--rl-popover-item-gap, 0); }
+  /* In a menu actions are rows: the box already separates them from the page, so an outline per item
+     repeats it. A fill and a side mark replace the outline as the sign of what will be pressed. */
+  .rl-popover li > .rl-button {
+    inline-size: 100%; justify-content: flex-start; min-block-size: var(--rl-popover-row-height, var(--rl-control-small)); padding-inline: var(--rl-popover-row-padding, var(--rl-space-3));
+    border: 0; border-inline-start: var(--rl-edge-field) solid transparent; border-radius: 0; font-weight: var(--rl-popover-row-weight, var(--rl-weight-regular));
+  }
+  .rl-popover li > .rl-button:is(:hover, :focus-visible) { background: var(--rl-popover-row-bg-hover, var(--rl-hover-bg, var(--rl-plane))); border-inline-start-color: var(--rl-popover-row-mark, var(--rl-strong-border, var(--rl-ink))); text-decoration: none; }
+  .rl-popover li > .rl-button:active { background: var(--rl-popover-row-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
+  /* Inside the row, so the box never clips the ring. */
+  .rl-popover li > .rl-button:focus-visible { outline-offset: calc(-1 * var(--rl-focus-width)); }
+  .rl-popover li > .rl-button:is(:disabled, [aria-disabled="true"]) { border-inline-start-color: transparent; }
+  /* Forced colors paint transparent borders, so the resting mark takes the page color. */
+  @media (forced-colors: active) {
+    .rl-popover li > .rl-button { border-inline-start-color: Canvas; }
+    .rl-popover li > .rl-button:is(:hover, :focus-visible) { border-inline-start-color: Highlight; }
+  }
+  /* Without anchor positioning the browser centers the popover, which stays usable. */
+  @supports (position-area: block-end) {
+    .rl-popover { position-anchor: auto; position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; inset: auto; margin-block: var(--rl-popover-offset, var(--rl-space-1)); margin-inline: 0; }
+  }
+}
+
+@layer rl.components {
+  /* A container, not an action: rows between rules, with no box and no radius. */
+  .rl-accordion { border-block-start: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-accordion:not(:has(+ .rl-accordion)) { border-block-end: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-accordion > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-3); list-style: none;
+    min-block-size: var(--rl-accordion-height, var(--rl-control-medium)); padding-block: var(--rl-accordion-padding, var(--rl-space-2)); padding-inline: var(--rl-accordion-indent, var(--rl-space-3));
+    color: var(--rl-accordion-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-accordion-weight, var(--rl-weight-strong)); cursor: pointer;
+    position: relative;
+  }
+  .rl-accordion > summary::-webkit-details-marker { display: none; }
+  .rl-accordion > summary::after { content: ""; flex: none; inline-size: 0.5em; block-size: 0.5em; border: solid var(--rl-accordion-marker, var(--rl-muted-fg, var(--rl-ink-soft))); border-width: 0 var(--rl-edge-base) var(--rl-edge-base) 0; transform: rotate(45deg); }
+  .rl-accordion[open] > summary { background: var(--rl-accordion-bg-open, var(--rl-muted-bg, var(--rl-plane))); }
+  /* A mark drawn inside the row: the header keeps no side border, and nothing shifts when it opens. */
+  .rl-accordion[open] > summary::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-edge-field) solid var(--rl-accordion-mark, var(--rl-accent)); }
+  .rl-accordion[open] > summary::after { transform: rotate(225deg); }
+  .rl-accordion > summary:hover { background: var(--rl-accordion-bg-hover, var(--rl-hover-bg, var(--rl-plane))); text-decoration: underline; }
+  .rl-accordion > summary:focus-visible { outline-color: var(--rl-accordion-focus-color, var(--rl-focus-color, var(--rl-accent))); }
+  .rl-accordion > :not(summary) { margin-block: var(--rl-space-3) var(--rl-accordion-content-space, var(--rl-space-3)); margin-inline: var(--rl-accordion-indent, var(--rl-space-3)) 0; }
+  @media (forced-colors: active) { .rl-accordion[open] > summary::before { border-color: Highlight; } }
+}
+
+@layer rl.components {
+  /* The panels follow the list as siblings, with no gap, so the baseline can belong to both. */
+  [data-rl-tabs] ~ * { padding-block-start: var(--rl-tabs-panel-space, var(--rl-space-4)); }
+
+  /* Everything below needs the behavior: without it the list stays a row of link buttons. */
+  [data-rl-tabs][role="tablist"] { gap: var(--rl-tabs-gap, var(--rl-space-1)); align-items: flex-end; border-block-end: var(--rl-tabs-baseline-width, var(--rl-edge-base)) solid var(--rl-tabs-baseline, var(--rl-action-border, var(--rl-ink-soft))); }
+  [data-rl-tabs][role="tablist"] > li { display: flex; margin-block-end: calc(-1 * var(--rl-tabs-baseline-width, var(--rl-edge-base))); }
+  [data-rl-tabs][role="tablist"] .rl-button {
+    --_line: transparent;
+    color: var(--rl-tab-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg, var(--rl-muted-bg, var(--rl-plane)));
+    border-block-end-color: var(--rl-tabs-baseline, var(--rl-action-border, var(--rl-ink-soft))); border-end-start-radius: 0; border-end-end-radius: 0; text-decoration: none;
+  }
+  [data-rl-tabs][role="tablist"] .rl-button:hover { --_line: var(--rl-tab-border-hover, var(--rl-field-border, var(--rl-ink-soft))); background: var(--rl-tab-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
+  [data-rl-tabs][role="tablist"] .rl-button:active { background: var(--rl-tab-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
+  [data-rl-tabs][role="tablist"] .rl-button:focus-visible { outline-color: var(--rl-tab-focus-color, var(--rl-focus-color, var(--rl-accent))); }
+  [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] {
+    --_line: var(--rl-tab-border-selected, var(--rl-action-border, var(--rl-ink-soft)));
+    color: var(--rl-tab-fg-selected, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg-selected, var(--rl-ground));
+    border-block-end-color: var(--rl-tab-bg-selected, var(--rl-ground));
+    /* The thicker top edge marks the tab without relying on its color. */
+    border-block-start: var(--rl-edge-strong) solid var(--rl-tab-mark, var(--rl-accent));
+  }
+  @media (forced-colors: active) {
+    [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] { color: HighlightText; background: Highlight; border-block-start-color: Highlight; border-block-end-color: Highlight; }
+  }
+}
+
+@layer rl.components {
+  .rl-table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .rl-table caption { padding-block-end: var(--rl-table-caption-space, var(--rl-space-2)); font-family: var(--rl-font-heading); font-size: var(--rl-table-caption-size, var(--rl-text-lg)); font-weight: var(--rl-table-caption-weight, var(--rl-weight-strong)); text-align: start; }
+  .rl-table :is(th, td) { padding-block: var(--rl-table-cell-padding-block, var(--rl-space-2)); padding-inline: var(--rl-table-cell-padding-inline, var(--rl-space-2)); text-align: start; vertical-align: top; border-block-end: var(--rl-table-rule-width, var(--rl-edge-thin)) solid var(--rl-table-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  /* The outer cells keep the left and right line of the text around the table. */
+  .rl-table :is(th, td):first-child { padding-inline-start: 0; }
+  .rl-table :is(th, td):last-child { padding-inline-end: 0; }
+  .rl-table thead th { vertical-align: bottom; color: var(--rl-table-head-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-table-head-weight, var(--rl-weight-strong)); border-block-end: var(--rl-table-head-rule-width, var(--rl-edge-base)) solid var(--rl-table-head-rule, var(--rl-strong-border, var(--rl-ink))); }
+  /* A wide table scrolls inside a focusable region, so keyboard users can reach the hidden columns. */
+  div[role="region"]:has(> .rl-table) { overflow-x: auto; }
+}
+
+@layer rl.components {
+  .rl-notice { padding: var(--rl-notice-padding, var(--rl-space-3)); color: var(--rl-notice-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-notice-bg, var(--rl-muted-bg, var(--rl-plane))); border-block: var(--rl-notice-border-width, var(--rl-edge-thin)) solid var(--rl-notice-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-notice[data-rl-tone="alert"] { color: var(--rl-notice-alert-fg, var(--rl-error-color, var(--rl-alert))); font-weight: var(--rl-notice-alert-weight, var(--rl-weight-strong)); border-color: var(--rl-notice-alert-border, var(--rl-error-color, var(--rl-alert))); border-block-width: var(--rl-notice-alert-border-width, var(--rl-edge-base)); }
+}
+
+@layer rl.components {
+  /* Focused, it spans the top of the page: nothing shows through beside it. */
+  .rl-skip {
+    position: absolute; z-index: var(--rl-layer-skip); inset-block-start: var(--rl-skip-offset, var(--rl-space-2)); inset-inline: var(--rl-skip-offset, var(--rl-space-2));
+    padding: var(--rl-skip-padding, var(--rl-space-3)); font-weight: var(--rl-skip-weight, var(--rl-weight-strong)); text-decoration: none; color: var(--rl-skip-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-skip-bg, var(--rl-raised-bg, var(--rl-ground)));
+    border: var(--rl-edge-base) solid var(--rl-skip-border, var(--rl-action-border, var(--rl-ink-soft))); border-radius: var(--rl-skip-radius, var(--rl-radius-button));
+  }
+  /* Hidden by clipping, not by display, so it stays in the tab order. */
+  .rl-skip:not(:focus) { inset-inline-end: auto; inline-size: 1px; block-size: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+@layer rl.components {
+  .rl-trail > li { display: flex; align-items: center; }
+  .rl-trail > li + li::before {
+    content: "/";
+    /* The empty alternative keeps the separator out of the accessibility tree. */
+    content: "/" / "";
+    margin-inline-end: var(--rl-trail-gap, var(--rl-space-3)); color: var(--rl-trail-separator, var(--rl-muted-fg, var(--rl-ink-soft)));
+  }
+}
+
+@layer rl.components {
+  /* Native elements, sized like a field so a label and its bar read as one. */
+  :where(progress, meter) { inline-size: min(100%, var(--rl-progress-width, var(--rl-measure-field))); block-size: var(--rl-progress-height, var(--rl-space-3)); accent-color: var(--rl-progress-color, var(--rl-ink)); }
+}
+
+@layer rl.components {
+  /* A list of places. No underline: the list itself says these are links, and the current one gets a bar. */
+  .rl-nav a { position: relative; display: flex; align-items: center; min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); padding-inline: var(--rl-nav-item-padding, var(--rl-space-3)); color: var(--rl-nav-item-fg, var(--rl-text-color, var(--rl-ink))); text-decoration: none; }
+  .rl-nav a:hover { background: var(--rl-nav-item-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
+  .rl-nav a[aria-current]:not([aria-current="false"]) { background: var(--rl-nav-item-bg-current, var(--rl-raised)); font-weight: var(--rl-nav-current-weight, var(--rl-weight-heavy)); }
+  .rl-nav a[aria-current]:not([aria-current="false"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-edge-field) solid var(--rl-nav-mark, var(--rl-accent)); }
+  .rl-nav .rl-row a[aria-current]:not([aria-current="false"])::before { inset-block: auto 0; inset-inline: 0; border-inline-start: 0; border-block-end: var(--rl-edge-field) solid var(--rl-nav-mark, var(--rl-accent)); }
+  @media (forced-colors: active) { .rl-nav a[aria-current]::before { border-color: Highlight; } }
+}
+
+@layer rl.components {
+  /* A block of code under a strip that names the language and holds its actions. */
+  .rl-code { border: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); background: var(--rl-code-bg, var(--rl-raised)); min-inline-size: 0; }
+  .rl-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rl-space-3); padding-inline: var(--rl-space-3) var(--rl-space-1); min-block-size: var(--rl-control-medium); font-size: var(--rl-text-sm); color: var(--rl-code-head-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-code-head-bg, var(--rl-muted-bg, var(--rl-plane))); border-block-end: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); }
+  .rl-code pre { margin: 0; padding: var(--rl-code-padding, var(--rl-space-3)); overflow: auto; }
+  .rl-code code, .rl-kbd { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
+  .rl-kbd { padding-inline: var(--rl-space-1); background: var(--rl-kbd-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-kbd-border, var(--rl-line)); border-block-end-width: var(--rl-edge-base); }
+}
+
+@layer rl.components {
+  /* A slider drawn as a heavy line with a square handle. Both engines get the same rules, written twice because one invalid selector drops a whole rule. */
+  .rl-range { appearance: none; font: inherit; inline-size: 100%; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); block-size: var(--rl-range-height, var(--rl-control-medium)); margin: 0; background: transparent; cursor: pointer; }
+  .rl-range::-webkit-slider-runnable-track { block-size: var(--rl-range-track-height, var(--rl-edge-strong)); background: var(--rl-range-track, var(--rl-ink-soft)); border: 0; }
+  .rl-range::-moz-range-track { block-size: var(--rl-range-track-height, var(--rl-edge-strong)); background: var(--rl-range-track, var(--rl-ink-soft)); border: 0; }
+  .rl-range::-webkit-slider-thumb { appearance: none; inline-size: var(--rl-range-thumb-size, 1.25rem); block-size: var(--rl-range-thumb-size, 1.25rem); margin-block-start: calc((var(--rl-range-track-height, var(--rl-edge-strong)) - var(--rl-range-thumb-size, 1.25rem)) / 2); background: var(--rl-range-thumb, var(--rl-ink)); border: var(--rl-edge-base) solid var(--rl-ground); border-radius: var(--rl-range-radius, var(--rl-radius-none)); }
+  .rl-range::-moz-range-thumb { inline-size: var(--rl-range-thumb-size, 1.25rem); block-size: var(--rl-range-thumb-size, 1.25rem); background: var(--rl-range-thumb, var(--rl-ink)); border: var(--rl-edge-base) solid var(--rl-ground); border-radius: var(--rl-range-radius, var(--rl-radius-none)); box-sizing: border-box; }
+  .rl-range:hover { --rl-range-track: var(--rl-ink); }
+  .rl-range:disabled { cursor: not-allowed; --rl-range-track: var(--rl-disabled-border, var(--rl-ink-soft)); --rl-range-thumb: var(--rl-disabled-fg, var(--rl-ink-soft)); }
+}
+
+@layer rl.components {
+  /* A field with something fixed beside it: a unit, a prefix or an action. The pieces share one outline. */
+  .rl-group { display: flex; align-items: stretch; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-group > * { flex: none; min-block-size: var(--rl-input-height, var(--rl-control-medium)); }
+  .rl-group > .rl-input { flex: 1 1 auto; min-inline-size: 0; }
+  .rl-group > select.rl-input { flex: none; inline-size: auto; }
+  .rl-group > :not(:first-child) { margin-inline-start: calc(var(--rl-edge-thin) * -1); border-start-start-radius: 0; border-end-start-radius: 0; }
+  .rl-group > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
+  .rl-group > .rl-button { --rl-button-radius: var(--rl-radius-field); }
+  /* Text that is not typed in: it takes the surface of the page, and the same heavy base line as the field. */
+  .rl-addon { display: flex; align-items: center; padding-inline: var(--rl-addon-padding, var(--rl-space-3)); color: var(--rl-addon-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-addon-bg, var(--rl-muted-bg, var(--rl-plane))); border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-ink-soft))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-ink-soft))); white-space: nowrap; }
+}
+
+@layer rl.components {
+  /* The label sits inside the field and moves up when there is a value or focus. Needs placeholder=" " on the field, which :placeholder-shown reads. */
+  .rl-float { position: relative; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  .rl-float > .rl-input { min-block-size: var(--rl-float-height, calc(var(--rl-control-large) + var(--rl-space-2))); padding-block: var(--rl-float-padding-top, calc(var(--rl-space-4) + var(--rl-space-1))) var(--rl-space-1); }
+  .rl-float > .rl-label { position: absolute; inset-inline: var(--rl-input-padding-inline, var(--rl-space-3)); inset-block-start: 50%; translate: 0 -50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; color: var(--rl-float-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-weight: var(--rl-weight-regular); transition: inset-block-start var(--rl-duration-state) var(--rl-ease-state), translate var(--rl-duration-state) var(--rl-ease-state), font-size var(--rl-duration-state) var(--rl-ease-state); }
+  .rl-float > .rl-input:is(:focus, :not(:placeholder-shown)) ~ .rl-label { inset-block-start: var(--rl-space-1); translate: 0 0; font-size: var(--rl-text-sm); line-height: var(--rl-leading-tight); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
+  .rl-float > .rl-input::placeholder { color: transparent; }
+}
+
+@layer rl.components {
+  /* Helpers that no component owns. */
+  .rl-clearfix::after { content: ""; display: block; clear: both; }
+  .rl-truncate { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rl-vr { align-self: stretch; flex: none; inline-size: var(--rl-vr-width, var(--rl-edge-thin)); min-block-size: 1em; background: var(--rl-vr-color, var(--rl-line)); }
+  .rl-icon-link { display: inline-flex; align-items: center; gap: var(--rl-icon-link-gap, var(--rl-space-2)); }
+  .rl-icon-link > svg { flex: none; inline-size: var(--rl-icon-link-size, 1em); block-size: var(--rl-icon-link-size, 1em); }
+  /* The link covers the whole box that holds it, so a card is one target. */
+  .rl-stretch { position: relative; }
+  .rl-stretched::after { content: ""; position: absolute; inset: 0; }
+  .rl-stretched:focus-visible { outline: 0; }
+  .rl-stretch:has(.rl-stretched:focus-visible) { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  /* A box that keeps its shape while its content scales. */
+  .rl-ratio { aspect-ratio: var(--rl-ratio, 16 / 9); overflow: hidden; }
+  .rl-ratio > :is(img, video, iframe, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .rl-ratio[data-rl-ratio="1x1"] { --rl-ratio: 1 / 1; }
+  .rl-ratio[data-rl-ratio="4x3"] { --rl-ratio: 4 / 3; }
+  .rl-ratio[data-rl-ratio="16x9"] { --rl-ratio: 16 / 9; }
+  .rl-ratio[data-rl-ratio="21x9"] { --rl-ratio: 21 / 9; }
+}
+
+@layer rl.utilities {
+  [hidden]:not([hidden="until-found"]) { display: none; }
+}

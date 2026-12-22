@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://disgmetidev.github.io/ristrel/sitemap.xml

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-base="/ristrel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ristrel</title>
+<link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.js = '';</script>
+<script>// Runs in the head before the first paint, so a stored theme never flashes.
+try {
+  const theme = localStorage.getItem('ristrel-theme');
+  if (theme) document.documentElement.dataset.rlTheme = theme;
+} catch {}
+</script>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ristrel/lib/ristrel.min.css">
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-primitives.min.css">
+<link rel="stylesheet" href="/ristrel/assets/site.css">
+
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-themes.min.css">
+
+<link rel="stylesheet" href="/ristrel/lib/icons.css">
+<script type="module" src="/ristrel/assets/site.js"></script>
+
+
+
+
+</head>
+<body>
+<a class="rl-skip" href="#content">Skip to content</a>
+<header class="top">
+<button type="button" class="rl-button narrow" data-rl-emphasis="quiet" data-rl-size="small" popovertarget="side">Menu</button>
+<a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
+<nav class="rl-nav wide" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<button type="button" class="find" id="open-search" aria-haspopup="dialog"><svg class="narrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 11l4 4M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z"/></svg><span class="narrow hidden-text">Search</span><span class="wide">Search</span><kbd class="rl-kbd wide">Ctrl K</kbd></button>
+<a class="wide plain" href="https://github.com/disgmetidev/ristrel">Repository</a>
+<span class="version wide">0.4.1</span>
+<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
+</header>
+<div class="landing"><main id="content" tabindex="-1"><div class="hero">
+<div class="rl-stack">
+<h1 class="rl-display">Forms, tables and working screens in plain HTML.</h1>
+<p class="lede">Ristrel is a small set of CSS components and a behavior module for people who build forms, tables and working screens with plain HTML.</p>
+</div>
+<div class="rl-stack">
+<div class="install"><code><span class="t-k">npm</span> install @disgmetidev/ristrel</code><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy install command">Copy</button></div>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="/ristrel/docs/installation.html">Read the documentation</a><a class="rl-button" data-rl-emphasis="quiet" href="/ristrel/examples/">Browse examples</a></div>
+</div>
+</div>
+<section class="live" aria-labelledby="themes">
+<div class="rl-stack live-text"><h2 id="themes">One markup, every theme</h2><p>Every panel is the same HTML. Only data-rl-look changes.</p>
+<div class="live-chips rl-row" role="group" aria-label="Theme"><button type="button" class="rl-button" data-rl-size="small" data-look="default" aria-pressed="true">Default</button><button type="button" class="rl-button" data-rl-size="small" data-look="bold-agency" aria-pressed="false">Bold agency</button><button type="button" class="rl-button" data-rl-size="small" data-look="editorial" aria-pressed="false">Editorial</button><button type="button" class="rl-button" data-rl-size="small" data-look="sober-consulting" aria-pressed="false">Sober consulting</button><button type="button" class="rl-button" data-rl-size="small" data-look="dark-dev" aria-pressed="false">Dark dev</button><button type="button" class="rl-button" data-rl-size="small" data-look="clean-saas" aria-pressed="false">Clean SaaS</button><button type="button" class="rl-button" data-rl-size="small" data-look="dark-security" aria-pressed="false">Dark security</button><button type="button" class="rl-button" data-rl-size="small" data-look="warm-craft" aria-pressed="false">Warm craft</button><button type="button" class="rl-button" data-rl-size="small" data-look="playful" aria-pressed="false">Playful</button></div>
+<p class="meta"><a href="/ristrel/docs/theming.html">How theming works</a>. <a href="/ristrel/theme-builder/">Make your own in the Theme builder</a>.</p></div>
+<div class="looks"><article class="sample is-on" id="look-default">
+<header><h3>Default</h3><span>library defaults</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-bold-agency" data-rl-look="bold-agency">
+<header><h3>Bold agency</h3><span>data-rl-look="bold-agency"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-editorial" data-rl-look="editorial">
+<header><h3>Editorial</h3><span>data-rl-look="editorial"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-sober-consulting" data-rl-look="sober-consulting">
+<header><h3>Sober consulting</h3><span>data-rl-look="sober-consulting"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-dark-dev" data-rl-look="dark-dev">
+<header><h3>Dark dev</h3><span>data-rl-look="dark-dev"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-clean-saas" data-rl-look="clean-saas">
+<header><h3>Clean SaaS</h3><span>data-rl-look="clean-saas"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-dark-security" data-rl-look="dark-security">
+<header><h3>Dark security</h3><span>data-rl-look="dark-security"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-warm-craft" data-rl-look="warm-craft">
+<header><h3>Warm craft</h3><span>data-rl-look="warm-craft"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article>
+<article class="sample" id="look-playful" data-rl-look="playful">
+<header><h3>Playful</h3><span>data-rl-look="playful"</span></header>
+<div class="sample-body rl-stack"><label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+<label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+<div class="rl-row"><button class="rl-button" type="button" data-rl-emphasis="solid">Save delivery</button><button class="rl-button" type="button">Clear</button></div>
+<p class="rl-notice">Delivery saved. The driver receives it today.</p></div>
+<p class="spec"></p>
+</article></div>
+</section>
+<section class="figures-band rl-stack" aria-labelledby="figures">
+<h2 id="figures">Measured in this build</h2>
+<dl class="figures"><div><dt>Core stylesheet, gzip</dt><dd>5,893 B</dd></div><div><dt>Behavior module, gzip</dt><dd>1,637 B</dd></div><div><dt>Runtime dependencies</dt><dd>0</dd></div><div><dt>CSS files, one of them the core</dt><dd>6</dd></div><div><dt>Themes in themes.css</dt><dd>8</dd></div><div><dt>Icons in the set</dt><dd>231</dd></div></dl>
+<p class="meta">Read from the files of this build and from the last benchmark run when the site is made. CSS 5,893 B and JavaScript 1,637 B, gzip.</p>
+</section>
+<section class="icons-band rl-stack" aria-labelledby="icons-home">
+<h2 id="icons-home">231 icons on one grid</h2>
+<p>Outline icons with square caps and one stroke weight that you set from CSS. Search them, copy the name, the markup or the SVG.</p>
+<ul class="icon-strip" aria-label="Some of the icons"><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#cart"/></svg><span>cart</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#truck"/></svg><span>truck</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#search"/></svg><span>search</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#menu"/></svg><span>menu</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#filter"/></svg><span>filter</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#close"/></svg><span>close</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#plus"/></svg><span>plus</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#minus"/></svg><span>minus</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#star"/></svg><span>star</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#home"/></svg><span>home</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#user"/></svg><span>user</span></li><li><svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#bell"/></svg><span>bell</span></li></ul>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="/ristrel/icons/">Browse the icons</a></div>
+</section>
+<section class="builder-band rl-stack" aria-labelledby="builder-home">
+<h2 id="builder-home">Theme builder</h2>
+<p>Pick one color. The builder derives the color roles for light and dark, checks every pair at 4.5:1 and writes the CSS and the JSON.</p>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="/ristrel/theme-builder/">Open the Theme builder</a></div>
+</section>
+<section class="editor-band rl-stack" aria-labelledby="editor">
+<h2 id="editor">Use it in Visual Studio Code</h2>
+<p>Complete classes, data attributes and custom properties, read their documentation on hover, insert snippets and fix a misspelled name with one click.</p>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="https://marketplace.visualstudio.com/items?itemName=disgmetidev.ristrel">Install from the Marketplace</a><a class="rl-button" data-rl-emphasis="quiet" href="/ristrel/docs/editor.html">See what it does</a></div>
+</section></main></div><nav id="side" class="rl-nav" popover aria-label="Documentation"><div class="rail">
+<div class="in-menu"><h2>ristrel 0.4.1</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul></div>
+<h2>Getting started</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul>
+<h2>Customize</h2><ul class="rl-stack"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul>
+<h2>Layout</h2><ul class="rl-stack"><li><a href="/ristrel/docs/page-and-sections.html">Page and sections</a></li><li><a href="/ristrel/docs/grid.html">Grid</a></li><li><a href="/ristrel/docs/sidebar.html">Sidebar</a></li><li><a href="/ristrel/docs/breakpoints.html">Breakpoints and container queries</a></li><li><a href="/ristrel/docs/containers.html">Containers</a></li><li><a href="/ristrel/docs/columns.html">Columns</a></li><li><a href="/ristrel/docs/gutters.html">Gutters</a></li><li><a href="/ristrel/docs/layers.html">Layers and z-index</a></li><li><a href="/ristrel/docs/rtl.html">Writing direction</a></li><li><a href="/ristrel/docs/base-styles.html">Base styles</a></li><li><a href="/ristrel/docs/typography.html">Typography</a></li><li><a href="/ristrel/docs/images.html">Images</a></li><li><a href="/ristrel/docs/blocks.html">Blocks</a></li><li><a href="/ristrel/docs/figures.html">Figures</a></li></ul>
+<h2>Components</h2><ul class="rl-stack"><li><a href="/ristrel/components/accordion.html">Accordion</a></li><li><a href="/ristrel/components/breadcrumb.html">Breadcrumb</a></li><li><a href="/ristrel/components/button.html">Button</a></li><li><a href="/ristrel/components/code.html">Code block and key</a></li><li><a href="/ristrel/components/dialog.html">Dialog and drawer</a></li><li><a href="/ristrel/components/form.html">Form</a></li><li><a href="/ristrel/components/helper-classes.html">Helper classes</a></li><li><a href="/ristrel/components/labels.html">Labels</a></li><li><a href="/ristrel/components/media.html">Media</a></li><li><a href="/ristrel/components/navigation.html">Navigation and pagination</a></li><li><a href="/ristrel/components/notice.html">Notice</a></li><li><a href="/ristrel/components/overlay.html">Overlay</a></li><li><a href="/ristrel/components/popover.html">Popover</a></li><li><a href="/ristrel/components/primitives.html">Primitives</a></li><li><a href="/ristrel/components/progress.html">Progress and meter</a></li><li><a href="/ristrel/components/skip-link.html">Skip link</a></li><li><a href="/ristrel/components/surfaces.html">Surfaces</a></li><li><a href="/ristrel/components/table.html">Table</a></li><li><a href="/ristrel/components/tabs.html">Tabs</a></li><li><a href="/ristrel/components/themes.html">Themes</a></li><li><a href="/ristrel/forms/overview.html">Forms overview</a></li><li><a href="/ristrel/forms/text-fields.html">Text fields</a></li><li><a href="/ristrel/forms/select.html">Select</a></li><li><a href="/ristrel/forms/checks-and-radios.html">Checks and radios</a></li><li><a href="/ristrel/forms/range.html">Range</a></li><li><a href="/ristrel/forms/input-group.html">Input group</a></li><li><a href="/ristrel/forms/floating-labels.html">Floating labels</a></li><li><a href="/ristrel/forms/layout.html">Form layout</a></li><li><a href="/ristrel/forms/validation.html">Validation</a></li><li><a href="/ristrel/docs/helpers.html">Overview</a></li><li><a href="/ristrel/docs/helpers-focus.html">Focus ring</a></li><li><a href="/ristrel/docs/helpers-hidden.html">Visually hidden</a></li><li><a href="/ristrel/docs/helpers-clearfix.html">Clearfix</a></li><li><a href="/ristrel/docs/helpers-icon-link.html">Icon link</a></li><li><a href="/ristrel/docs/helpers-ratio.html">Ratio</a></li><li><a href="/ristrel/docs/helpers-stretched.html">Stretched link</a></li><li><a href="/ristrel/docs/helpers-truncate.html">Text truncation</a></li><li><a href="/ristrel/docs/helpers-vr.html">Vertical rule</a></li></ul>
+<h2>Reference</h2><ul class="rl-stack"><li><a href="/ristrel/docs/icons.html">Using icons</a></li><li><a href="/ristrel/docs/utilities.html">Utilities generator</a></li><li><a href="/ristrel/docs/utilities-static.html">Static file</a></li><li><a href="/ristrel/docs/utilities-spacing.html">Spacing</a></li><li><a href="/ristrel/docs/utilities-text.html">Text</a></li><li><a href="/ristrel/docs/utilities-display.html">Display</a></li><li><a href="/ristrel/docs/utilities-flex.html">Flex</a></li><li><a href="/ristrel/docs/utilities-float.html">Float</a></li><li><a href="/ristrel/docs/utilities-sizing.html">Sizing</a></li><li><a href="/ristrel/docs/utilities-borders.html">Borders</a></li><li><a href="/ristrel/docs/utilities-shadows.html">Shadows</a></li><li><a href="/ristrel/docs/utilities-opacity.html">Opacity</a></li><li><a href="/ristrel/docs/utilities-overflow.html">Overflow</a></li><li><a href="/ristrel/docs/utilities-position.html">Position</a></li><li><a href="/ristrel/docs/utilities-interactions.html">Interactions</a></li><li><a href="/ristrel/docs/utilities-object-fit.html">Object fit</a></li><li><a href="/ristrel/docs/utilities-vertical-align.html">Vertical align</a></li><li><a href="/ristrel/docs/utilities-visibility.html">Visibility</a></li><li><a href="/ristrel/docs/utilities-z-index.html">Z-index</a></li><li><a href="/ristrel/docs/utilities-colors.html">Colors</a></li><li><a href="/ristrel/docs/utilities-background.html">Background</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="/ristrel/docs/design.html">Design</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul>
+</div></nav>
+<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
+<h2 id="find-title">Search</h2>
+<label class="rl-label" for="query">Pages and headings</label>
+<input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+<ul id="results" role="listbox" aria-label="Results"></ul>
+<p class="hidden-text" id="count" role="status"></p>
+<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
+</div></dialog>
+<p class="hidden-text" id="said" role="status"></p>
+<footer class="foot"><div class="foot-in">
+<div class="foot-about"><a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p></div>
+<nav aria-label="Docs"><h2>Docs</h2><ul><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
+<nav aria-label="Library"><h2>Library</h2><ul><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
+<nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+</div><p class="foot-end">ristrel 0.4.1. Sizes and versions on this site are read from the build.</p></footer>
+</body>
+</html>

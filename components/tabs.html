@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-base="/ristrel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs, ristrel</title>
+<link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.js = '';</script>
+<script>// Runs in the head before the first paint, so a stored theme never flashes.
+try {
+  const theme = localStorage.getItem('ristrel-theme');
+  if (theme) document.documentElement.dataset.rlTheme = theme;
+} catch {}
+</script>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ristrel/lib/ristrel.min.css">
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-primitives.min.css">
+<link rel="stylesheet" href="/ristrel/assets/site.css">
+
+
+
+
+<script type="module" src="/ristrel/assets/site.js"></script>
+
+
+
+
+</head>
+<body>
+<a class="rl-skip" href="#content">Skip to content</a>
+<header class="top">
+<button type="button" class="rl-button narrow" data-rl-emphasis="quiet" data-rl-size="small" popovertarget="side">Menu</button>
+<a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
+<nav class="rl-nav wide" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/" aria-current="page">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<button type="button" class="find" id="open-search" aria-haspopup="dialog"><svg class="narrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 11l4 4M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z"/></svg><span class="narrow hidden-text">Search</span><span class="wide">Search</span><kbd class="rl-kbd wide">Ctrl K</kbd></button>
+<a class="wide plain" href="https://github.com/disgmetidev/ristrel">Repository</a>
+<span class="version wide">0.4.1</span>
+<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
+</header>
+<div class="rl-sidebar docs"><nav id="side" class="rl-nav" popover aria-label="Documentation"><div class="rail">
+<div class="in-menu"><h2>ristrel 0.4.1</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul></div>
+<h2>Getting started</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul>
+<h2>Customize</h2><ul class="rl-stack"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul>
+<h2>Layout</h2><ul class="rl-stack"><li><a href="/ristrel/docs/page-and-sections.html">Page and sections</a></li><li><a href="/ristrel/docs/grid.html">Grid</a></li><li><a href="/ristrel/docs/sidebar.html">Sidebar</a></li><li><a href="/ristrel/docs/breakpoints.html">Breakpoints and container queries</a></li><li><a href="/ristrel/docs/containers.html">Containers</a></li><li><a href="/ristrel/docs/columns.html">Columns</a></li><li><a href="/ristrel/docs/gutters.html">Gutters</a></li><li><a href="/ristrel/docs/layers.html">Layers and z-index</a></li><li><a href="/ristrel/docs/rtl.html">Writing direction</a></li><li><a href="/ristrel/docs/base-styles.html">Base styles</a></li><li><a href="/ristrel/docs/typography.html">Typography</a></li><li><a href="/ristrel/docs/images.html">Images</a></li><li><a href="/ristrel/docs/blocks.html">Blocks</a></li><li><a href="/ristrel/docs/figures.html">Figures</a></li></ul>
+<h2>Components</h2><ul class="rl-stack"><li><a href="/ristrel/components/accordion.html">Accordion</a></li><li><a href="/ristrel/components/breadcrumb.html">Breadcrumb</a></li><li><a href="/ristrel/components/button.html">Button</a></li><li><a href="/ristrel/components/code.html">Code block and key</a></li><li><a href="/ristrel/components/dialog.html">Dialog and drawer</a></li><li><a href="/ristrel/components/form.html">Form</a></li><li><a href="/ristrel/components/helper-classes.html">Helper classes</a></li><li><a href="/ristrel/components/labels.html">Labels</a></li><li><a href="/ristrel/components/media.html">Media</a></li><li><a href="/ristrel/components/navigation.html">Navigation and pagination</a></li><li><a href="/ristrel/components/notice.html">Notice</a></li><li><a href="/ristrel/components/overlay.html">Overlay</a></li><li><a href="/ristrel/components/popover.html">Popover</a></li><li><a href="/ristrel/components/primitives.html">Primitives</a></li><li><a href="/ristrel/components/progress.html">Progress and meter</a></li><li><a href="/ristrel/components/skip-link.html">Skip link</a></li><li><a href="/ristrel/components/surfaces.html">Surfaces</a></li><li><a href="/ristrel/components/table.html">Table</a></li><li><a href="/ristrel/components/tabs.html" aria-current="page">Tabs</a></li><li><a href="/ristrel/components/themes.html">Themes</a></li><li><a href="/ristrel/forms/overview.html">Forms overview</a></li><li><a href="/ristrel/forms/text-fields.html">Text fields</a></li><li><a href="/ristrel/forms/select.html">Select</a></li><li><a href="/ristrel/forms/checks-and-radios.html">Checks and radios</a></li><li><a href="/ristrel/forms/range.html">Range</a></li><li><a href="/ristrel/forms/input-group.html">Input group</a></li><li><a href="/ristrel/forms/floating-labels.html">Floating labels</a></li><li><a href="/ristrel/forms/layout.html">Form layout</a></li><li><a href="/ristrel/forms/validation.html">Validation</a></li><li><a href="/ristrel/docs/helpers.html">Overview</a></li><li><a href="/ristrel/docs/helpers-focus.html">Focus ring</a></li><li><a href="/ristrel/docs/helpers-hidden.html">Visually hidden</a></li><li><a href="/ristrel/docs/helpers-clearfix.html">Clearfix</a></li><li><a href="/ristrel/docs/helpers-icon-link.html">Icon link</a></li><li><a href="/ristrel/docs/helpers-ratio.html">Ratio</a></li><li><a href="/ristrel/docs/helpers-stretched.html">Stretched link</a></li><li><a href="/ristrel/docs/helpers-truncate.html">Text truncation</a></li><li><a href="/ristrel/docs/helpers-vr.html">Vertical rule</a></li></ul>
+<h2>Reference</h2><ul class="rl-stack"><li><a href="/ristrel/docs/icons.html">Using icons</a></li><li><a href="/ristrel/docs/utilities.html">Utilities generator</a></li><li><a href="/ristrel/docs/utilities-static.html">Static file</a></li><li><a href="/ristrel/docs/utilities-spacing.html">Spacing</a></li><li><a href="/ristrel/docs/utilities-text.html">Text</a></li><li><a href="/ristrel/docs/utilities-display.html">Display</a></li><li><a href="/ristrel/docs/utilities-flex.html">Flex</a></li><li><a href="/ristrel/docs/utilities-float.html">Float</a></li><li><a href="/ristrel/docs/utilities-sizing.html">Sizing</a></li><li><a href="/ristrel/docs/utilities-borders.html">Borders</a></li><li><a href="/ristrel/docs/utilities-shadows.html">Shadows</a></li><li><a href="/ristrel/docs/utilities-opacity.html">Opacity</a></li><li><a href="/ristrel/docs/utilities-overflow.html">Overflow</a></li><li><a href="/ristrel/docs/utilities-position.html">Position</a></li><li><a href="/ristrel/docs/utilities-interactions.html">Interactions</a></li><li><a href="/ristrel/docs/utilities-object-fit.html">Object fit</a></li><li><a href="/ristrel/docs/utilities-vertical-align.html">Vertical align</a></li><li><a href="/ristrel/docs/utilities-visibility.html">Visibility</a></li><li><a href="/ristrel/docs/utilities-z-index.html">Z-index</a></li><li><a href="/ristrel/docs/utilities-colors.html">Colors</a></li><li><a href="/ristrel/docs/utilities-background.html">Background</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="/ristrel/docs/design.html">Design</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul>
+</div></nav><main id="content" tabindex="-1"><div class="reading">
+<header class="title rl-stack"><p class="crumb">Components / Components</p><h1 class="rl-display">Tabs</h1></header>
+<nav class="toc rl-nav" aria-label="On this page"><div><h2>On this page</h2><ul class="rl-stack"><li><a href="#examples">Examples</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#states">States</a></li><li><a href="#properties">Properties</a></li><li><a href="#custom-properties">Custom properties</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#keyboard">Keyboard</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related">Related</a></li></ul></div></nav>
+<article class="content">
+<p>Sections of one subject shown one at a time. Without the script every section is visible and the list links to them.</p>
+<h2 id="examples">Examples</h2><h3 id="tabs-html">tabs.html</h3>
+<iframe class="demo" title="Running tabs.html" src="/ristrel/demo/tabs.html" loading="lazy"></iframe>
+<p class="meta"><a href="/ristrel/demo/tabs.html">Open tabs.html alone</a></p>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of tabs.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of tabs.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+  &lt;<span class="t-t">h1</span>&gt;Tabs&lt;/<span class="t-t">h1</span>&gt;
+  &lt;<span class="t-t">div</span>&gt;
+  &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;tabs&quot;</span> <span class="t-a">data-rl-tabs</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Order details&quot;</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;tab-delivery&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#delivery&quot;</span>&gt;Delivery&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;tab-billing&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#billing&quot;</span>&gt;Billing&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;tab-history&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#history&quot;</span>&gt;History&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;/<span class="t-t">ul</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;delivery&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Delivery&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Thursday, between 8 and 12, to the site address.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;billing&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Billing&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Invoice to the account on file, due in 30 days.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;history&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;History&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Draft created on 14 December.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div>
+<div class="rl-code" data-language="js"><div class="rl-code-head"><span>JavaScript</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy JavaScript code, JavaScript of tabs.html">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript code, JavaScript of tabs.html"><code><span class="t-k">import</span> { init } <span class="t-k">from</span> <span class="t-s">'../../packages/ristrel/behavior/index.js'</span>;
+<span class="t-f">init</span>();</code></pre></div>
+<h3 id="screen-html">screen.html</h3>
+<iframe class="demo" title="Running screen.html" src="/ristrel/demo/screen.html" loading="lazy"></iframe>
+<p class="meta"><a href="/ristrel/demo/screen.html">Open screen.html alone</a></p>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of screen.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of screen.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+  &lt;<span class="t-t">header</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+    &lt;<span class="t-t">strong</span>&gt;Timber orders&lt;/<span class="t-t">strong</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#&quot;</span>&gt;Catalogue&lt;/<span class="t-t">a</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#&quot;</span>&gt;Invoices&lt;/<span class="t-t">a</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;theme&quot;</span> <span class="t-a">data-rl-size</span>=<span class="t-s">&quot;small&quot;</span>&gt;Switch light or dark&lt;/<span class="t-t">button</span>&gt;
+  &lt;/<span class="t-t">header</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-section&quot;</span>&gt;
+    &lt;<span class="t-t">h1</span>&gt;Order 2041&lt;/<span class="t-t">h1</span>&gt;
+    &lt;<span class="t-t">p</span>&gt;Draft. Prices hold until 8 January.&lt;/<span class="t-t">p</span>&gt;
+  &lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">div</span>&gt;
+    &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span> <span class="t-a">data-rl-tabs</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Order details&quot;</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#delivery&quot;</span>&gt;Delivery&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#billing&quot;</span>&gt;Billing&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;/<span class="t-t">ul</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-section&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;delivery&quot;</span>&gt;
+    &lt;<span class="t-t">h2</span>&gt;Delivery&lt;/<span class="t-t">h2</span>&gt;
+    &lt;<span class="t-t">form</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-form&quot;</span> <span class="t-a">action</span>=<span class="t-s">&quot;#&quot;</span> <span class="t-a">data-rl-validate</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;
+        &lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span> <span class="t-a">for</span>=<span class="t-s">&quot;name&quot;</span>&gt;Name&lt;/<span class="t-t">label</span>&gt;
+        &lt;<span class="t-t">input</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-input&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;name&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;name&quot;</span> <span class="t-a">required</span> <span class="t-a">data-rl-message</span>=<span class="t-s">&quot;Enter the name for the delivery note.&quot;</span> <span class="t-a">autocomplete</span>=<span class="t-s">&quot;name&quot;</span>&gt;
+        &lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-error&quot;</span>&gt;&lt;/<span class="t-t">span</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;
+        &lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span> <span class="t-a">for</span>=<span class="t-s">&quot;email&quot;</span>&gt;Delivery contact&lt;/<span class="t-t">label</span>&gt;
+        &lt;<span class="t-t">input</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-input&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;email&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;email&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;email&quot;</span> <span class="t-a">required</span> <span class="t-a">autocomplete</span>=<span class="t-s">&quot;email&quot;</span> <span class="t-a">aria-describedby</span>=<span class="t-s">&quot;email-help&quot;</span> <span class="t-a">data-rl-message</span>=<span class="t-s">&quot;Enter a full address, such as name@example.com.&quot;</span>&gt;
+        &lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-help&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;email-help&quot;</span>&gt;The driver confirms by email.&lt;/<span class="t-t">span</span>&gt;
+        &lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-error&quot;</span>&gt;&lt;/<span class="t-t">span</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;
+        &lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span> <span class="t-a">for</span>=<span class="t-s">&quot;yard&quot;</span>&gt;Yard&lt;/<span class="t-t">label</span>&gt;
+        &lt;<span class="t-t">select</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-input&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;yard&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;yard&quot;</span>&gt;&lt;<span class="t-t">option</span>&gt;North&lt;/<span class="t-t">option</span>&gt;&lt;<span class="t-t">option</span>&gt;Harbour&lt;/<span class="t-t">option</span>&gt;&lt;/<span class="t-t">select</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;
+        &lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span> <span class="t-a">for</span>=<span class="t-s">&quot;notes&quot;</span>&gt;Notes for the driver&lt;/<span class="t-t">label</span>&gt;
+        &lt;<span class="t-t">textarea</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-input&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;notes&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;notes&quot;</span>&gt;&lt;/<span class="t-t">textarea</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;
+        &lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span> <span class="t-a">for</span>=<span class="t-s">&quot;account&quot;</span>&gt;Account&lt;/<span class="t-t">label</span>&gt;
+        &lt;<span class="t-t">input</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-input&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;account&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;HT-20931&quot;</span> <span class="t-a">disabled</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">fieldset</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;
+        &lt;<span class="t-t">legend</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span>&gt;Confirmation&lt;/<span class="t-t">legend</span>&gt;
+        &lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-choice&quot;</span>&gt;&lt;<span class="t-t">input</span> <span class="t-a">type</span>=<span class="t-s">&quot;checkbox&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;terms&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;terms&quot;</span> <span class="t-a">required</span> <span class="t-a">data-rl-message</span>=<span class="t-s">&quot;Accept the condition to continue.&quot;</span>&gt; Cut timber cannot be returned&lt;/<span class="t-t">label</span>&gt;
+        &lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-error&quot;</span>&gt;&lt;/<span class="t-t">span</span>&gt;
+      &lt;/<span class="t-t">fieldset</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+        &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;submit&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;solid&quot;</span>&gt;Save delivery&lt;/<span class="t-t">button</span>&gt;
+        &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;reset&quot;</span>&gt;Clear&lt;/<span class="t-t">button</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+    &lt;/<span class="t-t">form</span>&gt;
+  &lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-section&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;billing&quot;</span>&gt;
+    &lt;<span class="t-t">h2</span>&gt;Billing&lt;/<span class="t-t">h2</span>&gt;
+    &lt;<span class="t-t">p</span>&gt;Invoice to the account on file, due in 30 days.&lt;/<span class="t-t">p</span>&gt;
+  &lt;/<span class="t-t">section</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-section&quot;</span>&gt;
+    &lt;<span class="t-t">h2</span>&gt;Supplier terms&lt;/<span class="t-t">h2</span>&gt;
+    &lt;<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">details</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-accordion&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;terms&quot;</span> <span class="t-a">open</span>&gt;&lt;<span class="t-t">summary</span>&gt;Returns&lt;/<span class="t-t">summary</span>&gt;&lt;<span class="t-t">p</span>&gt;Uncut stock can be returned within 14 days.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">details</span>&gt;
+      &lt;<span class="t-t">details</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-accordion&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;terms&quot;</span>&gt;&lt;<span class="t-t">summary</span>&gt;Delivery charges&lt;/<span class="t-t">summary</span>&gt;&lt;<span class="t-t">p</span>&gt;Free above 200. Otherwise 18 per drop.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">details</span>&gt;
+      &lt;<span class="t-t">details</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-accordion&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;terms&quot;</span>&gt;&lt;<span class="t-t">summary</span>&gt;Cutting tolerance&lt;/<span class="t-t">summary</span>&gt;&lt;<span class="t-t">p</span>&gt;Lengths are cut to within 3 mm.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">details</span>&gt;
+    &lt;/<span class="t-t">div</span>&gt;
+  &lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-section&quot;</span>&gt;
+    &lt;<span class="t-t">h2</span>&gt;Order&lt;/<span class="t-t">h2</span>&gt;
+    &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+      &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">popovertarget</span>=<span class="t-s">&quot;actions&quot;</span>&gt;Order actions&lt;/<span class="t-t">button</span>&gt;
+      &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-popover&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;actions&quot;</span> <span class="t-a">popover</span>&gt;
+        &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span>&gt;&lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span>&gt;Duplicate order&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">li</span>&gt;&lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span>&gt;Print order&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">li</span>&gt;&lt;/<span class="t-t">ul</span>&gt;
+      &lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;open&quot;</span> <span class="t-a">data-rl-tone</span>=<span class="t-s">&quot;alert&quot;</span> <span class="t-a">command</span>=<span class="t-s">&quot;show-modal&quot;</span> <span class="t-a">commandfor</span>=<span class="t-s">&quot;confirm&quot;</span>&gt;Cancel order&lt;/<span class="t-t">button</span>&gt;
+    &lt;/<span class="t-t">div</span>&gt;
+  &lt;/<span class="t-t">section</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;
+&lt;<span class="t-t">dialog</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-dialog&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;confirm&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;confirm-title&quot;</span>&gt;
+  &lt;<span class="t-t">form</span> <span class="t-a">method</span>=<span class="t-s">&quot;dialog&quot;</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span>&gt;
+    &lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;confirm-title&quot;</span>&gt;Cancel order 2041?&lt;/<span class="t-t">h2</span>&gt;
+    &lt;<span class="t-t">p</span>&gt;The supplier has not cut it yet, so there is no charge. You cannot reopen a cancelled order.&lt;/<span class="t-t">p</span>&gt;
+    &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+      &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;solid&quot;</span> <span class="t-a">data-rl-tone</span>=<span class="t-s">&quot;alert&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;cancel&quot;</span>&gt;Cancel order&lt;/<span class="t-t">button</span>&gt;
+      &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;keep&quot;</span> <span class="t-a">autofocus</span>&gt;Keep order&lt;/<span class="t-t">button</span>&gt;
+    &lt;/<span class="t-t">div</span>&gt;
+  &lt;/<span class="t-t">form</span>&gt;
+&lt;/<span class="t-t">dialog</span>&gt;</code></pre></div>
+<div class="rl-code" data-language="js"><div class="rl-code-head"><span>JavaScript</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy JavaScript code, JavaScript of screen.html">Copy</button></div><pre tabindex="0" role="region" aria-label="JavaScript code, JavaScript of screen.html"><code>document.<span class="t-f">getElementById</span>(<span class="t-s">'theme'</span>).<span class="t-f">addEventListener</span>(<span class="t-s">'click'</span>, () =&gt; {
+  <span class="t-k">const</span> root = document.<span class="t-p">documentElement</span>;
+  <span class="t-k">const</span> dark = root.<span class="t-p">dataset</span>.<span class="t-p">rlTheme</span> ? root.<span class="t-p">dataset</span>.<span class="t-p">rlTheme</span> === <span class="t-s">'dark'</span> : <span class="t-f">matchMedia</span>(<span class="t-s">'(prefers-color-scheme: dark)'</span>).<span class="t-p">matches</span>;
+  root.<span class="t-p">dataset</span>.<span class="t-p">rlTheme</span> = dark ? <span class="t-s">'light'</span> : <span class="t-s">'dark'</span>;
+});</code></pre></div>
+<h2 id="anatomy">Anatomy</h2>
+<p>One wrapper with no gap holding <code>ul.rl-row[data-rl-tabs]</code> with links to ids, then the panels as siblings. Each panel keeps its heading. Buttons use <code>rl-button</code>.</p>
+<h2 id="variants">Variants</h2>
+<p>None.</p>
+<h2 id="states">States</h2>
+<p>Selected: a 4px <code>accent</code> top edge and an outline open into the panel. Others: plane fill.</p>
+<h2 id="properties">Properties</h2>
+<p><code>data-rl-tabs</code> on the list. <code>initTabs(root)</code> returns a function that restores the markup.</p>
+<p>Set on any ancestor: <code>--rl-tab-*</code>, <code>--rl-tabs-*</code>. Defaults and effects in <a href="/ristrel/docs/css-variables.html">VARIABLES.md</a>.</p>
+<h2 id="custom-properties">Custom properties</h2><div role="region" tabindex="0" aria-label="Custom properties"><table class="rl-table"><thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>--rl-tabs-panel-space</code></td><td><code>var(--rl-space-4)</code></td><td>Space between tab list and panel</td></tr><tr><td><code>--rl-tabs-gap</code></td><td><code>var(--rl-space-1)</code></td><td>Space between tabs</td></tr><tr><td><code>--rl-tabs-baseline-width</code></td><td><code>var(--rl-edge-base)</code></td><td>Baseline width</td></tr><tr><td><code>--rl-tabs-baseline</code></td><td><code>var(--rl-action-border, var(--rl-ink-soft))</code></td><td>Baseline color</td></tr><tr><td><code>--rl-tab-fg</code></td><td><code>var(--rl-text-color, var(--rl-ink))</code></td><td>Tab text</td></tr><tr><td><code>--rl-tab-bg</code></td><td><code>var(--rl-muted-bg, var(--rl-plane))</code></td><td>Inactive tab fill</td></tr><tr><td><code>--rl-tab-border-hover</code></td><td><code>var(--rl-field-border, var(--rl-ink-soft))</code></td><td>Tab outline under the pointer</td></tr><tr><td><code>--rl-tab-bg-hover</code></td><td><code>var(--rl-hover-bg, var(--rl-plane))</code></td><td>Tab under the pointer</td></tr><tr><td><code>--rl-tab-bg-active</code></td><td><code>var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))</code></td><td>Tab while pressed</td></tr><tr><td><code>--rl-tab-focus-color</code></td><td><code>var(--rl-focus-color, var(--rl-accent))</code></td><td>Focus ring of a tab</td></tr><tr><td><code>--rl-tab-border-selected</code></td><td><code>var(--rl-action-border, var(--rl-ink-soft))</code></td><td>Selected tab outline</td></tr><tr><td><code>--rl-tab-fg-selected</code></td><td><code>var(--rl-text-color, var(--rl-ink))</code></td><td>Selected tab text</td></tr><tr><td><code>--rl-tab-bg-selected</code></td><td><code>var(--rl-ground)</code></td><td>Selected tab and panel join</td></tr><tr><td><code>--rl-tab-mark</code></td><td><code>var(--rl-accent)</code></td><td>Top mark of the selected tab</td></tr></tbody></table></div>
+<h2 id="tokens">Tokens</h2>
+<p><code>edge-base</code>, <code>edge-strong</code>, <code>accent</code>, <code>ink</code>, <code>ink-soft</code>, <code>ground</code>, <code>plane</code>, <code>space-1</code>, <code>space-6</code>.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>WAI-ARIA tabs pattern with automatic activation: roles are added by the script.</p>
+<h2 id="keyboard">Keyboard</h2>
+<p>Left and Right arrows, Home, End and Space select. Tab moves to the panel.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The keyboard pattern needs the behavior module. Without it the tab links scroll to their sections and every panel stays visible.</p>
+<h2 id="related">Related</h2>
+<p><a href="/ristrel/components/accordion.html">Accordion</a>, <a href="/ristrel/components/navigation.html">navigation</a>.</p>
+<p class="meta edit"><a href="https://github.com/disgmetidev/ristrel/edit/main/docs/components/tabs.md">Edit this page in the repository</a></p>
+<nav aria-label="Previous and next" class="rl-row pager"><a class="step" href="/ristrel/components/table.html" rel="prev"><span>Previous</span><strong>Table</strong></a><a class="step" href="/ristrel/components/themes.html" rel="next"><span>Next</span><strong>Themes</strong></a></nav></article>
+</div></main></div>
+<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
+<h2 id="find-title">Search</h2>
+<label class="rl-label" for="query">Pages and headings</label>
+<input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+<ul id="results" role="listbox" aria-label="Results"></ul>
+<p class="hidden-text" id="count" role="status"></p>
+<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
+</div></dialog>
+<p class="hidden-text" id="said" role="status"></p>
+<footer class="foot"><div class="foot-in">
+<div class="foot-about"><a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p></div>
+<nav aria-label="Docs"><h2>Docs</h2><ul><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
+<nav aria-label="Library"><h2>Library</h2><ul><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
+<nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+</div><p class="foot-end">ristrel 0.4.1. Sizes and versions on this site are read from the build.</p></footer>
+</body>
+</html>

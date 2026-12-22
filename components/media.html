@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-base="/ristrel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media, ristrel</title>
+<link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.js = '';</script>
+<script>// Runs in the head before the first paint, so a stored theme never flashes.
+try {
+  const theme = localStorage.getItem('ristrel-theme');
+  if (theme) document.documentElement.dataset.rlTheme = theme;
+} catch {}
+</script>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ristrel/lib/ristrel.min.css">
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-primitives.min.css">
+<link rel="stylesheet" href="/ristrel/assets/site.css">
+
+
+
+
+<script type="module" src="/ristrel/assets/site.js"></script>
+
+
+
+
+</head>
+<body>
+<a class="rl-skip" href="#content">Skip to content</a>
+<header class="top">
+<button type="button" class="rl-button narrow" data-rl-emphasis="quiet" data-rl-size="small" popovertarget="side">Menu</button>
+<a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
+<nav class="rl-nav wide" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/" aria-current="page">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<button type="button" class="find" id="open-search" aria-haspopup="dialog"><svg class="narrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 11l4 4M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z"/></svg><span class="narrow hidden-text">Search</span><span class="wide">Search</span><kbd class="rl-kbd wide">Ctrl K</kbd></button>
+<a class="wide plain" href="https://github.com/disgmetidev/ristrel">Repository</a>
+<span class="version wide">0.4.1</span>
+<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
+</header>
+<div class="rl-sidebar docs"><nav id="side" class="rl-nav" popover aria-label="Documentation"><div class="rail">
+<div class="in-menu"><h2>ristrel 0.4.1</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul></div>
+<h2>Getting started</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul>
+<h2>Customize</h2><ul class="rl-stack"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul>
+<h2>Layout</h2><ul class="rl-stack"><li><a href="/ristrel/docs/page-and-sections.html">Page and sections</a></li><li><a href="/ristrel/docs/grid.html">Grid</a></li><li><a href="/ristrel/docs/sidebar.html">Sidebar</a></li><li><a href="/ristrel/docs/breakpoints.html">Breakpoints and container queries</a></li><li><a href="/ristrel/docs/containers.html">Containers</a></li><li><a href="/ristrel/docs/columns.html">Columns</a></li><li><a href="/ristrel/docs/gutters.html">Gutters</a></li><li><a href="/ristrel/docs/layers.html">Layers and z-index</a></li><li><a href="/ristrel/docs/rtl.html">Writing direction</a></li><li><a href="/ristrel/docs/base-styles.html">Base styles</a></li><li><a href="/ristrel/docs/typography.html">Typography</a></li><li><a href="/ristrel/docs/images.html">Images</a></li><li><a href="/ristrel/docs/blocks.html">Blocks</a></li><li><a href="/ristrel/docs/figures.html">Figures</a></li></ul>
+<h2>Components</h2><ul class="rl-stack"><li><a href="/ristrel/components/accordion.html">Accordion</a></li><li><a href="/ristrel/components/breadcrumb.html">Breadcrumb</a></li><li><a href="/ristrel/components/button.html">Button</a></li><li><a href="/ristrel/components/code.html">Code block and key</a></li><li><a href="/ristrel/components/dialog.html">Dialog and drawer</a></li><li><a href="/ristrel/components/form.html">Form</a></li><li><a href="/ristrel/components/helper-classes.html">Helper classes</a></li><li><a href="/ristrel/components/labels.html">Labels</a></li><li><a href="/ristrel/components/media.html" aria-current="page">Media</a></li><li><a href="/ristrel/components/navigation.html">Navigation and pagination</a></li><li><a href="/ristrel/components/notice.html">Notice</a></li><li><a href="/ristrel/components/overlay.html">Overlay</a></li><li><a href="/ristrel/components/popover.html">Popover</a></li><li><a href="/ristrel/components/primitives.html">Primitives</a></li><li><a href="/ristrel/components/progress.html">Progress and meter</a></li><li><a href="/ristrel/components/skip-link.html">Skip link</a></li><li><a href="/ristrel/components/surfaces.html">Surfaces</a></li><li><a href="/ristrel/components/table.html">Table</a></li><li><a href="/ristrel/components/tabs.html">Tabs</a></li><li><a href="/ristrel/components/themes.html">Themes</a></li><li><a href="/ristrel/forms/overview.html">Forms overview</a></li><li><a href="/ristrel/forms/text-fields.html">Text fields</a></li><li><a href="/ristrel/forms/select.html">Select</a></li><li><a href="/ristrel/forms/checks-and-radios.html">Checks and radios</a></li><li><a href="/ristrel/forms/range.html">Range</a></li><li><a href="/ristrel/forms/input-group.html">Input group</a></li><li><a href="/ristrel/forms/floating-labels.html">Floating labels</a></li><li><a href="/ristrel/forms/layout.html">Form layout</a></li><li><a href="/ristrel/forms/validation.html">Validation</a></li><li><a href="/ristrel/docs/helpers.html">Overview</a></li><li><a href="/ristrel/docs/helpers-focus.html">Focus ring</a></li><li><a href="/ristrel/docs/helpers-hidden.html">Visually hidden</a></li><li><a href="/ristrel/docs/helpers-clearfix.html">Clearfix</a></li><li><a href="/ristrel/docs/helpers-icon-link.html">Icon link</a></li><li><a href="/ristrel/docs/helpers-ratio.html">Ratio</a></li><li><a href="/ristrel/docs/helpers-stretched.html">Stretched link</a></li><li><a href="/ristrel/docs/helpers-truncate.html">Text truncation</a></li><li><a href="/ristrel/docs/helpers-vr.html">Vertical rule</a></li></ul>
+<h2>Reference</h2><ul class="rl-stack"><li><a href="/ristrel/docs/icons.html">Using icons</a></li><li><a href="/ristrel/docs/utilities.html">Utilities generator</a></li><li><a href="/ristrel/docs/utilities-static.html">Static file</a></li><li><a href="/ristrel/docs/utilities-spacing.html">Spacing</a></li><li><a href="/ristrel/docs/utilities-text.html">Text</a></li><li><a href="/ristrel/docs/utilities-display.html">Display</a></li><li><a href="/ristrel/docs/utilities-flex.html">Flex</a></li><li><a href="/ristrel/docs/utilities-float.html">Float</a></li><li><a href="/ristrel/docs/utilities-sizing.html">Sizing</a></li><li><a href="/ristrel/docs/utilities-borders.html">Borders</a></li><li><a href="/ristrel/docs/utilities-shadows.html">Shadows</a></li><li><a href="/ristrel/docs/utilities-opacity.html">Opacity</a></li><li><a href="/ristrel/docs/utilities-overflow.html">Overflow</a></li><li><a href="/ristrel/docs/utilities-position.html">Position</a></li><li><a href="/ristrel/docs/utilities-interactions.html">Interactions</a></li><li><a href="/ristrel/docs/utilities-object-fit.html">Object fit</a></li><li><a href="/ristrel/docs/utilities-vertical-align.html">Vertical align</a></li><li><a href="/ristrel/docs/utilities-visibility.html">Visibility</a></li><li><a href="/ristrel/docs/utilities-z-index.html">Z-index</a></li><li><a href="/ristrel/docs/utilities-colors.html">Colors</a></li><li><a href="/ristrel/docs/utilities-background.html">Background</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="/ristrel/docs/design.html">Design</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul>
+</div></nav><main id="content" tabindex="-1"><div class="reading">
+<header class="title rl-stack"><p class="crumb">Components / Components</p><h1 class="rl-display">Media</h1></header>
+<nav class="toc rl-nav" aria-label="On this page"><div><h2>On this page</h2><ul class="rl-stack"><li><a href="#examples">Examples</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#states">States</a></li><li><a href="#properties">Properties</a></li><li><a href="#custom-properties">Custom properties</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#keyboard">Keyboard</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related">Related</a></li></ul></div></nav>
+<article class="content">
+<p>Images and video shrink with their box and keep their proportions; <code>figure</code> and <code>figcaption</code> have base styles; <code>rl-ratio</code> fixes the shape of a box.</p>
+<h2 id="examples">Examples</h2><h3 id="media-html">media.html</h3>
+<iframe class="demo" title="Running media.html" src="/ristrel/demo/media.html" loading="lazy"></iframe>
+<p class="meta"><a href="/ristrel/demo/media.html">Open media.html alone</a></p>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of media.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of media.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+  &lt;<span class="t-t">h1</span>&gt;Site photos&lt;/<span class="t-t">h1</span>&gt;
+  &lt;<span class="t-t">figure</span>&gt;
+    &lt;<span class="t-t">img</span> <span class="t-a">src</span>=<span class="t-s">&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23dfe6e8'/%3E%3Cpath d='M0 300 L180 160 L300 250 L440 110 L640 280 V360 H0Z' fill='%2355737a'/%3E%3C/svg%3E&quot;</span> <span class="t-a">width</span>=<span class="t-s">&quot;640&quot;</span> <span class="t-a">height</span>=<span class="t-s">&quot;360&quot;</span> <span class="t-a">alt</span>=<span class="t-s">&quot;Stacked oak boards under a pale sky&quot;</span>&gt;
+    &lt;<span class="t-t">figcaption</span>&gt;North yard after the delivery on Thursday.&lt;/<span class="t-t">figcaption</span>&gt;
+  &lt;/<span class="t-t">figure</span>&gt;
+  &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-grid&quot;</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span> <span class="t-a">data-rl-ratio</span>=<span class="t-s">&quot;1x1&quot;</span>&gt;&lt;<span class="t-t">img</span> <span class="t-a">src</span>=<span class="t-s">&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23e8e3d8'/%3E%3Cpath d='M0 300 L180 160 L300 250 L440 110 L640 280 V360 H0Z' fill='%237a6a4d'/%3E%3C/svg%3E&quot;</span> <span class="t-a">width</span>=<span class="t-s">&quot;640&quot;</span> <span class="t-a">height</span>=<span class="t-s">&quot;360&quot;</span> <span class="t-a">alt</span>=<span class="t-s">&quot;Pine offcuts in a bin&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span> <span class="t-a">data-rl-ratio</span>=<span class="t-s">&quot;4x3&quot;</span>&gt;&lt;<span class="t-t">img</span> <span class="t-a">src</span>=<span class="t-s">&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23d8e8dc'/%3E%3Cpath d='M0 300 L180 160 L300 250 L440 110 L640 280 V360 H0Z' fill='%234d7a5a'/%3E%3C/svg%3E&quot;</span> <span class="t-a">width</span>=<span class="t-s">&quot;640&quot;</span> <span class="t-a">height</span>=<span class="t-s">&quot;360&quot;</span> <span class="t-a">alt</span>=<span class="t-s">&quot;Hill mill from the road&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span> <span class="t-a">data-rl-ratio</span>=<span class="t-s">&quot;16x9&quot;</span>&gt;&lt;<span class="t-t">img</span> <span class="t-a">src</span>=<span class="t-s">&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23e8d8d8'/%3E%3Cpath d='M0 300 L180 160 L300 250 L440 110 L640 280 V360 H0Z' fill='%237a4d4d'/%3E%3C/svg%3E&quot;</span> <span class="t-a">width</span>=<span class="t-s">&quot;640&quot;</span> <span class="t-a">height</span>=<span class="t-s">&quot;360&quot;</span> <span class="t-a">alt</span>=<span class="t-s">&quot;Harbour quay at low tide&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;/<span class="t-t">ul</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div>
+
+<h2 id="anatomy">Anatomy</h2>
+<p><code>img</code> and <code>video</code> are styled by the base styles, with no class. <code>figure</code> holds the picture and its <code>figcaption</code>. <code>rl-ratio</code> wraps one <code>img</code>, <code>video</code>, <code>iframe</code> or <code>svg</code> and crops it to the ratio.</p>
+<div class="rl-code" data-language="html" data-fragment><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Anatomy">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Anatomy"><code>&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span> <span class="t-a">data-rl-ratio</span>=<span class="t-s">&quot;4x3&quot;</span>&gt;
+  &lt;<span class="t-t">img</span> <span class="t-a">src</span>=<span class="t-s">&quot;yard.jpg&quot;</span> <span class="t-a">width</span>=<span class="t-s">&quot;640&quot;</span> <span class="t-a">height</span>=<span class="t-s">&quot;480&quot;</span> <span class="t-a">alt</span>=<span class="t-s">&quot;North yard&quot;</span>&gt;
+&lt;/<span class="t-t">div</span>&gt;</code></pre></div>
+<h2 id="variants">Variants</h2>
+<p><code>data-rl-ratio</code> on <code>rl-ratio</code>: <code>1x1</code>, <code>4x3</code>, <code>16x9</code> (the default), <code>21x9</code>. Another shape: set <code>--rl-ratio</code> to a ratio such as <code>3 / 2</code>.</p>
+<h2 id="states">States</h2>
+<p>None.</p>
+<h2 id="properties">Properties</h2>
+<p>Set on any ancestor: <code>--rl-figure-*</code>, <code>--rl-caption-*</code>, <code>--rl-ratio</code>. Defaults and effects in <a href="/ristrel/docs/css-variables.html">VARIABLES.md</a>.</p>
+<h2 id="custom-properties">Custom properties</h2><div role="region" tabindex="0" aria-label="Custom properties"><table class="rl-table"><thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>--rl-figure-gap</code></td><td><code>var(--rl-space-2)</code></td><td>Space between a picture and its caption</td></tr><tr><td><code>--rl-caption-fg</code></td><td><code>var(--rl-muted-fg, var(--rl-ink-soft))</code></td><td>Caption text</td></tr><tr><td><code>--rl-caption-size</code></td><td><code>var(--rl-text-sm)</code></td><td>Caption size</td></tr></tbody></table></div>
+<h2 id="tokens">Tokens</h2>
+<p><code>space-2</code>, <code>text-sm</code>, <code>ink-soft</code>.</p>
+<h2 id="accessibility">Accessibility</h2>
+<p>Every <code>img</code> needs <code>alt</code>; an empty <code>alt</code> says the picture is decoration. Write the width and height attributes so the page does not move when the image loads.</p>
+<h2 id="keyboard">Keyboard</h2>
+<p>None.</p>
+<h2 id="limitations">Limitations</h2>
+<p><code>rl-ratio</code> crops the content with <code>object-fit: cover</code>; the edges of the picture can be lost. There is no styling for <code>picture</code> sources, galleries or captions placed beside the picture.</p>
+<h2 id="related">Related</h2>
+<p><a href="/ristrel/components/helper-classes.html">Helper classes</a>, <a href="/ristrel/docs/page-and-sections.html">layout</a>, <a href="/ristrel/docs/utilities.html">utilities</a>.</p>
+<p class="meta edit"><a href="https://github.com/disgmetidev/ristrel/edit/main/docs/components/media.md">Edit this page in the repository</a></p>
+<nav aria-label="Previous and next" class="rl-row pager"><a class="step" href="/ristrel/components/labels.html" rel="prev"><span>Previous</span><strong>Labels</strong></a><a class="step" href="/ristrel/components/navigation.html" rel="next"><span>Next</span><strong>Navigation and pagination</strong></a></nav></article>
+</div></main></div>
+<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
+<h2 id="find-title">Search</h2>
+<label class="rl-label" for="query">Pages and headings</label>
+<input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+<ul id="results" role="listbox" aria-label="Results"></ul>
+<p class="hidden-text" id="count" role="status"></p>
+<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
+</div></dialog>
+<p class="hidden-text" id="said" role="status"></p>
+<footer class="foot"><div class="foot-in">
+<div class="foot-about"><a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p></div>
+<nav aria-label="Docs"><h2>Docs</h2><ul><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
+<nav aria-label="Library"><h2>Library</h2><ul><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
+<nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+</div><p class="foot-end">ristrel 0.4.1. Sizes and versions on this site are read from the build.</p></footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overlay</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-primitives.min.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-surfaces.min.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-overlay.min.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-themes.min.css">
+  <style>.glass-box { max-inline-size: 24rem; margin-inline: auto; }</style>
+</head>
+<body>
+<!-- The pictures are SVG drawn for this page: a dark half and a light half meeting at a sharp edge, with plain shapes. They are not photographs. -->
+<main class="rl-page rl-stack">
+  <h1>Timber yard</h1>
+
+  <div class="rl-media" id="plain">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='160' height='90' fill='%23e9dcc3'/%3E%3Crect width='80' height='90' fill='%231b2a33'/%3E%3Ccircle cx='40' cy='45' r='20' fill='%23c9a35a'/%3E%3Crect x='96' y='30' width='40' height='30' fill='%23b4573b'/%3E%3C/svg%3E" alt="Stacked planks, drawn as flat shapes" width="160" height="90">
+  </div>
+
+  <div class="rl-media" id="dark" data-rl-scrim="dark">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='160' height='90' fill='%23f2f2f2'/%3E%3Crect x='20' y='10' width='60' height='70' fill='%23ffffff'/%3E%3C/svg%3E" alt="" width="160" height="90">
+    <div class="rl-overlay rl-stack">
+      <h2>Cut to length</h2>
+      <p>Oak and pine, planed the same day.</p>
+      <p>Opening hours are on the <a href="#dark">visit page</a>.</p>
+      <p><a class="rl-button" data-rl-emphasis="solid" href="#dark">Order a cut</a></p>
+    </div>
+  </div>
+
+  <div class="rl-media" id="light" data-rl-scrim="light">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='160' height='90' fill='%23101418'/%3E%3Crect x='20' y='10' width='60' height='70' fill='%23000000'/%3E%3C/svg%3E" alt="" width="160" height="90">
+    <div class="rl-overlay rl-stack">
+      <h2>Open until five</h2>
+      <p>The north yard closes at <a href="#light">17:00 sharp</a>.</p>
+      <p><a class="rl-button" data-rl-emphasis="solid" href="#light">Visit</a></p>
+    </div>
+  </div>
+
+  <div class="rl-media" id="bottom" data-rl-scrim="bottom">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='160' height='90' fill='%23e9dcc3'/%3E%3Ccircle cx='110' cy='30' r='18' fill='%23c9a35a'/%3E%3C/svg%3E" alt="" width="160" height="90">
+    <div class="rl-overlay rl-stack">
+      <h2>Beams for the harbour</h2>
+      <p>Seasoned for <a href="#bottom">two years</a>.</p>
+      <p><a class="rl-button" data-rl-emphasis="solid" href="#bottom">Order</a></p>
+    </div>
+  </div>
+
+  <div class="rl-media" id="glass-demo">
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='none'%3E%3Crect width='160' height='90' fill='%23ffffff'/%3E%3Crect width='80' height='90' fill='%23000000'/%3E%3C/svg%3E" alt="" width="160" height="90">
+    <div class="rl-overlay">
+      <section class="rl-surface rl-stack glass-box" data-rl-surface="glass" data-rl-elevation="3" aria-labelledby="g">
+        <h2 id="g">Order by Thursday</h2>
+        <p>Cut to length and planed the same day.</p>
+      </section>
+    </div>
+  </div>
+
+  <section aria-labelledby="hinted-title">
+    <h2 id="hinted-title">Offcuts with an edge hint</h2>
+    <ul class="rl-scroll-row" id="hinted" data-rl-hint="fade" tabindex="0" aria-labelledby="hinted-title">
+      <li class="rl-surface rl-stack"><h3>Oak</h3><p>40 mm, 1.2 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Pine</h3><p>25 mm, 2.0 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Ash</h3><p>30 mm, 0.9 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Larch</h3><p>35 mm, 1.5 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Elm</h3><p>45 mm, 0.8 m</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="off">
+    <h2 id="off">Offcuts</h2>
+    <ul class="rl-scroll-row" tabindex="0" aria-labelledby="off">
+      <li class="rl-surface rl-stack"><h3>Oak</h3><p>40 mm, 1.2 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Pine</h3><p>25 mm, 2.0 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Ash</h3><p>30 mm, 0.9 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Larch</h3><p>35 mm, 1.5 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Beech</h3><p>20 mm, 1.1 m</p></li>
+      <li class="rl-surface rl-stack"><h3>Elm</h3><p>45 mm, 0.8 m</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

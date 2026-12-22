@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-base="/ristrel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surfaces, ristrel</title>
+<link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.js = '';</script>
+<script>// Runs in the head before the first paint, so a stored theme never flashes.
+try {
+  const theme = localStorage.getItem('ristrel-theme');
+  if (theme) document.documentElement.dataset.rlTheme = theme;
+} catch {}
+</script>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ristrel/lib/ristrel.min.css">
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-primitives.min.css">
+<link rel="stylesheet" href="/ristrel/assets/site.css">
+
+
+
+
+<script type="module" src="/ristrel/assets/site.js"></script>
+
+
+
+
+</head>
+<body>
+<a class="rl-skip" href="#content">Skip to content</a>
+<header class="top">
+<button type="button" class="rl-button narrow" data-rl-emphasis="quiet" data-rl-size="small" popovertarget="side">Menu</button>
+<a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
+<nav class="rl-nav wide" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/" aria-current="page">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<button type="button" class="find" id="open-search" aria-haspopup="dialog"><svg class="narrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 11l4 4M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z"/></svg><span class="narrow hidden-text">Search</span><span class="wide">Search</span><kbd class="rl-kbd wide">Ctrl K</kbd></button>
+<a class="wide plain" href="https://github.com/disgmetidev/ristrel">Repository</a>
+<span class="version wide">0.4.1</span>
+<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
+</header>
+<div class="rl-sidebar docs"><nav id="side" class="rl-nav" popover aria-label="Documentation"><div class="rail">
+<div class="in-menu"><h2>ristrel 0.4.1</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul></div>
+<h2>Getting started</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul>
+<h2>Customize</h2><ul class="rl-stack"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul>
+<h2>Layout</h2><ul class="rl-stack"><li><a href="/ristrel/docs/page-and-sections.html">Page and sections</a></li><li><a href="/ristrel/docs/grid.html">Grid</a></li><li><a href="/ristrel/docs/sidebar.html">Sidebar</a></li><li><a href="/ristrel/docs/breakpoints.html">Breakpoints and container queries</a></li><li><a href="/ristrel/docs/containers.html">Containers</a></li><li><a href="/ristrel/docs/columns.html">Columns</a></li><li><a href="/ristrel/docs/gutters.html">Gutters</a></li><li><a href="/ristrel/docs/layers.html">Layers and z-index</a></li><li><a href="/ristrel/docs/rtl.html">Writing direction</a></li><li><a href="/ristrel/docs/base-styles.html">Base styles</a></li><li><a href="/ristrel/docs/typography.html">Typography</a></li><li><a href="/ristrel/docs/images.html">Images</a></li><li><a href="/ristrel/docs/blocks.html">Blocks</a></li><li><a href="/ristrel/docs/figures.html">Figures</a></li></ul>
+<h2>Components</h2><ul class="rl-stack"><li><a href="/ristrel/components/accordion.html">Accordion</a></li><li><a href="/ristrel/components/breadcrumb.html">Breadcrumb</a></li><li><a href="/ristrel/components/button.html">Button</a></li><li><a href="/ristrel/components/code.html">Code block and key</a></li><li><a href="/ristrel/components/dialog.html">Dialog and drawer</a></li><li><a href="/ristrel/components/form.html">Form</a></li><li><a href="/ristrel/components/helper-classes.html">Helper classes</a></li><li><a href="/ristrel/components/labels.html">Labels</a></li><li><a href="/ristrel/components/media.html">Media</a></li><li><a href="/ristrel/components/navigation.html">Navigation and pagination</a></li><li><a href="/ristrel/components/notice.html">Notice</a></li><li><a href="/ristrel/components/overlay.html">Overlay</a></li><li><a href="/ristrel/components/popover.html">Popover</a></li><li><a href="/ristrel/components/primitives.html">Primitives</a></li><li><a href="/ristrel/components/progress.html">Progress and meter</a></li><li><a href="/ristrel/components/skip-link.html">Skip link</a></li><li><a href="/ristrel/components/surfaces.html" aria-current="page">Surfaces</a></li><li><a href="/ristrel/components/table.html">Table</a></li><li><a href="/ristrel/components/tabs.html">Tabs</a></li><li><a href="/ristrel/components/themes.html">Themes</a></li><li><a href="/ristrel/forms/overview.html">Forms overview</a></li><li><a href="/ristrel/forms/text-fields.html">Text fields</a></li><li><a href="/ristrel/forms/select.html">Select</a></li><li><a href="/ristrel/forms/checks-and-radios.html">Checks and radios</a></li><li><a href="/ristrel/forms/range.html">Range</a></li><li><a href="/ristrel/forms/input-group.html">Input group</a></li><li><a href="/ristrel/forms/floating-labels.html">Floating labels</a></li><li><a href="/ristrel/forms/layout.html">Form layout</a></li><li><a href="/ristrel/forms/validation.html">Validation</a></li><li><a href="/ristrel/docs/helpers.html">Overview</a></li><li><a href="/ristrel/docs/helpers-focus.html">Focus ring</a></li><li><a href="/ristrel/docs/helpers-hidden.html">Visually hidden</a></li><li><a href="/ristrel/docs/helpers-clearfix.html">Clearfix</a></li><li><a href="/ristrel/docs/helpers-icon-link.html">Icon link</a></li><li><a href="/ristrel/docs/helpers-ratio.html">Ratio</a></li><li><a href="/ristrel/docs/helpers-stretched.html">Stretched link</a></li><li><a href="/ristrel/docs/helpers-truncate.html">Text truncation</a></li><li><a href="/ristrel/docs/helpers-vr.html">Vertical rule</a></li></ul>
+<h2>Reference</h2><ul class="rl-stack"><li><a href="/ristrel/docs/icons.html">Using icons</a></li><li><a href="/ristrel/docs/utilities.html">Utilities generator</a></li><li><a href="/ristrel/docs/utilities-static.html">Static file</a></li><li><a href="/ristrel/docs/utilities-spacing.html">Spacing</a></li><li><a href="/ristrel/docs/utilities-text.html">Text</a></li><li><a href="/ristrel/docs/utilities-display.html">Display</a></li><li><a href="/ristrel/docs/utilities-flex.html">Flex</a></li><li><a href="/ristrel/docs/utilities-float.html">Float</a></li><li><a href="/ristrel/docs/utilities-sizing.html">Sizing</a></li><li><a href="/ristrel/docs/utilities-borders.html">Borders</a></li><li><a href="/ristrel/docs/utilities-shadows.html">Shadows</a></li><li><a href="/ristrel/docs/utilities-opacity.html">Opacity</a></li><li><a href="/ristrel/docs/utilities-overflow.html">Overflow</a></li><li><a href="/ristrel/docs/utilities-position.html">Position</a></li><li><a href="/ristrel/docs/utilities-interactions.html">Interactions</a></li><li><a href="/ristrel/docs/utilities-object-fit.html">Object fit</a></li><li><a href="/ristrel/docs/utilities-vertical-align.html">Vertical align</a></li><li><a href="/ristrel/docs/utilities-visibility.html">Visibility</a></li><li><a href="/ristrel/docs/utilities-z-index.html">Z-index</a></li><li><a href="/ristrel/docs/utilities-colors.html">Colors</a></li><li><a href="/ristrel/docs/utilities-background.html">Background</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="/ristrel/docs/design.html">Design</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul>
+</div></nav><main id="content" tabindex="-1"><div class="reading">
+<header class="title rl-stack"><p class="crumb">Components / Components</p><h1 class="rl-display">Surfaces</h1></header>
+<nav class="toc rl-nav" aria-label="On this page"><div><h2>On this page</h2><ul class="rl-stack"><li><a href="#examples">Examples</a></li><li><a href="#anatomy">Anatomy</a></li><li><a href="#variants">Variants</a></li><li><a href="#states">States</a></li><li><a href="#properties">Properties</a></li><li><a href="#custom-properties">Custom properties</a></li><li><a href="#tokens">Tokens</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#keyboard">Keyboard</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#related">Related</a></li></ul></div></nav>
+<article class="content">
+<p>A panel, a shadow for any element, and a glass variant, in a file of their own.</p>
+<h2 id="examples">Examples</h2><h3 id="surfaces-html">surfaces.html</h3>
+<iframe class="demo" title="Running surfaces.html" src="/ristrel/demo/surfaces.html" loading="lazy"></iframe>
+<p class="meta"><a href="/ristrel/demo/surfaces.html">Open surfaces.html alone</a></p>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of surfaces.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of surfaces.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page rl-stack&quot;</span>&gt;
+  &lt;<span class="t-t">h1</span>&gt;Yards and prices&lt;/<span class="t-t">h1</span>&gt;
+  &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-grid&quot;</span> <span class="t-a">data-rl-columns</span>=<span class="t-s">&quot;3&quot;</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface rl-stack&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;north&quot;</span>&gt;&lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;north&quot;</span>&gt;North yard&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 7:00 to 17:00. Oak and pine.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface rl-stack&quot;</span> <span class="t-a">data-rl-elevation</span>=<span class="t-s">&quot;2&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;hill&quot;</span>&gt;&lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;hill&quot;</span>&gt;Hill mill&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 7:30 to 15:30. Ash planks.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface rl-stack&quot;</span> <span class="t-a">data-rl-shape</span>=<span class="t-s">&quot;large&quot;</span> <span class="t-a">data-rl-elevation</span>=<span class="t-s">&quot;1&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;quay&quot;</span>&gt;&lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;quay&quot;</span>&gt;Harbour yard&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 8:00 to 16:00. Beams.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;/<span class="t-t">ul</span>&gt;
+  &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-band&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;glass-band&quot;</span>&gt;
+    &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface rl-stack&quot;</span> <span class="t-a">data-rl-surface</span>=<span class="t-s">&quot;glass&quot;</span> <span class="t-a">data-rl-elevation</span>=<span class="t-s">&quot;3&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;glass&quot;</span>&gt;&lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;glass&quot;</span>&gt;Order by Thursday&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Cut to length and planed the same day.&lt;/<span class="t-t">p</span>&gt;&lt;<span class="t-t">p</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;solid&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#glass&quot;</span>&gt;Order a cut&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div>
+
+<h2 id="anatomy">Anatomy</h2>
+<p><code>ristrel-surfaces.min.css</code> is imported after the main stylesheet. The main stylesheet does not contain it.</p>
+<div class="rl-code" data-language="css"><div class="rl-code-head"><span>CSS</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy CSS code, Anatomy">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS code, Anatomy"><code><span class="t-k">@import</span> <span class="t-s">'@disgmetidev/ristrel/css/min'</span>;
+<span class="t-k">@import</span> <span class="t-s">'@disgmetidev/ristrel/surfaces.css'</span>;
+
+<span class="t-t">.offer</span> { <span class="t-v">--rl-glass-blur</span>: <span class="t-n">8px</span>; }</code></pre></div>
+<p><code>rl-surface</code> is a bordered panel with padding, on a <code>section</code>, <code>div</code>, <code>article</code> or <code>li</code>. It is square, like the rest of Plano. <code>data-rl-elevation</code> adds a shadow to any element, not only to a surface.</p>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Anatomy">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Anatomy"><code>&lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">data-rl-elevation</span>=<span class="t-s">&quot;2&quot;</span> <span class="t-a">data-rl-shape</span>=<span class="t-s">&quot;large&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;t&quot;</span>&gt;
+  &lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;t&quot;</span>&gt;Hill mill&lt;/<span class="t-t">h2</span>&gt;
+  &lt;<span class="t-t">p</span>&gt;Open 7:30 to 15:30.&lt;/<span class="t-t">p</span>&gt;
+&lt;/<span class="t-t">section</span>&gt;</code></pre></div>
+<h2 id="variants">Variants</h2>
+<ul><li><code>data-rl-elevation</code> <code>1</code>, <code>2</code> or <code>3</code>: a shadow that grows. Without it, or with <code>0</code>, there is none.</li><li><code>data-rl-shape=&quot;large&quot;</code> or <code>&quot;pill&quot;</code> on <code>rl-surface</code>: a radius of 12px. A panel does not take the pill radius, because 999px on a tall box is not a pill. The attribute is the same one <a href="/ristrel/components/primitives.html">Primitives</a> uses for buttons and fields.</li><li><code>data-rl-surface=&quot;glass&quot;</code>: a background that is the raised color at 80%, with the content behind it blurred.</li></ul>
+<h2 id="states">States</h2>
+<p>None. A surface does not respond to the pointer. If the whole panel is a link, make the link inside it cover it with the stretched-link helper.</p>
+<h2 id="properties">Properties</h2>
+<p>Set on any ancestor: <code>--rl-surface-*</code>, <code>--rl-glass-*</code>. The shadows are <code>--rl-shadow-1</code>, <code>--rl-shadow-2</code> and <code>--rl-shadow-3</code>, with one value for light and one for dark. Defaults and effects in <a href="/ristrel/docs/css-variables.html">VARIABLES.md</a>.</p>
+<h2 id="custom-properties">Custom properties</h2><div role="region" tabindex="0" aria-label="Custom properties"><table class="rl-table"><thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>--rl-surface-padding</code></td><td><code>var(--rl-space-6)</code></td><td>Padding of rl-surface</td></tr><tr><td><code>--rl-surface-fg</code></td><td><code>var(--rl-ink)</code></td><td>Text color of rl-surface</td></tr><tr><td><code>--rl-surface-bg</code></td><td><code>var(--rl-raised)</code></td><td>Background of rl-surface, also the solid fallback of glass</td></tr><tr><td><code>--rl-surface-border</code></td><td><code>var(--rl-line)</code></td><td>Border color of rl-surface</td></tr><tr><td><code>--rl-surface-radius</code></td><td><code>var(--rl-radius-large, 12px)</code></td><td>Corner radius of rl-surface; data-rl-shape sets it</td></tr><tr><td><code>--rl-glass-bg</code></td><td><code>color-mix(in srgb, var(--rl-raised) 80%, transparent)</code></td><td>Translucent background of a glass surface; default is raised at 80%</td></tr><tr><td><code>--rl-glass-blur</code></td><td><code>12px</code></td><td>Blur radius behind a glass surface</td></tr></tbody></table></div>
+<h2 id="tokens">Tokens</h2>
+<p><code>raised</code>, <code>line</code>, <code>ink</code>, <code>edge-thin</code>, <code>space-6</code>, <code>radius-none</code>.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>Glass keeps the text readable over any picture: at 80% the text color reaches 4.5:1 against the worst background (pure black or pure white behind it), in light and dark. This is checked with arithmetic on the colors, not on a particular photograph. Lower <code>--rl-glass-bg</code> opacity and that guarantee is yours.</li><li>Glass becomes a solid panel when the person asks for reduced transparency, when the engine cannot blur, and in forced colors, where it also keeps its border.</li><li>A shadow is not information. Never use elevation alone to say that something is selected or open.</li><li>Name a section with <code>aria-labelledby</code> when it has a heading.</li></ul>
+<h2 id="keyboard">Keyboard</h2>
+<p>None.</p>
+<h2 id="limitations">Limitations</h2>
+<ul><li>The shadows are three fixed steps. For another one, set <code>box-shadow</code> outside any layer.</li><li><code>--rl-glass-blur</code> applies where the unprefixed <code>backdrop-filter</code> is supported. An engine that only knows the prefixed form blurs by 12px whatever the property says.</li><li>Blur costs painting time on large areas. Keep glass for one or two panels in view.</li><li>Reduced transparency is a recent media feature. Engines that do not know it keep the blur, which is still readable by the 80% rule.</li><li>Elevation does not move the element in the stacking order.</li></ul>
+<h2 id="related">Related</h2>
+<p><a href="/ristrel/components/primitives.html">Primitives</a>, <a href="/ristrel/components/labels.html">Labels</a>, <a href="/ristrel/components/notice.html">Notice</a>.</p>
+<p class="meta edit"><a href="https://github.com/disgmetidev/ristrel/edit/main/docs/components/surfaces.md">Edit this page in the repository</a></p>
+<nav aria-label="Previous and next" class="rl-row pager"><a class="step" href="/ristrel/components/skip-link.html" rel="prev"><span>Previous</span><strong>Skip link</strong></a><a class="step" href="/ristrel/components/table.html" rel="next"><span>Next</span><strong>Table</strong></a></nav></article>
+</div></main></div>
+<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
+<h2 id="find-title">Search</h2>
+<label class="rl-label" for="query">Pages and headings</label>
+<input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+<ul id="results" role="listbox" aria-label="Results"></ul>
+<p class="hidden-text" id="count" role="status"></p>
+<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
+</div></dialog>
+<p class="hidden-text" id="said" role="status"></p>
+<footer class="foot"><div class="foot-in">
+<div class="foot-about"><a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p></div>
+<nav aria-label="Docs"><h2>Docs</h2><ul><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
+<nav aria-label="Library"><h2>Library</h2><ul><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
+<nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+</div><p class="foot-end">ristrel 0.4.1. Sizes and versions on this site are read from the build.</p></footer>
+</body>
+</html>

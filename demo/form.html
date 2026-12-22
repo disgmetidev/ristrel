@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Form</h1>
+  <section class="rl-section">
+    <h2>Delivery</h2>
+    <form class="rl-form" action="#" data-rl-validate>
+      <div class="rl-field">
+        <label class="rl-label" for="name">Name</label>
+        <input class="rl-input" id="name" name="name" required data-rl-message="Enter the name for the delivery note." autocomplete="name">
+        <span class="rl-error"></span>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="email">Delivery contact</label>
+        <input class="rl-input" id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-help" data-rl-message="Enter a full address, such as name@example.com.">
+        <span class="rl-help" id="email-help">The driver confirms by email.</span>
+        <span class="rl-error"></span>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="yard">Yard</label>
+        <select class="rl-input" id="yard" name="yard"><option>North</option><option>Harbour</option></select>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="notes">Notes for the driver</label>
+        <textarea class="rl-input" id="notes" name="notes"></textarea>
+      </div>
+      <div class="rl-field">
+        <label class="rl-label" for="account">Account</label>
+        <input class="rl-input" id="account" value="HT-20931" disabled>
+      </div>
+      <fieldset class="rl-field">
+        <legend class="rl-label">Confirmation</legend>
+        <label class="rl-choice"><input type="checkbox" id="terms" name="terms" required data-rl-message="Accept the condition to continue."> Cut timber cannot be returned</label>
+        <span class="rl-error"></span>
+      </fieldset>
+      <div class="rl-row">
+        <button class="rl-button" type="submit" data-rl-emphasis="solid">Save delivery</button>
+        <button class="rl-button" type="reset">Clear</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+</body>
+</html>

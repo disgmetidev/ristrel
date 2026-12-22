@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-utilities.min.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Orders</h1>
+  <div class="rl-row">
+    <button class="rl-button" type="button" command="show-modal" commandfor="filters">Filter</button>
+    <button class="rl-button" type="button" popovertarget="actions">Actions</button>
+    <div class="rl-popover" id="actions" popover>
+      <ul class="rl-stack">
+        <li><a class="rl-button" href="delivery-request.html">New delivery request</a></li>
+        <li><button class="rl-button" type="button" id="print">Print the list</button></li>
+      </ul>
+    </div>
+  </div>
+  <p role="status" id="count">5 orders</p>
+  <div role="region" tabindex="0" aria-labelledby="caption">
+    <table class="rl-table">
+      <caption id="caption">Orders this month</caption>
+      <thead><tr><th scope="col">Order</th><th scope="col">Yard</th><th scope="col">Status</th><th scope="col" class="rl-align-end">Total</th></tr></thead>
+      <tbody>
+          <tr data-status="Draft"><th scope="row">2041</th><td>North</td><td>Draft</td><td class="rl-align-end">430.00</td></tr>
+          <tr data-status="Sent"><th scope="row">2040</th><td>Harbour</td><td>Sent</td><td class="rl-align-end">1,212.50</td></tr>
+          <tr data-status="Delivered"><th scope="row">2039</th><td>North</td><td>Delivered</td><td class="rl-align-end">89.40</td></tr>
+          <tr data-status="Sent"><th scope="row">2038</th><td>Hill mill</td><td>Sent</td><td class="rl-align-end">640.00</td></tr>
+          <tr data-status="Delivered"><th scope="row">2037</th><td>Harbour</td><td>Delivered</td><td class="rl-align-end">218.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<dialog class="rl-dialog" data-rl-side="end" id="filters" aria-labelledby="filters-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="filters-title">Filter orders</h2>
+    <fieldset class="rl-field">
+      <legend class="rl-label">Status</legend>
+      <label class="rl-choice"><input type="checkbox" name="status" value="Draft" checked> Draft</label>
+      <label class="rl-choice"><input type="checkbox" name="status" value="Sent" checked> Sent</label>
+      <label class="rl-choice"><input type="checkbox" name="status" value="Delivered" checked> Delivered</label>
+    </fieldset>
+    <div class="rl-row">
+      <button class="rl-button" data-rl-emphasis="solid" value="apply">Apply</button>
+      <button class="rl-button" value="cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+
+  const filters = document.querySelector('#filters');
+  filters.addEventListener('close', () => {
+    if (filters.returnValue !== 'apply') return;
+    const wanted = [...filters.querySelectorAll('input:checked')].map((input) => input.value);
+    const rows = [...document.querySelectorAll('tbody tr')];
+    for (const row of rows) row.hidden = !wanted.includes(row.dataset.status);
+    const shown = rows.filter((row) => !row.hidden).length;
+    document.querySelector('#count').textContent = `${shown} orders`;
+  });
+  document.querySelector('#print').addEventListener('click', () => print());
+</script>
+</body>
+</html>

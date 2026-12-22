@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress and meter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+</head>
+<body>
+<main class="rl-page">
+  <h1>Progress and meter</h1>
+  <div class="rl-field">
+    <label class="rl-label" for="upload">Sending the order</label>
+    <progress id="upload" max="100" value="60">60%</progress>
+  </div>
+  <div class="rl-field">
+    <label class="rl-label" for="waiting">Waiting for the yard</label>
+    <progress id="waiting">In progress</progress>
+  </div>
+  <div class="rl-field">
+    <label class="rl-label" for="stock">Oak in stock, of 200 boards</label>
+    <meter id="stock" min="0" max="200" low="40" value="130">130 of 200</meter>
+  </div>
+</main>
+</body>
+</html>

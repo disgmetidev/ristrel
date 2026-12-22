@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-base="/ristrel/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Columns, ristrel</title>
+<link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.js = '';</script>
+<script>// Runs in the head before the first paint, so a stored theme never flashes.
+try {
+  const theme = localStorage.getItem('ristrel-theme');
+  if (theme) document.documentElement.dataset.rlTheme = theme;
+} catch {}
+</script>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ristrel/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ristrel/lib/ristrel.min.css">
+<link rel="stylesheet" href="/ristrel/lib/dist/ristrel-primitives.min.css">
+<link rel="stylesheet" href="/ristrel/assets/site.css">
+
+
+
+
+<script type="module" src="/ristrel/assets/site.js"></script>
+
+
+
+
+</head>
+<body>
+<a class="rl-skip" href="#content">Skip to content</a>
+<header class="top">
+<button type="button" class="rl-button narrow" data-rl-emphasis="quiet" data-rl-size="small" popovertarget="side">Menu</button>
+<a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
+<nav class="rl-nav wide" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html" aria-current="page">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<button type="button" class="find" id="open-search" aria-haspopup="dialog"><svg class="narrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" d="M11 11l4 4M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10z"/></svg><span class="narrow hidden-text">Search</span><span class="wide">Search</span><kbd class="rl-kbd wide">Ctrl K</kbd></button>
+<a class="wide plain" href="https://github.com/disgmetidev/ristrel">Repository</a>
+<span class="version wide">0.4.1</span>
+<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
+</header>
+<div class="rl-sidebar docs"><nav id="side" class="rl-nav" popover aria-label="Documentation"><div class="rail">
+<div class="in-menu"><h2>ristrel 0.4.1</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul></div>
+<h2>Getting started</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul>
+<h2>Customize</h2><ul class="rl-stack"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul>
+<h2>Layout</h2><ul class="rl-stack"><li><a href="/ristrel/docs/page-and-sections.html">Page and sections</a></li><li><a href="/ristrel/docs/grid.html">Grid</a></li><li><a href="/ristrel/docs/sidebar.html">Sidebar</a></li><li><a href="/ristrel/docs/breakpoints.html">Breakpoints and container queries</a></li><li><a href="/ristrel/docs/containers.html">Containers</a></li><li><a href="/ristrel/docs/columns.html" aria-current="page">Columns</a></li><li><a href="/ristrel/docs/gutters.html">Gutters</a></li><li><a href="/ristrel/docs/layers.html">Layers and z-index</a></li><li><a href="/ristrel/docs/rtl.html">Writing direction</a></li><li><a href="/ristrel/docs/base-styles.html">Base styles</a></li><li><a href="/ristrel/docs/typography.html">Typography</a></li><li><a href="/ristrel/docs/images.html">Images</a></li><li><a href="/ristrel/docs/blocks.html">Blocks</a></li><li><a href="/ristrel/docs/figures.html">Figures</a></li></ul>
+<h2>Components</h2><ul class="rl-stack"><li><a href="/ristrel/components/accordion.html">Accordion</a></li><li><a href="/ristrel/components/breadcrumb.html">Breadcrumb</a></li><li><a href="/ristrel/components/button.html">Button</a></li><li><a href="/ristrel/components/code.html">Code block and key</a></li><li><a href="/ristrel/components/dialog.html">Dialog and drawer</a></li><li><a href="/ristrel/components/form.html">Form</a></li><li><a href="/ristrel/components/helper-classes.html">Helper classes</a></li><li><a href="/ristrel/components/labels.html">Labels</a></li><li><a href="/ristrel/components/media.html">Media</a></li><li><a href="/ristrel/components/navigation.html">Navigation and pagination</a></li><li><a href="/ristrel/components/notice.html">Notice</a></li><li><a href="/ristrel/components/overlay.html">Overlay</a></li><li><a href="/ristrel/components/popover.html">Popover</a></li><li><a href="/ristrel/components/primitives.html">Primitives</a></li><li><a href="/ristrel/components/progress.html">Progress and meter</a></li><li><a href="/ristrel/components/skip-link.html">Skip link</a></li><li><a href="/ristrel/components/surfaces.html">Surfaces</a></li><li><a href="/ristrel/components/table.html">Table</a></li><li><a href="/ristrel/components/tabs.html">Tabs</a></li><li><a href="/ristrel/components/themes.html">Themes</a></li><li><a href="/ristrel/forms/overview.html">Forms overview</a></li><li><a href="/ristrel/forms/text-fields.html">Text fields</a></li><li><a href="/ristrel/forms/select.html">Select</a></li><li><a href="/ristrel/forms/checks-and-radios.html">Checks and radios</a></li><li><a href="/ristrel/forms/range.html">Range</a></li><li><a href="/ristrel/forms/input-group.html">Input group</a></li><li><a href="/ristrel/forms/floating-labels.html">Floating labels</a></li><li><a href="/ristrel/forms/layout.html">Form layout</a></li><li><a href="/ristrel/forms/validation.html">Validation</a></li><li><a href="/ristrel/docs/helpers.html">Overview</a></li><li><a href="/ristrel/docs/helpers-focus.html">Focus ring</a></li><li><a href="/ristrel/docs/helpers-hidden.html">Visually hidden</a></li><li><a href="/ristrel/docs/helpers-clearfix.html">Clearfix</a></li><li><a href="/ristrel/docs/helpers-icon-link.html">Icon link</a></li><li><a href="/ristrel/docs/helpers-ratio.html">Ratio</a></li><li><a href="/ristrel/docs/helpers-stretched.html">Stretched link</a></li><li><a href="/ristrel/docs/helpers-truncate.html">Text truncation</a></li><li><a href="/ristrel/docs/helpers-vr.html">Vertical rule</a></li></ul>
+<h2>Reference</h2><ul class="rl-stack"><li><a href="/ristrel/docs/icons.html">Using icons</a></li><li><a href="/ristrel/docs/utilities.html">Utilities generator</a></li><li><a href="/ristrel/docs/utilities-static.html">Static file</a></li><li><a href="/ristrel/docs/utilities-spacing.html">Spacing</a></li><li><a href="/ristrel/docs/utilities-text.html">Text</a></li><li><a href="/ristrel/docs/utilities-display.html">Display</a></li><li><a href="/ristrel/docs/utilities-flex.html">Flex</a></li><li><a href="/ristrel/docs/utilities-float.html">Float</a></li><li><a href="/ristrel/docs/utilities-sizing.html">Sizing</a></li><li><a href="/ristrel/docs/utilities-borders.html">Borders</a></li><li><a href="/ristrel/docs/utilities-shadows.html">Shadows</a></li><li><a href="/ristrel/docs/utilities-opacity.html">Opacity</a></li><li><a href="/ristrel/docs/utilities-overflow.html">Overflow</a></li><li><a href="/ristrel/docs/utilities-position.html">Position</a></li><li><a href="/ristrel/docs/utilities-interactions.html">Interactions</a></li><li><a href="/ristrel/docs/utilities-object-fit.html">Object fit</a></li><li><a href="/ristrel/docs/utilities-vertical-align.html">Vertical align</a></li><li><a href="/ristrel/docs/utilities-visibility.html">Visibility</a></li><li><a href="/ristrel/docs/utilities-z-index.html">Z-index</a></li><li><a href="/ristrel/docs/utilities-colors.html">Colors</a></li><li><a href="/ristrel/docs/utilities-background.html">Background</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="/ristrel/docs/design.html">Design</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul>
+</div></nav><main id="content" tabindex="-1"><div class="reading">
+<header class="title rl-stack"><p class="crumb">Docs / Layout</p><h1 class="rl-display">Columns</h1></header>
+<nav class="toc rl-nav" aria-label="On this page"><div><h2>On this page</h2><ul class="rl-stack"><li><a href="#equal-columns">Equal columns</a></li><li><a href="#the-minimum">The minimum</a></li><li><a href="#four-columns">Four columns</a></li><li><a href="#without-a-cap">Without a cap</a></li><li><a href="#limits">Limits</a></li><li><a href="#related">Related</a></li></ul></div></nav>
+<article class="content">
+<p><code>rl-grid</code> makes as many columns as fit, each at least <code>--rl-grid-column-min</code> wide. <code>data-rl-columns</code> caps the number.</p>
+<h2 id="equal-columns">Equal columns</h2>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Equal columns">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Equal columns"><code>&lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-grid&quot;</span> <span class="t-a">data-rl-columns</span>=<span class="t-s">&quot;3&quot;</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;North yard&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 7:00 to 17:00&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;Harbour yard&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 8:00 to 16:00&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;Hill mill&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 7:30 to 15:30&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;Station depot&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Open 6:00 to 14:00&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+&lt;/<span class="t-t">ul</span>&gt;</code></pre></div>
+<p><code>data-rl-columns</code> takes <code>2</code>, <code>3</code>, <code>4</code> or <code>6</code>. The grid never makes columns narrower than the minimum: where three would be too narrow it makes two, and then one. There is no breakpoint and no media query.</p>
+<h2 id="the-minimum">The minimum</h2>
+<p>Set the minimum on the grid or on any ancestor.</p>
+<div class="rl-code" data-language="css"><div class="rl-code-head"><span>CSS</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy CSS code, The minimum">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS code, The minimum"><code><span class="t-t">.catalog</span> { <span class="t-v">--rl-grid-column-min</span>: <span class="t-n">12rem</span>; }</code></pre></div>
+<h2 id="four-columns">Four columns</h2>
+<p>A cap is a maximum, not a promise. Four columns need four minimums and three gaps: at the default minimum of 16rem and gap of 1.5rem, that is 68.5rem. The content of <code>rl-page</code> is at most 62rem wide, so a page of four equal cards shows three columns and a fourth card alone on the next row. Lower the minimum so that four fit: with 12rem they need 52.5rem.</p>
+<div class="rl-code" data-language="css"><div class="rl-code-head"><span>CSS</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy CSS code, Four columns">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS code, Four columns"><code><span class="t-t">.catalog</span> { <span class="t-v">--rl-grid-column-min</span>: <span class="t-n">12rem</span>; }</code></pre></div>
+<h2 id="without-a-cap">Without a cap</h2>
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Without a cap">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Without a cap"><code>&lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-grid&quot;</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;Oak&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Boards&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;Pine&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Offcuts&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">h2</span>&gt;Ash&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Planks&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+&lt;/<span class="t-t">ul</span>&gt;</code></pre></div>
+<div role="region" tabindex="0" aria-label="Without a cap, table 1"><table class="rl-table"><thead><tr><th scope="col">Property</th><th scope="col">Default</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>--rl-grid-column-min</code></td><td><code>var(--rl-measure-grid-min)</code></td><td>Narrowest grid column</td></tr><tr><td><code>--rl-grid-row-gap</code></td><td><code>var(--rl-space-6)</code></td><td>Space between grid rows</td></tr><tr><td><code>--rl-grid-column-gap</code></td><td><code>var(--rl-space-6)</code></td><td>Space between grid columns</td></tr><tr><td><code>--rl-grid-columns</code></td><td><code>2</code></td><td>Most columns of a grid with data-rl-columns; set by the attribute</td></tr></tbody></table></div>
+<h2 id="limits">Limits</h2>
+<p>Every column has the same width. There is no class that makes one item wider than another and no offset. For a main column with a side column use <a href="/ristrel/docs/sidebar.html">Sidebar</a>.</p>
+<h2 id="related">Related</h2>
+<p><a href="/ristrel/docs/gutters.html">Gutters</a>, <a href="/ristrel/docs/grid.html">Grid</a>, <a href="/ristrel/docs/containers.html">Containers</a>.</p>
+<p class="meta edit"><a href="https://github.com/disgmetidev/ristrel/edit/main/docs/site/columns.md">Edit this page in the repository</a></p>
+<nav aria-label="Previous and next" class="rl-row pager"><a class="step" href="/ristrel/docs/containers.html" rel="prev"><span>Previous</span><strong>Containers</strong></a><a class="step" href="/ristrel/docs/gutters.html" rel="next"><span>Next</span><strong>Gutters</strong></a></nav></article>
+</div></main></div>
+<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
+<h2 id="find-title">Search</h2>
+<label class="rl-label" for="query">Pages and headings</label>
+<input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
+<ul id="results" role="listbox" aria-label="Results"></ul>
+<p class="hidden-text" id="count" role="status"></p>
+<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
+</div></dialog>
+<p class="hidden-text" id="said" role="status"></p>
+<footer class="foot"><div class="foot-in">
+<div class="foot-about"><a class="brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p></div>
+<nav aria-label="Docs"><h2>Docs</h2><ul><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browsers and devices</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
+<nav aria-label="Library"><h2>Library</h2><ul><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
+<nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav aria-label="Project"><h2>Project</h2><ul><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+</div><p class="foot-end">ristrel 0.4.1. Sizes and versions on this site are read from the build.</p></footer>
+</body>
+</html>
