@@ -40,10 +40,43 @@ These pictures are SVG drawn by `web/src/theme-images.js` and written inline int
 
 ## Photographs
 
-None yet. Photographs with rights go in `docs/photos/`, one file each, and each gets a row in the table below before it is used in an example or a template. A row is complete only when every column is filled.
+Photographs with rights go in `docs/photos/`, one file each, and each gets a row in the table below before it is used in an example or a template. A row is complete only when every column is filled. Every photograph here is in the public domain or under CC0, taken from a source that states it (Openverse, Wikimedia Commons, StockSnap, Flickr public-domain accounts). The files are resized and recompressed JPEG copies of the originals: the pixels are the author's, the size and the compression are ours. No photograph shows an identifiable face, so no proof of consent is needed. The "Used in" column names the file in `docs/recipes/`.
 
 | File | Subject | Author | License | Source or proof of rights | Date added | Used in |
 |---|---|---|---|---|---|---|
-| `docs/photos/example-name.jpg` | what the picture shows | who took it | for example CC0, or "own, all rights" | a link, or "supplied by the project owner" | YYYY-MM-DD | the example or template |
+| `docs/photos/host-hero.jpg` | A long aisle of server racks lit from above | Jefferson Lab | Public Domain Mark 1.0 | https://www.flickr.com/photos/53950384@N02/55643768842 | 2026-12-22 | hosting recipe |
+| `docs/photos/host-cables.jpg` | Colored network cables plugged into a switch | Jefferson Lab | Public Domain Mark 1.0 | https://www.flickr.com/photos/53950384@N02/53958180037 | 2026-12-22 | hosting recipe |
+| `docs/photos/host-survival.jpg` | Four colored buttons of a game controller, close up | 50Fish | CC0 1.0 | https://stocksnap.io/photo/video-game-6MQCVSOWVZ | 2026-12-22 | hosting recipe |
+| `docs/photos/host-arcade.jpg` | A joystick with a pink ball top over a row of arcade buttons | George Becker | CC0 1.0 | https://stocksnap.io/photo/fun-games-NRI5VQ95W0 | 2026-12-22 | hosting recipe |
+| `docs/photos/host-shooter.jpg` | A dark game controller seen from above | unknown | CC0 1.0 | https://www.rawpixel.com/image/5908275/image-public-domain-free-game | 2026-12-22 | hosting recipe |
+| `docs/photos/news-lead.jpg` | A city skyline at dusk, seen across the water | WizGeneratorImages | CC0 1.0 | https://www.flickr.com/photos/204859441@N03/55463880670 | 2026-12-22 | news recipe |
+| `docs/photos/news-stadium.jpg` | A stadium and the city around it at dusk | LBJLibraryNow | Public Domain Mark 1.0 | https://www.flickr.com/photos/100836534@N04/15388333746 | 2026-12-22 | news recipe |
+| `docs/photos/news-traffic.jpg` | Light trails of cars on a motorway at night between towers | Verne Ho | CC0 1.0 | https://stocksnap.io/photo/cityscape-skyline-KDOIQSH4ZW | 2026-12-22 | news recipe |
+| `docs/photos/news-ships.jpg` | A container ship at a harbor with a tug beside it | Bernard Spragg | Public Domain Mark 1.0 | https://www.flickr.com/photos/88123769@N02/51775807044 | 2026-12-22 | news recipe |
+| `docs/photos/news-ferry.jpg` | A green and yellow ferry crossing a bay under a bridge | Bernard Spragg | Public Domain Mark 1.0 | https://www.flickr.com/photos/88123769@N02/51748371442 | 2026-12-22 | news recipe |
+| `docs/photos/cook-pasta.jpg` | A plate of pasta with sauce | Popo le Chien | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Gomiti_bulk.jpg | 2026-12-22 | cooking recipe |
+| `docs/photos/cook-soup.jpg` | A bowl of vegetable soup | Loufleur | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Bun_Bo_Hue_Homemade.jpg | 2026-12-22 | cooking recipe |
+| `docs/photos/cook-salad.jpg` | A salad of leaves, tomatoes and cucumber | Lopam485 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Burn_your_calorie.jpg | 2026-12-22 | cooking recipe |
+| `docs/photos/cook-hero.jpg` | A table with a pot of soup, bread and fresh ingredients | unknown (National Cancer Institute, Visuals Online) | Public domain | https://commons.wikimedia.org/wiki/File:Good_Food_Display_-_NCI_Visuals_Online.jpg | 2026-12-22 | cooking recipe |
+| `docs/photos/agency-hero.jpg` | Orange neon tubes on a dark teal wall | Gabriel Santiago | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Gabriel_Santiago_2015-06-16_(Unsplash).jpg | 2026-12-22 | agency recipe |
+| `docs/photos/agency-kiln.jpg` | A red neon sign that reads Open | Wilfredo Rodríguez (Wilfredor) | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Is_Open.jpg | 2026-12-22 | agency recipe |
+| `docs/photos/agency-northline.jpg` | A ferry pier sign against a sunset sky | Charlie Hang | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Ferry_At_Sunset_(Unsplash).jpg | 2026-12-22 | agency recipe |
+| `docs/photos/agency-maple.jpg` | A pink neon sign that reads Thank you on a concrete wall | www.Pixel.la Free Stock Photos | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Light-sign-typography-lighting_(24298939656).jpg | 2026-12-22 | agency recipe |
+| `docs/photos/saas-desk.jpg` | A laptop, a notebook and a ruler on a white desk | Oli Dale | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Ruler_and_laptop_on_a_desk_(Unsplash).jpg | 2026-12-22 | saas recipe |
+| `docs/photos/store-hero.jpg` | Folded woven scarves in pink, orange and green stripes | Soieries du Mékong | Public domain | https://commons.wikimedia.org/wiki/File:Echarpes2.jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-women.jpg` | Stacks of folded scarves in many colors | Roger Canals | CC0 1.0 | https://commons.wikimedia.org/wiki/File:500px_photo_(226227335).jpeg | 2026-12-22 | store recipe |
+| `docs/photos/store-men.jpg` | A plaid shirt, leather boat shoes and a wallet laid flat | Angelina Litvin | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Angelina_Litvin_2015-08-31_(Unsplash_YL7Y9uZ5O98).jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-accessories.jpg` | Black sunglasses with blue lenses on a white surface | Emanuel Jöbstl und Martin Thoma | CC0 1.0 | https://commons.wikimedia.org/wiki/File:EmiMa-054.jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-jacket.jpg` | A black sweatshirt with a small square print | Christian Gertenbach | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Christian_Gertenbach_2016_(Unsplash).jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-dress.jpg` | A blue and white striped dress on a dress form | Lanvin-Castillo, maison de | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Bustier,_1976.48.48.jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-tee.jpg` | A folded orange tank top on a white cloth | Judgefloro | CC0 1.0 | https://commons.wikimedia.org/wiki/File:02123jfClothes_shirts_pants_in_Philippinesfvf_05.jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-bag.jpg` | A green canvas backpack with leather straps held up in front of a valley | Jakob Owens | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Jakob_Owens_2017-04-08_(Unsplash).jpg | 2026-12-22 | store recipe |
+| `docs/photos/store-workshop.jpg` | A leather card holder, a hammer and stitching tools on a wooden table | La Compagnie Robinson | CC0 1.0 | https://commons.wikimedia.org/wiki/File:La_Compagnie_Robinson_2017_(Unsplash).jpg | 2026-12-22 | store recipe |
+| `docs/photos/blog-featured.jpg` | A dry stone wall in warm light | Gustavo Belemmi | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Stone_rock_wall_(Unsplash).jpg | 2026-12-22 | blog recipe |
+| `docs/photos/blog-hedge.jpg` | A narrow brick path between two tall green hedges | Kumi1010 | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Schmale_Gasse_im_Wohngebiet.jpg | 2026-12-22 | blog recipe |
+| `docs/photos/blog-chisel.jpg` | Six wood carving gouges with pale wooden handles | Tiesse | Public domain | https://commons.wikimedia.org/wiki/File:Sgorbie.jpg | 2026-12-22 | blog recipe |
+| `docs/photos/blog-bench.jpg` | A cluttered wooden workbench with tools on the wall behind it | Stefan Kühn | CC0 1.0 | https://commons.wikimedia.org/wiki/File:2021-08-19_DDR-Museum_Thale_132.jpg | 2026-12-22 | blog recipe |
+| `docs/photos/blog-orchard.jpg` | Rows of apple trees in blossom on green grass | www.Pixel.la Free Stock Photos | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Download_Thousands_Of_Free_Stunning_Stock_Photos._(24327121475).jpg | 2026-12-22 | blog recipe |
+| `docs/photos/cook-dessert.jpg` | A cake with fruit on a plate | Pablo Merchán Montes | CC0 1.0 | https://commons.wikimedia.org/wiki/File:Alto_Pasti_Trattoria_-_Cocina_Italiana_Moderna_en_Manizales,_Colombia_(Unsplash).jpg | 2026-12-22 | cooking recipe |
 
-A photograph that carries a person's face needs the proof of consent in the same row. Remove the example row when the first real one is added.
+A photograph that carries a person's face needs the proof of consent in the same row.

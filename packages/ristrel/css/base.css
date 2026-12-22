@@ -24,3 +24,7 @@
   :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
   @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
 }
+/* The attribute hidden is meant to hide, and a component that sets display would otherwise show it again. */
+@layer rl.utilities {
+  [hidden] { display: none; }
+}

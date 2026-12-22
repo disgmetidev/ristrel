@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-rl-look="playful">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saltbox: cooking recipe</title>
+  <meta name="description" content="A cooking site: dishes you can filter, and a recipe whose quantities change with the number of servings.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the dishes, quantities and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#dishes">Skip to the dishes</a>
+<aside class="rl-notice" aria-label="Simulation"><strong>Simulation.</strong> This page is a demonstration: its buttons, links and forms do not work, and nothing is sent or saved.</aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Saltbox</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#dishes">Dishes</a></li>
+      <li><a href="#cook">Cook tonight</a></li>
+      <li><a href="#club">Club</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#club">Join the club</a>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#dishes">Dishes</a></li>
+        <li><a href="#cook">Cook tonight</a></li>
+        <li><a href="#club">Club</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+
+<main id="top">
+  <section class="rl-split" aria-labelledby="hero-title" data-rl-sample>
+    <div class="rl-stack">
+      <h1 class="rl-display" id="hero-title">Dinner in thirty minutes, with what is in the kitchen.</h1>
+      <p class="rl-lead">Short recipes with honest quantities, written for a weeknight and a small pan.</p>
+      <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="#cook">Cook tonight</a><a class="rl-button" href="#dishes">Browse the dishes</a></div>
+    </div>
+    <img src="../photos/cook-hero.jpg" alt="A table with a pot of soup, bread and fresh ingredients" width="1024" height="683">
+  </section>
+
+  <section class="rl-band" id="dishes" data-rl-fill="plane" aria-labelledby="dishes-title" data-rl-sample>
+    <h2 id="dishes-title">What shall we cook?</h2>
+    <div class="rl-toolbar">
+      <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Search a dish or an ingredient"></div>
+      <div class="rl-row" role="group" aria-label="Kind of dish">
+        <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
+        <button class="rl-pill" type="button" aria-pressed="false">Quick</button>
+        <button class="rl-pill" type="button" aria-pressed="false">Vegetarian</button>
+        <button class="rl-pill" type="button" aria-pressed="false">Sweet</button>
+      </div>
+    </div>
+    <ul class="rl-catalog">
+      <li class="rl-card" data-group="Quick" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-pasta.jpg" alt="A plate of pasta with sauce" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">20 minutes</span></p><h3>Lemon and butter pasta</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-soup.jpg" alt="A bowl of vegetable soup" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">35 minutes</span></p><h3>Roast tomato soup</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-salad.jpg" alt="A salad of leaves, tomatoes and cucumber" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">15 minutes</span></p><h3>Green salad with a hot dressing</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Sweet" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-dessert.jpg" alt="A cake with fruit on a plate" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">45 minutes</span></p><h3>Lemon tart for a Sunday</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="cook" aria-labelledby="cook-title" data-rl-sample>
+    <h2 id="cook-title">Tonight: lemon and butter pasta</h2>
+    <div class="rl-row" role="group" aria-label="Servings" data-sim="servings">
+      <button class="rl-pill" type="button" aria-pressed="true" data-value="2">2 servings</button>
+      <button class="rl-pill" type="button" aria-pressed="false" data-value="4">4 servings</button>
+      <button class="rl-pill" type="button" aria-pressed="false" data-value="6">6 servings</button>
+    </div>
+    <div class="rl-sidebar">
+      <div class="rl-stack">
+        <h3>Method</h3>
+        <ol class="rl-stack">
+          <li>Boil the pasta in well salted water until it still has a little bite.</li>
+          <li>Melt the butter over a low heat and add the lemon zest and half the juice.</li>
+          <li>Add the pasta with a ladle of its water and stir until the sauce clings.</li>
+          <li>Finish with pepper, the rest of the juice and a handful of cheese.</li>
+        </ol>
+      </div>
+      <aside class="rl-stack" aria-labelledby="shopping">
+        <h3 id="shopping">Ingredients</h3>
+        <fieldset class="rl-stack">
+          <legend class="rl-label">Tick what you already have</legend>
+          <label class="rl-choice"><input type="checkbox"> <span><span data-qty="200" data-unit="g">200 g</span> spaghetti</span></label>
+          <label class="rl-choice"><input type="checkbox"> <span><span data-qty="40" data-unit="g">40 g</span> butter</span></label>
+          <label class="rl-choice"><input type="checkbox"> <span><span data-qty="1" data-unit="lemon" data-plural="lemons">1 lemon</span></span></label>
+          <label class="rl-choice"><input type="checkbox"> <span><span data-qty="30" data-unit="g">30 g</span> hard cheese</span></label>
+        </fieldset>
+      </aside>
+    </div>
+  </section>
+
+  <section class="rl-band" id="club" data-rl-fill="plane" aria-labelledby="club-title" data-rl-sample>
+    <form class="rl-stack" action="#">
+      <h2 id="club-title" data-rl-justify="center">One recipe on Thursday</h2>
+      <p data-rl-justify="center">A short list to shop from, and a dish that is ready before the news.</p>
+      <div class="rl-group" data-rl-justify="center"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Send me Thursday</button></div>
+    </form>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">Saltbox</strong><p>Small pans, big flavor.</p></div>
+    <nav class="rl-stack" aria-labelledby="f-cook"><h2 id="f-cook">Cook</h2><ul class="rl-stack"><li><a href="#dishes">Dishes</a></li><li><a href="#cook">Tonight</a></li></ul></nav>
+    <div class="rl-stack"><h2>Write</h2><p>kitchen@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Saltbox.</p>
+</footer>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

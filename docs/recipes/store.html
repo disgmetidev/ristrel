@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nova Wear: store recipe</title>
+  <meta name="description" content="An online store: hero, categories, a catalog with filters and search, and a bag. The bag counter goes up when you press Add to bag.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text, and add real pictures in place of each rl-placeholder. -->
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#shop">Skip to the shop</a>
+<aside class="rl-notice" aria-label="Simulation"><strong>Simulation.</strong> This page is a demonstration: its buttons, links and forms do not work, and nothing is sent or saved.</aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">NOVA WEAR</a>
   <nav class="rl-nav" aria-label="Main">
@@ -21,7 +23,7 @@
     </ul>
   </nav>
   <div class="rl-row">
-    <button class="rl-button" type="button" command="show-modal" commandfor="cart">Bag <span class="rl-badge" data-rl-tone="accent">2</span></button>
+    <button class="rl-button" type="button" command="show-modal" commandfor="cart">Bag <span class="rl-badge" data-rl-tone="accent" data-sim="count">2</span></button>
     <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
   </div>
 </header>
@@ -57,7 +59,7 @@
 
 <main id="top">
   <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="hero-title" data-rl-sample>
-    <div class="rl-placeholder" role="img" aria-label="Picture of the spring collection"></div>
+    <img src="../photos/store-hero.jpg" alt="Folded woven scarves in pink, orange and green stripes">
     <div class="rl-overlay rl-stack">
       <p>Spring collection</p>
       <h1 class="rl-display" id="hero-title">Dress to be yourself.</h1>
@@ -69,9 +71,9 @@
   <section class="rl-band" id="categories" aria-labelledby="categories-title" data-rl-sample>
     <h2 id="categories-title">Find your style</h2>
     <ul class="rl-tiles" tabindex="0" aria-label="Categories">
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#shop"><div class="rl-placeholder" role="img" aria-label="Women"></div><span class="rl-overlay">Women</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#shop"><div class="rl-placeholder" role="img" aria-label="Men"></div><span class="rl-overlay">Men</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#shop"><div class="rl-placeholder" role="img" aria-label="Accessories"></div><span class="rl-overlay">Accessories</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#shop"><img src="../photos/store-women.jpg" alt="Stacks of folded scarves in many colors" loading="lazy"><span class="rl-overlay">Women</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#shop"><img src="../photos/store-men.jpg" alt="A plaid shirt, leather boat shoes and a wallet laid flat" loading="lazy"><span class="rl-overlay">Men</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#shop"><img src="../photos/store-accessories.jpg" alt="Black sunglasses with blue lenses on a white surface" loading="lazy"><span class="rl-overlay">Accessories</span></a></li>
     </ul>
   </section>
 
@@ -80,7 +82,7 @@
     <div class="rl-toolbar">
       <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Search a garment"></div>
       <div class="rl-row" role="group" aria-label="Category">
-        <button class="rl-pill" type="button" aria-pressed="true">All</button>
+        <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
         <button class="rl-pill" type="button" aria-pressed="false">Women</button>
         <button class="rl-pill" type="button" aria-pressed="false">Men</button>
         <button class="rl-pill" type="button" aria-pressed="false">Accessories</button>
@@ -88,15 +90,15 @@
       <div class="rl-field"><label class="rl-label" for="sort">Sort</label><select class="rl-input" id="sort"><option>Featured</option><option>Price, low to high</option><option>Price, high to low</option></select></div>
     </div>
     <ul class="rl-catalog">
-      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Oversize jacket"></div><span class="rl-badge" data-rl-tone="accent">New</span></div><div class="rl-stack"><p>Men</p><h3>Oversize jacket</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><div class="rl-stack" data-rl-anchor="end"><strong>$ 2,890</strong><button class="rl-button" type="button">Add to bag</button></div></div></li>
-      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Casual dress"></div></div><div class="rl-stack"><p>Women</p><h3>Casual dress in washed linen</h3><div class="rl-stack" data-rl-anchor="end"><strong>$ 1,890</strong><button class="rl-button" type="button">Add to bag</button></div></div></li>
-      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Basic tee"></div></div><div class="rl-stack"><p>Men</p><h3>Basic tee</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><div class="rl-stack" data-rl-anchor="end"><strong>$ 790</strong><button class="rl-button" type="button">Add to bag</button></div></div></li>
-      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Minimal bag"></div><span class="rl-badge">Last units</span></div><div class="rl-stack"><p>Accessories</p><h3>Minimal bag</h3><div class="rl-stack" data-rl-anchor="end"><strong>$ 1,490</strong><button class="rl-button" type="button">Add to bag</button></div></div></li>
+      <li class="rl-card" data-group="Men" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><img src="../photos/store-jacket.jpg" alt="A black sweatshirt with a small square print" loading="lazy"><span class="rl-badge" data-rl-tone="accent">New</span></div><div class="rl-stack"><p>Men</p><h3>Oversize jacket</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><div class="rl-stack" data-rl-anchor="end"><strong>$ 2,890</strong><button class="rl-button" type="button" data-sim="add" data-name="Oversize jacket">Add to bag</button></div></div></li>
+      <li class="rl-card" data-group="Women" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><img src="../photos/store-dress.jpg" alt="A blue and white striped dress on a dress form" loading="lazy"></div><div class="rl-stack"><p>Women</p><h3>Casual dress in washed linen</h3><div class="rl-stack" data-rl-anchor="end"><strong>$ 1,890</strong><button class="rl-button" type="button" data-sim="add" data-name="Casual dress in washed linen">Add to bag</button></div></div></li>
+      <li class="rl-card" data-group="Men" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><img src="../photos/store-tee.jpg" alt="A folded orange tank top on a white cloth" loading="lazy"></div><div class="rl-stack"><p>Men</p><h3>Basic tee</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><div class="rl-stack" data-rl-anchor="end"><strong>$ 790</strong><button class="rl-button" type="button" data-sim="add" data-name="Basic tee">Add to bag</button></div></div></li>
+      <li class="rl-card" data-group="Accessories" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x5"><img src="../photos/store-bag.jpg" alt="A green canvas backpack with leather straps held up in front of a valley" loading="lazy"><span class="rl-badge">Last units</span></div><div class="rl-stack"><p>Accessories</p><h3>Minimal bag</h3><div class="rl-stack" data-rl-anchor="end"><strong>$ 1,490</strong><button class="rl-button" type="button" data-sim="add" data-name="Minimal bag">Add to bag</button></div></div></li>
     </ul>
   </section>
 
   <section class="rl-split" aria-labelledby="philosophy" data-rl-sample>
-    <div class="rl-placeholder" role="img" aria-label="Picture of the workshop"></div>
+    <img src="../photos/store-workshop.jpg" alt="A leather card holder, a hammer and stitching tools on a wooden table" loading="lazy">
     <div class="rl-stack">
       <h2 id="philosophy">Less, but better.</h2>
       <p>Style is not bought, it is built. We believe in versatile garments, honest fabrics and simple combinations that work for years.</p>
@@ -136,5 +138,6 @@
   import { init } from '../../packages/ristrel/behavior/index.js';
   init();
 </script>
+<script type="module" src="simulation.js"></script>
 </body>
 </html>

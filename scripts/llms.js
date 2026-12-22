@@ -87,7 +87,7 @@ ${all ? `<link rel="stylesheet" href="${all.cdn}">` : ''}
 ## Read first
 
 - [Full vocabulary for AIs](${SITE}llms-full.txt): every class, attribute, value, custom property and file, with the rules.
-- [Recipes](${SITE}recipes/): four complete pages with no CSS of their own: a store, an agency, a SaaS landing and a blog.
+- [Recipes](${SITE}recipes/): eight complete pages with no CSS of their own, each with its own look: a store, an agency, a SaaS landing, a blog, game server hosting, a news site, a cooking site and a dashboard. Their buttons are a simulation; copy the structure, not the demonstration script.
 - [Patterns](${SITE}components/patterns.html): the header, hero, card, catalog, tiles, toolbar, split, features, footer and placeholder.
 - [Installation](${SITE}docs/installation.html): the files of the package and how to load them.
 - [For AI agents](${SITE}docs/ai.html): how to give an agent the rules and check what it wrote with \`ristrel check\`.

@@ -25,6 +25,8 @@ for (const [folder, example] of targets) {
         const page = await browser.newPage({ viewport: { width, height: width === 320 ? 568 : 500 }, colorScheme: theme, reducedMotion: 'reduce' });
         await page.goto(`http://localhost:${server.address().port}/${folder}${example}`);
         if (act) await act(page);
+        // Lazy pictures load when they come near the viewport, so walk down the page and back before the full-page capture.
+        await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += innerHeight) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); } scrollTo(0, 0); await Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))); });
         const image = await page.screenshot({ fullPage: !act });
         await page.close();
         const file = `${[example.replace('.html', ''), state.replaceAll(' ', '-'), width, theme].join('-')}.png`;

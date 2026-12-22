@@ -356,13 +356,15 @@ export function contentPages({ tokens, icons, files }) {
   const examples = examplesPage('examples/index.html', null, 'examples', [...comp, ...docs]);
   const recipeList = list('docs/recipes/', '.html').map((name) => {
     const html = read(`docs/recipes/${name}`);
-    return { name, look: html.match(/data-rl-look="([^"]+)"/)?.[1], title: html.match(/<title>([^<]+)/)?.[1] ?? name };
+    return { name, look: html.match(/data-rl-look="([^"]+)"/)?.[1], title: html.match(/<title>([^<]+)/)?.[1] ?? name, about: html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '' };
   });
   const recipes = generated('recipes/index.html', null, 'examples', 'Recipes', 'docs/recipes/', `# Recipes
 
-Four complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, no remote pictures, content invented for the example. Each one uses a different look, and each is the starting point for an agent or a person: copy one and change the content. The vocabulary they are made from is on the [patterns](../components/patterns.md) page.
+Eight complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. Each one uses a different look, and each is the starting point for an agent or a person: copy one and change the content.
 
-${recipeList.map((r) => `- [${r.title}](../recipes/${r.name}): look \`${r.look}\``).join('\n')}
+**These pages are a simulation.** Their buttons, links and forms do not work, and nothing is sent or saved; what moves (filters, counters, sliders, figures) is a small script of the demonstration, not part of Ristrel. The vocabulary they are made from is on the [patterns](../components/patterns.md) page.
+
+${recipeList.map((r) => `- [${r.title}](../recipes/${r.name}): look \`${r.look}\`. ${r.about}`).join('\n')}
 
 Check a page of your own with \`npx @disgmetidev/ristrel check page.html\`.`);
   return { docs, comp, reference, changelog, overview, examples, recipes };

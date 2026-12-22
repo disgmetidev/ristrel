@@ -272,6 +272,9 @@ ${footer(version)}
     cpSync(path(`node_modules/@fontsource/${folder}/LICENSE`), resolve(out, 'assets/fonts', `LICENSE-${folder}.txt`));
   }
   cpSync(path('web/assets/screenshots'), resolve(out, 'assets/screenshots'), { recursive: true });
+  // The recipes load their pictures from ../photos and their demonstration script from their own folder.
+  cpSync(path('docs/photos'), resolve(out, 'photos'), { recursive: true });
+  cpSync(path('docs/recipes/simulation.js'), resolve(out, 'recipes/simulation.js'));
   // The images of the extension are kept with it and served from here, so the site makes no request elsewhere.
   cpSync(path('vscode/images'), resolve(out, 'assets/editor'), { recursive: true });
 

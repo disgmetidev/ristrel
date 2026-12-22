@@ -53,8 +53,8 @@ and the browser answers 404 without saying so. The core is `ristrel.min.css`; th
 
 | File | Import | CDN address | gzip | Holds |
 | --- | --- | --- | ---: | --- |
-| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.css` | 7,943 B | The core, not minified |
-| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.min.css` | 5,911 B | The core: tokens, base styles, layout and the components |
+| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.css` | 8,009 B | The core, not minified |
+| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel.min.css` | 5,919 B | The core: tokens, base styles, layout and the components |
 | `dist/ristrel-utilities.min.css` | `@disgmetidev/ristrel/utilities.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-utilities.min.css` | 141 B | The static utility classes; the generator writes the rest |
 | `dist/ristrel-primitives.min.css` | `@disgmetidev/ristrel/primitives.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-primitives.min.css` | 1,200 B | Display type, band, rule, quote, avatar, ratio, grid options |
 | `dist/ristrel-labels.min.css` | `@disgmetidev/ristrel/labels.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-labels.min.css` | 1,094 B | Badge, pill, rating |
@@ -62,7 +62,7 @@ and the browser answers 404 without saying so. The core is `ristrel.min.css`; th
 | `dist/ristrel-overlay.min.css` | `@disgmetidev/ristrel/overlay.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-overlay.min.css` | 989 B | Media, overlay, scroll row |
 | `dist/ristrel-patterns.min.css` | `@disgmetidev/ristrel/patterns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-patterns.min.css` | 2,082 B | Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder |
 | `dist/ristrel-themes.min.css` | `@disgmetidev/ristrel/themes.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-themes.min.css` | 1,755 B | 8 looks set by data-rl-look |
-| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css` | 11,138 B | The core and the optional files above, in layer order, in one file |
+| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/dist/ristrel-all.min.css` | 11,146 B | The core and the optional files above, in layer order, in one file |
 | `behavior/index.js` | `@disgmetidev/ristrel/behavior` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/behavior/index.js` | 239 B | The optional behavior module (ES module) |
 | `tokens/tokens.json` | `@disgmetidev/ristrel/tokens.json` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.5.0/tokens/tokens.json` | 791 B | The design tokens as JSON |
 

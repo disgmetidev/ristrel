@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Halftone: agency recipe</title>
+  <meta name="description" content="A creative agency: split hero, services, work tiles and a contact form.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the names and text, and add real pictures in place of each rl-placeholder. -->
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#work">Skip to the work</a>
+<aside class="rl-notice" aria-label="Simulation"><strong>Simulation.</strong> This page is a demonstration: its buttons, links and forms do not work, and nothing is sent or saved.</aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">HALFTONE</a>
   <nav class="rl-nav" aria-label="Main">
@@ -47,7 +49,7 @@
       <p class="rl-lead">Strategy, identity and campaigns for companies that would rather be noticed than liked.</p>
       <a class="rl-button" data-rl-emphasis="solid" href="#work">See the work</a>
     </div>
-    <div class="rl-placeholder" role="img" aria-label="Campaign picture"></div>
+    <img src="../photos/agency-hero.jpg" alt="Orange neon tubes on a dark teal wall" width="960" height="640">
   </section>
 
   <section class="rl-band" id="services" aria-labelledby="services-title" data-rl-sample>
@@ -62,9 +64,9 @@
   <section class="rl-band" id="work" data-rl-fill="plane" aria-labelledby="work-title" data-rl-sample>
     <h2 id="work-title">Selected work</h2>
     <ul class="rl-tiles" tabindex="0" aria-label="Projects">
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder" role="img" aria-label="Kiln Coffee"></div><span class="rl-overlay">Kiln Coffee</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder" role="img" aria-label="Northline Rail"></div><span class="rl-overlay">Northline Rail</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder" role="img" aria-label="Maple Bank"></div><span class="rl-overlay">Maple Bank</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-kiln.jpg" alt="A red neon sign that reads Open" loading="lazy"><span class="rl-overlay">Kiln Coffee</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-northline.jpg" alt="A ferry pier sign against a sunset sky" loading="lazy"><span class="rl-overlay">Northline Rail</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-maple.jpg" alt="A pink neon sign that reads Thank you on a concrete wall" loading="lazy"><span class="rl-overlay">Maple Bank</span></a></li>
     </ul>
   </section>
 
@@ -100,5 +102,6 @@
   import { init } from '../../packages/ristrel/behavior/index.js';
   init();
 </script>
+<script type="module" src="simulation.js"></script>
 </body>
 </html>
