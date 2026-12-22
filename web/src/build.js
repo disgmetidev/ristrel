@@ -272,7 +272,7 @@ ${footer(version)}
 
   const index = [{ section: 'Home', page: 'ristrel', title: 'ristrel', url: BASE }, ...pages.flatMap((p) => {
     const section = p.group ? groupOf(p) : MAIN.find(([, , id]) => id === p.area)[0];
-    const url = BASE + p.file.replace(/index\.html$/, '');
+    const url = BASE + p.file.replace(/(^|\/)index\.html$/, '$1');
     return [{ section, page: p.title, title: p.title, url }, ...p.toc.map((h) => ({ section, page: p.title, title: h.text, url: `${url}#${h.id}` }))];
   })];
   index.push({ section: 'Tools', page: 'Theme builder', title: 'Theme builder', url: BASE + PAGES.builder }, ...['Contrast of every pair', 'Export', 'The themes of this build'].map((t) => ({ section: 'Tools', page: 'Theme builder', title: t, url: `${BASE}${PAGES.builder}#${{ 'Contrast of every pair': 'contrast', Export: 'export' }[t] ?? 'eight'}` })));
@@ -286,7 +286,7 @@ ${footer(version)}
   write('assets/search.json', JSON.stringify(index));
   // Every page of the site, the pages of the demos excluded, as the address a visitor reaches.
   const address = (url) => `${SITE}${url}`;
-  const urls = [BASE, ...pages.map((p) => BASE + p.file.replace(/index\.html$/, ''))];
+  const urls = [BASE, ...pages.map((p) => BASE + p.file.replace(/(^|\/)index\.html$/, '$1'))];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `<url><loc>${address(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${address(BASE)}sitemap.xml\n`);
   write('favicon.svg', favicon);

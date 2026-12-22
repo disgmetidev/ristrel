@@ -36,7 +36,7 @@ after(async () => {
   rmSync(dist, { recursive: true, force: true });
 });
 
-const url = (file) => `http://localhost:${server.address().port}${BASE}${file.replace(/index\.html$/, '')}`;
+const url = (file) => `http://localhost:${server.address().port}${BASE}${file.replace(/(^|\/)index\.html$/, '$1')}`;
 async function open(file, options, run) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', ...options });
   const page = await context.newPage();

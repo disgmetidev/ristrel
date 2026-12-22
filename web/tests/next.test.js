@@ -479,7 +479,7 @@ describe('documentation', () => {
     const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
     const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     assert.equal(new Set(locations).size, locations.length);
-    for (const page of built) assert.ok(locations.includes(`https://disgmetidev.github.io${BASE}${page.file.replace(/index\.html$/, '')}`), page.file);
+    for (const page of built) assert.ok(locations.includes(`https://disgmetidev.github.io${BASE}${page.file.replace(/(^|\/)index\.html$/, '$1')}`), page.file);
     assert.ok(!locations.some((url) => url.includes('/demo/')));
     assert.match(readFileSync(join(dist, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/disgmetidev.github.io\/ristrel\/sitemap.xml/);
   });
@@ -495,7 +495,7 @@ describe('documentation', () => {
   test('the search index holds every page and every heading of it', () => {
     const index = JSON.parse(readFileSync(join(dist, 'assets/search.json'), 'utf8'));
     for (const page of built) {
-      assert.ok(index.some((e) => e.title === page.title && e.url.endsWith(page.file.replace(/index\.html$/, ''))), page.file);
+      assert.ok(index.some((e) => e.title === page.title && e.url.endsWith(page.file.replace(/(^|\/)index\.html$/, '$1'))), page.file);
       for (const h of page.toc) assert.ok(index.some((e) => e.url.endsWith(`#${h.id}`) && e.title === h.text), `${page.file}#${h.id}`);
     }
   });
