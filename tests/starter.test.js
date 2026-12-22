@@ -49,6 +49,8 @@ for (const colorScheme of ['light', 'dark']) {
     await page.route('https://cdn.jsdelivr.net/**', (route) => route.fulfill({ contentType: 'text/css', body: css }));
     await page.setContent(starter(version()), { waitUntil: 'load' });
     await page.addScriptTag({ path: axePath });
+    // A transition that is still running on a cold start would be measured half way: let every one end first.
+    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
     const serious = await page.evaluate(async () => (await axe.run(document)).violations.filter((v) => ['serious', 'critical'].includes(v.impact)).map((v) => v.id));
     assert.deepEqual(serious, []);
     for (const width of [360, 390]) {
