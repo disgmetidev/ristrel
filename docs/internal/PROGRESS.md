@@ -89,3 +89,58 @@ What it is: in about half of the cold starts of a new browser process, the solid
 - Packages: `npm pack --dry-run` core 0.5.0, 34 files, 66,460 B packed (68 KB tarball), 286,599 B unpacked: README, LICENSE, CHANGELOG, behavior/, cli/ (check.js, ristrel.js, utilities.js), dist/ (all css and min css, behavior.cjs, css.d.ts), llms.txt, llms-full.txt, package.json, tokens/tokens.json. No diagnosis/, docs/internal/, tests/, .env or captures. The extracted tarball runs `ristrel check` (0 errors on a recipe). Icons package: no change since 0.2.0 (git log shows its last commit is 0.4.1's), not republished.
 - URLs: 68 jsDelivr addresses in README, package README, getting-started, llms.txt, llms-full.txt and AGENTS.md checked against the packed file list at 0.5.0 (min and not min): 0 problems.
 - Weights (gzip level 9, read from dist/): core 5,911 B (cap 6,600; 0.4.2 was 5,897), primitives 1,200, labels 1,094, surfaces 528, overlay 989 (cap 1,000), patterns 2,082 (cap 2,500), themes 1,755 (cap 3,072), utilities 141, behavior module 239, ristrel-all 11,138 (the six files separately: 11,138 plus the layer lines).
+
+## Part 9
+
+Decisions are D67 to D80 in DECISIONS.md. Summary of what was done and measured.
+
+### Weights (gzip level 9, read from dist/ and behavior/)
+- core 6,046 B (cap 6,600; was 5,919 before Part 9: +127 B for the grid options); extras 818 (cap 900); patterns 2,111 (cap 2,500); overlay 1,015 (the file cap of Part 8 was 1,000: see below); primitives 1,228; labels 1,114; surfaces 552; themes 1,785 (cap 3 KB); utilities 806 (cap 1,200); all.min 12,210 (core, the eight optional files and the static utilities).
+- Overlay is 15 B above 1,000: the part-9 cap list says "overlay <= 1,000". The overflow comes from the scroll row focus rule. Recorded, not trimmed: removing the rule would break keyboard scrolling of the tile row (tested). NO verificado whether a different rule gets under 1,000.
+- Behavior (all modules, benchmark): 4,892 B raw, 1,940 B gzip. Recipe scripts: motion.js 1,404 B gzip (cap 1,500), simulation.js 1,656 B gzip (loads motion.js).
+- Blind-test finding fixed: `rl-visually-hidden` had no inline-start inset and widened the page by 28 px when it sat inside a scroll region (dashboard blind page overflowed at 390 and 360). It now has `inset-inline-start: 0`. Utilities file 775 -> 806 B.
+
+### Recipes (12), measured on a 390x844 phone emulation, processor slowed 4x, scrolled to the end (scripts/measure-pages.mjs, benchmarks/results/pages.json)
+| page | LCP | CLS load/scroll | blocking | requests | transfer | errors |
+|---|---|---|---|---|---|---|
+| home | 300 ms | 0/0 | 0 ms | 20 | 138 KB | 0 |
+| agency | 380 ms | 0/0 | 0 ms | 14 | 141 KB | 0 |
+| blog | 280 ms | 0/0 | 0 ms | 15 | 387 KB | 0 |
+| conference | 268 ms | 0/0 | 0 ms | 14 | 140 KB | 0 |
+| cooking | 280 ms | 0/0 | 0 ms | 15 | 316 KB | 0 |
+| courses | 252 ms | 0/0 | 0 ms | 15 | 220 KB | 0 |
+| dashboard | 264 ms | 0/0 | 0 ms | 10 | 21 KB | 0 |
+| hosting | 280 ms | 0/0 | 0 ms | 15 | 244 KB | 0 |
+| news | 212 ms | 0/0 | 0 ms | 15 | 224 KB | 0 |
+| restaurant | 284 ms | 0/0 | 0 ms | 15 | 316 KB | 0 |
+| saas | 280 ms | 0/0 | 0 ms | 11 | 50 KB | 0 |
+| settings | 208 ms | 0/0 | 0 ms | 10 | 21 KB | 0 |
+| store | 288 ms | 0/0 | 0 ms | 19 | 490 KB | 0 |
+All under 500 KB (tests/recipes.test.js checks it). Before the `sizes` fix store was 831 KB and blog 649 KB: the picture tiles and card pictures declared 100vw/50vw and the browser fetched the 800 px copy; `sizes` now matches the layout and the two largest masters were recompressed (quality 0.6). Times are from a local server: they show blocking and layout shift, not network latency. LCP on real networks: NO verificado.
+
+### Photographs
+66 webp files (33 masters and 33 640 px copies) in docs/photos, 66 rows in ASSETS.md with author, license, source, date and SHA-256; JPEG masters deleted. AVIF not produced (NO verificado: no encoder checked). None of the photographs or recipes is in the npm tarball (tests/package-contents.test.js; `npm pack --dry-run`: 38 files, 77,812 B packed).
+
+### Blind test 2 (two new briefs, agent with only llms.txt and the recipes)
+- Hosting: 6 uses of invented `rl-*` hook classes (rl-price-month, rl-price-year); 0 collapsed, axe 0, no overflow, 0 own CSS lines, CSS 12,228 B.
+- Dashboard: check 0/0 (before), axe serious 4 (a button with aria-label "Account menu" holding the initials "AM": label-content-name-mismatch), overflow at 390/360 (traced to rl-visually-hidden, not to the table, which was in a labelled region), 0 own CSS.
+- The six earlier pages: 0 own CSS lines (strict store), axe 0, no overflow. So the two new pages are not as clean: unknown class names and one axe rule. Changes made: `check` already flags unknown classes; a new warning `table-region` (a table outside role=region); the llms files now say a hook for script takes no `rl-` prefix, a table goes in a labelled region and a button holding only initials keeps visible text in its aria-label; rl-table description in the vocabulary says so. Not re-run with a new agent: NO verificado that the notes remove the errors.
+- Gaps the agents reported and what was done: billing switch, hide-side-nav-on-phone and examples for toolbar, list group and avatar are covered by the dashboard, settings and hosting recipes (linked from llms.txt); a dedicated guide page for each was not written (limitation).
+
+### Utilities (9.4)
+Short documented list (static file, 806 B gzip). The strict store of the earlier blind test with the flexible variant's 9 own CSS lines now needs 0 lines when the utilities file is added (tests/utilities-proof.test.js: check clean, axe 0, no overflow, CSS 12,228 B vs 12,607 B).
+
+### Version desync 0.4.1 / 0.5.0 (9.7)
+The generated pages of gh-pages (commit "Publish Ristrel 0.5.0") name 0.5.0 on home and Installation. The 0.4.1 reading came from a cached copy of the live server. NO verificado on the live server. tests/versions.test.js now fails if any page, README, snippet, changelog, extension data or AI file names another version.
+
+### Compatibility (9.8)
+tests/support.test.js: command/commandfor native or fallback per engine, RTL of the eight looks on store, restaurant and dashboard at 360 and 1280, print, forced colors (Chromium only), focus, reduced motion. The feature table is written to benchmarks/results/support.json and shown in Browser support. Four-engine matrix: see Block C below for the final run.
+
+### Tooltip (9.5)
+Not shipped: a CSS-only tooltip cannot be dismissed with Escape nor reached by touch, and the popover route duplicates `rl-popover`. Documented as unsupported (D70).
+
+### NO verificado
+Live-server cache; AVIF; LCP on real networks; Safari on Apple hardware; forced colors outside Chromium; screen readers; touch devices other than emulation; overlay file 15 B over 1,000; whether the new llms notes remove the blind-test errors.
+
+### Seven gaps
+Closed with evidence: 1 (one starter, version test), 2 (layout guide and grid options), 3 (audit rules, 6), 4 (utilities proof), 5 (components: dropdown, toast, progress, spinner, pagination, list group, carousel; tooltip unsupported), 7 (compat table, versions). Partial: 6 (recipes and blind test: 12 recipes, check clean and axe clean, but the second blind test left 6 invented classes and 4 axe issues in two pages).

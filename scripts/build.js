@@ -2,6 +2,8 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { writeTables } from './files.js';
 import { writeLlms } from './llms.js';
+import { writeUtilitiesDoc } from './utilities-doc.js';
+import { writeStarter } from './starter.js';
 import { STATIC_UTILITIES, utilityCss } from '../packages/ristrel/cli/utilities.js';
 import { loadThemes, themeCss } from './themes.js';
 
@@ -11,7 +13,7 @@ export const sources = ['base', 'layout', 'components/button', 'components/form'
   .map((name) => `css/${name}.css`);
 
 // Files that ship next to the core stylesheet and are imported on their own. The core file does not contain them.
-export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/themes.css'];
+export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/themes.css'];
 
 export function tokenCss(tokens) {
   const { palette, color, overlay, ...scales } = tokens;
@@ -44,13 +46,13 @@ const minify = (css) => css
 // Node 18 cannot require() an ES module, so CommonJS gets one file made from the same sources.
 // Each module keeps its own scope, because two of them declare a counter with the same name.
 function commonJs() {
-  const modules = ['invokers', 'tabs', 'validation'].map((name) => {
+  const modules = ['invokers', 'tabs', 'validation', 'scroll', 'toast'].map((name) => {
     const source = read(`behavior/${name}.js`);
     const exported = [...source.matchAll(/^export function (\w+)/gm)].map((match) => match[1]).join(', ');
     return `const { ${exported} } = (() => {\n${source.replace(/^export function/gm, 'function')}\nreturn { ${exported} };\n})();\n`;
   });
   const index = read('behavior/index.js').replace(/^(import|export \{).*\n/gm, '').replace(/^export function/gm, 'function');
-  return `'use strict';\n${modules.join('')}${index}\nmodule.exports = { init, initTabs, initValidation, initInvokers };\n`;
+  return `'use strict';\n${modules.join('')}${index}\nmodule.exports = { init, initTabs, initValidation, initInvokers, initScroll, toast };\n`;
 }
 
 export function build() {
@@ -77,12 +79,14 @@ export function build() {
   const statement = minify(order);
   const parts = optionalSources.map((source) => minify([order, read(source)].join('\n')));
   for (const part of parts) if (!part.startsWith(statement)) throw new Error('an optional file does not start with the layer order');
-  write('ristrel-all.min.css', minify(core) + parts.map((part) => part.slice(statement.length)).join(''));
+  write('ristrel-all.min.css', minify(core) + parts.map((part) => part.slice(statement.length)).join('') + minify(all));
   write('behavior.cjs', commonJs());
   // TypeScript 7 rejects a side-effect import of a path without declarations.
   write('css.d.ts', 'export {};\n');
   write('ristrel-utilities.min.css', minify(`@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;\n${all}`));
   writeTables();
+  writeUtilitiesDoc();
+  writeStarter();
   writeLlms();
 }
 

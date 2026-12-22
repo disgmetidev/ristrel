@@ -68,10 +68,10 @@ test('hover documents a class, an attribute and a property', () => {
 test('hover tells where a generated utility comes from', () => {
   const env = setup();
   try {
-    const doc = document('<p class="rl-p-3 rl-gap-2">');
+    const doc = document('<p class="rl-text-xl rl-gap-2">');
     const { provider } = env.registered.hover[0];
     assert.match(provider.provideHover(doc, new Position(0, 13)).contents.value, /npx ristrel utilities/);
-    assert.doesNotMatch(provider.provideHover(doc, new Position(0, 20)).contents.value, /npx ristrel utilities/);
+    assert.doesNotMatch(provider.provideHover(doc, new Position(0, 24)).contents.value, /npx ristrel utilities/);
   } finally { env.restore(); }
 });
 

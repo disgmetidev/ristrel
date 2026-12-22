@@ -34,7 +34,8 @@ test('every snippet uses only names that Ristrel has', () => {
 test('every snippet has a unique prefix that starts with rl:', () => {
   const prefixes = Object.values(snippets).map((s) => s.prefix);
   assert.equal(new Set(prefixes).size, prefixes.length);
-  assert.ok(prefixes.every((prefix) => prefix.startsWith('rl:')));
+  // The starter page keeps the name that the documentation gives it: rl-starter.
+  assert.ok(prefixes.every((prefix) => prefix.startsWith('rl:') || prefix === 'rl-starter'));
 });
 
 // A prefix equal to a class name would list the snippet next to the class inside a class attribute.

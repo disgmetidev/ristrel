@@ -1,5 +1,5 @@
 {
- "ristrel": "0.5.0",
+ "ristrel": "0.6.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -227,6 +227,13 @@
    "page": "components/primitives.html"
   },
   {
+   "name": "rl-list-group",
+   "kind": "component",
+   "text": "List group: `ul.rl-list-group` of `li`.",
+   "title": "Extras",
+   "page": "components/extras.html"
+  },
+  {
    "name": "rl-media",
    "kind": "component",
    "text": "`rl-media` is the box.",
@@ -269,6 +276,13 @@
    "page": "docs/page-and-sections.html"
   },
   {
+   "name": "rl-pagination",
+   "kind": "component",
+   "text": "Pagination: `nav.rl-pagination[aria-label]` holding a `ul` of `li > a.rl-button`.",
+   "title": "Extras",
+   "page": "components/extras.html"
+  },
+  {
    "name": "rl-pill",
    "kind": "component",
    "text": "`rl-pill` is a rounded label on a `span`, an `a` or a `button`.",
@@ -285,9 +299,9 @@
   {
    "name": "rl-popover",
    "kind": "component",
-   "text": "`button popovertarget=\"id\"` and `div.rl-popover[popover]` holding buttons in an `rl-stack`.",
-   "title": "Popover",
-   "page": "components/popover.html"
+   "text": "Dropdown menu: a `button[popovertarget]` and a `div.rl-popover[popover]`, see popover.",
+   "title": "Extras",
+   "page": "components/extras.html"
   },
   {
    "name": "rl-quote",
@@ -334,9 +348,9 @@
   {
    "name": "rl-scroll-row",
    "kind": "component",
-   "text": "`data-rl-hint=\"fade\"` on `rl-scroll-row`: the end of the row fades while there is more to scroll to.",
-   "title": "Overlay",
-   "page": "components/overlay.html"
+   "text": "Carousel: `ul.rl-scroll-row` (see overlay) is the way to scroll items sideways.",
+   "title": "Extras",
+   "page": "components/extras.html"
   },
   {
    "name": "rl-section",
@@ -358,6 +372,13 @@
    "text": "`a.rl-skip href=\"#main\"` as the first element of `body`;",
    "title": "Skip link",
    "page": "components/skip-link.html"
+  },
+  {
+   "name": "rl-spinner",
+   "kind": "component",
+   "text": "Spinner: `span.rl-spinner[role=\"status\"][aria-label]`.",
+   "title": "Extras",
+   "page": "components/extras.html"
   },
   {
    "name": "rl-split",
@@ -416,6 +437,13 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-toast",
+   "kind": "component",
+   "text": "Toast: `p.rl-toast[popover=\"manual\"][role=\"status\"]`.",
+   "title": "Extras",
+   "page": "components/extras.html"
+  },
+  {
    "name": "rl-toolbar",
    "kind": "component",
    "text": "`rl-toolbar`: the search field takes the room, the pills follow, the last child goes to the end.",
@@ -448,7 +476,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "gap: 0",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -456,7 +484,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: 0",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -472,7 +500,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "gap: var(--rl-space-1)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -480,7 +508,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: var(--rl-space-1)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -488,7 +516,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding: var(--rl-space-1)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -504,7 +532,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: var(--rl-space-2)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -512,7 +540,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding: var(--rl-space-2)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -520,7 +548,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "gap: var(--rl-space-3)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -528,7 +556,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: var(--rl-space-3)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -536,7 +564,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding: var(--rl-space-3)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -544,7 +572,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "gap: var(--rl-space-4)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -552,7 +580,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: var(--rl-space-4)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -560,7 +588,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding: var(--rl-space-4)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -568,7 +596,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "gap: var(--rl-space-6)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -576,7 +604,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: var(--rl-space-6)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -584,7 +612,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding: var(--rl-space-6)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -592,7 +620,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "gap: var(--rl-space-8)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -600,7 +628,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-start: var(--rl-space-8)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -608,7 +636,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding: var(--rl-space-8)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -616,7 +644,7 @@
    "kind": "utility",
    "category": "Text",
    "declaration": "font-size: var(--rl-text-sm)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-text.html"
   },
   {
@@ -656,7 +684,7 @@
    "kind": "utility",
    "category": "Text",
    "declaration": "text-align: start",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-text.html"
   },
   {
@@ -664,7 +692,7 @@
    "kind": "utility",
    "category": "Text",
    "declaration": "text-align: center",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-text.html"
   },
   {
@@ -676,20 +704,108 @@
    "page": "docs/utilities-text.html"
   },
   {
+   "name": "rl-mis-auto",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: auto",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-auto",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: auto",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mx-auto",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline: auto",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-hide-sm-up",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "display: none",
+   "static": true,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-hide-sm-down",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "display: none",
+   "static": true,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-hide-md-up",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "display: none",
+   "static": true,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-hide-md-down",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "display: none",
+   "static": true,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-hide-lg-up",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "display: none",
+   "static": true,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-hide-lg-down",
+   "kind": "utility",
+   "category": "Visibility",
+   "declaration": "display: none",
+   "static": true,
+   "page": "docs/utilities-visibility.html"
+  },
+  {
    "name": "rl-muted",
    "kind": "utility",
    "category": "Colors",
    "declaration": "color: var(--rl-ink-soft)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-colors.html"
   },
   {
    "name": "rl-visually-hidden",
    "kind": "utility",
    "category": "Visibility",
-   "declaration": "position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap",
-   "static": false,
+   "declaration": "position: absolute; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap",
+   "static": true,
    "page": "docs/utilities-visibility.html"
+  },
+  {
+   "name": "rl-mis-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-1",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: var(--rl-space-1)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
   },
   {
    "name": "rl-gap-x-1",
@@ -712,7 +828,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-end: var(--rl-space-1)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -720,7 +836,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-inline: var(--rl-space-1)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -728,6 +844,22 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-block: var(--rl-space-1)",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mis-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: var(--rl-space-2)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-2",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: var(--rl-space-2)",
    "static": false,
    "page": "docs/utilities-spacing.html"
   },
@@ -752,7 +884,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-end: var(--rl-space-2)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -760,7 +892,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-inline: var(--rl-space-2)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -768,6 +900,22 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-block: var(--rl-space-2)",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mis-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: var(--rl-space-3)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-3",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: var(--rl-space-3)",
    "static": false,
    "page": "docs/utilities-spacing.html"
   },
@@ -792,7 +940,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-end: var(--rl-space-3)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -800,7 +948,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-inline: var(--rl-space-3)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -808,6 +956,22 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-block: var(--rl-space-3)",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mis-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: var(--rl-space-4)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-4",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: var(--rl-space-4)",
    "static": false,
    "page": "docs/utilities-spacing.html"
   },
@@ -832,7 +996,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-end: var(--rl-space-4)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -840,7 +1004,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-inline: var(--rl-space-4)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -848,6 +1012,22 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-block: var(--rl-space-4)",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mis-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: var(--rl-space-6)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-6",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: var(--rl-space-6)",
    "static": false,
    "page": "docs/utilities-spacing.html"
   },
@@ -872,7 +1052,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-end: var(--rl-space-6)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -880,7 +1060,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-inline: var(--rl-space-6)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -888,6 +1068,22 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-block: var(--rl-space-6)",
+   "static": true,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mis-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-start: var(--rl-space-8)",
+   "static": false,
+   "page": "docs/utilities-spacing.html"
+  },
+  {
+   "name": "rl-mie-8",
+   "kind": "utility",
+   "category": "Spacing",
+   "declaration": "margin-inline-end: var(--rl-space-8)",
    "static": false,
    "page": "docs/utilities-spacing.html"
   },
@@ -912,7 +1108,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "margin-block-end: var(--rl-space-8)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -920,7 +1116,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-inline: var(--rl-space-8)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -928,7 +1124,7 @@
    "kind": "utility",
    "category": "Spacing",
    "declaration": "padding-block: var(--rl-space-8)",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-spacing.html"
   },
   {
@@ -992,7 +1188,7 @@
    "kind": "utility",
    "category": "Display",
    "declaration": "display: block",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-display.html"
   },
   {
@@ -1016,7 +1212,7 @@
    "kind": "utility",
    "category": "Display",
    "declaration": "display: flex",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-display.html"
   },
   {
@@ -1032,7 +1228,7 @@
    "kind": "utility",
    "category": "Display",
    "declaration": "display: grid",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-display.html"
   },
   {
@@ -1040,7 +1236,7 @@
    "kind": "utility",
    "category": "Display",
    "declaration": "display: none",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-display.html"
   },
   {
@@ -1056,7 +1252,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "flex-direction: column",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1064,7 +1260,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "flex-wrap: wrap",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1080,7 +1276,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "flex-grow: 1",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1096,7 +1292,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "justify-content: flex-start",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1104,7 +1300,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "justify-content: center",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1112,7 +1308,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "justify-content: flex-end",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1120,7 +1316,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "justify-content: space-between",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1128,7 +1324,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "align-items: flex-start",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1136,7 +1332,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "align-items: center",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1144,7 +1340,7 @@
    "kind": "utility",
    "category": "Flex",
    "declaration": "align-items: flex-end",
-   "static": false,
+   "static": true,
    "page": "docs/utilities-flex.html"
   },
   {
@@ -1404,6 +1600,14 @@
    "page": "docs/utilities-position.html"
   },
   {
+   "name": "rl-sticky-top",
+   "kind": "utility",
+   "category": "Position",
+   "declaration": "position: sticky; inset-block-start: 0; z-index: var(--rl-header-layer, 10)",
+   "static": true,
+   "page": "docs/utilities-position.html"
+  },
+  {
    "name": "rl-inset-0",
    "kind": "utility",
    "category": "Position",
@@ -1624,9 +1828,10 @@
     "2",
     "3",
     "4",
+    "5",
     "6"
    ],
-   "text": "`rl-grid` with `data-rl-columns=\"2\"`, `\"3\"`, `\"4\"` or `\"6\"` makes at most that many columns.",
+   "text": "`rl-grid` with `data-rl-columns=\"2\"`, `\"3\"`, `\"4\"`, `\"5\"` or `\"6\"` makes at most that many columns.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
   },
@@ -1789,6 +1994,16 @@
    "page": "components/button.html"
   },
   {
+   "name": "data-rl-span",
+   "values": [
+    "2",
+    "full"
+   ],
+   "text": "`data-rl-wide` sets the number for a container of 60rem or more, `data-rl-weights` makes two unequal columns and `data-rl-span` makes an item wider.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
    "name": "data-rl-surface",
    "values": [
     "glass"
@@ -1849,6 +2064,31 @@
    "text": "`rl-rating` is five stars drawn by the stylesheet, filled up to `data-rl-value`.",
    "title": "Labels",
    "page": "components/labels.html"
+  },
+  {
+   "name": "data-rl-weights",
+   "values": [
+    "1-2",
+    "1-3",
+    "2-1",
+    "3-1"
+   ],
+   "text": "`data-rl-wide` sets the number for a container of 60rem or more, `data-rl-weights` makes two unequal columns and `data-rl-span` makes an item wider.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "data-rl-wide",
+   "values": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "text": "`data-rl-wide` sets the number for a container of 60rem or more, `data-rl-weights` makes two unequal columns and `data-rl-span` makes an item wider.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
   },
   {
    "name": "data-rl-width",
@@ -4271,7 +4511,7 @@
    "page": "docs/breakpoints.html"
   },
   {
-   "title": "Browsers and devices",
+   "title": "Browser support",
    "page": "docs/browsers.html"
   },
   {
@@ -4313,6 +4553,10 @@
   {
    "title": "Editor extension",
    "page": "docs/editor.html"
+  },
+  {
+   "title": "Extras",
+   "page": "components/extras.html"
   },
   {
    "title": "Figures",
@@ -4385,6 +4629,10 @@
   {
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "title": "Layout guide",
+   "page": "docs/layout-guide.html"
   },
   {
    "title": "Media",
@@ -4514,11 +4762,13 @@
   "code",
   "dialog",
   "drawer",
+  "extras",
   "fields",
   "form",
   "grid",
   "helpers",
   "labels",
+  "layout",
   "media",
   "native",
   "nav",

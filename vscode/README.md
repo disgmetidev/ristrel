@@ -8,6 +8,41 @@ The extension has no dependencies and runs no code from your project.
 
 The film is 50 seconds long and was recorded in Visual Studio Code 1.151 with this extension, on a page that links Ristrel 0.4.0.
 
+## A complete page
+
+The snippet `rl-starter` inserts this page, with the version of the package the extension was built from:
+
+<!-- starter:start -->
+```html
+<!DOCTYPE html>
+<html lang="en" data-rl-look="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My page</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+</head>
+<body>
+  <main>
+    <section class="rl-band">
+      <h1>My page</h1>
+      <p>Replace this with your content.</p>
+      <div class="rl-row">
+        <a class="rl-button" data-rl-emphasis="solid" href="https://disgmetidev.github.io/ristrel/">Documentation</a>
+      </div>
+    </section>
+  </main>
+  <!-- Optional: tabs, form messages and the command attribute in older browsers.
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    init(document);
+  </script>
+  -->
+</body>
+</html>
+```
+<!-- starter:end -->
+
 ## Features
 
 **Completion**

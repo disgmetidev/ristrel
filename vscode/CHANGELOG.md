@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+Names are those of Ristrel 0.6.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.
+
+- Completion, hover and checks know `data-rl-wide`, `data-rl-weights`, `data-rl-span`, the new values of `data-rl-columns`, the utility classes of the short list, the classes of `extras.css` (`rl-toast`, `rl-spinner`, `rl-pagination`, `rl-list-group`) and `data-rl-scroll`.
+- New snippet `rl-starter`: a complete page.
+- No other change: the film and the gallery are those of 0.4.0.
+
 ## 0.5.0
 
 Names are those of Ristrel 0.5.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.

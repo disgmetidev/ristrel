@@ -1,14 +1,28 @@
 # Changelog
 
+## 0.6.0
+
+Core 6,046 B gzip (5,919 B before the grid options), under the cap of 6,600 B. New optional file `extras.css` (818 B gzip). `ristrel-all.min.css` now also holds the short list of utility classes.
+
+- New: one starter page, generated from one source (`web/src/starter.html`) into the READMEs, the Installation page, the guide "Your first page", `AGENTS.md`, `llms.txt`, `llms-full.txt`, the extension README and a snippet (`rl-starter`). A test checks that every copy is the same bytes and that `ristrel check` finds nothing in it.
+- New: grid options. `data-rl-columns="5"`; `data-rl-wide="2"` to `"6"` sets the number of columns from a container of 60rem; `data-rl-weights` (`1-2`, `2-1`, `1-3`, `3-1`) makes two unequal columns from 40rem; `data-rl-span` (`2` or `full`) on an item. All answer to the container, not the window. Core +127 B gzip.
+- New: a "Layout guide" page: which piece to use, a table of every width and breakpoint read from the built CSS, why containers, and how to adapt a component of your own.
+- New: utility classes. `ristrel-utilities.min.css` (776 B gzip, cap 1,200) holds spacing (`rl-gap-N`, `rl-mbs-N`, `rl-mbe-N`, `rl-p-N`, `rl-px-N`, `rl-py-N`, `rl-mis-N`, `rl-mie-N`), auto margins, text alignment and size, `rl-muted`, display, flex helpers, `rl-visually-hidden`, `rl-sticky-top` and visibility by window width (`rl-hide-sm-up` to `rl-hide-lg-down`). The full list is generated into the documentation and the vocabulary.
+- New optional file `dist/ristrel-extras.min.css` (export `@disgmetidev/ristrel/extras.css`): `rl-toast` (a native popover with `role="status"`), `rl-spinner`, `rl-pagination`, `rl-list-group`. A dropdown is `rl-popover` with `popovertarget`; a progress bar is the native `progress`; there is no tooltip (see the Limitations of the Extras page).
+- New: the behavior module exports `toast(text)` and `initScroll` (previous and next buttons for an `rl-scroll-row`: `data-rl-scroll="prev|next"` and `data-rl-scroll-for`). `init` includes `initScroll`.
+- Change: the rules for AI agents are six, not nine. A band takes its content directly, with no `rl-page` inside.
+- New: twelve recipes in `docs/recipes` (store, agency, SaaS landing, blog, game server hosting, news, cooking, dashboard, restaurant, courses, conference, sign-in and settings), each a complete page with no CSS of its own. Each says at the top, in a bar that stays in view, that it is a simulation, and an action that looks real shows a toast. The photographs are public domain or CC0, WebP with `srcset`, with author, source, license, date and checksum in `ASSETS.md`. Recipes and photographs are not in the npm package.
+- New: `llms.txt` and `llms-full.txt` list each recipe with what it is for and its address.
+- Fix: the attribute `hidden` hides an element that a component gives a display (a card, a media box, a row): `[hidden] { display: none }` in the last layer.
+- Documentation: the home page starts with the starter page (CDN first, then npm) and lets you try a look, a color mode and copy a page with that look.
+
 ## 0.5.0
 
 - New optional file `dist/ristrel-patterns.min.css` (export `@disgmetidev/ristrel/patterns.css`, 2,031 B gzip): `rl-header` with `rl-brand` and `rl-menu-button` (a menu that opens a side `rl-dialog`, with no script of the page), `rl-hero`, `rl-card`, `rl-catalog` (two, three and four columns with no card alone in the last row), `rl-tiles`, `rl-toolbar`, `rl-split`, `rl-features`, `rl-footer` and `rl-placeholder`. Every piece reads `--rl-*` variables. It is part of `ristrel-all.min.css`.
 - New: `ristrel check page.html` reports a link to a file that is not in the package, an unknown class or attribute, an invalid value, a nesting that collapses, a navigation hidden on a narrow window, a remote picture and the lines of CSS of your own. It only reads the file.
 - New: `llms.txt` and `llms-full.txt` in the package and on the site, and `AGENTS.md` in the repository: the vocabulary generated from the build, the rules and what to use for what.
-- New: eight recipes in `docs/recipes` (store, agency, SaaS landing, blog, game server hosting, news, cooking, dashboard), each a complete page with no CSS of its own and a different look. Each says at the top that it is a simulation. The photographs are public domain or CC0, in `docs/photos`, with author and source in `ASSETS.md`. `docs/recipes/simulation.js` (filters, counters, entrances) is demonstration scaffolding, not part of the library.
 - Change: `rl-group` is at least 24rem wide (`--rl-group-min`), or the width of its container if that is smaller, so a search or a subscription is not a small box. Core +14 B gzip (5,911 B).
 - Change: in seven looks the raised surface was 1.05 to 1.08 against the plane; the plane of those looks is adjusted so that every look, light and dark, is at least 1.10. Tested in `tests/unit.test.js`.
-- Fix: the attribute `hidden` hides an element that a component gives a display (a card, a media box, a row): `[hidden] { display: none }` in the last layer. Core +8 B gzip (5,919 B).
 - Version 0.4.2 was prepared and not published; its changes are part of this release:
 - Fix: a page, a band or a form that is a child of a grid, a stack or a row, or has automatic side margins, no longer shrinks to no width. All three are size containers, so their natural width is zero; they now take `inline-size: 100%`. Before, an `rl-page` inside an `rl-band` was 37 px wide and its text ran one letter per line. The core grows from 5,893 to 5,897 B gzip (+4 B); `ristrel-primitives.min.css` is the one that holds the band.
 - New: `data-rl-justify="start"`, `"center"` or `"end"` on a child of `rl-stack`, `rl-page` or `rl-band` gives it its natural width on that side (a lone button no longer has to fill the line). It is in `ristrel-primitives.min.css` (1,141 to 1,198 B gzip); no existing page changes, because without the attribute the child still fills the line.

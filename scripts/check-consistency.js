@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { sources, tokenCss } from './build.js';
 import { tokens } from './contrast.js';
 
-const DATA_ATTRIBUTES = new Set(['data-rl-emphasis', 'data-rl-tone', 'data-rl-size', 'data-rl-theme', 'data-rl-tabs', 'data-rl-side', 'data-rl-columns', 'data-rl-ratio']);
+const DATA_ATTRIBUTES = new Set(['data-rl-emphasis', 'data-rl-tone', 'data-rl-size', 'data-rl-theme', 'data-rl-tabs', 'data-rl-side', 'data-rl-columns', 'data-rl-wide', 'data-rl-weights', 'data-rl-span', 'data-rl-ratio']);
 const rules = [
   [/#[0-9a-f]{3,8}\b|\b(rgb|hsl|oklch|lab)a?\(/i, 'color written by hand'],
   [/font-size:(?!\s*var\()/i, 'font size written by hand'],
