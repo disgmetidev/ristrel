@@ -11,7 +11,8 @@
 </head>
 <body>
 <a class="rl-skip" href="#games">Skip to the games</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>Simulation.</strong> This page is a demonstration: its buttons, links and forms do not work, and nothing is sent or saved.</aside>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">PIXELPIT</a>
   <nav class="rl-nav" aria-label="Main">
@@ -27,6 +28,7 @@
     <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
   </div>
 </header>
+</div>
 <dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
   <form method="dialog" class="rl-stack">
     <h2 id="menu-title">Menu</h2>
@@ -44,7 +46,7 @@
 
 <main id="top">
   <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="hero-title" data-rl-sample>
-    <img src="../photos/host-hero.jpg" alt="A long aisle of server racks lit from above" width="1024" height="683">
+    <img src="../photos/host-hero.webp" srcset="../photos/host-hero-640.webp 640w, ../photos/host-hero.webp 1024w" sizes="(min-width: 48rem) 50vw, 100vw" width="1024" height="683" alt="A long aisle of server racks lit from above">
     <div class="rl-overlay rl-stack">
       <p><span class="rl-badge" data-rl-tone="accent">Live</span> <span data-sim="live" data-sim-start="48213" data-sim-min="48000" data-sim-max="48600" data-sim-decimals="0">48213</span> servers online right now</p>
       <h1 class="rl-display" id="hero-title">Your world, online in sixty seconds.</h1>
@@ -56,9 +58,9 @@
   <section class="rl-band" id="games" aria-labelledby="games-title" data-rl-sample>
     <h2 id="games-title">Servers for the games you play</h2>
     <ul class="rl-tiles" tabindex="0" aria-label="Games">
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/host-survival.jpg" alt="Four colored buttons of a game controller, close up" loading="lazy"><span class="rl-overlay">Survival worlds</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/host-arcade.jpg" alt="A joystick with a pink ball top over a row of arcade buttons" loading="lazy"><span class="rl-overlay">Arcade lobbies</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/host-shooter.jpg" alt="A dark game controller seen from above" loading="lazy"><span class="rl-overlay">Team shooters</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/host-survival.webp" srcset="../photos/host-survival-640.webp 640w, ../photos/host-survival.webp 960w" sizes="(min-width: 48rem) 33vw, 80vw" width="960" height="700" alt="Four colored buttons of a game controller, close up" loading="lazy"><span class="rl-overlay">Survival worlds</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/host-arcade.webp" srcset="../photos/host-arcade-640.webp 640w, ../photos/host-arcade.webp 960w" sizes="(min-width: 48rem) 33vw, 80vw" width="960" height="640" alt="A joystick with a pink ball top over a row of arcade buttons" loading="lazy"><span class="rl-overlay">Arcade lobbies</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/host-shooter.webp" srcset="../photos/host-shooter-640.webp 640w, ../photos/host-shooter.webp 1000w" sizes="(min-width: 48rem) 33vw, 80vw" width="1000" height="774" alt="A dark game controller seen from above" loading="lazy"><span class="rl-overlay">Team shooters</span></a></li>
     </ul>
   </section>
 
@@ -99,7 +101,7 @@
   </section>
 
   <section class="rl-split" aria-labelledby="inside-title" data-rl-sample>
-    <img src="../photos/host-cables.jpg" alt="Colored network cables plugged into a switch" width="1024" height="639" loading="lazy">
+    <img src="../photos/host-cables.webp" srcset="../photos/host-cables-640.webp 640w, ../photos/host-cables.webp 1024w" sizes="(min-width: 48rem) 50vw, 100vw" width="1024" height="639" alt="Colored network cables plugged into a switch" loading="lazy">
     <div class="rl-stack">
       <h2 id="inside-title">Real hardware, close to your players</h2>
       <p>Every server runs on its own cores and fast storage, in data centers on three continents. When a region fills up, we tell you before you notice.</p>

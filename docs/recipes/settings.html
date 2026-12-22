@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-rl-look="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline: sign in and settings</title>
+  <meta name="description" content="Sign in and account settings: a sign-in form, a settings page with a side menu, switches, a dropdown and a delete dialog.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, figures and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#settings">Skip to the settings</a>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Ledgerline</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#signin">Sign in</a></li>
+      <li><a href="#settings">Settings</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#signin">Sign in</a>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+</div>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#signin">Sign in</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+<dialog class="rl-dialog" id="delete" aria-labelledby="delete-title">
+  <form class="rl-stack" action="#">
+    <h2 id="delete-title">Delete this account?</h2>
+    <p>This is only a demonstration: nothing is deleted.</p>
+    <div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="submit">Delete</button><button class="rl-button" type="button" command="close" commandfor="delete">Cancel</button></div>
+  </form>
+</dialog>
+<main id="top">
+  <section class="rl-band" id="signin" aria-labelledby="signin-title" data-rl-sample>
+    <form class="rl-stack rl-center" action="#">
+      <h1 id="signin-title">Sign in</h1>
+      <label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label>
+      <label class="rl-field"><span class="rl-label">Password</span><input class="rl-input" type="password" name="password" autocomplete="current-password" required></label>
+      <label class="rl-choice"><input type="checkbox" name="remember"> <span>Keep me signed in</span></label>
+      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Sign in</button><a href="#">Forgot your password?</a></div>
+    </form>
+  </section>
+
+  <section class="rl-band" id="settings" data-rl-fill="plane" aria-labelledby="settings-title" data-rl-sample>
+    <h2 id="settings-title">Settings</h2>
+    <div class="rl-sidebar">
+      <nav class="rl-nav" aria-label="Settings sections"><ul class="rl-stack"><li><a href="#settings" aria-current="page">Profile</a></li><li><a href="#notifications">Notifications</a></li><li><a href="#danger">Danger zone</a></li></ul></nav>
+      <div class="rl-stack">
+        <form class="rl-form" action="#">
+          <label class="rl-field"><span class="rl-label">Display name</span><input class="rl-input" name="display" value="Ana Ruiz" autocomplete="name"></label>
+          <label class="rl-field"><span class="rl-label">Language</span><select class="rl-input" name="lang"><option>English</option><option>Spanish</option></select></label>
+          <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Save changes</button></div>
+        </form>
+        <section class="rl-stack" id="notifications" aria-labelledby="notif-title">
+          <h3 id="notif-title">Notifications</h3>
+          <label class="rl-choice"><input type="checkbox" role="switch" checked> <span>Weekly summary</span></label>
+          <label class="rl-choice"><input type="checkbox" role="switch"> <span>Product news</span></label>
+          <div class="rl-row">
+            <button class="rl-button" type="button" popovertarget="more">More options</button>
+            <div class="rl-popover" id="more" popover><ul class="rl-stack"><li><button class="rl-button" type="button">Export my data</button></li><li><button class="rl-button" type="button">Download invoices</button></li></ul></div>
+          </div>
+        </section>
+        <section class="rl-stack" id="danger" aria-labelledby="danger-title">
+          <h3 id="danger-title">Danger zone</h3>
+          <p class="rl-notice" data-rl-tone="alert">Deleting the account removes every workspace you own.</p>
+          <div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="button" command="show-modal" commandfor="delete">Delete account</button></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">Ledgerline</strong><p>Accounts for small teams.</p></div>
+    <nav class="rl-stack" aria-label="Footer"><h2>Explore</h2><ul class="rl-stack"><li><a href="#top">Home</a></li><li><a href="#signin">Sign in</a></li><li><a href="#settings">Settings</a></li></ul></nav>
+    <div class="rl-stack"><h2>Contact</h2><p>support@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Ledgerline.</p>
+</footer>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init();
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

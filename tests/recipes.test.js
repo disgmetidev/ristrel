@@ -3,6 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { serve } from '../scripts/serve.js';
@@ -24,8 +25,8 @@ after(async () => {
   server.close();
 });
 
-test('there are eight recipes: a store, an agency, a SaaS landing, a blog, game hosting, news, cooking and a dashboard', () => {
-  assert.deepEqual(recipes.sort(), ['agency.html', 'blog.html', 'cooking.html', 'dashboard.html', 'hosting.html', 'news.html', 'saas.html', 'store.html']);
+test('there are twelve recipes: a store, an agency, a SaaS landing, a blog, game hosting, news, cooking, a dashboard, a restaurant, courses, a conference and sign-in with settings', () => {
+  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'news.html', 'restaurant.html', 'saas.html', 'settings.html', 'store.html']);
 });
 
 const read = (file) => readFileSync(new URL(`../docs/recipes/${file}`, import.meta.url), 'utf8');
@@ -34,48 +35,87 @@ const assets = readFileSync(new URL('../ASSETS.md', import.meta.url), 'utf8');
 test('every recipe says at the top that it is a simulation, and loads the demonstration script', () => {
   for (const file of recipes) {
     const html = read(file);
-    assert.match(html, /<aside class="rl-notice" aria-label="Simulation"><strong>Simulation\.<\/strong>[^<]*do not work/, file);
+    assert.match(html, /<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page\.<\/strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought\./, file);
     assert.ok(html.indexOf('aria-label="Simulation"') < html.indexOf('<header'), `${file}: the notice comes before the header`);
     assert.match(html, /<script type="module" src="simulation\.js"><\/script>/, file);
     assert.match(html, /<meta name="description" content="[^"]{20,}">/, file);
   }
 });
 
-test('every picture is a photograph of the repository with its author, license and source in ASSETS.md, and none comes from another site', () => {
+test('every picture is a photograph of the repository with its author, license, source and checksum in ASSETS.md, and none comes from another site', () => {
   const used = new Set();
   for (const file of recipes) {
     for (const [tag] of read(file).matchAll(/<img\b[^>]*>/g)) {
       const src = tag.match(/src="([^"]+)"/)?.[1];
-      assert.match(src, /^\.\.\/photos\/[a-z0-9-]+\.jpg$/, `${file}: ${src}`);
+      assert.match(src, /^\.\.\/photos\/[a-z0-9-]+\.webp$/, `${file}: ${src}`);
       assert.match(tag, /alt="[^"]{12,}"/, `${file}: ${src} has no description`);
-      assert.ok(existsSync(new URL(`../docs/${src.slice(3)}`, import.meta.url)), `${file}: ${src} is missing`);
-      used.add(`docs/${src.slice(3)}`);
+      assert.match(tag, /width="\d+"/, `${file}: ${src} has no width`);
+      assert.match(tag, /height="\d+"/, `${file}: ${src} has no height`);
+      const set = [...(tag.match(/srcset="([^"]+)"/)?.[1] ?? '').split(',').map((s) => s.trim().split(' ')[0]).filter(Boolean)];
+      for (const path of [src, ...set]) {
+        assert.ok(existsSync(new URL(`../docs/${path.slice(3)}`, import.meta.url)), `${file}: ${path} is missing`);
+        used.add(`docs/${path.slice(3)}`);
+      }
     }
   }
   assert.ok(used.size >= 20, `${used.size} pictures`);
-  const rows = [...assets.matchAll(/^\| `(docs\/photos\/[a-z0-9-]+\.jpg)` \|(.+)\|$/gm)];
+  const rows = [...assets.matchAll(/^\| `(docs\/photos\/[a-z0-9-]+\.webp)` \|(.+)\|$/gm)];
   const listed = new Map(rows.map((m) => [m[1], m[2].split('|').map((cell) => cell.trim())]));
   for (const name of used) {
     const cells = listed.get(name);
     assert.ok(cells, `${name} is not in ASSETS.md`);
-    const [subject, author, license, source, date, usedIn] = cells;
-    assert.ok(subject && author && date && usedIn, `${name} has an empty column`);
+    const [title, subject, author, license, source, date, sha, usedIn] = cells;
+    assert.ok(title && subject && author && date && usedIn, `${name} has an empty column`);
     assert.match(license, /^(CC0 1\.0|Public Domain Mark 1\.0|Public domain)$/, `${name}: ${license}`);
     assert.match(source, /^https:\/\//, `${name}: ${source}`);
+    assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `${name}: ${date}`);
+    assert.equal(createHash('sha256').update(readFileSync(new URL(`../${name}`, import.meta.url))).digest('hex'), sha, `${name}: the checksum is not the file's`);
     assert.ok(statSync(new URL(`../${name}`, import.meta.url)).size <= 200 * 1024, `${name} is over 200 KB`);
   }
   for (const name of listed.keys()) assert.ok(used.has(name), `${name} is in ASSETS.md and no recipe uses it`);
+  // A file with no row is not allowed to sit in the folder either.
+  for (const file of readdirSync(new URL('../docs/photos/', import.meta.url)).filter((f) => f.endsWith('.webp'))) assert.ok(listed.has(`docs/photos/${file}`), `docs/photos/${file} has no row in ASSETS.md`);
 });
 
-test('the demonstration script is small and adds no CSS', () => {
+test('the demonstration script is small, the motion is under 1,500 B gzip, neither adds CSS, and the motion moves only transform and opacity', () => {
   const script = readFileSync(new URL('../docs/recipes/simulation.js', import.meta.url), 'utf8');
+  const motion = readFileSync(new URL('../docs/recipes/motion.js', import.meta.url), 'utf8');
   assert.ok(gzipSync(script, { level: 9 }).length <= 4096, `${gzipSync(script, { level: 9 }).length} B gzip`);
-  assert.doesNotMatch(script, /createElement\('style'\)|adoptedStyleSheets|insertRule|<style/);
+  assert.ok(gzipSync(motion, { level: 9 }).length <= 1500, `motion.js ${gzipSync(motion, { level: 9 }).length} B gzip`);
+  for (const source of [script, motion]) assert.doesNotMatch(source, /createElement\('style'\)|adoptedStyleSheets|insertRule|<style/);
+  const properties = [...(motion + script).matchAll(/(?:move|animate)\([^,\[]*,?\s*\[(\{[^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/(\w+):/g)].map((k) => k[1]));
+  assert.ok(properties.length > 0);
+  assert.deepEqual([...new Set(properties)].filter((p) => !['opacity', 'transform'].includes(p)), []);
 });
 
-test('each recipe uses a different look, so the four are four designs from the same file', () => {
+for (const file of recipes) {
+  test(`${file}: pressing every button, submitting every form and following every link to nowhere sends nothing and leaves the page`, async () => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(300);
+    const sent = [];
+    page.on('request', (request) => sent.push(`${request.method()} ${request.url()}`));
+    const before = page.url();
+    const count = await page.locator('button[type="submit"], form button:not([type]), a[href="#"], button.rl-button:not([command]):not([popovertarget]):not([aria-pressed]):not([type="reset"])').count();
+    for (let i = 0; i < count; i += 1) {
+      const target = page.locator('button[type="submit"], form button:not([type]), a[href="#"], button.rl-button:not([command]):not([popovertarget]):not([aria-pressed]):not([type="reset"])').nth(i);
+      if (!(await target.isVisible())) continue;
+      await target.click({ timeout: 2000, trial: false }).catch(() => {});
+      await page.keyboard.press('Escape');
+    }
+    assert.deepEqual(sent.filter((line) => !/\.(webp|png|jpe?g|svg|woff2?)(\?|$)/.test(line)), [], `${file} sent something`);
+    assert.equal(page.url().split('#')[0], before.split('#')[0], 'the page did not navigate');
+    await context.close();
+  });
+}
+
+test('the recipes use every look, and no look more than twice: there are eight looks and twelve pages', () => {
   const looks = recipes.map((file) => readFileSync(new URL(`../docs/recipes/${file}`, import.meta.url), 'utf8').match(/data-rl-look="([^"]+)"/)?.[1]);
-  assert.equal(new Set(looks).size, recipes.length, looks.join(', '));
+  const counts = looks.reduce((m, look) => m.set(look, (m.get(look) ?? 0) + 1), new Map());
+  assert.equal(counts.size, 8, looks.join(', '));
+  assert.ok([...counts.values()].every((n) => n <= 2), looks.join(', '));
 });
 
 for (const file of recipes) {
@@ -110,6 +150,29 @@ for (const file of recipes) {
   }
 }
 
+for (const file of recipes) {
+  test(`${file}: on a phone, after reading to the end, it transferred under 500 KB, shifted nothing and printed no error`, { skip: engine !== 'chromium' && 'layout shifts and the mobile emulation are measured in Chromium' }, async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
+    const page = await context.newPage();
+    const sizes = new Map();
+    const errors = [];
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('response', async (r) => { try { const body = await r.body(); sizes.set(r.url(), /\.(html|css|js|json|svg)$/.test(r.url()) ? gzipSync(body, { level: 9 }).length : body.length); } catch { /* a redirect has no body */ } });
+    await page.addInitScript(() => { window.__cls = 0; new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
+    await page.waitForLoadState('load');
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < height; y += 500) { await page.evaluate((top) => window.scrollTo(0, top), y); await page.waitForTimeout(80); }
+    await page.waitForTimeout(500);
+    const total = [...sizes.values()].reduce((a, b) => a + b, 0);
+    assert.ok(total <= 500 * 1024, `${file}: ${Math.round(total / 1024)} KB`);
+    assert.ok((await page.evaluate(() => window.__cls)) <= 0.01, `${file} shifted`);
+    assert.deepEqual(errors.filter((e) => !/favicon/.test(e)), []);
+    await context.close();
+  });
+}
+
 // The demonstration script: what moves, and what it says when something does nothing.
 async function open(file, options = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options });
@@ -120,17 +183,17 @@ async function open(file, options = {}) {
   return { page, close: () => context.close() };
 }
 const shown = (page, selector) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((el) => !el.hidden && el.getClientRects().length).length, selector);
-const toastText = (page) => page.evaluate(() => document.querySelector('[popover]:popover-open')?.textContent ?? '');
+const toastText = async (page) => { await page.waitForFunction(() => document.querySelector('.rl-toast:popover-open')?.textContent); return page.evaluate(() => document.querySelector('.rl-toast:popover-open').textContent); };
 
 test('a link to nowhere and a form say that this is a simulation, and the page does not move', async () => {
   const { page, close } = await open('agency.html');
   await page.click('.rl-tile >> nth=0');
-  assert.match(await toastText(page), /^Simulation: ".*" does nothing in this demonstration\.$/);
+  assert.equal(await toastText(page), 'Simulation: nothing was sent.');
   assert.equal(new URL(page.url()).hash, '');
   await page.fill('#email', 'name@example.com');
   await page.fill('#name', 'Ana');
   await page.click('button[type="submit"]');
-  assert.equal(await toastText(page), 'Simulation: nothing was sent or saved.');
+  assert.equal(await toastText(page), 'Simulation: nothing was sent.');
   await close();
 });
 
@@ -150,7 +213,7 @@ test('the store: filters and search hide and show cards, and a bag button raises
   const before = Number(await page.textContent('[data-sim="count"]'));
   await page.click('[data-sim="add"] >> nth=0');
   assert.equal(Number(await page.textContent('[data-sim="count"]')), before + 1);
-  assert.match(await toastText(page), /was not really added/);
+  assert.equal(await toastText(page), 'Simulation: nothing was sent.');
   await close();
 });
 
@@ -189,9 +252,10 @@ test('with reduced motion nothing in a recipe animates, and the numbers that mov
 
 test('the figures that move by themselves are only touched while the window shows them', async () => {
   const { page, close } = await open('hosting.html');
-  const first = await page.textContent('[data-sim="live"]');
-  await page.waitForTimeout(4300);
-  assert.notEqual(await page.textContent('[data-sim="live"]'), first);
+  await page.locator('[data-sim="live"]').first().scrollIntoViewIfNeeded();
+  const seen = new Set([await page.textContent('[data-sim="live"]')]);
+  for (let i = 0; i < 6; i++) { await page.waitForTimeout(2100); seen.add(await page.textContent('[data-sim="live"]')); }
+  assert.ok(seen.size > 1, 'the figure changed at least once in 13 seconds');
   assert.equal(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length), 0, 'no animation is left running');
   await close();
 });

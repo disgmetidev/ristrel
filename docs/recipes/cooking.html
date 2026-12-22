@@ -11,7 +11,8 @@
 </head>
 <body>
 <a class="rl-skip" href="#dishes">Skip to the dishes</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>Simulation.</strong> This page is a demonstration: its buttons, links and forms do not work, and nothing is sent or saved.</aside>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">Saltbox</a>
   <nav class="rl-nav" aria-label="Main">
@@ -27,6 +28,7 @@
     <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
   </div>
 </header>
+</div>
 <dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
   <form method="dialog" class="rl-stack">
     <h2 id="menu-title">Menu</h2>
@@ -49,7 +51,7 @@
       <p class="rl-lead">Short recipes with honest quantities, written for a weeknight and a small pan.</p>
       <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="#cook">Cook tonight</a><a class="rl-button" href="#dishes">Browse the dishes</a></div>
     </div>
-    <img src="../photos/cook-hero.jpg" alt="A table with a pot of soup, bread and fresh ingredients" width="1024" height="683">
+    <img src="../photos/cook-hero.webp" srcset="../photos/cook-hero-640.webp 640w, ../photos/cook-hero.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="A table with a pot of soup, bread and fresh ingredients">
   </section>
 
   <section class="rl-band" id="dishes" data-rl-fill="plane" aria-labelledby="dishes-title" data-rl-sample>
@@ -64,10 +66,10 @@
       </div>
     </div>
     <ul class="rl-catalog">
-      <li class="rl-card" data-group="Quick" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-pasta.jpg" alt="A plate of pasta with sauce" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">20 minutes</span></p><h3>Lemon and butter pasta</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
-      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-soup.jpg" alt="A bowl of vegetable soup" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">35 minutes</span></p><h3>Roast tomato soup</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
-      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-salad.jpg" alt="A salad of leaves, tomatoes and cucumber" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">15 minutes</span></p><h3>Green salad with a hot dressing</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
-      <li class="rl-card" data-group="Sweet" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-dessert.jpg" alt="A cake with fruit on a plate" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">45 minutes</span></p><h3>Lemon tart for a Sunday</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Quick" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-pasta.webp" srcset="../photos/cook-pasta-640.webp 640w, ../photos/cook-pasta.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="A plate of pasta with sauce" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">20 minutes</span></p><h3>Lemon and butter pasta</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-soup.webp" srcset="../photos/cook-soup-640.webp 640w, ../photos/cook-soup.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="675" alt="A bowl of vegetable soup" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">35 minutes</span></p><h3>Roast tomato soup</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-salad.webp" srcset="../photos/cook-salad-640.webp 640w, ../photos/cook-salad.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="A salad of leaves, tomatoes and cucumber" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">15 minutes</span></p><h3>Green salad with a hot dressing</h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
+      <li class="rl-card" data-group="Sweet" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-dessert.webp" srcset="../photos/cook-dessert-640.webp 640w, ../photos/cook-dessert.webp 809w" sizes="(min-width: 48rem) 33vw, 50vw" width="809" height="539" alt="A cake with fruit on a plate" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">45 minutes</span></p><h3>Lemon tart for a Sunday</h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5"></span><a class="rl-button" href="#" data-rl-anchor="end">See the recipe</a></div></li>
     </ul>
   </section>
 
