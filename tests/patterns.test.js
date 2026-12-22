@@ -25,7 +25,10 @@ async function open(html, width, options = {}) {
   const context = await browser.newContext({ viewport: { width, height: 800 }, ...options });
   const page = await context.newPage();
   const dist = `${origin()}packages/ristrel/dist/`;
-  await page.setContent(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="${dist}ristrel-all.min.css"></head><body>${html}</body></html>`);
+  // The page is served from the same origin as the files, so that a module of the package can be imported on every engine.
+  const document = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="${dist}ristrel-all.min.css"></head><body>${html}</body></html>`;
+  await page.route(`${origin()}__page.html`, (route) => route.fulfill({ contentType: 'text/html', body: document }));
+  await page.goto(`${origin()}__page.html`);
   await page.waitForLoadState('load');
   return { page, close: () => context.close() };
 }
@@ -100,7 +103,8 @@ const header = `<header class="rl-header"><a class="rl-brand" href="#">NOVA WEAR
 test('the menu button shows under 48rem, opens the side panel from the keyboard and Escape closes it; at 1280 the navigation shows and the button does not', async () => {
   for (const width of [360, 390, 600, 736]) {
     const { page, close } = await open(header, width);
-    await page.addScriptTag({ type: 'module', content: `import { initInvokers } from '${origin()}packages/ristrel/behavior/index.js'; initInvokers(document);` });
+    await page.addScriptTag({ type: 'module', content: `import { initInvokers } from '${origin()}packages/ristrel/behavior/index.js'; initInvokers(document); window.__ready = true;` });
+    await page.waitForFunction(() => window.__ready === true);
     const state = await page.evaluate(() => ({ nav: getComputedStyle(document.querySelector('.rl-header > nav')).display, button: getComputedStyle(document.querySelector('#open')).display, height: document.querySelector('#open').getBoundingClientRect().height }));
     assert.equal(state.nav, 'none', `navigation is replaced at ${width}`);
     assert.notEqual(state.button, 'none', `menu button shows at ${width}`);
@@ -110,6 +114,8 @@ test('the menu button shows under 48rem, opens the side panel from the keyboard 
     assert.equal(await page.evaluate(() => document.querySelector('#menu').open), true, `Enter opens the menu at ${width}`);
     assert.equal(await page.evaluate(() => document.querySelector('#menu').contains(document.activeElement)), true, 'focus moves into the panel');
     await page.keyboard.press('Escape');
+    // Closing is native and can take a frame or two in an older engine.
+    await page.waitForFunction(() => !document.querySelector('#menu').open, null, { timeout: 3000 }).catch(() => {});
     assert.equal(await page.evaluate(() => document.querySelector('#menu').open), false, `Escape closes the menu at ${width}`);
     await close();
   }
