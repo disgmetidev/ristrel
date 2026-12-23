@@ -165,3 +165,9 @@ Live-server cache; AVIF; LCP on real networks; Safari on Apple hardware; forced 
 
 ### Seven gaps
 Closed with evidence: 1 (one starter, version test), 2 (layout guide and grid options), 3 (audit rules, 6), 4 (utilities proof), 5 (components: dropdown, toast, progress, spinner, pagination, list group, carousel; tooltip unsupported), 7 (compat table, versions). Partial: 6 (recipes and blind test: 12 recipes, check clean and axe clean, but the second blind test left 6 invented classes and 4 axe issues in two pages).
+
+## 0.7.0, minimal corrections (2026-12-23)
+
+- D106 to D110 applied: form and layouts by container width, hero headline and stacking, version checked against package.json, touch targets under 48rem, logo fill in WebKit.
+- npm test (includes test:package): 871 tests, 870 pass, 1 skipped. npm run test:engines: Firefox and WebKit, current and older, all pass. Home and examples at 1440 and 390: CLS 0, no sideways overflow.
+- Not verified: visual quality against the missing home and recipes mockups; the blind test with two briefs was not run.
