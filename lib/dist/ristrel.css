@@ -2,29 +2,56 @@
 
 @layer rl.tokens {
   :root {
+    --rl-color-mist-50: #edf3f8;
+    --rl-color-navy-950: #0c1420;
+    --rl-color-mist-100: #e1eaf3;
+    --rl-color-navy-900: #121d2c;
     --rl-color-white: #ffffff;
-    --rl-color-black: #000000;
-    --rl-color-gray-100: #edeef0;
-    --rl-color-gray-300: #b9bdc5;
-    --rl-color-gray-600: #484b51;
-    --rl-color-gray-850: #2a2c31;
-    --rl-color-gray-900: #18191c;
-    --rl-color-teal-300: #55dbe3;
-    --rl-color-teal-700: #00656e;
-    --rl-color-red-300: #ff978d;
-    --rl-color-red-700: #a82015;
-    --rl-ground: light-dark(var(--rl-color-white), var(--rl-color-gray-900));
-    --rl-plane: light-dark(var(--rl-color-gray-100), var(--rl-color-gray-850));
-    --rl-raised: light-dark(var(--rl-color-white), var(--rl-color-gray-900));
-    --rl-line: light-dark(var(--rl-color-gray-300), var(--rl-color-gray-600));
-    --rl-ink: light-dark(var(--rl-color-black), var(--rl-color-white));
-    --rl-ink-soft: light-dark(var(--rl-color-gray-600), var(--rl-color-gray-300));
+    --rl-color-navy-850: #19283b;
+    --rl-color-navy-800: #233751;
+    --rl-color-mist-200: #d6e1ec;
+    --rl-color-navy-700: #263a52;
+    --rl-color-mist-300: #b6c6d6;
+    --rl-color-navy-600: #33496a;
+    --rl-color-slate-500: #768799;
+    --rl-color-slate-600: #6f85a3;
+    --rl-color-ink-900: #0f1b2a;
+    --rl-color-ink-50: #e9f1f9;
+    --rl-color-slate-700: #4a5f75;
+    --rl-color-slate-300: #9db2c8;
+    --rl-color-teal-700: #09747d;
+    --rl-color-teal-300: #5fd6db;
+    --rl-color-teal-950: #06222a;
+    --rl-color-red-700: #8f2f1a;
+    --rl-color-red-200: #f4b3a3;
+    --rl-color-teal-100: #d8f1f2;
+    --rl-color-teal-900: #12383d;
+    --rl-color-teal-800: #065a61;
+    --rl-color-teal-200: #7fe3e7;
+    --rl-color-red-100: #fbe3dc;
+    --rl-color-red-950: #3a1f19;
+    --rl-color-navy-1000: #020810;
+    --rl-ground: light-dark(var(--rl-color-mist-50), var(--rl-color-navy-950));
+    --rl-plane: light-dark(var(--rl-color-mist-100), var(--rl-color-navy-900));
+    --rl-raised: light-dark(var(--rl-color-white), var(--rl-color-navy-850));
+    --rl-raised-2: light-dark(var(--rl-color-white), var(--rl-color-navy-800));
+    --rl-line: light-dark(var(--rl-color-mist-200), var(--rl-color-navy-700));
+    --rl-line-strong: light-dark(var(--rl-color-mist-300), var(--rl-color-navy-600));
+    --rl-field-edge: light-dark(var(--rl-color-slate-500), var(--rl-color-slate-600));
+    --rl-ink: light-dark(var(--rl-color-ink-900), var(--rl-color-ink-50));
+    --rl-ink-soft: light-dark(var(--rl-color-slate-700), var(--rl-color-slate-300));
     --rl-accent: light-dark(var(--rl-color-teal-700), var(--rl-color-teal-300));
-    --rl-alert: light-dark(var(--rl-color-red-700), var(--rl-color-red-300));
+    --rl-on-accent: light-dark(var(--rl-color-white), var(--rl-color-teal-950));
+    --rl-alert: light-dark(var(--rl-color-red-700), var(--rl-color-red-200));
+    --rl-ok-bg: light-dark(var(--rl-color-teal-100), var(--rl-color-teal-900));
+    --rl-ok-ink: light-dark(var(--rl-color-teal-800), var(--rl-color-teal-200));
+    --rl-warn-bg: light-dark(var(--rl-color-red-100), var(--rl-color-red-950));
+    --rl-warn-ink: light-dark(var(--rl-color-red-700), var(--rl-color-red-200));
+    --rl-shade: light-dark(var(--rl-color-ink-900), var(--rl-color-navy-1000));
     --rl-backdrop: rgb(0 0 0 / 0.6);
-    --rl-font-body: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
-    --rl-font-heading: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif;
-    --rl-font-code: ui-monospace, Consolas, Menlo, monospace;
+    --rl-font-body: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --rl-font-heading: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --rl-font-code: ui-monospace, 'SF Mono', Consolas, Menlo, monospace;
     --rl-space-1: 0.25rem;
     --rl-space-2: 0.5rem;
     --rl-space-3: 0.75rem;
@@ -40,41 +67,50 @@
     --rl-weight-strong: 600;
     --rl-weight-heavy: 700;
     --rl-leading-tight: 1.2;
-    --rl-leading-body: 1.5;
-    --rl-control-small: 2rem;
-    --rl-control-medium: 2.25rem;
-    --rl-control-large: 3rem;
+    --rl-leading-body: 1.55;
+    --rl-control-small: 2.25rem;
+    --rl-control-medium: 2.75rem;
+    --rl-control-button: 2.875rem;
+    --rl-control-large: 3.125rem;
     --rl-radius-none: 0;
     --rl-radius-soft: 6px;
-    --rl-radius-button: var(--rl-radius-soft);
-    --rl-radius-field: var(--rl-radius-none);
+    --rl-radius-pill: 999px;
+    --rl-radius-tile: 14px;
+    --rl-radius-card: 20px;
+    --rl-radius-chip: var(--rl-radius-pill);
+    --rl-radius-button: var(--rl-radius-pill);
+    --rl-radius-field: 12px;
     --rl-edge-thin: 1px;
     --rl-edge-base: 2px;
-    --rl-edge-field: 3px;
+    --rl-edge-field: 1px;
     --rl-edge-strong: 4px;
     --rl-focus-width: 3px;
     --rl-focus-offset: 3px;
-    --rl-duration-state: 120ms;
-    --rl-ease-state: ease-out;
+    --rl-duration-state: 150ms;
+    --rl-ease-state: cubic-bezier(0.2, 0.7, 0.2, 1);
     --rl-layer-skip: 1;
     --rl-measure-page: 64rem;
     --rl-measure-label: 12rem;
     --rl-measure-field: 32rem;
     --rl-measure-grid-min: 16rem;
     --rl-measure-prose: 70ch;
+    --rl-shadow-1: 0 1px 2px color-mix(in srgb, var(--rl-shade) 10%, transparent);
+    --rl-shadow-2: 0 16px 36px -16px color-mix(in srgb, var(--rl-shade) 28%, transparent), 0 1px 2px color-mix(in srgb, var(--rl-shade) 8%, transparent);
+    --rl-shadow-3: 0 28px 56px -20px color-mix(in srgb, var(--rl-shade) 45%, transparent);
   }
-  @media (prefers-contrast: more) { :root { --rl-ink-soft: var(--rl-ink); --rl-edge-thin: 2px; --rl-edge-base: 3px; --rl-edge-field: 4px; --rl-edge-strong: 5px; } }
+  @media (prefers-contrast: more) { :root { --rl-ink-soft: var(--rl-ink); --rl-edge-thin: 2px; --rl-edge-base: 3px; --rl-edge-field: 2px; --rl-edge-strong: 5px; } }
   @media (prefers-reduced-motion: reduce) { :root { --rl-duration-state: 0s; } }
 }
 
 @layer rl.reset {
   *, ::before, ::after { box-sizing: border-box; }
-  :root { color-scheme: light dark; accent-color: var(--rl-choice-accent, var(--rl-ink)); }
+  :root { color-scheme: light dark; accent-color: var(--rl-choice-accent, var(--rl-accent)); scrollbar-color: var(--rl-line-strong) transparent; }
+  ::selection { background: color-mix(in srgb, var(--rl-accent) 35%, transparent); }
   [data-rl-theme="light"] { color-scheme: light; }
   [data-rl-theme="dark"] { color-scheme: dark; }
   body, [data-rl-theme] { color: var(--rl-text-color, var(--rl-ink)); background: var(--rl-page-bg, var(--rl-ground)); }
   body { margin: 0; font-family: var(--rl-font-body); font-size: var(--rl-body-size, var(--rl-text-md)); font-weight: var(--rl-body-weight, var(--rl-weight-regular)); line-height: var(--rl-body-leading, var(--rl-leading-body)); overflow-wrap: break-word; }
-  h1, h2, h3 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-strong)); font-stretch: condensed; line-height: var(--rl-heading-leading, var(--rl-leading-tight)); text-wrap: balance; }
+  h1, h2, h3 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-heavy)); font-stretch: var(--rl-heading-stretch, normal); letter-spacing: var(--rl-heading-tracking, -0.03em); line-height: var(--rl-heading-leading, 1.08); text-wrap: balance; }
   h1 { font-size: var(--rl-h1-size, var(--rl-text-2xl)); }
   h2 { font-size: var(--rl-h2-size, var(--rl-text-xl)); }
   h3 { font-size: var(--rl-h3-size, var(--rl-text-lg)); }
@@ -90,7 +126,7 @@
   :where(img, video) { max-inline-size: 100%; block-size: auto; }
   figure { display: grid; gap: var(--rl-figure-gap, var(--rl-space-2)); margin: 0; }
   figcaption { color: var(--rl-caption-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-size: var(--rl-caption-size, var(--rl-text-sm)); }
-  :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-ink)); outline-offset: var(--rl-focus-offset); }
   @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
 }
 /* The attribute hidden is meant to hide, and a component that sets display would otherwise show it again. */
@@ -123,6 +159,7 @@
     .rl-grid[data-rl-weights="1-2"] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
     .rl-grid[data-rl-weights="2-1"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
     .rl-grid[data-rl-weights="1-3"] { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+    .rl-grid[data-rl-weights="11-10"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
     .rl-grid[data-rl-weights="3-1"] { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
     .rl-grid > [data-rl-span="2"] { grid-column: span 2; }
     .rl-grid > [data-rl-span="full"] { grid-column: 1 / -1; }
@@ -147,34 +184,37 @@
 @layer rl.components {
   /* --_ properties hold the current tone; they are private and may change. */
   .rl-button {
-    --_line: var(--rl-button-border, var(--rl-action-border, var(--rl-ink-soft)));
+    --_line: var(--rl-button-border, var(--rl-action-border, var(--rl-field-edge)));
     --_text: var(--rl-button-fg, var(--rl-text-color, var(--rl-ink)));
     display: inline-flex; align-items: center; justify-content: center; gap: var(--rl-space-2);
-    min-block-size: var(--rl-button-height, var(--rl-control-medium)); padding-block: 0; padding-inline: var(--rl-button-padding-inline, var(--rl-space-4));
+    min-block-size: var(--rl-button-height, var(--rl-control-button)); padding-block: 0; padding-inline: var(--rl-button-padding-inline, var(--rl-space-6));
     font: inherit; font-weight: var(--rl-button-weight, var(--rl-weight-strong)); text-decoration: none; text-underline-offset: 0.25em; cursor: pointer;
-    color: var(--_text); background: var(--rl-button-bg, transparent);
-    border: var(--rl-button-border-width, var(--rl-edge-base)) solid var(--_line); border-radius: var(--rl-button-radius, var(--rl-radius-button));
-    transition: background-color var(--rl-button-duration, var(--rl-duration-state)) var(--rl-button-ease, var(--rl-ease-state));
+    color: var(--_text); background: var(--_bg, var(--rl-button-bg, transparent));
+    border: var(--rl-button-border-width, var(--rl-edge-thin)) solid var(--_line); border-radius: var(--rl-button-radius, var(--rl-radius-button));
+    transition-property: background-color, box-shadow, transform; transition-duration: var(--rl-button-duration, var(--rl-duration-state)); transition-timing-function: var(--rl-button-ease, var(--rl-ease-state));
   }
-  .rl-button[data-rl-tone="alert"] { --_line: var(--rl-button-alert-border, var(--rl-error-color, var(--rl-alert))); --_text: var(--rl-button-alert-fg, var(--rl-error-color, var(--rl-alert))); }
-  .rl-button[data-rl-size="small"] { min-block-size: var(--rl-button-height-small, var(--rl-control-small)); padding-inline: var(--rl-button-padding-small, var(--rl-space-3)); font-size: var(--rl-button-size-small, var(--rl-text-sm)); }
-  .rl-button[data-rl-size="large"] { min-block-size: var(--rl-button-height-large, var(--rl-control-large)); padding-inline: var(--rl-button-padding-large, var(--rl-space-6)); }
+  /* A destructive action is a tinted fill; solid fills it with the alert color. */
+  .rl-button[data-rl-tone="alert"] { --_line: var(--rl-button-alert-border, transparent); --_text: var(--rl-button-alert-fg, var(--rl-error-color, var(--rl-alert))); --_bg: var(--rl-button-alert-bg, var(--rl-warn-bg)); }
+  .rl-button[data-rl-tone="alert"][data-rl-emphasis="solid"] { --_line: var(--rl-button-alert-solid-bg, var(--rl-error-color, var(--rl-alert))); }
+  .rl-button[data-rl-size="small"] { min-block-size: var(--rl-button-height-small, var(--rl-control-small)); padding-inline: var(--rl-button-padding-small, var(--rl-space-4)); font-size: var(--rl-button-size-small, var(--rl-text-sm)); }
+  .rl-button[data-rl-size="large"] { min-block-size: var(--rl-button-height-large, var(--rl-control-large)); padding-inline: var(--rl-button-padding-large, var(--rl-space-8)); }
   /* The quiet action: no outline and no fill until it is pointed at. Forced colors still draw its border. */
-  .rl-button[data-rl-emphasis="quiet"] { --_line: transparent; }
-  .rl-button[popovertarget]::after { content: ""; inline-size: 0.4em; block-size: 0.4em; margin-block-end: 0.2em; border: solid currentColor; border-width: 0 var(--rl-edge-base) var(--rl-edge-base) 0; transform: rotate(45deg); }
-  .rl-button:hover { background: var(--rl-button-bg-hover, var(--rl-hover-bg, var(--rl-plane))); text-decoration: underline; }
+  .rl-button[data-rl-emphasis="quiet"] { --_line: transparent; --_text: var(--rl-button-quiet-fg, var(--rl-accent)); }
+  .rl-button[popovertarget]:not([popovertargetaction])::after { content: ""; inline-size: 0.4em; block-size: 0.4em; margin-block-end: 0.2em; border: solid currentColor; border-width: 0 var(--rl-edge-base) var(--rl-edge-base) 0; transform: rotate(45deg); }
+  .rl-button:hover { background: var(--rl-button-bg-hover, var(--rl-hover-bg, var(--rl-plane))); text-decoration: var(--rl-button-decoration-hover, none); transform: translateY(var(--rl-button-lift, -1px)); }
   .rl-button[data-rl-emphasis="quiet"]:hover { text-decoration: none; }
-  .rl-button:active { background: var(--rl-button-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
+  .rl-button:active { background: var(--rl-button-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); transform: scale(var(--rl-button-press, 0.98)); }
 
   /* Primary, selected, pressed and current look the same: solid, in accent. A link is underlined text; this is a box. */
   .rl-button:is([data-rl-emphasis="solid"], [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):not([data-rl-tone]) { --_line: var(--rl-button-bg-selected, var(--rl-accent)); }
   .rl-button:is([data-rl-emphasis="solid"], [aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
-    color: var(--rl-button-fg-selected, var(--rl-selected-fg, var(--rl-ground))); background: var(--_line);
+    color: var(--rl-button-fg-selected, var(--rl-selected-fg, var(--rl-on-accent))); background: var(--_line);
+    box-shadow: var(--rl-button-glow, 0 10px 24px -10px color-mix(in srgb, var(--_line) 60%, transparent));
   }
-  .rl-button[data-rl-emphasis="solid"]:hover { background: var(--rl-button-bg-solid-hover, color-mix(in srgb, var(--_line) 84%, var(--rl-ink))); }
+  .rl-button[data-rl-emphasis="solid"]:hover { background: var(--rl-button-bg-solid-hover, color-mix(in srgb, var(--_line) 88%, var(--rl-ink))); }
   .rl-button[data-rl-emphasis="solid"]:active { background: var(--rl-button-bg-solid-active, color-mix(in srgb, var(--_line) 70%, var(--rl-ink))); }
   .rl-button.rl-button:is(:disabled, [aria-disabled="true"]) {
-    color: var(--rl-button-fg-disabled, var(--rl-disabled-fg, var(--rl-ink-soft))); background: var(--rl-button-bg-disabled, var(--rl-disabled-bg, var(--rl-plane))); border-color: var(--rl-button-border-disabled, var(--rl-disabled-border, var(--rl-ink-soft)));
+    color: var(--rl-button-fg-disabled, var(--rl-disabled-fg, var(--rl-ink-soft))); background: var(--rl-button-bg-disabled, var(--rl-disabled-bg, var(--rl-plane))); box-shadow: none; transform: none; border-color: var(--rl-button-border-disabled, var(--rl-disabled-border, var(--rl-ink-soft)));
     border-style: dashed; text-decoration: none; cursor: not-allowed;
   }
   @media (forced-colors: active) {
@@ -188,7 +228,10 @@
 @layer rl.components {
   /* Labels share one column sized to the longest one: subgrid, no per-field widths. */
   .rl-form { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
-  .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: 0; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  /* The query below reads the box above the form for the form itself, so a narrow form in a wide page can get two
+     tracks: its children then span both. */
+  .rl-form > * { grid-column: 1 / -1; }
+  .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: min(var(--rl-field-min, 12rem), 100%); max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
   .rl-label { padding: 0; color: var(--rl-label-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
   .rl-help, .rl-error { font-size: var(--rl-message-size, var(--rl-text-sm)); }
   .rl-help { color: var(--rl-help-fg, var(--rl-muted-fg, var(--rl-ink-soft))); }
@@ -196,16 +239,17 @@
   .rl-error:empty { display: none; }
   .rl-input {
     inline-size: 100%; min-block-size: var(--rl-input-height, var(--rl-control-medium)); padding-block: var(--rl-input-padding-block, var(--rl-space-1)); padding-inline: var(--rl-input-padding-inline, var(--rl-space-3));
-    font: inherit; color: var(--rl-input-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-input-bg, var(--rl-ground));
+    font: inherit; color: var(--rl-input-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-input-bg, var(--rl-raised));
     /* A field: a thin outline all round and a heavy bottom border to write on. */
-    border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-ink-soft))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-ink-soft))); border-radius: var(--rl-input-radius, var(--rl-radius-field));
+    border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-field-edge))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-field-edge))); border-radius: var(--rl-input-radius, var(--rl-radius-field));
+    transition: border-color var(--rl-duration-state), box-shadow var(--rl-duration-state);
   }
   textarea.rl-input { min-block-size: var(--rl-textarea-height, 4.5rem); resize: vertical; }
-  .rl-input:where(:hover:not(:disabled)) { border-color: var(--rl-input-border-hover, var(--rl-ink)); }
-  .rl-input:focus-visible { outline-color: var(--rl-input-focus-color, var(--rl-focus-color, var(--rl-accent))); border-block-end-color: var(--rl-input-base-focus, var(--rl-accent)); }
+  .rl-input:where(:hover:not(:disabled)) { border-color: var(--rl-input-border-hover, var(--rl-ink-soft)); }
+  .rl-input:focus-visible { outline: var(--rl-input-ring-width, var(--rl-edge-base)) solid var(--rl-input-focus-color, var(--rl-accent)); outline-offset: var(--rl-input-ring-offset, -1px); border-block-end-color: var(--rl-input-base-focus, var(--rl-accent)); box-shadow: var(--rl-input-glow, 0 0 0 4px color-mix(in srgb, var(--rl-accent) 25%, transparent)); }
   .rl-input:is(:user-invalid, [aria-invalid="true"]) {
-    border-color: var(--rl-input-border-error, var(--rl-error-color, var(--rl-alert))); border-block-end-width: var(--rl-input-base-width-error, var(--rl-edge-strong));
-    padding-block-end: calc(var(--rl-input-padding-block, var(--rl-space-1)) - var(--rl-input-base-width-error, var(--rl-edge-strong)) + var(--rl-input-base-width, var(--rl-edge-field)));
+    border-color: var(--rl-input-border-error, var(--rl-error-color, var(--rl-alert))); border-block-end-width: var(--rl-input-base-width-error, var(--rl-edge-base));
+    padding-block-end: calc(var(--rl-input-padding-block, var(--rl-space-1)) - var(--rl-input-base-width-error, var(--rl-edge-base)) + var(--rl-input-base-width, var(--rl-edge-field)));
   }
   /* Disabled keeps the whole outline, even and dashed: nothing to write on. */
   .rl-input:disabled {
@@ -229,25 +273,25 @@
 }
 
 @layer rl.components {
-  .rl-dialog { inline-size: min(var(--rl-dialog-width, 28rem), 100% - var(--rl-space-8)); padding: var(--rl-dialog-padding, var(--rl-space-6)); color: var(--rl-dialog-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-dialog-bg, var(--rl-raised-bg, var(--rl-ground))); border: var(--rl-dialog-border-width, var(--rl-edge-thin)) solid var(--rl-dialog-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-dialog { inline-size: min(var(--rl-dialog-width, 28rem), 100% - var(--rl-space-8)); padding: var(--rl-dialog-padding, var(--rl-space-6)); color: var(--rl-dialog-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-dialog-bg, var(--rl-raised-bg, var(--rl-raised-2))); border: var(--rl-dialog-border-width, var(--rl-edge-thin)) solid var(--rl-dialog-border, var(--rl-container-border, var(--rl-line))); border-radius: var(--rl-dialog-radius, var(--rl-radius-card)); box-shadow: var(--rl-dialog-shadow, var(--rl-shadow-3)); }
   .rl-dialog::backdrop { background: var(--rl-dialog-backdrop, var(--rl-backdrop)); }
   /* A drawer is the same modal, full height against one side. */
-  .rl-dialog[data-rl-side] { inline-size: min(var(--rl-drawer-width, 22rem), 100% - var(--rl-space-8)); block-size: 100%; max-block-size: 100%; margin-block: 0; padding: var(--rl-drawer-padding, var(--rl-space-6)); border-block: 0; overflow-y: auto; }
+  .rl-dialog[data-rl-side] { inline-size: min(var(--rl-drawer-width, 22rem), 100% - var(--rl-space-8)); block-size: 100%; max-block-size: 100%; margin-block: 0; padding: var(--rl-drawer-padding, var(--rl-space-6)); border-block: 0; border-radius: 0; overflow-y: auto; }
   .rl-dialog[data-rl-side="start"] { margin-inline: 0 auto; border-inline-start: 0; }
   .rl-dialog[data-rl-side="end"] { margin-inline: auto 0; border-inline-end: 0; }
 }
 
 @layer rl.components {
-  .rl-popover { padding: var(--rl-popover-padding, var(--rl-space-1)) 0; color: var(--rl-popover-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-popover-bg, var(--rl-raised-bg, var(--rl-ground))); border: var(--rl-popover-border-width, var(--rl-edge-thin)) solid var(--rl-popover-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-popover { padding: var(--rl-popover-padding, var(--rl-space-1)) 0; color: var(--rl-popover-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-popover-bg, var(--rl-raised-bg, var(--rl-raised-2))); border: var(--rl-popover-border-width, var(--rl-edge-thin)) solid var(--rl-popover-border, var(--rl-container-border, var(--rl-line))); border-radius: var(--rl-popover-radius, var(--rl-radius-tile)); box-shadow: var(--rl-popover-shadow, var(--rl-shadow-3)); }
   .rl-popover { min-inline-size: var(--rl-popover-min-width, 12rem); }
   .rl-popover > .rl-stack { gap: var(--rl-popover-item-gap, 0); }
   /* In a menu actions are rows: the box already separates them from the page, so an outline per item
      repeats it. A fill and a side mark replace the outline as the sign of what will be pressed. */
   .rl-popover li > .rl-button {
     inline-size: 100%; justify-content: flex-start; min-block-size: var(--rl-popover-row-height, var(--rl-control-small)); padding-inline: var(--rl-popover-row-padding, var(--rl-space-3));
-    border: 0; border-inline-start: var(--rl-edge-field) solid transparent; border-radius: 0; font-weight: var(--rl-popover-row-weight, var(--rl-weight-regular));
+    border: 0; border-inline-start: var(--rl-popover-mark-width, var(--rl-focus-width)) solid transparent; border-radius: 0; font-weight: var(--rl-popover-row-weight, var(--rl-weight-regular));
   }
-  .rl-popover li > .rl-button:is(:hover, :focus-visible) { background: var(--rl-popover-row-bg-hover, var(--rl-hover-bg, var(--rl-plane))); border-inline-start-color: var(--rl-popover-row-mark, var(--rl-strong-border, var(--rl-ink))); text-decoration: none; }
+  .rl-popover li > .rl-button:is(:hover, :focus-visible) { background: var(--rl-popover-row-bg-hover, var(--rl-hover-bg, var(--rl-plane))); border-inline-start-color: var(--rl-popover-row-mark, var(--rl-accent)); text-decoration: none; }
   .rl-popover li > .rl-button:active { background: var(--rl-popover-row-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
   /* Inside the row, so the box never clips the ring. */
   .rl-popover li > .rl-button:focus-visible { outline-offset: calc(-1 * var(--rl-focus-width)); }
@@ -265,8 +309,10 @@
 
 @layer rl.components {
   /* A container, not an action: rows between rules, with no box and no radius. */
-  .rl-accordion { border-block-start: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
-  .rl-accordion:not(:has(+ .rl-accordion)) { border-block-end: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-accordion { border-block-start: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); border-inline: var(--rl-accordion-side-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); border-radius: var(--rl-accordion-radius, var(--rl-radius-tile)); background: var(--rl-accordion-bg, var(--rl-raised)); margin-block-end: var(--rl-accordion-space, var(--rl-space-2)); overflow: hidden; }
+  .rl-accordion:not(:has(+ .rl-accordion)) { border-block-end: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); }
+  /* As separate cards each item closes itself; rows that share a rule leave that to the last one. */
+  .rl-accordion:has(+ .rl-accordion) { border-block-end: var(--rl-accordion-card-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); }
   .rl-accordion > summary {
     display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-3); list-style: none;
     min-block-size: var(--rl-accordion-height, var(--rl-control-medium)); padding-block: var(--rl-accordion-padding, var(--rl-space-2)); padding-inline: var(--rl-accordion-indent, var(--rl-space-3));
@@ -275,12 +321,12 @@
   }
   .rl-accordion > summary::-webkit-details-marker { display: none; }
   .rl-accordion > summary::after { content: ""; flex: none; inline-size: 0.5em; block-size: 0.5em; border: solid var(--rl-accordion-marker, var(--rl-muted-fg, var(--rl-ink-soft))); border-width: 0 var(--rl-edge-base) var(--rl-edge-base) 0; transform: rotate(45deg); }
-  .rl-accordion[open] > summary { background: var(--rl-accordion-bg-open, var(--rl-muted-bg, var(--rl-plane))); }
+  .rl-accordion[open] > summary { background: var(--rl-accordion-bg-open, transparent); }
   /* A mark drawn inside the row: the header keeps no side border, and nothing shifts when it opens. */
-  .rl-accordion[open] > summary::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-edge-field) solid var(--rl-accordion-mark, var(--rl-accent)); }
+  .rl-accordion[open] > summary::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-accordion-mark-width, 0px) solid var(--rl-accordion-mark, var(--rl-accent)); }
   .rl-accordion[open] > summary::after { transform: rotate(225deg); }
   .rl-accordion > summary:hover { background: var(--rl-accordion-bg-hover, var(--rl-hover-bg, var(--rl-plane))); text-decoration: underline; }
-  .rl-accordion > summary:focus-visible { outline-color: var(--rl-accordion-focus-color, var(--rl-focus-color, var(--rl-accent))); }
+  .rl-accordion > summary:focus-visible { outline-color: var(--rl-accordion-focus-color, var(--rl-focus-color, var(--rl-ink))); }
   .rl-accordion > :not(summary) { margin-block: var(--rl-space-3) var(--rl-accordion-content-space, var(--rl-space-3)); margin-inline: var(--rl-accordion-indent, var(--rl-space-3)) 0; }
   @media (forced-colors: active) { .rl-accordion[open] > summary::before { border-color: Highlight; } }
 }
@@ -290,42 +336,44 @@
   [data-rl-tabs] ~ * { padding-block-start: var(--rl-tabs-panel-space, var(--rl-space-4)); }
 
   /* Everything below needs the behavior: without it the list stays a row of link buttons. */
-  [data-rl-tabs][role="tablist"] { gap: var(--rl-tabs-gap, var(--rl-space-1)); align-items: flex-end; border-block-end: var(--rl-tabs-baseline-width, var(--rl-edge-base)) solid var(--rl-tabs-baseline, var(--rl-action-border, var(--rl-ink-soft))); }
-  [data-rl-tabs][role="tablist"] > li { display: flex; margin-block-end: calc(-1 * var(--rl-tabs-baseline-width, var(--rl-edge-base))); }
+  [data-rl-tabs][role="tablist"] { gap: var(--rl-tabs-gap, var(--rl-space-1)); align-items: flex-end; border-block-end: var(--rl-tabs-baseline-width, var(--rl-edge-thin)) solid var(--rl-tabs-baseline, var(--rl-line-strong)); }
+  [data-rl-tabs][role="tablist"] > li { display: flex; margin-block-end: calc(-1 * var(--rl-tabs-baseline-width, var(--rl-edge-thin))); }
   [data-rl-tabs][role="tablist"] .rl-button {
     --_line: transparent;
-    color: var(--rl-tab-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg, var(--rl-muted-bg, var(--rl-plane)));
-    border-block-end-color: var(--rl-tabs-baseline, var(--rl-action-border, var(--rl-ink-soft))); border-end-start-radius: 0; border-end-end-radius: 0; text-decoration: none;
+    color: var(--rl-tab-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-tab-bg, transparent);
+    border-block-end-color: var(--rl-tab-rest-edge, transparent); border-radius: var(--rl-tab-radius, var(--rl-radius-field)) var(--rl-tab-radius, var(--rl-radius-field)) 0 0; box-shadow: none; transform: none; text-decoration: none;
   }
-  [data-rl-tabs][role="tablist"] .rl-button:hover { --_line: var(--rl-tab-border-hover, var(--rl-field-border, var(--rl-ink-soft))); background: var(--rl-tab-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
+  [data-rl-tabs][role="tablist"] .rl-button:hover { --_line: var(--rl-tab-border-hover, transparent); background: var(--rl-tab-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
   [data-rl-tabs][role="tablist"] .rl-button:active { background: var(--rl-tab-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
-  [data-rl-tabs][role="tablist"] .rl-button:focus-visible { outline-color: var(--rl-tab-focus-color, var(--rl-focus-color, var(--rl-accent))); }
+  [data-rl-tabs][role="tablist"] .rl-button:focus-visible { outline-color: var(--rl-tab-focus-color, var(--rl-focus-color, var(--rl-ink))); }
   [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] {
-    --_line: var(--rl-tab-border-selected, var(--rl-action-border, var(--rl-ink-soft)));
-    color: var(--rl-tab-fg-selected, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg-selected, var(--rl-ground));
-    border-block-end-color: var(--rl-tab-bg-selected, var(--rl-ground));
-    /* The thicker top edge marks the tab without relying on its color. */
-    border-block-start: var(--rl-edge-strong) solid var(--rl-tab-mark, var(--rl-accent));
+    --_line: var(--rl-tab-border-selected, transparent);
+    color: var(--rl-tab-fg-selected, var(--rl-text-color, var(--rl-ink))); background: var(--rl-tab-bg-selected, transparent);
+    border-block-end-color: var(--rl-tab-selected-edge, transparent);
+    /* A line under the tab marks it without relying on its color. */
+    box-shadow: inset 0 calc(-1 * var(--rl-tab-underline-width, 3px)) 0 var(--rl-tab-mark-line, var(--rl-accent));
+    border-block-start: var(--rl-tab-mark-width, var(--rl-edge-thin)) solid var(--rl-tab-mark, transparent);
   }
   @media (forced-colors: active) {
-    [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] { color: HighlightText; background: Highlight; border-block-start-color: Highlight; border-block-end-color: Highlight; }
+    [data-rl-tabs][role="tablist"] .rl-button[aria-selected="true"] { color: HighlightText; background: Highlight; border-block-start-color: Highlight; border-block-end-color: Highlight; outline: var(--rl-edge-thin) solid HighlightText; outline-offset: -4px; }
   }
 }
 
 @layer rl.components {
   .rl-table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .rl-table caption { padding-block-end: var(--rl-table-caption-space, var(--rl-space-2)); font-family: var(--rl-font-heading); font-size: var(--rl-table-caption-size, var(--rl-text-lg)); font-weight: var(--rl-table-caption-weight, var(--rl-weight-strong)); text-align: start; }
-  .rl-table :is(th, td) { padding-block: var(--rl-table-cell-padding-block, var(--rl-space-2)); padding-inline: var(--rl-table-cell-padding-inline, var(--rl-space-2)); text-align: start; vertical-align: top; border-block-end: var(--rl-table-rule-width, var(--rl-edge-thin)) solid var(--rl-table-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-table :is(th, td) { padding-block: var(--rl-table-cell-padding-block, var(--rl-space-3)); padding-inline: var(--rl-table-cell-padding-inline, var(--rl-space-3)); text-align: start; vertical-align: top; border-block-end: var(--rl-table-rule-width, var(--rl-edge-thin)) solid var(--rl-table-rule-color, var(--rl-container-border, var(--rl-line))); }
   /* The outer cells keep the left and right line of the text around the table. */
   .rl-table :is(th, td):first-child { padding-inline-start: 0; }
   .rl-table :is(th, td):last-child { padding-inline-end: 0; }
-  .rl-table thead th { vertical-align: bottom; color: var(--rl-table-head-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-table-head-weight, var(--rl-weight-strong)); border-block-end: var(--rl-table-head-rule-width, var(--rl-edge-base)) solid var(--rl-table-head-rule, var(--rl-strong-border, var(--rl-ink))); }
+  .rl-table thead th { vertical-align: bottom; color: var(--rl-table-head-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-size: var(--rl-table-head-size, var(--rl-text-sm)); font-weight: var(--rl-table-head-weight, 500); border-block-end: var(--rl-table-head-rule-width, var(--rl-edge-thin)) solid var(--rl-table-head-rule, var(--rl-strong-border, var(--rl-line-strong))); }
   /* A wide table scrolls inside a focusable region, so keyboard users can reach the hidden columns. */
   div[role="region"]:has(> .rl-table) { overflow-x: auto; }
+  [role="region"][tabindex="0"]:has(> .rl-table) { overflow-x: auto; max-inline-size: 100%; background: linear-gradient(to right, var(--rl-scroll-cover, var(--rl-ground)) 1rem, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, var(--rl-scroll-cover, var(--rl-ground)) 1rem, transparent) right / 2rem 100% no-repeat local, linear-gradient(to right, var(--rl-line-strong), transparent) left / 0.5rem 100% no-repeat scroll, linear-gradient(to left, var(--rl-line-strong), transparent) right / 0.5rem 100% no-repeat scroll; }
 }
 
 @layer rl.components {
-  .rl-notice { padding: var(--rl-notice-padding, var(--rl-space-3)); color: var(--rl-notice-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-notice-bg, var(--rl-muted-bg, var(--rl-plane))); border-block: var(--rl-notice-border-width, var(--rl-edge-thin)) solid var(--rl-notice-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-notice { padding: var(--rl-notice-padding, var(--rl-space-3)); color: var(--rl-notice-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-notice-bg, var(--rl-muted-bg, var(--rl-plane))); border-block: var(--rl-notice-border-width, var(--rl-edge-thin)) solid var(--rl-notice-border, var(--rl-container-border, var(--rl-line))); border-inline: var(--rl-notice-side-width, var(--rl-edge-thin)) solid var(--rl-notice-border, var(--rl-container-border, var(--rl-line))); border-radius: var(--rl-notice-radius, var(--rl-radius-tile)); }
   .rl-notice[data-rl-tone="alert"] { color: var(--rl-notice-alert-fg, var(--rl-error-color, var(--rl-alert))); font-weight: var(--rl-notice-alert-weight, var(--rl-weight-strong)); border-color: var(--rl-notice-alert-border, var(--rl-error-color, var(--rl-alert))); border-block-width: var(--rl-notice-alert-border-width, var(--rl-edge-base)); }
 }
 
@@ -333,8 +381,8 @@
   /* Focused, it spans the top of the page: nothing shows through beside it. */
   .rl-skip {
     position: absolute; z-index: var(--rl-layer-skip); inset-block-start: var(--rl-skip-offset, var(--rl-space-2)); inset-inline: var(--rl-skip-offset, var(--rl-space-2));
-    padding: var(--rl-skip-padding, var(--rl-space-3)); font-weight: var(--rl-skip-weight, var(--rl-weight-strong)); text-decoration: none; color: var(--rl-skip-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-skip-bg, var(--rl-raised-bg, var(--rl-ground)));
-    border: var(--rl-edge-base) solid var(--rl-skip-border, var(--rl-action-border, var(--rl-ink-soft))); border-radius: var(--rl-skip-radius, var(--rl-radius-button));
+    padding: var(--rl-skip-padding, var(--rl-space-3)); font-weight: var(--rl-skip-weight, var(--rl-weight-strong)); text-decoration: none; color: var(--rl-skip-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-skip-bg, var(--rl-raised-bg, var(--rl-raised-2)));
+    border: var(--rl-edge-base) solid var(--rl-skip-border, var(--rl-action-border, var(--rl-field-edge))); border-radius: var(--rl-skip-radius, var(--rl-radius-button));
   }
   /* Hidden by clipping, not by display, so it stays in the tab order. */
   .rl-skip:not(:focus) { inset-inline-end: auto; inline-size: 1px; block-size: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -352,26 +400,28 @@
 
 @layer rl.components {
   /* Native elements, sized like a field so a label and its bar read as one. */
-  :where(progress, meter) { inline-size: min(100%, var(--rl-progress-width, var(--rl-measure-field))); block-size: var(--rl-progress-height, var(--rl-space-3)); accent-color: var(--rl-progress-color, var(--rl-ink)); }
+  :where(progress, meter) { inline-size: min(100%, var(--rl-progress-width, var(--rl-measure-field))); block-size: var(--rl-progress-height, var(--rl-space-3)); accent-color: var(--rl-progress-color, var(--rl-accent)); }
 }
 
 @layer rl.components {
   /* A list of places. No underline: the list itself says these are links, and the current one gets a bar. */
-  .rl-nav a { position: relative; display: flex; align-items: center; min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); padding-inline: var(--rl-nav-item-padding, var(--rl-space-3)); color: var(--rl-nav-item-fg, var(--rl-text-color, var(--rl-ink))); text-decoration: none; }
+  .rl-nav a { position: relative; display: flex; align-items: center; min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); padding-inline: var(--rl-nav-item-padding, var(--rl-space-3)); color: var(--rl-nav-item-fg, var(--rl-text-color, var(--rl-ink))); border-radius: var(--rl-nav-radius, var(--rl-radius-button)); text-decoration: none; }
   .rl-nav a:hover { background: var(--rl-nav-item-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
   .rl-nav a[aria-current]:not([aria-current="false"]) { background: var(--rl-nav-item-bg-current, var(--rl-raised)); font-weight: var(--rl-nav-current-weight, var(--rl-weight-heavy)); }
-  .rl-nav a[aria-current]:not([aria-current="false"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-edge-field) solid var(--rl-nav-mark, var(--rl-accent)); }
-  .rl-nav .rl-row a[aria-current]:not([aria-current="false"])::before { inset-block: auto 0; inset-inline: 0; border-inline-start: 0; border-block-end: var(--rl-edge-field) solid var(--rl-nav-mark, var(--rl-accent)); }
+  .rl-nav a[aria-current]:not([aria-current="false"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-nav-mark-width, 0px) solid var(--rl-nav-mark, var(--rl-accent)); }
+  .rl-nav .rl-row a[aria-current]:not([aria-current="false"])::before { inset-block: auto 0; inset-inline: 0; border-inline-start: 0; border-block-end: var(--rl-nav-mark-width, 0px) solid var(--rl-nav-mark, var(--rl-accent)); }
   @media (forced-colors: active) { .rl-nav a[aria-current]::before { border-color: Highlight; } }
 }
 
 @layer rl.components {
   /* A block of code under a strip that names the language and holds its actions. */
-  .rl-code { border: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); background: var(--rl-code-bg, var(--rl-raised)); min-inline-size: 0; }
+  .rl-code { border: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); background: var(--rl-code-bg, var(--rl-raised)); border-radius: var(--rl-code-radius, var(--rl-radius-tile)); overflow: hidden; min-inline-size: 0; }
   .rl-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rl-space-3); padding-inline: var(--rl-space-3) var(--rl-space-1); min-block-size: var(--rl-control-medium); font-size: var(--rl-text-sm); color: var(--rl-code-head-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-code-head-bg, var(--rl-muted-bg, var(--rl-plane))); border-block-end: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); }
-  .rl-code pre { margin: 0; padding: var(--rl-code-padding, var(--rl-space-3)); overflow: auto; }
+  /* A shadow at an edge says there is more that way; a cover scrolls with the code and hides it at the end. */
+  .rl-code pre { margin: 0; padding: var(--rl-code-padding, var(--rl-space-3)); overflow: auto; background: linear-gradient(to right, var(--rl-code-bg, var(--rl-raised)) 1rem, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, var(--rl-code-bg, var(--rl-raised)) 1rem, transparent) right / 2rem 100% no-repeat local, linear-gradient(to right, var(--rl-line-strong), transparent) left / 0.5rem 100% no-repeat scroll, linear-gradient(to left, var(--rl-line-strong), transparent) right / 0.5rem 100% no-repeat scroll; }
+  @media (max-width: 47.99rem), (pointer: coarse) { .rl-code-head .rl-button { min-block-size: var(--rl-control-medium); } }
   .rl-code code, .rl-kbd { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
-  .rl-kbd { padding-inline: var(--rl-space-1); background: var(--rl-kbd-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-kbd-border, var(--rl-line)); border-block-end-width: var(--rl-edge-base); }
+  .rl-kbd { padding-inline: var(--rl-space-1); background: var(--rl-kbd-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-kbd-border, var(--rl-line-strong)); border-radius: var(--rl-kbd-radius, var(--rl-radius-soft)); border-block-end-width: var(--rl-edge-base); }
 }
 
 @layer rl.components {
@@ -395,7 +445,7 @@
   .rl-group > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
   .rl-group > .rl-button { --rl-button-radius: var(--rl-radius-field); }
   /* Text that is not typed in: it takes the surface of the page, and the same heavy base line as the field. */
-  .rl-addon { display: flex; align-items: center; padding-inline: var(--rl-addon-padding, var(--rl-space-3)); color: var(--rl-addon-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-addon-bg, var(--rl-muted-bg, var(--rl-plane))); border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-ink-soft))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-ink-soft))); white-space: nowrap; }
+  .rl-addon { display: flex; align-items: center; padding-inline: var(--rl-addon-padding, var(--rl-space-3)); color: var(--rl-addon-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-addon-bg, var(--rl-muted-bg, var(--rl-plane))); border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-field-edge))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-field-edge))); border-radius: var(--rl-radius-field); white-space: nowrap; }
 }
 
 @layer rl.components {
@@ -418,7 +468,7 @@
   .rl-stretch { position: relative; }
   .rl-stretched::after { content: ""; position: absolute; inset: 0; }
   .rl-stretched:focus-visible { outline: 0; }
-  .rl-stretch:has(.rl-stretched:focus-visible) { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  .rl-stretch:has(.rl-stretched:focus-visible) { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-ink)); outline-offset: var(--rl-focus-offset); }
   /* A box that keeps its shape while its content scales. */
   .rl-ratio { aspect-ratio: var(--rl-ratio, 16 / 9); overflow: hidden; }
   .rl-ratio > :is(img, video, iframe, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }

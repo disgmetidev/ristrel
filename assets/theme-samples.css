@@ -34,3 +34,5 @@
 .tx-link { margin: 0; }
 @media (min-width: 40rem) { .tx-product { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
 @media (max-width: 47.9rem), (pointer: coarse) { .tx-chips .rl-button { min-block-size: 2.75rem; } }
+[data-tx-narrow="10"] { --rl-grid-column-min: 10rem; }
+[data-tx-narrow="11"] { --rl-grid-column-min: 11rem; }

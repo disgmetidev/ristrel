@@ -6,7 +6,7 @@
   <title>Beacon: dashboard recipe</title>
   <meta name="description" content="An operations dashboard: live figures, a chart, alerts you can filter and a list of servers. No pictures.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the names and numbers. A dashboard needs no pictures: the charts are a native meter and an inline SVG that takes the color of the text. -->
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names and numbers. A dashboard needs no pictures: the charts are a native meter and an inline SVG that takes the accent of the look. -->
   <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
 </head>
 <body>
@@ -42,45 +42,46 @@
   </form>
 </dialog>
 
-<main id="top">
-  <section class="rl-band" id="overview" aria-labelledby="overview-title" data-rl-sample>
-    <div class="rl-row">
+<div class="rl-shell">
+<nav class="rl-nav rl-hide-md-down" aria-label="Sections">
+  <ul class="rl-stack">
+    <li><a href="#top" aria-current="page">Overview</a></li>
+    <li><a href="#alerts">Alerts</a></li>
+    <li><a href="#servers">Servers</a></li>
+  </ul>
+</nav>
+<main class="rl-stack rl-gap-8" id="top">
+  <section class="rl-stack" id="overview" aria-labelledby="overview-title" data-rl-sample>
+    <div class="rl-row rl-justify-between">
       <h1 id="overview-title">Overview</h1>
-      <span class="rl-vr"></span>
       <div class="rl-row" role="group" aria-label="Period">
         <button class="rl-pill" type="button" aria-pressed="true">24 hours</button>
         <button class="rl-pill" type="button" aria-pressed="false">7 days</button>
         <button class="rl-pill" type="button" aria-pressed="false">30 days</button>
       </div>
     </div>
-    <ul class="rl-grid" data-rl-columns="4">
-      <li class="rl-surface rl-stack"><p>Requests</p><strong class="rl-display" data-sim="live" data-sim-start="1284" data-sim-min="1180" data-sim-max="1390" data-sim-unit="k">1284k</strong><p><span class="rl-badge" data-rl-tone="accent">+4.2%</span> against yesterday</p></li>
-      <li class="rl-surface rl-stack"><p>Error rate</p><strong class="rl-display" data-sim="live" data-sim-start="0.42" data-sim-min="0.3" data-sim-max="0.6" data-sim-decimals="2" data-sim-unit="%">0.42%</strong><p><span class="rl-badge">-0.1%</span> against yesterday</p></li>
-      <li class="rl-surface rl-stack"><p>Median latency</p><strong class="rl-display" data-sim="live" data-sim-start="86" data-sim-min="70" data-sim-max="110" data-sim-unit=" ms">86 ms</strong><p><span class="rl-badge" data-rl-tone="alert">+9 ms</span> against yesterday</p></li>
-      <li class="rl-surface rl-stack"><p>Uptime, 30 days</p><strong class="rl-display">99.98%</strong><p><span class="rl-badge">Within target</span></p></li>
-    </ul>
-  </section>
-
-  <section class="rl-band" data-rl-fill="plane" aria-labelledby="traffic-title" data-rl-sample>
-    <div class="rl-sidebar">
-      <div class="rl-stack">
+    <div class="rl-stat-band">
+      <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Requests</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="1284" data-sim-min="1180" data-sim-max="1390" data-sim-unit="k">1284k</span> <span class="rl-delta" data-rl-tone="ok">+4.2%</span></span></div></div>
+      <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Error rate</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="0.42" data-sim-min="0.3" data-sim-max="0.6" data-sim-decimals="2" data-sim-unit="%">0.42%</span> <span class="rl-delta" data-rl-tone="ok">-0.1%</span></span></div></div>
+      <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median latency</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="86" data-sim-min="70" data-sim-max="110" data-sim-unit=" ms">86 ms</span> <span class="rl-delta" data-rl-tone="alert">+9 ms</span></span></div></div>
+    </div>
+    <div class="rl-grid" data-rl-weights="2-1">
+      <section class="rl-surface rl-stack" aria-labelledby="traffic-title">
         <h2 id="traffic-title">Requests per hour</h2>
-        <svg viewBox="0 0 320 90" width="100%" role="img" aria-label="Requests per hour over the last 24 hours: quiet at night, rising from 07:00 to a peak at 18:00, falling after 21:00" preserveAspectRatio="none">
-          <polyline fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" points="0,66 13,68 27,70 40,72 53,69 67,60 80,48 93,36 107,28 120,22 133,20 147,23 160,19 173,16 187,12 200,9 213,6 227,14 240,22 253,34 267,48 280,58 293,64 307,68 320,70"/>
-          <line x1="0" y1="86" x2="320" y2="86" stroke="currentColor" stroke-width="1" opacity="0.4"/>
-        </svg>
-        <p>Peak at 18:00 with 150 thousand requests. The quietest hour is 04:00.</p>
-      </div>
-      <aside class="rl-stack" aria-labelledby="regions-title">
+        <svg class="rl-chart-area" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Requests per hour over the last 24 hours: quiet at night, rising from 07:00 to a peak at 18:00, falling after 21:00"><path d="M0 66 L27 70 L53 69 L80 48 L107 28 L133 20 L160 19 L187 12 L213 6 L240 22 L267 48 L293 64 L320 70 L320 90 L0 90 Z"/></svg>
+        <p class="rl-muted rl-text-sm">Peak at 18:00 with 150 thousand requests. The quietest hour is 04:00.</p>
+      </section>
+      <section class="rl-surface rl-stack" aria-labelledby="regions-title">
         <h2 id="regions-title">Load by region</h2>
         <p>Frankfurt <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="46">46 percent</meter></p>
         <p>Virginia <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="72">72 percent</meter></p>
         <p>Singapore <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="88">88 percent</meter></p>
-      </aside>
+        <p class="rl-muted rl-text-sm">Uptime over 30 days: 99.98%, within target.</p>
+      </section>
     </div>
   </section>
 
-  <section class="rl-band" id="alerts" aria-labelledby="alerts-title" data-rl-sample>
+  <section class="rl-stack" id="alerts" aria-labelledby="alerts-title" data-rl-sample>
     <h2 id="alerts-title">Open alerts</h2>
     <div class="rl-row" role="group" aria-label="Severity">
       <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
@@ -102,19 +103,20 @@
     </div>
   </section>
 
-  <section class="rl-band" id="servers" data-rl-fill="plane" aria-labelledby="servers-title" data-rl-sample>
+  <section class="rl-stack" id="servers" aria-labelledby="servers-title" data-rl-sample>
     <h2 id="servers-title">Servers</h2>
     <div class="rl-toolbar">
       <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Search a server"></div>
       <button class="rl-button" data-rl-emphasis="solid" type="button">Add a server</button>
     </div>
-    <ul class="rl-grid" data-rl-columns="3">
+    <ul class="rl-grid" data-rl-orphan="fill">
       <li class="rl-surface rl-stack" data-group="web"><h3>web-1</h3><p>Frankfurt, 8 cores</p><p>Memory <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="54">54 percent</meter></p></li>
       <li class="rl-surface rl-stack" data-group="web"><h3>web-2</h3><p>Frankfurt, 8 cores</p><p>Memory <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="61">61 percent</meter></p></li>
       <li class="rl-surface rl-stack" data-group="database"><h3>db-1</h3><p>Virginia, 16 cores</p><p>Memory <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="83">83 percent</meter></p></li>
     </ul>
   </section>
 </main>
+</div>
 
 <footer class="rl-band" data-rl-theme="dark" data-rl-sample>
   <div class="rl-footer">
