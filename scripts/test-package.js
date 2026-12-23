@@ -36,7 +36,8 @@ try {
   npm(['install', join(work, filename), join(work, iconsFile), '--no-audit', '--no-fund', '--offline'], consumer);
   const installed = join(consumer, 'node_modules', NAME);
 
-  const names = 'init,initInvokers,initTabs,initValidation';
+  // The public names are the functions the type file declares: one source for the types and for this check.
+  const names = [...readFileSync(join(root, 'packages/ristrel/behavior/index.d.ts'), 'utf8').matchAll(/^export function (\w+)/gm)].map((m) => m[1]).sort().join();
   const assets = ['css', 'css/min', 'utilities.css', 'primitives.css', 'labels.css', 'surfaces.css', 'overlay.css', 'patterns.css', 'extras.css', 'themes.css', 'all.css', 'tokens.json', 'package.json'].map((entry) => `${NAME}/${entry}`);
   // Importing and calling without a document is what server rendering does.
   file('esm.mjs', `import * as behavior from '${NAME}/behavior';

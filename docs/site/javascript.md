@@ -24,6 +24,8 @@ You can call each one alone.
 | `initTabs(root)` | Turns a list of links to sections into tabs, with the keyboard pattern of the ARIA authoring practices: arrow keys, Home and End, one tab stop |
 | `initValidation(root, options)` | Writes the message of a failed control into its `rl-error` element and sets `aria-invalid` and `aria-describedby` |
 | `initInvokers(root)` | Makes `command="show-modal"` and `command="close"` with `commandfor` work in browsers that lack them |
+| `initScroll(root)` | Makes the buttons with `data-rl-scroll="prev"` and `"next"` and `data-rl-scroll-for` move an `rl-scroll-row` by nearly one screen |
+| `toast(text, options)` | Shows a short message in a live region and removes it after `options.ms` (4000 by default); returns the element |
 
 `stop()` restores the original markup.
 

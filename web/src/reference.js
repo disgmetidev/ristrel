@@ -161,7 +161,7 @@ function optimizeFacts() {
     const out = buildSync({ stdin: { contents: source, resolveDir: fileURLToPath(new URL('../../packages/ristrel/behavior/', import.meta.url)), loader: 'js' }, bundle: true, minify: true, write: false, format: 'esm' });
     return gz(out.outputFiles[0].text);
   };
-  const parts = [['init', "import { init } from './index.js'; init(document);"], ['initTabs', "import { initTabs } from './index.js'; initTabs(document);"], ['initValidation', "import { initValidation } from './index.js'; initValidation(document);"], ['initInvokers', "import { initInvokers } from './index.js'; initInvokers(document);"]];
+  const parts = [['init', "import { init } from './index.js'; init(document);"], ['initTabs', "import { initTabs } from './index.js'; initTabs(document);"], ['initValidation', "import { initValidation } from './index.js'; initValidation(document);"], ['initInvokers', "import { initInvokers } from './index.js'; initInvokers(document);"], ['initScroll', "import { initScroll } from './index.js'; initScroll(document);"], ['toast', "import { toast } from './index.js'; toast('Saved');"]];
   const script = md(['Import', 'Bundled, minified, gzip bytes'], parts.map(([name, source]) => [code(`import { ${name} }`), num(bundle(source))]));
   return { files: md(['File', 'Bytes', 'Gzip bytes'], rows), script: `Each function bundled alone with a bundler that drops what is not imported (esbuild):\n\n${script}` };
 }

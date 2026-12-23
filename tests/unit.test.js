@@ -444,3 +444,12 @@ describe('the addresses of the files of the package', () => {
     for (const file of TARGETS) assert.equal(text(file), withTable(text(file), version), `${file} is out of date: run npm run build`);
   });
 });
+
+test('the behavior module, its two type files and the CommonJS build export the same functions', async () => {
+  const declared = (file) => [...readFileSync(file, 'utf8').matchAll(/^export function (\w+)/gm)].map((m) => m[1]).sort();
+  const module = Object.keys(await import('../packages/ristrel/behavior/index.js')).sort();
+  assert.deepEqual(declared('packages/ristrel/behavior/index.d.ts'), module);
+  assert.deepEqual(declared('packages/ristrel/behavior/index.d.cts'), module);
+  const { createRequire } = await import('node:module');
+  assert.deepEqual(Object.keys(createRequire(import.meta.url)('../packages/ristrel/dist/behavior.cjs')).sort(), module);
+});
