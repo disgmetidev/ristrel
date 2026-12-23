@@ -55,7 +55,7 @@ try {
 <h2 id="examples">Examples</h2><h3 id="table-html">table.html</h3>
 <iframe class="demo" title="Running table.html" src="/ristrel/demo/table.html" loading="lazy"></iframe>
 <p class="meta"><a href="/ristrel/demo/table.html">Open table.html alone</a></p>
-<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of table.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of table.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of table.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of table.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;main&quot;</span>&gt;
   &lt;<span class="t-t">h1</span>&gt;Table&lt;/<span class="t-t">h1</span>&gt;
   &lt;<span class="t-t">div</span> <span class="t-a">role</span>=<span class="t-s">&quot;region&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;lines-title&quot;</span> <span class="t-a">tabindex</span>=<span class="t-s">&quot;0&quot;</span>&gt;
     &lt;<span class="t-t">table</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-table&quot;</span>&gt;
@@ -70,10 +70,19 @@ try {
       &lt;/<span class="t-t">tbody</span>&gt;
     &lt;/<span class="t-t">table</span>&gt;
   &lt;/<span class="t-t">div</span>&gt;
+  &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-muted&quot;</span>&gt;Order 2041 is &lt;<span class="t-t">progress</span> <span class="t-a">max</span>=<span class="t-s">&quot;100&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;60&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Order 2041 prepared&quot;</span>&gt;60%&lt;/<span class="t-t">progress</span>&gt; prepared.&lt;/<span class="t-t">p</span>&gt;
+  &lt;<span class="t-t">nav</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-pagination&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Orders&quot;</span>&gt;
+    &lt;<span class="t-t">ul</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#main&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Previous order&quot;</span>&gt;Previous&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#main&quot;</span> <span class="t-a">aria-current</span>=<span class="t-s">&quot;page&quot;</span>&gt;2041&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#main&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Next order&quot;</span>&gt;Next&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;/<span class="t-t">ul</span>&gt;
+  &lt;/<span class="t-t">nav</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div>
 
 <h2 id="anatomy">Anatomy</h2>
-<p><code>table.rl-table</code> with <code>caption</code>, <code>thead</code> and <code>th scope</code>. For narrow screens wrap it in <code>div role=&quot;region&quot; tabindex=&quot;0&quot;</code> with <code>aria-labelledby</code>.</p>
+<p><code>table.rl-table</code> with <code>caption</code>, <code>thead</code> and <code>th scope</code>. Always wrap it in <code>div role=&quot;region&quot; tabindex=&quot;0&quot;</code> with <code>aria-labelledby</code> or <code>aria-label</code>: a table wider than a phone then scrolls inside the region and not the page. <code>ristrel check</code> warns (<code>table-region</code>) when the region is missing.</p>
+<p>More than one page of rows takes the pagination of the extras file (<code>nav.rl-pagination</code>), and a figure that is a share of a whole takes a <code>progress</code> element; both are in the example.</p>
 <h2 id="variants">Variants</h2>
 <p>Numeric columns add <code>rl-align-end</code> to each cell.</p>
 <h2 id="states">States</h2>
@@ -88,6 +97,7 @@ try {
 <h2 id="keyboard">Keyboard</h2>
 <p>Arrow keys scroll the region when it has focus.</p>
 <h2 id="related">Related</h2>
+<p>The recipes use this component with no CSS of their own: <a href="/ristrel/recipes/conference.html">Conference</a>, <a href="/ristrel/recipes/dashboard.html">Dashboard</a>, <a href="/ristrel/recipes/hosting.html">Hosting</a>, <a href="/ristrel/recipes/restaurant.html">Restaurant</a>. Copy the page that is closest to yours and change its content.</p>
 <p><a href="/ristrel/docs/utilities.html">Utilities</a>.</p>
 <p class="meta edit"><a href="https://github.com/disgmetidev/ristrel/edit/main/docs/components/table.md">Edit this page in the repository</a></p>
 <nav aria-label="Previous and next" class="rl-row pager"><a class="step" href="/ristrel/components/surfaces.html" rel="prev"><span>Previous</span><strong>Surfaces</strong></a><a class="step" href="/ristrel/components/tabs.html" rel="next"><span>Next</span><strong>Tabs</strong></a></nav></article>

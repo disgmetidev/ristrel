@@ -262,6 +262,8 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `data-rl-ratio` (`16x9`, `1x1`, `21x9`, `2x3`, `3x4`, `4x3`, `4x5`, `9x16`): On rl-ratio: the shape of the box, such as 16x9, 4x5 or 1x1.
 - `data-rl-sample`: Marks content that was made up for a page or a recipe and must be replaced. It has no style and no script.
 - `data-rl-scrim` (`bottom`, `dark`, `light`): dark, light or bottom on rl-media: the layer that keeps the text over a picture readable.
+- `data-rl-scroll`: On a button: `prev` or `next` moves the scroll row named by `data-rl-scroll-for` by nearly one width. Read by `initScroll`; it has no style.
+- `data-rl-scroll-for`: On a button with `data-rl-scroll`: the `id` of the `rl-scroll-row` to move.
 - `data-rl-shape` (`large`, `pill`): large or pill on rl-surface: the corner radius.
 - `data-rl-side` (`end`, `start`): start or end on rl-dialog: a side panel on that side.
 - `data-rl-size` (`large`, `small`): small or large on rl-band, rl-avatar and others: a smaller or larger step.

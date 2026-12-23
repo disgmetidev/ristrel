@@ -7,9 +7,10 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../lib/dist/ristrel.css">
   <link rel="stylesheet" href="../lib/dist/ristrel-utilities.min.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-extras.min.css">
 </head>
 <body>
-<main class="rl-page">
+<main class="rl-page rl-stack" id="main">
   <h1>Table</h1>
   <div role="region" aria-labelledby="lines-title" tabindex="0">
     <table class="rl-table">
@@ -24,6 +25,14 @@
       </tbody>
     </table>
   </div>
+  <p class="rl-muted">Order 2041 is <progress max="100" value="60" aria-label="Order 2041 prepared">60%</progress> prepared.</p>
+  <nav class="rl-pagination" aria-label="Orders">
+    <ul>
+      <li><a class="rl-button" href="#main" aria-label="Previous order">Previous</a></li>
+      <li><a class="rl-button" href="#main" aria-current="page">2041</a></li>
+      <li><a class="rl-button" href="#main" aria-label="Next order">Next</a></li>
+    </ul>
+  </nav>
 </main>
 </body>
 </html>

@@ -94,7 +94,7 @@ try {
 <h3 id="table-html">table.html</h3>
 <iframe class="demo" title="Running table.html" src="/ristrel/demo/table.html" loading="lazy"></iframe>
 <p class="meta"><a href="/ristrel/demo/table.html">Open table.html alone</a></p>
-<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of table.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of table.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+<div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, HTML of table.html">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, HTML of table.html"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;main&quot;</span>&gt;
   &lt;<span class="t-t">h1</span>&gt;Table&lt;/<span class="t-t">h1</span>&gt;
   &lt;<span class="t-t">div</span> <span class="t-a">role</span>=<span class="t-s">&quot;region&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;lines-title&quot;</span> <span class="t-a">tabindex</span>=<span class="t-s">&quot;0&quot;</span>&gt;
     &lt;<span class="t-t">table</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-table&quot;</span>&gt;
@@ -109,6 +109,14 @@ try {
       &lt;/<span class="t-t">tbody</span>&gt;
     &lt;/<span class="t-t">table</span>&gt;
   &lt;/<span class="t-t">div</span>&gt;
+  &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-muted&quot;</span>&gt;Order 2041 is &lt;<span class="t-t">progress</span> <span class="t-a">max</span>=<span class="t-s">&quot;100&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;60&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Order 2041 prepared&quot;</span>&gt;60%&lt;/<span class="t-t">progress</span>&gt; prepared.&lt;/<span class="t-t">p</span>&gt;
+  &lt;<span class="t-t">nav</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-pagination&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Orders&quot;</span>&gt;
+    &lt;<span class="t-t">ul</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#main&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Previous order&quot;</span>&gt;Previous&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#main&quot;</span> <span class="t-a">aria-current</span>=<span class="t-s">&quot;page&quot;</span>&gt;2041&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#main&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Next order&quot;</span>&gt;Next&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;/<span class="t-t">ul</span>&gt;
+  &lt;/<span class="t-t">nav</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div>
 
 <h2 id="anatomy">Anatomy</h2>
