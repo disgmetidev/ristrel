@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extras</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-extras.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Extras</h1>
+  <h2>Dropdown menu</h2>
+  <div class="rl-row">
+    <button class="rl-button" type="button" popovertarget="account">Account</button>
+    <div class="rl-popover" id="account" popover>
+      <ul class="rl-stack">
+        <li><a class="rl-button" href="#main">Profile</a></li>
+        <li><a class="rl-button" href="#main">Billing</a></li>
+        <li><button class="rl-button" type="button">Sign out</button></li>
+      </ul>
+    </div>
+  </div>
+  <h2>Toast</h2>
+  <div class="rl-row">
+    <button class="rl-button" type="button" id="say">Show a toast</button>
+  </div>
+  <h2>Spinner and progress</h2>
+  <div class="rl-row">
+    <span class="rl-spinner" role="status" aria-label="Loading"></span>
+    <label for="upload">Upload</label>
+    <progress id="upload" max="100" value="40">40%</progress>
+    <label for="wait">Waiting</label>
+    <progress id="wait">Waiting</progress>
+  </div>
+  <h2>Pagination</h2>
+  <nav class="rl-pagination" aria-label="Pages">
+    <ul>
+      <li><a class="rl-button" href="#main" aria-label="Previous page">Previous</a></li>
+      <li><a class="rl-button" href="#main">1</a></li>
+      <li><a class="rl-button" href="#main" aria-current="page">2</a></li>
+      <li><a class="rl-button" href="#main">3</a></li>
+      <li><a class="rl-button" href="#main" aria-label="Next page">Next</a></li>
+    </ul>
+  </nav>
+  <h2>List group</h2>
+  <ul class="rl-list-group">
+    <li><a href="#main" aria-current="true">Inbox</a></li>
+    <li><a href="#main">Drafts</a></li>
+    <li><a href="#main">Sent</a></li>
+    <li>Archive (no link)</li>
+  </ul>
+  <h2>Scroll row with buttons</h2>
+  <div class="rl-row">
+    <button class="rl-button" type="button" data-rl-scroll="prev" data-rl-scroll-for="strip">Previous</button>
+    <button class="rl-button" type="button" data-rl-scroll="next" data-rl-scroll-for="strip">Next</button>
+  </div>
+  <ul class="rl-scroll-row" id="strip" tabindex="0" aria-label="Items">
+    <li class="rl-surface">One</li><li class="rl-surface">Two</li><li class="rl-surface">Three</li><li class="rl-surface">Four</li><li class="rl-surface">Five</li><li class="rl-surface">Six</li>
+  </ul>
+</main>
+<script type="module">
+  import { init, toast } from '../lib/behavior/index.js';
+  init();
+  document.getElementById('say').addEventListener('click', () => toast('Saved.'));
+</script>
+</body>
+</html>

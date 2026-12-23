@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First page: a menu</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Dock and yard</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#orders">Yards</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+</header>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#orders">Yards</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+<main id="top">
+    <section class="rl-band">
+      <h1>Dock and yard</h1>
+      <p>Orders, deliveries and the yards that fill them, on one page.</p>
+      <div class="rl-row">
+        <a class="rl-button" data-rl-emphasis="solid" href="#orders">See the orders</a>
+      </div>
+    </section>
+    <section class="rl-band" id="orders" data-rl-fill="plane">
+      <h2>Yards</h2>
+      <ul class="rl-grid" data-rl-columns="3">
+        <li class="rl-card"><div class="rl-stack"><h3>North yard</h3><p>Open 7:00 to 17:00</p></div></li>
+        <li class="rl-card"><div class="rl-stack"><h3>Harbour yard</h3><p>Open 8:00 to 16:00</p></div></li>
+        <li class="rl-card"><div class="rl-stack"><h3>Hill mill</h3><p>Open 7:30 to 15:30</p></div></li>
+      </ul>
+    </section>
+    <section class="rl-band" id="contact">
+      <h2>Ask for a delivery</h2>
+      <form class="rl-form">
+        <label class="rl-field"><span class="rl-label">Delivery contact</span><input class="rl-input" type="email" placeholder="name@example.com"></label>
+        <label class="rl-field"><span class="rl-label">Yard</span><select class="rl-input"><option>North</option><option>Harbour</option></select></label>
+        <div class="rl-row"><button class="rl-button" type="submit" data-rl-emphasis="solid">Send request</button></div>
+      </form>
+    </section>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

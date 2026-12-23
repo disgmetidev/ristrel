@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-rl-look="warm-craft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ember and Oak: restaurant</title>
+  <meta name="description" content="A restaurant: a menu in tabs, opening hours, a booking dialog and questions in an accordion.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, figures and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#menu-section">Skip to the menu</a>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Ember and Oak</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#menu-section">Menu</a></li>
+      <li><a href="#hours">Hours</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#book">Book a table</a>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+</div>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#menu-section">Menu</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+<dialog class="rl-dialog" id="booking" aria-labelledby="book-title">
+  <form class="rl-stack" id="book" action="#">
+    <h2 id="book-title">Book a table</h2>
+    <label class="rl-field"><span class="rl-label">Name</span><input class="rl-input" name="name" autocomplete="name" required></label>
+    <label class="rl-field"><span class="rl-label">Guests</span><select class="rl-input" name="guests"><option>2</option><option>4</option><option>6</option></select></label>
+    <label class="rl-field"><span class="rl-label">Date</span><input class="rl-input" type="date" name="date" required></label>
+    <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Request the table</button><button class="rl-button" type="button" command="close" commandfor="booking">Cancel</button></div>
+  </form>
+</dialog>
+<main id="top">
+  <section class="rl-split" aria-labelledby="hero-title" data-rl-sample>
+    <div class="rl-stack">
+      <h1 class="rl-display" id="hero-title">Cooked over oak, served at your pace.</h1>
+      <p class="rl-lead">Seasonal plates from a wood fire, a short wine list and a table by the window.</p>
+      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button" command="show-modal" commandfor="booking">Book a table</button><a class="rl-button" href="#menu-section">See the menu</a></div>
+    </div>
+    <img src="../photos/cook-hero.webp" srcset="../photos/cook-hero-640.webp 640w, ../photos/cook-hero.webp 960w" sizes="100vw" width="960" height="640" alt="A table with a pot of soup, bread and fresh ingredients">
+  </section>
+
+  <section class="rl-band" id="menu-section" aria-labelledby="menu-title2" data-rl-sample>
+    <h2 id="menu-title2">The menu this week</h2>
+    <ul class="rl-row" id="courses" data-rl-tabs aria-label="Courses">
+      <li><a class="rl-button" id="tab-starters" href="#starters">Starters</a></li>
+      <li><a class="rl-button" id="tab-mains" href="#mains">Mains</a></li>
+      <li><a class="rl-button" id="tab-desserts" href="#desserts">Desserts</a></li>
+    </ul>
+    <section id="starters"><ul class="rl-catalog">
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-soup.webp" srcset="../photos/cook-soup-640.webp 640w, ../photos/cook-soup.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="675" alt="A bowl of soup with noodles" loading="lazy"></div><div class="rl-stack"><h3>Smoked tomato soup</h3><p>Charred bread and olive oil.</p><span>$ 9</span></div></li>
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-salad.webp" srcset="../photos/cook-salad-640.webp 640w, ../photos/cook-salad.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="A salad of leaves, tomatoes and cheese" loading="lazy"></div><div class="rl-stack"><h3>Ember salad</h3><p>Leaves, roasted tomato, hard cheese.</p><span>$ 11</span></div></li>
+    </ul></section>
+    <section id="mains"><ul class="rl-catalog">
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-pasta.webp" srcset="../photos/cook-pasta-640.webp 640w, ../photos/cook-pasta.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="Pasta shapes piled in a bowl" loading="lazy"></div><div class="rl-stack"><h3>Hand-cut pasta</h3><p>Butter, lemon and a long simmer.</p><span>$ 18</span></div></li>
+    </ul></section>
+    <section id="desserts"><ul class="rl-catalog">
+      <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-dessert.webp" srcset="../photos/cook-dessert-640.webp 640w, ../photos/cook-dessert.webp 809w" sizes="(min-width: 48rem) 33vw, 50vw" width="809" height="539" alt="A small cake with fruit in a deep plate" loading="lazy"></div><div class="rl-stack"><h3>Oak-smoked cake</h3><p>Berries and cream.</p><span>$ 8</span></div></li>
+    </ul></section>
+  </section>
+
+  <section class="rl-band" id="hours" data-rl-fill="plane" aria-labelledby="hours-title" data-rl-sample>
+    <h2 id="hours-title">Opening hours</h2>
+    <div role="region" aria-label="Opening hours table" tabindex="0"><table class="rl-table"><caption>Kitchen hours</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Lunch</th><th scope="col">Dinner</th></tr></thead>
+      <tbody><tr><th scope="row">Tuesday to Friday</th><td>12:00 to 15:00</td><td>18:30 to 22:30</td></tr><tr><th scope="row">Saturday</th><td>12:00 to 16:00</td><td>18:00 to 23:00</td></tr><tr><th scope="row">Sunday</th><td>12:00 to 16:00</td><td>Closed</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section class="rl-band" id="faq" aria-labelledby="faq-title" data-rl-sample>
+    <h2 id="faq-title">Before you come</h2>
+    <div>
+      <details class="rl-accordion" name="faq" open><summary>Do you take large groups?</summary><p>Up to twelve at one table, with a fixed menu.</p></details>
+      <details class="rl-accordion" name="faq"><summary>Can you cook for allergies?</summary><p>Tell us when you book and the kitchen plans the evening around it.</p></details>
+      <details class="rl-accordion" name="faq"><summary>Is there a dress code?</summary><p>No. Come as you are.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">Ember and Oak</strong><p>Wood-fired, nothing hurried.</p></div>
+    <nav class="rl-stack" aria-label="Footer"><h2>Explore</h2><ul class="rl-stack"><li><a href="#top">Home</a></li><li><a href="#menu-section">Menu</a></li><li><a href="#hours">Hours</a></li></ul></nav>
+    <div class="rl-stack"><h2>Contact</h2><p>table@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Ember and Oak.</p>
+</footer>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

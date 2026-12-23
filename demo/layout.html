@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout options</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel.css">
+  <link rel="stylesheet" href="../lib/dist/ristrel-surfaces.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Layout options</h1>
+  <h2>Two columns on a phone, four on a wide page</h2>
+  <ul class="rl-grid" data-rl-columns="2" data-rl-wide="4">
+    <li class="rl-surface">North yard</li><li class="rl-surface">Harbour yard</li><li class="rl-surface">Hill mill</li><li class="rl-surface">Station depot</li>
+  </ul>
+  <h2>Unequal columns</h2>
+  <div class="rl-grid" data-rl-weights="1-3">
+    <nav class="rl-surface" aria-label="Yards"><a href="#main">North yard</a></nav>
+    <div class="rl-surface">The list of orders takes three parts of the width.</div>
+  </div>
+  <h2>A wider item</h2>
+  <ul class="rl-grid" data-rl-columns="3">
+    <li class="rl-surface" data-rl-span="2">The lead item takes two columns</li>
+    <li class="rl-surface">Two</li><li class="rl-surface">Three</li><li class="rl-surface">Four</li>
+    <li class="rl-surface" data-rl-span="full">A row of its own</li>
+  </ul>
+</main>
+</body>
+</html>

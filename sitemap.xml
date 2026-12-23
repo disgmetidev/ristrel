@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://disgmetidev.github.io/ristrel/</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/installation.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/docs/first-page.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/approach.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/ai.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/css-variables.html</loc></url>
@@ -17,6 +18,7 @@
 <url><loc>https://disgmetidev.github.io/ristrel/docs/page-and-sections.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/grid.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/sidebar.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/docs/layout-guide.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/breakpoints.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/containers.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/docs/columns.html</loc></url>
@@ -33,6 +35,7 @@
 <url><loc>https://disgmetidev.github.io/ristrel/components/button.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/code.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/dialog.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/extras.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/form.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/helper-classes.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/labels.html</loc></url>

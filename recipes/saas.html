@@ -4,12 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tallyhouse: SaaS landing recipe</title>
+  <meta name="description" content="A SaaS landing page: hero with signup, features, pricing with a monthly and yearly switch, and questions.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the product, the prices and the text. -->
+  <!-- Everything on this page is sample content (data-rl-sample): replace the product, the prices and the text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#pricing">Skip to pricing</a>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">Tallyhouse</a>
   <nav class="rl-nav" aria-label="Main">
@@ -25,6 +28,7 @@
     <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
   </div>
 </header>
+</div>
 <dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
   <form method="dialog" class="rl-stack">
     <h2 id="menu-title">Menu</h2>
@@ -61,12 +65,25 @@
     </ul>
   </section>
 
+  <section class="rl-split" data-rl-order="reverse" aria-labelledby="desk-title" data-rl-sample>
+    <img src="../photos/saas-desk.webp" srcset="../photos/saas-desk-640.webp 640w, ../photos/saas-desk.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="A laptop, a notebook and a ruler on a white desk" loading="lazy">
+    <div class="rl-stack">
+      <h2 id="desk-title">Made for the person who owns the close</h2>
+      <p>One screen shows what is matched, what is waiting and who is holding it up. When the month ends, nobody has to ask.</p>
+      <a class="rl-button" href="#pricing">See the pricing</a>
+    </div>
+  </section>
+
   <section class="rl-band" id="pricing" aria-labelledby="pricing-title" data-rl-sample>
     <h2 id="pricing-title">Pricing</h2>
+    <div class="rl-row" role="group" aria-label="Billing" data-sim="billing">
+      <button class="rl-pill" type="button" aria-pressed="true" data-value="monthly">Monthly</button>
+      <button class="rl-pill" type="button" aria-pressed="false" data-value="yearly">Yearly, two months free</button>
+    </div>
     <ul class="rl-grid" data-rl-columns="3">
       <li class="rl-surface rl-stack"><h3>Starter</h3><p><strong class="rl-display">$0</strong></p><p>One company, 100 lines a month.</p><a class="rl-button" href="#" data-rl-anchor="end">Start free</a></li>
-      <li class="rl-surface rl-stack" data-rl-elevation="2"><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><strong class="rl-display">$49</strong> a month</p><p>Five companies, unlimited lines, the checklist.</p><a class="rl-button" data-rl-emphasis="solid" href="#" data-rl-anchor="end">Start the trial</a></li>
-      <li class="rl-surface rl-stack"><h3>Firm</h3><p><strong class="rl-display">$199</strong> a month</p><p>Unlimited companies, roles and an audit trail.</p><a class="rl-button" href="#" data-rl-anchor="end">Talk to us</a></li>
+      <li class="rl-surface rl-stack" data-rl-elevation="2"><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><strong class="rl-display" data-monthly="$49" data-yearly="$41">$49</strong> a month</p><p>Five companies, unlimited lines, the checklist.</p><a class="rl-button" data-rl-emphasis="solid" href="#" data-rl-anchor="end">Start the trial</a></li>
+      <li class="rl-surface rl-stack"><h3>Firm</h3><p><strong class="rl-display" data-monthly="$199" data-yearly="$166">$199</strong> a month</p><p>Unlimited companies, roles and an audit trail.</p><a class="rl-button" href="#" data-rl-anchor="end">Talk to us</a></li>
     </ul>
   </section>
 
@@ -94,5 +111,6 @@
   import { init } from '../lib/behavior/index.js';
   init();
 </script>
+<script type="module" src="simulation.js"></script>
 </body>
 </html>

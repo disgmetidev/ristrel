@@ -17,13 +17,82 @@ function describeSamples() {
   }
 }
 // Live theming on the home page: the same markup in each look, one shown at a time.
-for (const chip of all('.live-chips [data-look]')) {
-  chip.addEventListener('click', () => {
-    for (const other of all('.live-chips [data-look]')) other.setAttribute('aria-pressed', String(other === chip));
-    for (const sample of all('.looks .sample')) sample.classList.toggle('is-on', sample.id === `look-${chip.dataset.look}`);
-    one('#said').textContent = `${chip.textContent} theme shown`;
-    describeSamples();
-  });
+const chips = all('.live-chips [data-look]');
+function showLook(chip, announce = true) {
+  for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
+  for (const sample of all('.looks .sample')) {
+    const on = sample.id === `look-${chip.dataset.look}`;
+    sample.classList.toggle('is-on', on);
+    if (on && !calm) sample.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'ease-out' });
+  }
+  if (announce) one('#said').textContent = `${chip.textContent} theme shown`;
+  describeSamples();
+}
+for (const chip of chips) chip.addEventListener('click', () => showLook(chip));
+// Try it: the color mode of the samples, and the starter page written with the look that is shown.
+const modes = all('[data-mode]');
+for (const button of modes) button.addEventListener('click', () => {
+  for (const other of modes) other.setAttribute('aria-pressed', String(other === button));
+  const mode = button.dataset.mode;
+  mode === 'auto' ? one('.looks').removeAttribute('data-rl-theme') : one('.looks').setAttribute('data-rl-theme', mode);
+  one('#said').textContent = `${button.textContent} mode shown`;
+});
+one('#copy-page')?.addEventListener('click', async () => {
+  const chip = chips.find((c) => c.getAttribute('aria-pressed') === 'true');
+  const mode = modes.find((m) => m.getAttribute('aria-pressed') === 'true')?.dataset.mode;
+  let page = one('#home-cdn code').textContent.replace(/ data-rl-look="[^"]*"/, '');
+  page = page.replace('<html lang="en"', `<html lang="en"${chip.dataset.look === 'default' ? '' : ` data-rl-look="${chip.dataset.look}"`}${mode && mode !== 'auto' ? ` data-rl-theme="${mode}"` : ''}`);
+  await navigator.clipboard.writeText(page);
+  one('#said').textContent = `A page with the ${chip.textContent} look was copied`;
+});
+
+// Motion on the home page. It is all Web Animations, it starts only when the thing is in view and the window is visible, it is
+// off when reduced motion is asked for, and everything it moves is complete in the HTML when it does not run.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calm && chips.length) {
+  const rise = [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }];
+  const hero = one('.hero');
+  hero?.animate(rise, { duration: 520, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  // The looks take turns every few seconds while the section is on screen, until the reader touches anything.
+  let turn;
+  let visible = false;
+  const stop = () => { clearInterval(turn); turn = null; stopped = true; };
+  let stopped = false;
+  const live = one('.live');
+  for (const type of ['pointerdown', 'keydown', 'focusin']) live.addEventListener(type, stop, { once: true });
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }, { threshold: 0.4 }).observe(live);
+  setTimeout(() => {
+    if (stopped) return;
+    turn = setInterval(() => {
+      if (!visible || document.hidden) return;
+      const at = chips.findIndex((chip) => chip.getAttribute('aria-pressed') === 'true');
+      showLook(chips[(at + 1) % chips.length], false);
+    }, 4000);
+  }, 3000);
+  // Bands rise into view once; the figures count up to the value that is already written.
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      seen.unobserve(target);
+      if (target.matches('dd')) count(target); else target.animate(rise, { duration: 480, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
+  }, { rootMargin: '0px 0px -10% 0px' });
+  for (const band of all('.figures-band, .icons-band, main > section:not(.live)')) if (band.getBoundingClientRect().top > innerHeight) seen.observe(band);
+  for (const dd of all('.figures dd')) seen.observe(dd);
+  function count(dd) {
+    const text = dd.textContent;
+    const match = text.match(/[\d,]+(\.\d+)?/);
+    if (!match) return;
+    const end = Number(match[0].replace(/,/g, ''));
+    const places = (match[1] ?? '').length ? match[1].length - 1 : 0;
+    const start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 800);
+      dd.textContent = t < 1 ? text.replace(match[0], (end * (1 - (1 - t) ** 3)).toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places })) : text;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
 }
 // The examples in frames are separate pages, so they get the chosen mode too.
 const frames = all('iframe.demo');

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-rl-look="playful">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nightclass: online courses</title>
+  <meta name="description" content="A course platform: a catalog you can filter, a course page with its lessons and a progress bar, and pricing.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, figures and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#catalog">Skip to the courses</a>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Nightclass</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#catalog">Courses</a></li>
+      <li><a href="#course">A course</a></li>
+      <li><a href="#plans">Plans</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#plans">Start free</a>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+</div>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#catalog">Courses</a></li>
+        <li><a href="#course">A course</a></li>
+        <li><a href="#plans">Plans</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+
+<main id="top">
+  <section class="rl-split" data-rl-order="reverse" aria-labelledby="hero-title" data-rl-sample>
+    <img src="../photos/saas-desk.webp" srcset="../photos/saas-desk-640.webp 640w, ../photos/saas-desk.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="A laptop, a notebook and a ruler on a white desk">
+    <div class="rl-stack">
+      <h1 class="rl-display" id="hero-title">Learn a craft in six evenings.</h1>
+      <p class="rl-lead">Short courses with a project at the end, taught by people who do the work.</p>
+      <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="#catalog">Find a course</a></div>
+    </div>
+  </section>
+
+  <section class="rl-band" id="catalog" data-rl-fill="plane" aria-labelledby="cat-title" data-rl-sample>
+    <h2 id="cat-title">Courses</h2>
+    <div class="rl-toolbar">
+      <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Search a course"></div>
+      <div class="rl-row" role="group" aria-label="Level">
+        <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
+        <button class="rl-pill" type="button" aria-pressed="false">Beginner</button>
+        <button class="rl-pill" type="button" aria-pressed="false">Advanced</button>
+      </div>
+    </div>
+    <ul class="rl-catalog">
+      <li class="rl-card" data-group="Beginner" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/blog-chisel.webp" srcset="../photos/blog-chisel-640.webp 640w, ../photos/blog-chisel.webp 800w" sizes="(min-width: 48rem) 33vw, 50vw" width="800" height="600" alt="Six wood carving gouges with pale handles" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">6 lessons</span></p><h3>Wood carving</h3><button class="rl-button" type="button" data-rl-justify="start">Enroll</button></div></li>
+      <li class="rl-card" data-group="Beginner" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/cook-pasta.webp" srcset="../photos/cook-pasta-640.webp 640w, ../photos/cook-pasta.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="Pasta shapes piled in a bowl" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">5 lessons</span></p><h3>Fresh pasta</h3><button class="rl-button" type="button" data-rl-justify="start">Enroll</button></div></li>
+      <li class="rl-card" data-group="Advanced" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/store-workshop.webp" srcset="../photos/store-workshop-640.webp 640w, ../photos/store-workshop.webp 960w" sizes="(min-width: 48rem) 33vw, 50vw" width="960" height="640" alt="A leather card holder, a hammer and stitching tools" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge" data-rl-tone="accent">New</span></p><h3>Leather goods</h3><button class="rl-button" type="button" data-rl-justify="start">Enroll</button></div></li>
+      <li class="rl-card" data-group="Advanced" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-cables.webp" srcset="../photos/host-cables-640.webp 640w, ../photos/host-cables.webp 1024w" sizes="(min-width: 48rem) 33vw, 50vw" width="1024" height="639" alt="Network cables in a rack" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">8 lessons</span></p><h3>Home networks</h3><button class="rl-button" type="button" data-rl-justify="start">Enroll</button></div></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="course" aria-labelledby="course-title" data-rl-sample>
+    <h2 id="course-title">Wood carving: your progress</h2>
+    <div class="rl-stack"><label for="done">Lessons done: 3 of 6</label><progress id="done" max="6" value="3">3 of 6</progress></div>
+    <ol class="rl-list-group">
+      <li><a href="#course" aria-current="true">1. Choosing a gouge</a></li>
+      <li><a href="#course">2. Sharpening</a></li>
+      <li><a href="#course">3. A first spoon</a></li>
+      <li><a href="#course">4. Grain and tear-out</a></li>
+      <li>5. Finishing (locked)</li>
+    </ol>
+    <nav class="rl-pagination" aria-label="Lessons"><ul><li><a class="rl-button" href="#course" aria-label="Previous lesson">Previous</a></li><li><a class="rl-button" href="#course" aria-current="page">3</a></li><li><a class="rl-button" href="#course" aria-label="Next lesson">Next</a></li></ul></nav>
+  </section>
+
+  <section class="rl-band" id="plans" data-rl-fill="plane" aria-labelledby="plans-title" data-rl-sample>
+    <h2 id="plans-title">Plans</h2>
+    <ul class="rl-grid" data-rl-columns="3">
+      <li class="rl-card"><div class="rl-stack"><h3>Free</h3><p>First lesson of every course.</p><span>$ 0</span><button class="rl-button" type="button" data-rl-justify="start">Start free</button></div></li>
+      <li class="rl-card"><div class="rl-stack"><h3>Monthly</h3><p>Every course, cancel any time.</p><span>$ 19 a month</span><button class="rl-button" data-rl-emphasis="solid" type="button" data-rl-justify="start">Subscribe</button></div></li>
+      <li class="rl-card"><div class="rl-stack"><h3>Yearly</h3><p>Two months free.</p><span>$ 190 a year</span><button class="rl-button" type="button" data-rl-justify="start">Subscribe</button></div></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">Nightclass</strong><p>Learn after work.</p></div>
+    <nav class="rl-stack" aria-label="Footer"><h2>Explore</h2><ul class="rl-stack"><li><a href="#top">Home</a></li><li><a href="#catalog">Courses</a></li><li><a href="#course">A course</a></li></ul></nav>
+    <div class="rl-stack"><h2>Contact</h2><p>hello@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Nightclass.</p>
+</footer>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

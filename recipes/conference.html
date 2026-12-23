@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en" data-rl-look="bold-agency">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frontier Summit: conference</title>
+  <meta name="description" content="A conference: a schedule in tabs, speakers, a ticket table and a registration form.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, figures and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#schedule">Skip to the schedule</a>
+<div class="rl-sticky-top">
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Frontier Summit</a>
+  <nav class="rl-nav" aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#venue">Venue</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#tickets">Get tickets</a>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </div>
+</header>
+</div>
+<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
+  <form method="dialog" class="rl-stack">
+    <h2 id="menu-title">Menu</h2>
+    <nav class="rl-nav" aria-label="Menu">
+      <ul class="rl-stack">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#venue">Venue</a></li>
+        <li><a href="#tickets">Tickets</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
+  </form>
+</dialog>
+
+<main id="top">
+  <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="hero-title" data-rl-sample>
+    <img src="../photos/agency-hero.webp" srcset="../photos/agency-hero-640.webp 640w, ../photos/agency-hero.webp 960w" sizes="100vw" width="960" height="640" alt="Orange neon tubes on a dark teal wall">
+    <div class="rl-overlay"><h1 class="rl-display" id="hero-title">Frontier Summit</h1><p class="rl-lead">Two days of talks on building for the open web. 12 and 13 June.</p><a class="rl-button" data-rl-emphasis="solid" href="#tickets">Get tickets</a></div>
+  </section>
+
+  <section class="rl-band" id="schedule" aria-labelledby="sched-title" data-rl-sample>
+    <h2 id="sched-title">Schedule</h2>
+    <ul class="rl-row" id="days" data-rl-tabs aria-label="Days">
+      <li><a class="rl-button" id="tab-day1" href="#day1">Thursday</a></li>
+      <li><a class="rl-button" id="tab-day2" href="#day2">Friday</a></li>
+    </ul>
+    <section id="day1"><ul class="rl-list-group"><li><strong>09:30</strong> Opening keynote</li><li><strong>11:00</strong> Layout without breakpoints</li><li><strong>14:00</strong> Forms that explain themselves</li></ul></section>
+    <section id="day2"><ul class="rl-list-group"><li><strong>10:00</strong> Dark mode, properly</li><li><strong>12:00</strong> Performance on a budget</li><li><strong>15:30</strong> Closing panel</li></ul></section>
+  </section>
+
+  <section class="rl-band" id="venue" data-rl-fill="plane" aria-labelledby="venue-title" data-rl-sample>
+    <h2 id="venue-title">Venue</h2>
+    <ul class="rl-tiles" tabindex="0" aria-label="The venue">
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#venue"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 33vw, 80vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"><span class="rl-overlay">Main hall</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#venue"><img src="../photos/agency-northline.webp" srcset="../photos/agency-northline-640.webp 640w, ../photos/agency-northline.webp 900w" sizes="(min-width: 48rem) 33vw, 80vw" width="900" height="614" alt="A ferry pier sign against a sunset sky" loading="lazy"><span class="rl-overlay">The pier</span></a></li>
+      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#venue"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 33vw, 80vw" width="900" height="600" alt="A pink neon sign that reads Thank you" loading="lazy"><span class="rl-overlay">Lounge</span></a></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="tickets" aria-labelledby="tickets-title" data-rl-sample>
+    <h2 id="tickets-title">Tickets</h2>
+    <div role="region" aria-label="Ticket types table" tabindex="0"><table class="rl-table"><caption>Ticket types</caption>
+      <thead><tr><th scope="col">Ticket</th><th scope="col">Includes</th><th scope="col">Price</th></tr></thead>
+      <tbody><tr><th scope="row">Early</th><td>Both days</td><td>$ 190</td></tr><tr><th scope="row">Regular</th><td>Both days, recordings</td><td>$ 290</td></tr><tr><th scope="row">Student</th><td>Both days</td><td>$ 70</td></tr></tbody>
+    </table></div>
+    <form class="rl-form" action="#">
+      <label class="rl-field"><span class="rl-label">Name</span><input class="rl-input" name="name" autocomplete="name" required></label>
+      <label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label>
+      <label class="rl-field"><span class="rl-label">Ticket</span><select class="rl-input" name="ticket"><option>Early</option><option>Regular</option><option>Student</option></select></label>
+      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Register</button></div>
+    </form>
+  </section>
+</main>
+
+<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <div class="rl-footer">
+    <div class="rl-stack"><strong class="rl-brand">Frontier Summit</strong><p>Two days, one stage.</p></div>
+    <nav class="rl-stack" aria-label="Footer"><h2>Explore</h2><ul class="rl-stack"><li><a href="#top">Home</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#venue">Venue</a></li></ul></nav>
+    <div class="rl-stack"><h2>Contact</h2><p>press@example.com</p></div>
+    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+  </div>
+  <hr class="rl-rule">
+  <p>2026 Frontier Summit.</p>
+</footer>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  init();
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>
