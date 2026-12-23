@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs and segmented control</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Project</h1>
+<div class="rl-segmented" role="group" aria-label="Range">
+  <button type="button" class="rl-button" aria-pressed="true">Day</button>
+  <button type="button" class="rl-button" aria-pressed="false">Week</button>
+  <button type="button" class="rl-button" aria-pressed="false">Month</button>
+</div>
+<div>
+<ul class="rl-row" data-rl-tabs aria-label="Sections">
+  <li><a class="rl-button" href="#overview">Overview</a></li>
+  <li><a class="rl-button" href="#activity">Activity</a></li>
+  <li><a class="rl-button" href="#settings">Settings</a></li>
+</ul>
+<section class="rl-stack" id="overview"><h2>Overview</h2><p>Three deployments this week, none failed.</p></section>
+<section class="rl-stack" id="activity"><h2>Activity</h2><p>Ana merged the billing change on Tuesday.</p></section>
+<section class="rl-stack" id="settings"><h2>Settings</h2><p>Only owners can rename the project.</p></section>
+</div>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

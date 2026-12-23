@@ -1,8 +1,10 @@
 @layer rl.components {
   /* A block of code under a strip that names the language and holds its actions. */
-  .rl-code { border: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); background: var(--rl-code-bg, var(--rl-raised)); min-inline-size: 0; }
+  .rl-code { border: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); background: var(--rl-code-bg, var(--rl-raised)); border-radius: var(--rl-code-radius, var(--rl-radius-tile)); overflow: hidden; min-inline-size: 0; }
   .rl-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rl-space-3); padding-inline: var(--rl-space-3) var(--rl-space-1); min-block-size: var(--rl-control-medium); font-size: var(--rl-text-sm); color: var(--rl-code-head-fg, var(--rl-muted-fg, var(--rl-ink-soft))); background: var(--rl-code-head-bg, var(--rl-muted-bg, var(--rl-plane))); border-block-end: var(--rl-edge-thin) solid var(--rl-code-border, var(--rl-line)); }
-  .rl-code pre { margin: 0; padding: var(--rl-code-padding, var(--rl-space-3)); overflow: auto; }
+  /* A shadow at an edge says there is more that way; a cover scrolls with the code and hides it at the end. */
+  .rl-code pre { margin: 0; padding: var(--rl-code-padding, var(--rl-space-3)); overflow: auto; background: linear-gradient(to right, var(--rl-code-bg, var(--rl-raised)) 1rem, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, var(--rl-code-bg, var(--rl-raised)) 1rem, transparent) right / 2rem 100% no-repeat local, linear-gradient(to right, var(--rl-line-strong), transparent) left / 0.5rem 100% no-repeat scroll, linear-gradient(to left, var(--rl-line-strong), transparent) right / 0.5rem 100% no-repeat scroll; }
+  @media (max-width: 47.99rem), (pointer: coarse) { .rl-code-head .rl-button { min-block-size: var(--rl-control-medium); } }
   .rl-code code, .rl-kbd { font-family: var(--rl-font-code); font-size: var(--rl-text-sm); }
-  .rl-kbd { padding-inline: var(--rl-space-1); background: var(--rl-kbd-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-kbd-border, var(--rl-line)); border-block-end-width: var(--rl-edge-base); }
+  .rl-kbd { padding-inline: var(--rl-space-1); background: var(--rl-kbd-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-kbd-border, var(--rl-line-strong)); border-radius: var(--rl-kbd-radius, var(--rl-radius-soft)); border-block-end-width: var(--rl-edge-base); }
 }

@@ -11,8 +11,11 @@ export const tokens = () => {
 const pairs = [
   ...['ink', 'ink-soft', 'accent', 'alert'].flatMap((text) => [[text, 'ground'], [text, 'plane'], [text, 'raised']]),
   // solid buttons: ground text on a fill
-  ...['accent', 'alert'].map((fill) => ['ground', fill]),
+  ['on-accent', 'accent'], ['ground', 'alert'], ['ok-ink', 'ok-bg'], ['warn-ink', 'warn-bg'],
 ];
+
+// The outline of a field or a button, on every surface one can stand on: 3:1.
+const outlines = ['ground', 'plane', 'raised', 'raised-2'].map((surface) => ['field-edge', surface]);
 
 const luminance = (hex) => [1, 3, 5]
   .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
@@ -27,5 +30,6 @@ export function ratio(a, b) {
 export function contrastFailures({ color }) {
   return ['light', 'dark'].flatMap((mode, index) => pairs
     .filter(([text, surface]) => ratio(color[text][index], color[surface][index]) < 4.5)
+    .concat(outlines.filter(([line, surface]) => ratio(color[line][index], color[surface][index]) < 3))
     .map(([text, surface]) => `${mode}: ${text} on ${surface}`));
 }

@@ -1,5 +1,5 @@
 {
- "ristrel": "0.6.0",
+ "ristrel": "0.7.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -22,6 +22,13 @@
    "text": "`rl-avatar` is a round box for a person: initials in a `span`, or a photograph in an `img`, which is cropped to the circle.",
    "title": "Primitives",
    "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-avatars",
+   "kind": "component",
+   "text": "Other: `rl-avatars` overlaps a row of `rl-avatar`;",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-badge",
@@ -73,6 +80,34 @@
    "page": "components/primitives.html"
   },
   {
+   "name": "rl-chart-area",
+   "kind": "component",
+   "text": "Charts: inline `svg.rl-chart-line`, `rl-chart-area` or `rl-chart-bar`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-chart-bar",
+   "kind": "component",
+   "text": "Charts: inline `svg.rl-chart-line`, `rl-chart-area` or `rl-chart-bar`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-chart-line",
+   "kind": "component",
+   "text": "Charts: inline `svg.rl-chart-line`, `rl-chart-area` or `rl-chart-bar`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-chip",
+   "kind": "component",
+   "text": "`rl-chip` is the same label as `rl-badge`, the name used beside figures and tables.",
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
    "name": "rl-choice",
    "kind": "component",
    "text": "A checkbox or radio goes in `rl-choice`.",
@@ -101,6 +136,13 @@
    "page": "components/code.html"
   },
   {
+   "name": "rl-delta",
+   "kind": "component",
+   "text": "Figures: `div.rl-metric` with `rl-metric-label` and `rl-metric-value`, and an `rl-delta` for the change.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-dialog",
    "kind": "component",
    "text": "`dialog.rl-dialog` with `aria-labelledby`, usually holding `form method=\"dialog\"`.",
@@ -115,11 +157,32 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-docs-layout",
+   "kind": "component",
+   "text": "`div.rl-docs-layout` is a navigation, the text and an `nav.rl-toc`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-empty",
+   "kind": "component",
+   "text": "Waiting and nothing: `rl-skeleton` shapes and `rl-empty`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-error",
    "kind": "component",
    "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "rl-example",
+   "kind": "component",
+   "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-features",
@@ -192,11 +255,32 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-hero-stack",
+   "kind": "component",
+   "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-icon-grid",
+   "kind": "component",
+   "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-icon-link",
    "kind": "component",
    "text": "`rl-icon-link` holds an `svg` and text.",
    "title": "Helper classes",
    "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-icon-tile",
+   "kind": "component",
+   "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-input",
@@ -234,6 +318,13 @@
    "page": "components/extras.html"
   },
   {
+   "name": "rl-logos",
+   "kind": "component",
+   "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-media",
    "kind": "component",
    "text": "`rl-media` is the box.",
@@ -246,6 +337,27 @@
    "text": "Under 48rem the navigation is hidden and the `rl-menu-button` inside the actions shows; that button opens an `rl-dialog` with `data-rl-side=\"start\"` that holds the same links, through `command=\"show-modal\"` and `commandfor`.",
    "title": "Patterns",
    "page": "components/patterns.html"
+  },
+  {
+   "name": "rl-metric",
+   "kind": "component",
+   "text": "Figures: `div.rl-metric` with `rl-metric-label` and `rl-metric-value`, and an `rl-delta` for the change.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-metric-label",
+   "kind": "component",
+   "text": "Figures: `div.rl-metric` with `rl-metric-label` and `rl-metric-value`, and an `rl-delta` for the change.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-metric-value",
+   "kind": "component",
+   "text": "Figures: `div.rl-metric` with `rl-metric-label` and `rl-metric-value`, and an `rl-delta` for the change.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-nav",
@@ -297,6 +409,20 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-plan",
+   "kind": "component",
+   "text": "Plans: `article.rl-plan` with a heading, `rl-plan-price`, a list and a button.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-plan-price",
+   "kind": "component",
+   "text": "Plans: `article.rl-plan` with a heading, `rl-plan-price`, a list and a button.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-popover",
    "kind": "component",
    "text": "Dropdown menu: a `button[popovertarget]` and a `div.rl-popover[popover]`, see popover.",
@@ -332,6 +458,13 @@
    "page": "components/media.html"
   },
   {
+   "name": "rl-release",
+   "kind": "component",
+   "text": "`rl-version-list` and `rl-release` show a changelog.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-row",
    "kind": "component",
    "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
@@ -344,6 +477,13 @@
    "text": "`rl-rule` is a thin line for an `hr`: the reset removes the border of `hr`, so a bare `hr` draws nothing.",
    "title": "Primitives",
    "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-schedule",
+   "kind": "component",
+   "text": "Time: `ul.rl-schedule` of rows that start with `time`;",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-scroll-row",
@@ -360,11 +500,32 @@
    "page": "docs/page-and-sections.html"
   },
   {
+   "name": "rl-segmented",
+   "kind": "component",
+   "text": "Segmented control: `div.rl-segmented[role=\"group\"]` of buttons with `aria-pressed`.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-shell",
+   "kind": "component",
+   "text": "Frames: `div.rl-shell` is a side column and the work beside it.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-sidebar",
    "kind": "component",
    "text": "`rl-sidebar` holds two children: the content and an `aside` or `nav`, which is the side column.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-skeleton",
+   "kind": "component",
+   "text": "Waiting and nothing: `rl-skeleton` shapes and `rl-empty`.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-skip",
@@ -393,6 +554,13 @@
    "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-stat-band",
+   "kind": "component",
+   "text": "`div.rl-stat-band` holds a row of them.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-stretch",
@@ -437,11 +605,25 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-timeline",
+   "kind": "component",
+   "text": "`ol.rl-timeline` of events.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-toast",
    "kind": "component",
    "text": "Toast: `p.rl-toast[popover=\"manual\"][role=\"status\"]`.",
    "title": "Extras",
    "page": "components/extras.html"
+  },
+  {
+   "name": "rl-toc",
+   "kind": "component",
+   "text": "`div.rl-docs-layout` is a navigation, the text and an `nav.rl-toc`.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-toolbar",
@@ -463,6 +645,13 @@
    "text": "`rl-truncate` on a block with one line of text.",
    "title": "Helper classes",
    "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-version-list",
+   "kind": "component",
+   "text": "`rl-version-list` and `rl-release` show a changelog.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-vr",
@@ -1838,6 +2027,7 @@
   {
    "name": "data-rl-elevation",
    "values": [
+    "0",
     "1",
     "2",
     "3"
@@ -1855,6 +2045,13 @@
    "text": "`data-rl-emphasis=\"quiet\"`: no outline or fill until pointed at, for tertiary actions such as Copy.",
    "title": "Button",
    "page": "components/button.html"
+  },
+  {
+   "name": "data-rl-featured",
+   "values": [],
+   "text": "`data-rl-featured` on one plan draws it as a dark panel.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "data-rl-fill",
@@ -1896,9 +2093,20 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "data-rl-level",
+   "values": [
+    "2",
+    "3"
+   ],
+   "text": "`data-rl-level=\"2\"` floats a surface and `\"3\"` is for what sits over the page: a lighter fill and a deeper shadow.",
+   "title": "Surfaces",
+   "page": "components/surfaces.html"
+  },
+  {
    "name": "data-rl-look",
    "values": [
     "bold-agency",
+    "classic",
     "clean-saas",
     "dark-dev",
     "dark-security",
@@ -1930,6 +2138,7 @@
   {
    "name": "data-rl-orphan",
    "values": [
+    "fill",
     "span"
    ],
    "text": "`data-rl-orphan=\"span\"` on `rl-grid`: while the window is under 31rem wide, an odd last item takes both columns, so no item stands alone in a row.",
@@ -1953,11 +2162,19 @@
    "page": "components/media.html"
   },
   {
+   "name": "data-rl-reveal",
+   "values": [],
+   "text": "`data-rl-reveal` on a block reveals it as it is scrolled to.",
+   "title": "Motion",
+   "page": "components/motion.html"
+  },
+  {
    "name": "data-rl-scrim",
    "values": [
     "bottom",
     "dark",
-    "light"
+    "light",
+    "side"
    ],
    "text": "`data-rl-scrim=\"dark\"`: a dark veil over the whole picture, with light text.",
    "title": "Overlay",
@@ -2033,7 +2250,9 @@
    "name": "data-rl-tone",
    "values": [
     "accent",
-    "alert"
+    "alert",
+    "ok",
+    "warn"
    ],
    "text": "`data-rl-tone=\"alert\"` for destructive actions.",
    "title": "Button",
@@ -2070,6 +2289,7 @@
    "values": [
     "1-2",
     "1-3",
+    "11-10",
     "2-1",
     "3-1"
    ],
@@ -2109,76 +2329,34 @@
    "value": "#ffffff"
   },
   {
-   "name": "--rl-color-black",
-   "level": "primitive",
-   "effect": "Palette entry #000000; semantic colors point at it",
-   "value": "#000000"
-  },
-  {
-   "name": "--rl-color-gray-100",
-   "level": "primitive",
-   "effect": "Palette entry #edeef0; semantic colors point at it",
-   "value": "#edeef0"
-  },
-  {
-   "name": "--rl-color-gray-300",
-   "level": "primitive",
-   "effect": "Palette entry #b9bdc5; semantic colors point at it",
-   "value": "#b9bdc5"
-  },
-  {
-   "name": "--rl-color-gray-600",
-   "level": "primitive",
-   "effect": "Palette entry #484b51; semantic colors point at it",
-   "value": "#484b51"
-  },
-  {
-   "name": "--rl-color-gray-850",
-   "level": "primitive",
-   "effect": "Palette entry #2a2c31; semantic colors point at it",
-   "value": "#2a2c31"
-  },
-  {
-   "name": "--rl-color-gray-900",
-   "level": "primitive",
-   "effect": "Palette entry #18191c; semantic colors point at it",
-   "value": "#18191c"
-  },
-  {
    "name": "--rl-color-teal-300",
    "level": "primitive",
-   "effect": "Palette entry #55dbe3; semantic colors point at it",
-   "value": "#55dbe3"
+   "effect": "Palette entry #5fd6db; semantic colors point at it",
+   "value": "#5fd6db"
   },
   {
    "name": "--rl-color-teal-700",
    "level": "primitive",
-   "effect": "Palette entry #00656e; semantic colors point at it",
-   "value": "#00656e"
-  },
-  {
-   "name": "--rl-color-red-300",
-   "level": "primitive",
-   "effect": "Palette entry #ff978d; semantic colors point at it",
-   "value": "#ff978d"
+   "effect": "Palette entry #09747d; semantic colors point at it",
+   "value": "#09747d"
   },
   {
    "name": "--rl-color-red-700",
    "level": "primitive",
-   "effect": "Palette entry #a82015; semantic colors point at it",
-   "value": "#a82015"
+   "effect": "Palette entry #8f2f1a; semantic colors point at it",
+   "value": "#8f2f1a"
   },
   {
    "name": "--rl-font-body",
    "level": "primitive",
    "effect": "Font stack of text and controls",
-   "value": "Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif"
+   "value": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
   },
   {
    "name": "--rl-font-heading",
    "level": "primitive",
    "effect": "Font stack of headings and captions",
-   "value": "Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif"
+   "value": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
   },
   {
    "name": "--rl-space-1",
@@ -2274,25 +2452,25 @@
    "name": "--rl-leading-body",
    "level": "primitive",
    "effect": "Line height of running text",
-   "value": "1.5"
+   "value": "1.55"
   },
   {
    "name": "--rl-control-small",
    "level": "primitive",
    "effect": "Height of small controls",
-   "value": "2rem"
+   "value": "2.25rem"
   },
   {
    "name": "--rl-control-medium",
    "level": "primitive",
    "effect": "Height of controls",
-   "value": "2.25rem"
+   "value": "2.75rem"
   },
   {
    "name": "--rl-control-large",
    "level": "primitive",
    "effect": "Height of large controls",
-   "value": "3rem"
+   "value": "3.125rem"
   },
   {
    "name": "--rl-radius-none",
@@ -2322,7 +2500,7 @@
    "name": "--rl-edge-field",
    "level": "primitive",
    "effect": "Bottom line of a field",
-   "value": "3px"
+   "value": "1px"
   },
   {
    "name": "--rl-edge-strong",
@@ -2346,13 +2524,13 @@
    "name": "--rl-duration-state",
    "level": "primitive",
    "effect": "Duration of a state change",
-   "value": "120ms"
+   "value": "150ms"
   },
   {
    "name": "--rl-ease-state",
    "level": "primitive",
    "effect": "Curve of a state change",
-   "value": "ease-out"
+   "value": "cubic-bezier(0.2, 0.7, 0.2, 1)"
   },
   {
    "name": "--rl-layer-skip",
@@ -2394,25 +2572,25 @@
    "name": "--rl-ground",
    "level": "semantic",
    "effect": "Page color",
-   "value": "light-dark(var(--rl-color-white), var(--rl-color-gray-900))"
+   "value": "light-dark(var(--rl-color-mist-50), var(--rl-color-navy-950))"
   },
   {
    "name": "--rl-plane",
    "level": "semantic",
    "effect": "Second surface: hover, disabled, inactive tab",
-   "value": "light-dark(var(--rl-color-gray-100), var(--rl-color-gray-850))"
+   "value": "light-dark(var(--rl-color-mist-100), var(--rl-color-navy-900))"
   },
   {
    "name": "--rl-ink",
    "level": "semantic",
    "effect": "Text and action lines",
-   "value": "light-dark(var(--rl-color-black), var(--rl-color-white))"
+   "value": "light-dark(var(--rl-color-ink-900), var(--rl-color-ink-50))"
   },
   {
    "name": "--rl-ink-soft",
    "level": "semantic",
    "effect": "Secondary text and quiet lines",
-   "value": "light-dark(var(--rl-color-gray-600), var(--rl-color-gray-300))"
+   "value": "light-dark(var(--rl-color-slate-700), var(--rl-color-slate-300))"
   },
   {
    "name": "--rl-accent",
@@ -2424,7 +2602,7 @@
    "name": "--rl-alert",
    "level": "semantic",
    "effect": "Errors and destructive actions",
-   "value": "light-dark(var(--rl-color-red-700), var(--rl-color-red-300))"
+   "value": "light-dark(var(--rl-color-red-700), var(--rl-color-red-200))"
   },
   {
    "name": "--rl-backdrop",
@@ -2436,13 +2614,13 @@
    "name": "--rl-radius-button",
    "level": "semantic",
    "effect": "Corner of actions",
-   "value": "var(--rl-radius-soft)"
+   "value": "var(--rl-radius-pill)"
   },
   {
    "name": "--rl-radius-field",
    "level": "semantic",
    "effect": "Corner of fields",
-   "value": "var(--rl-radius-none)"
+   "value": "12px"
   },
   {
    "name": "--rl-text-color",
@@ -2460,7 +2638,7 @@
    "name": "--rl-focus-color",
    "level": "semantic",
    "effect": "Focus ring everywhere",
-   "value": "var(--rl-accent)"
+   "value": "var(--rl-ink)"
   },
   {
    "name": "--rl-hover-bg",
@@ -2496,37 +2674,37 @@
    "name": "--rl-action-border",
    "level": "semantic",
    "effect": "Outline of actions and baseline of tabs",
-   "value": "var(--rl-ink-soft)"
+   "value": "var(--rl-field-edge)"
   },
   {
    "name": "--rl-field-border",
    "level": "semantic",
    "effect": "Outline of fields",
-   "value": "var(--rl-ink-soft)"
+   "value": "var(--rl-field-edge)"
   },
   {
    "name": "--rl-field-base",
    "level": "semantic",
    "effect": "Bottom line of fields",
-   "value": "var(--rl-ink-soft)"
+   "value": "var(--rl-field-edge)"
   },
   {
    "name": "--rl-container-border",
    "level": "semantic",
    "effect": "Rules and outlines of containers",
-   "value": "var(--rl-ink-soft)"
+   "value": "var(--rl-line)"
   },
   {
    "name": "--rl-strong-border",
    "level": "semantic",
    "effect": "Heavy rules: table head, menu row mark",
-   "value": "var(--rl-ink)"
+   "value": "var(--rl-line-strong)"
   },
   {
    "name": "--rl-raised-bg",
    "level": "semantic",
    "effect": "Fill of floating surfaces",
-   "value": "var(--rl-ground)"
+   "value": "var(--rl-raised-2)"
   },
   {
    "name": "--rl-muted-bg",
@@ -2550,13 +2728,13 @@
    "name": "--rl-selected-fg",
    "level": "semantic",
    "effect": "Text on a solid fill",
-   "value": "var(--rl-ground)"
+   "value": "var(--rl-on-accent)"
   },
   {
    "name": "--rl-choice-accent",
    "level": "component",
    "effect": "Fill of checked boxes and radios",
-   "value": "var(--rl-ink)"
+   "value": "var(--rl-accent)"
   },
   {
    "name": "--rl-page-bg",
@@ -2592,13 +2770,13 @@
    "name": "--rl-heading-weight",
    "level": "component",
    "effect": "Heading weight",
-   "value": "var(--rl-weight-strong)"
+   "value": "var(--rl-weight-heavy)"
   },
   {
    "name": "--rl-heading-leading",
    "level": "component",
    "effect": "Heading line height",
-   "value": "var(--rl-leading-tight)"
+   "value": "1.08"
   },
   {
    "name": "--rl-h1-size",
@@ -2760,7 +2938,7 @@
    "name": "--rl-button-border",
    "level": "component",
    "effect": "Outline of a button",
-   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+   "value": "var(--rl-action-border, var(--rl-field-edge))"
   },
   {
    "name": "--rl-button-fg",
@@ -2772,7 +2950,7 @@
    "name": "--rl-button-height",
    "level": "component",
    "effect": "Default height",
-   "value": "var(--rl-control-medium)"
+   "value": "var(--rl-control-button)"
   },
   {
    "name": "--rl-button-padding-inline",
@@ -2796,7 +2974,7 @@
    "name": "--rl-button-border-width",
    "level": "component",
    "effect": "Outline width",
-   "value": "var(--rl-edge-base)"
+   "value": "var(--rl-edge-thin)"
   },
   {
    "name": "--rl-button-radius",
@@ -2820,7 +2998,7 @@
    "name": "--rl-button-alert-border",
    "level": "component",
    "effect": "Outline of the alert tone",
-   "value": "var(--rl-error-color, var(--rl-alert))"
+   "value": "transparent"
   },
   {
    "name": "--rl-button-alert-fg",
@@ -2838,7 +3016,7 @@
    "name": "--rl-button-padding-small",
    "level": "component",
    "effect": "Small side padding",
-   "value": "var(--rl-space-3)"
+   "value": "var(--rl-space-4)"
   },
   {
    "name": "--rl-button-size-small",
@@ -2856,7 +3034,7 @@
    "name": "--rl-button-padding-large",
    "level": "component",
    "effect": "Large side padding",
-   "value": "var(--rl-space-6)"
+   "value": "var(--rl-space-8)"
   },
   {
    "name": "--rl-button-bg-hover",
@@ -2886,7 +3064,7 @@
    "name": "--rl-button-bg-solid-hover",
    "level": "component",
    "effect": "Solid button under the pointer",
-   "value": "color-mix(in srgb, var(--_line) 84%, var(--rl-ink))"
+   "value": "color-mix(in srgb, var(--_line) 88%, var(--rl-ink))"
   },
   {
    "name": "--rl-button-bg-solid-active",
@@ -3006,7 +3184,7 @@
    "name": "--rl-input-bg",
    "level": "component",
    "effect": "Field fill",
-   "value": "var(--rl-ground)"
+   "value": "var(--rl-raised)"
   },
   {
    "name": "--rl-input-border-width",
@@ -3018,7 +3196,7 @@
    "name": "--rl-input-border",
    "level": "component",
    "effect": "Outline at rest",
-   "value": "var(--rl-field-border, var(--rl-ink-soft))"
+   "value": "var(--rl-field-border, var(--rl-field-edge))"
   },
   {
    "name": "--rl-input-base-width",
@@ -3030,7 +3208,7 @@
    "name": "--rl-input-base",
    "level": "component",
    "effect": "Bottom line at rest",
-   "value": "var(--rl-field-base, var(--rl-ink-soft))"
+   "value": "var(--rl-field-base, var(--rl-field-edge))"
   },
   {
    "name": "--rl-input-radius",
@@ -3048,13 +3226,13 @@
    "name": "--rl-input-border-hover",
    "level": "component",
    "effect": "Outline under the pointer",
-   "value": "var(--rl-ink)"
+   "value": "var(--rl-ink-soft)"
   },
   {
    "name": "--rl-input-focus-color",
    "level": "component",
    "effect": "Focus ring of a field",
-   "value": "var(--rl-focus-color, var(--rl-accent))"
+   "value": "var(--rl-accent)"
   },
   {
    "name": "--rl-input-border-error",
@@ -3066,7 +3244,7 @@
    "name": "--rl-input-base-width-error",
    "level": "component",
    "effect": "Bottom line when invalid",
-   "value": "var(--rl-edge-strong)"
+   "value": "var(--rl-edge-base)"
   },
   {
    "name": "--rl-input-fg-disabled",
@@ -3132,7 +3310,7 @@
    "name": "--rl-dialog-bg",
    "level": "component",
    "effect": "Dialog fill",
-   "value": "var(--rl-raised-bg, var(--rl-ground))"
+   "value": "var(--rl-raised-bg, var(--rl-raised-2))"
   },
   {
    "name": "--rl-dialog-border-width",
@@ -3144,7 +3322,7 @@
    "name": "--rl-dialog-border",
    "level": "component",
    "effect": "Dialog outline",
-   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+   "value": "var(--rl-container-border, var(--rl-line))"
   },
   {
    "name": "--rl-dialog-backdrop",
@@ -3180,7 +3358,7 @@
    "name": "--rl-popover-bg",
    "level": "component",
    "effect": "Popover fill",
-   "value": "var(--rl-raised-bg, var(--rl-ground))"
+   "value": "var(--rl-raised-bg, var(--rl-raised-2))"
   },
   {
    "name": "--rl-popover-border-width",
@@ -3192,7 +3370,7 @@
    "name": "--rl-popover-border",
    "level": "component",
    "effect": "Popover outline",
-   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+   "value": "var(--rl-container-border, var(--rl-line))"
   },
   {
    "name": "--rl-popover-item-gap",
@@ -3216,7 +3394,7 @@
    "name": "--rl-accordion-rule-color",
    "level": "component",
    "effect": "Rule color",
-   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+   "value": "var(--rl-container-border, var(--rl-line))"
   },
   {
    "name": "--rl-accordion-height",
@@ -3252,7 +3430,7 @@
    "name": "--rl-accordion-focus-color",
    "level": "component",
    "effect": "Focus ring of a header",
-   "value": "var(--rl-focus-color, var(--rl-accent))"
+   "value": "var(--rl-focus-color, var(--rl-ink))"
   },
   {
    "name": "--rl-accordion-marker",
@@ -3288,31 +3466,31 @@
    "name": "--rl-tabs-baseline-width",
    "level": "component",
    "effect": "Baseline width",
-   "value": "var(--rl-edge-base)"
+   "value": "var(--rl-edge-thin)"
   },
   {
    "name": "--rl-tabs-baseline",
    "level": "component",
    "effect": "Baseline color",
-   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+   "value": "var(--rl-line-strong)"
   },
   {
    "name": "--rl-tab-fg",
    "level": "component",
    "effect": "Tab text",
-   "value": "var(--rl-text-color, var(--rl-ink))"
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
   },
   {
    "name": "--rl-tab-bg",
    "level": "component",
    "effect": "Inactive tab fill",
-   "value": "var(--rl-muted-bg, var(--rl-plane))"
+   "value": "transparent"
   },
   {
    "name": "--rl-tab-border-hover",
    "level": "component",
    "effect": "Tab outline under the pointer",
-   "value": "var(--rl-field-border, var(--rl-ink-soft))"
+   "value": "transparent"
   },
   {
    "name": "--rl-tab-bg-hover",
@@ -3330,13 +3508,13 @@
    "name": "--rl-tab-focus-color",
    "level": "component",
    "effect": "Focus ring of a tab",
-   "value": "var(--rl-focus-color, var(--rl-accent))"
+   "value": "var(--rl-focus-color, var(--rl-ink))"
   },
   {
    "name": "--rl-tab-border-selected",
    "level": "component",
    "effect": "Selected tab outline",
-   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+   "value": "transparent"
   },
   {
    "name": "--rl-tab-fg-selected",
@@ -3348,7 +3526,7 @@
    "name": "--rl-tab-bg-selected",
    "level": "component",
    "effect": "Selected tab and panel join",
-   "value": "var(--rl-ground)"
+   "value": "transparent"
   },
   {
    "name": "--rl-table-caption-space",
@@ -3372,13 +3550,13 @@
    "name": "--rl-table-cell-padding-block",
    "level": "component",
    "effect": "Cell padding above and below",
-   "value": "var(--rl-space-2)"
+   "value": "var(--rl-space-3)"
   },
   {
    "name": "--rl-table-cell-padding-inline",
    "level": "component",
    "effect": "Cell side padding",
-   "value": "var(--rl-space-2)"
+   "value": "var(--rl-space-3)"
   },
   {
    "name": "--rl-table-rule-width",
@@ -3390,31 +3568,31 @@
    "name": "--rl-table-rule-color",
    "level": "component",
    "effect": "Row rule color",
-   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+   "value": "var(--rl-container-border, var(--rl-line))"
   },
   {
    "name": "--rl-table-head-fg",
    "level": "component",
    "effect": "Column heading text",
-   "value": "var(--rl-text-color, var(--rl-ink))"
+   "value": "var(--rl-muted-fg, var(--rl-ink-soft))"
   },
   {
    "name": "--rl-table-head-weight",
    "level": "component",
    "effect": "Column heading weight",
-   "value": "var(--rl-weight-strong)"
+   "value": "500"
   },
   {
    "name": "--rl-table-head-rule-width",
    "level": "component",
    "effect": "Head rule width",
-   "value": "var(--rl-edge-base)"
+   "value": "var(--rl-edge-thin)"
   },
   {
    "name": "--rl-table-head-rule",
    "level": "component",
    "effect": "Head rule color",
-   "value": "var(--rl-strong-border, var(--rl-ink))"
+   "value": "var(--rl-strong-border, var(--rl-line-strong))"
   },
   {
    "name": "--rl-notice-padding",
@@ -3444,7 +3622,7 @@
    "name": "--rl-notice-border",
    "level": "component",
    "effect": "Rule color",
-   "value": "var(--rl-container-border, var(--rl-ink-soft))"
+   "value": "var(--rl-container-border, var(--rl-line))"
   },
   {
    "name": "--rl-notice-alert-fg",
@@ -3498,13 +3676,13 @@
    "name": "--rl-skip-bg",
    "level": "component",
    "effect": "Fill",
-   "value": "var(--rl-raised-bg, var(--rl-ground))"
+   "value": "var(--rl-raised-bg, var(--rl-raised-2))"
   },
   {
    "name": "--rl-skip-border",
    "level": "component",
    "effect": "Outline",
-   "value": "var(--rl-action-border, var(--rl-ink-soft))"
+   "value": "var(--rl-action-border, var(--rl-field-edge))"
   },
   {
    "name": "--rl-skip-radius",
@@ -3540,7 +3718,7 @@
    "name": "--rl-progress-color",
    "level": "component",
    "effect": "Filled part of progress",
-   "value": "var(--rl-ink)"
+   "value": "var(--rl-accent)"
   },
   {
    "name": "--rl-popover-min-width",
@@ -3582,7 +3760,7 @@
    "name": "--rl-popover-row-mark",
    "level": "component",
    "effect": "Side mark of a menu row",
-   "value": "var(--rl-strong-border, var(--rl-ink))"
+   "value": "var(--rl-accent)"
   },
   {
    "name": "--rl-accordion-mark",
@@ -3594,7 +3772,7 @@
    "name": "--rl-tab-mark",
    "level": "component",
    "effect": "Top mark of the selected tab",
-   "value": "var(--rl-accent)"
+   "value": "transparent"
   },
   {
    "name": "--rl-input-base-focus",
@@ -3606,25 +3784,25 @@
    "name": "--rl-accordion-bg-open",
    "level": "component",
    "effect": "Header of an open section",
-   "value": "var(--rl-muted-bg, var(--rl-plane))"
+   "value": "transparent"
   },
   {
    "name": "--rl-raised",
    "level": "semantic",
    "effect": "Surface above the page: current navigation item and code",
-   "value": "light-dark(var(--rl-color-white), var(--rl-color-gray-900))"
+   "value": "light-dark(var(--rl-color-white), var(--rl-color-navy-850))"
   },
   {
    "name": "--rl-line",
    "level": "semantic",
    "effect": "Hairline that separates surfaces; not the edge of a control",
-   "value": "light-dark(var(--rl-color-gray-300), var(--rl-color-gray-600))"
+   "value": "light-dark(var(--rl-color-mist-200), var(--rl-color-navy-700))"
   },
   {
    "name": "--rl-font-code",
    "level": "primitive",
    "effect": "Font stack of code and key names",
-   "value": "ui-monospace, Consolas, Menlo, monospace"
+   "value": "ui-monospace, 'SF Mono', Consolas, Menlo, monospace"
   },
   {
    "name": "--rl-nav-item-fg",
@@ -3696,7 +3874,7 @@
    "name": "--rl-kbd-border",
    "level": "component",
    "effect": "Frame of a key name",
-   "value": "var(--rl-line)"
+   "value": "var(--rl-line-strong)"
   },
   {
    "name": "--rl-grid-columns",
@@ -3827,8 +4005,8 @@
   {
    "name": "--rl-text-display",
    "level": "primitive",
-   "effect": "Display size, fluid from 2.5rem to 5rem; optional primitives file",
-   "value": "clamp(2.5rem, 1.25rem + 5vw, 5rem)"
+   "effect": "Display size, fluid from 2.25rem to 4.25rem; optional primitives file",
+   "value": "clamp(2.25rem, 1rem + 4vw, 4.25rem)"
   },
   {
    "name": "--rl-text-lead",
@@ -3966,13 +4144,13 @@
    "name": "--rl-badge-border",
    "level": "component",
    "effect": "Border color of rl-badge",
-   "value": "var(--rl-ink-soft)"
+   "value": "transparent"
   },
   {
    "name": "--rl-badge-radius",
    "level": "component",
    "effect": "Corner radius of rl-badge",
-   "value": "var(--rl-radius-none)"
+   "value": "var(--rl-radius-chip)"
   },
   {
    "name": "--rl-badge-accent-bg",
@@ -3984,7 +4162,7 @@
    "name": "--rl-badge-accent-fg",
    "level": "component",
    "effect": "Text color of rl-badge with data-rl-tone=\"accent\"",
-   "value": "var(--rl-ground)"
+   "value": "var(--rl-on-accent)"
   },
   {
    "name": "--rl-badge-alert-bg",
@@ -4038,7 +4216,7 @@
    "name": "--rl-pill-border",
    "level": "component",
    "effect": "Border color of rl-pill",
-   "value": "var(--rl-ink-soft)"
+   "value": "var(--rl-field-edge)"
   },
   {
    "name": "--rl-pill-radius",
@@ -4056,7 +4234,7 @@
    "name": "--rl-pill-fg-selected",
    "level": "component",
    "effect": "Text color of a pressed or current rl-pill",
-   "value": "var(--rl-ground)"
+   "value": "var(--rl-on-accent)"
   },
   {
    "name": "--rl-pill-bg-selected",
@@ -4086,19 +4264,19 @@
    "name": "--rl-shadow-1",
    "level": "primitive",
    "effect": "Shadow of data-rl-elevation=\"1\": a hairline lift; optional surfaces file",
-   "value": "0 1px 2px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5))"
+   "value": "0 1px 2px color-mix(in srgb, var(--rl-shade) 10%, transparent)"
   },
   {
    "name": "--rl-shadow-2",
    "level": "primitive",
    "effect": "Shadow of data-rl-elevation=\"2\": a raised card",
-   "value": "0 4px 12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5))"
+   "value": "0 16px 36px -16px color-mix(in srgb, var(--rl-shade) 28%, transparent), 0 1px 2px color-mix(in srgb, var(--rl-shade) 8%, transparent)"
   },
   {
    "name": "--rl-shadow-3",
    "level": "primitive",
    "effect": "Shadow of data-rl-elevation=\"3\": a floating panel",
-   "value": "0 12px 32px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.6))"
+   "value": "0 28px 56px -20px color-mix(in srgb, var(--rl-shade) 45%, transparent)"
   },
   {
    "name": "--rl-surface-padding",
@@ -4290,7 +4468,7 @@
    "name": "--rl-brand-tracking",
    "level": "component",
    "effect": "Letter spacing of the brand name",
-   "value": "0.04em"
+   "value": "-0.02em"
   },
   {
    "name": "--rl-brand-case",
@@ -4332,7 +4510,7 @@
    "name": "--rl-card-radius",
    "level": "component",
    "effect": "Corner radius of the card",
-   "value": "var(--rl-radius-soft)"
+   "value": "var(--rl-radius-card)"
   },
   {
    "name": "--rl-card-padding",
@@ -4483,6 +4661,576 @@
    "level": "component",
    "effect": "Font size of the title of a card",
    "value": "var(--rl-text-md)"
+  },
+  {
+   "name": "--rl-color-mist-50",
+   "level": "component",
+   "effect": "50 of color mist",
+   "value": "#edf3f8"
+  },
+  {
+   "name": "--rl-color-navy-950",
+   "level": "component",
+   "effect": "950 of color navy",
+   "value": "#0c1420"
+  },
+  {
+   "name": "--rl-color-mist-100",
+   "level": "component",
+   "effect": "100 of color mist",
+   "value": "#e1eaf3"
+  },
+  {
+   "name": "--rl-color-navy-900",
+   "level": "component",
+   "effect": "900 of color navy",
+   "value": "#121d2c"
+  },
+  {
+   "name": "--rl-color-navy-850",
+   "level": "component",
+   "effect": "850 of color navy",
+   "value": "#19283b"
+  },
+  {
+   "name": "--rl-color-navy-800",
+   "level": "component",
+   "effect": "800 of color navy",
+   "value": "#233751"
+  },
+  {
+   "name": "--rl-color-mist-200",
+   "level": "component",
+   "effect": "200 of color mist",
+   "value": "#d6e1ec"
+  },
+  {
+   "name": "--rl-color-navy-700",
+   "level": "component",
+   "effect": "700 of color navy",
+   "value": "#263a52"
+  },
+  {
+   "name": "--rl-color-mist-300",
+   "level": "component",
+   "effect": "300 of color mist",
+   "value": "#b6c6d6"
+  },
+  {
+   "name": "--rl-color-navy-600",
+   "level": "component",
+   "effect": "600 of color navy",
+   "value": "#33496a"
+  },
+  {
+   "name": "--rl-color-slate-500",
+   "level": "component",
+   "effect": "500 of color slate",
+   "value": "#768799"
+  },
+  {
+   "name": "--rl-color-slate-600",
+   "level": "component",
+   "effect": "600 of color slate",
+   "value": "#6f85a3"
+  },
+  {
+   "name": "--rl-color-ink-900",
+   "level": "component",
+   "effect": "900 of color ink",
+   "value": "#0f1b2a"
+  },
+  {
+   "name": "--rl-color-ink-50",
+   "level": "component",
+   "effect": "50 of color ink",
+   "value": "#e9f1f9"
+  },
+  {
+   "name": "--rl-color-slate-700",
+   "level": "component",
+   "effect": "700 of color slate",
+   "value": "#4a5f75"
+  },
+  {
+   "name": "--rl-color-slate-300",
+   "level": "component",
+   "effect": "300 of color slate",
+   "value": "#9db2c8"
+  },
+  {
+   "name": "--rl-color-teal-950",
+   "level": "component",
+   "effect": "950 of color teal",
+   "value": "#06222a"
+  },
+  {
+   "name": "--rl-color-red-200",
+   "level": "component",
+   "effect": "200 of color red",
+   "value": "#f4b3a3"
+  },
+  {
+   "name": "--rl-color-teal-100",
+   "level": "component",
+   "effect": "100 of color teal",
+   "value": "#d8f1f2"
+  },
+  {
+   "name": "--rl-color-teal-900",
+   "level": "component",
+   "effect": "900 of color teal",
+   "value": "#12383d"
+  },
+  {
+   "name": "--rl-color-teal-800",
+   "level": "component",
+   "effect": "800 of color teal",
+   "value": "#065a61"
+  },
+  {
+   "name": "--rl-color-teal-200",
+   "level": "component",
+   "effect": "200 of color teal",
+   "value": "#7fe3e7"
+  },
+  {
+   "name": "--rl-color-red-100",
+   "level": "component",
+   "effect": "100 of color red",
+   "value": "#fbe3dc"
+  },
+  {
+   "name": "--rl-color-red-950",
+   "level": "component",
+   "effect": "950 of color red",
+   "value": "#3a1f19"
+  },
+  {
+   "name": "--rl-color-navy-1000",
+   "level": "component",
+   "effect": "1000 of color navy",
+   "value": "#020810"
+  },
+  {
+   "name": "--rl-raised-2",
+   "level": "component",
+   "effect": "2 of raised",
+   "value": "light-dark(var(--rl-color-white), var(--rl-color-navy-800))"
+  },
+  {
+   "name": "--rl-line-strong",
+   "level": "component",
+   "effect": "Strong of line",
+   "value": "light-dark(var(--rl-color-mist-300), var(--rl-color-navy-600))"
+  },
+  {
+   "name": "--rl-field-edge",
+   "level": "component",
+   "effect": "Edge of field",
+   "value": "light-dark(var(--rl-color-slate-500), var(--rl-color-slate-600))"
+  },
+  {
+   "name": "--rl-on-accent",
+   "level": "component",
+   "effect": "Accent of on",
+   "value": "light-dark(var(--rl-color-white), var(--rl-color-teal-950))"
+  },
+  {
+   "name": "--rl-ok-bg",
+   "level": "component",
+   "effect": "Background of ok",
+   "value": "light-dark(var(--rl-color-teal-100), var(--rl-color-teal-900))"
+  },
+  {
+   "name": "--rl-ok-ink",
+   "level": "component",
+   "effect": "Ink of ok",
+   "value": "light-dark(var(--rl-color-teal-800), var(--rl-color-teal-200))"
+  },
+  {
+   "name": "--rl-warn-bg",
+   "level": "component",
+   "effect": "Background of warn",
+   "value": "light-dark(var(--rl-color-red-100), var(--rl-color-red-950))"
+  },
+  {
+   "name": "--rl-warn-ink",
+   "level": "component",
+   "effect": "Ink of warn",
+   "value": "light-dark(var(--rl-color-red-700), var(--rl-color-red-200))"
+  },
+  {
+   "name": "--rl-shade",
+   "level": "component",
+   "effect": "Shade of ",
+   "value": "light-dark(var(--rl-color-ink-900), var(--rl-color-navy-1000))"
+  },
+  {
+   "name": "--rl-control-button",
+   "level": "component",
+   "effect": "Button of control",
+   "value": "2.875rem"
+  },
+  {
+   "name": "--rl-radius-tile",
+   "level": "component",
+   "effect": "Tile of radius",
+   "value": "14px"
+  },
+  {
+   "name": "--rl-radius-card",
+   "level": "component",
+   "effect": "Card of radius",
+   "value": "20px"
+  },
+  {
+   "name": "--rl-radius-chip",
+   "level": "component",
+   "effect": "Chip of radius",
+   "value": "var(--rl-radius-pill)"
+  },
+  {
+   "name": "--rl-heading-stretch",
+   "level": "component",
+   "effect": "Stretch of heading",
+   "value": "normal"
+  },
+  {
+   "name": "--rl-heading-tracking",
+   "level": "component",
+   "effect": "Tracking of heading",
+   "value": "-0.03em"
+  },
+  {
+   "name": "--rl-button-alert-bg",
+   "level": "component",
+   "effect": "Background of button alert",
+   "value": "var(--rl-warn-bg)"
+  },
+  {
+   "name": "--rl-button-alert-solid-bg",
+   "level": "component",
+   "effect": "Background of button alert solid",
+   "value": "var(--rl-error-color, var(--rl-alert))"
+  },
+  {
+   "name": "--rl-button-quiet-fg",
+   "level": "component",
+   "effect": "Text color of button quiet",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-button-decoration-hover",
+   "level": "component",
+   "effect": "Hover of button decoration",
+   "value": "none"
+  },
+  {
+   "name": "--rl-button-lift",
+   "level": "component",
+   "effect": "Distance a button moves on hover of button",
+   "value": "-1px"
+  },
+  {
+   "name": "--rl-button-press",
+   "level": "component",
+   "effect": "Scale of a pressed button of button",
+   "value": "0.98"
+  },
+  {
+   "name": "--rl-button-glow",
+   "level": "component",
+   "effect": "Glow of a solid button or focused field of button",
+   "value": "0 10px 24px -10px color-mix(in srgb, var(--_line) 60%, transparent)"
+  },
+  {
+   "name": "--rl-input-ring-width",
+   "level": "component",
+   "effect": "Width of input ring",
+   "value": "var(--rl-edge-base)"
+  },
+  {
+   "name": "--rl-input-ring-offset",
+   "level": "component",
+   "effect": "Offset of input ring",
+   "value": "-1px"
+  },
+  {
+   "name": "--rl-input-glow",
+   "level": "component",
+   "effect": "Glow of a solid button or focused field of input",
+   "value": "0 0 0 4px color-mix(in srgb, var(--rl-accent) 25%, transparent)"
+  },
+  {
+   "name": "--rl-dialog-radius",
+   "level": "component",
+   "effect": "Corner radius of dialog",
+   "value": "var(--rl-radius-card)"
+  },
+  {
+   "name": "--rl-dialog-shadow",
+   "level": "component",
+   "effect": "Shadow of dialog",
+   "value": "var(--rl-shadow-3)"
+  },
+  {
+   "name": "--rl-popover-radius",
+   "level": "component",
+   "effect": "Corner radius of popover",
+   "value": "var(--rl-radius-tile)"
+  },
+  {
+   "name": "--rl-popover-shadow",
+   "level": "component",
+   "effect": "Shadow of popover",
+   "value": "var(--rl-shadow-3)"
+  },
+  {
+   "name": "--rl-popover-mark-width",
+   "level": "component",
+   "effect": "Width of popover mark",
+   "value": "var(--rl-focus-width)"
+  },
+  {
+   "name": "--rl-accordion-side-width",
+   "level": "component",
+   "effect": "Width of accordion side",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-accordion-radius",
+   "level": "component",
+   "effect": "Corner radius of accordion",
+   "value": "var(--rl-radius-tile)"
+  },
+  {
+   "name": "--rl-accordion-bg",
+   "level": "component",
+   "effect": "Background of accordion",
+   "value": "var(--rl-raised)"
+  },
+  {
+   "name": "--rl-accordion-space",
+   "level": "component",
+   "effect": "Space of accordion",
+   "value": "var(--rl-space-2)"
+  },
+  {
+   "name": "--rl-accordion-card-width",
+   "level": "component",
+   "effect": "Width of accordion card",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-accordion-mark-width",
+   "level": "component",
+   "effect": "Width of accordion mark",
+   "value": "0px"
+  },
+  {
+   "name": "--rl-tab-rest-edge",
+   "level": "component",
+   "effect": "Edge of tab rest",
+   "value": "transparent"
+  },
+  {
+   "name": "--rl-tab-radius",
+   "level": "component",
+   "effect": "Corner radius of tab",
+   "value": "var(--rl-radius-field)"
+  },
+  {
+   "name": "--rl-tab-selected-edge",
+   "level": "component",
+   "effect": "Edge of tab selected",
+   "value": "transparent"
+  },
+  {
+   "name": "--rl-tab-underline-width",
+   "level": "component",
+   "effect": "Width of tab underline",
+   "value": "3px"
+  },
+  {
+   "name": "--rl-tab-mark-line",
+   "level": "component",
+   "effect": "Line of tab mark",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-tab-mark-width",
+   "level": "component",
+   "effect": "Width of tab mark",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-table-head-size",
+   "level": "component",
+   "effect": "Size of table head",
+   "value": "var(--rl-text-sm)"
+  },
+  {
+   "name": "--rl-notice-side-width",
+   "level": "component",
+   "effect": "Width of notice side",
+   "value": "var(--rl-edge-thin)"
+  },
+  {
+   "name": "--rl-notice-radius",
+   "level": "component",
+   "effect": "Corner radius of notice",
+   "value": "var(--rl-radius-tile)"
+  },
+  {
+   "name": "--rl-nav-radius",
+   "level": "component",
+   "effect": "Corner radius of nav",
+   "value": "var(--rl-radius-button)"
+  },
+  {
+   "name": "--rl-nav-mark-width",
+   "level": "component",
+   "effect": "Width of nav mark",
+   "value": "0px"
+  },
+  {
+   "name": "--rl-code-radius",
+   "level": "component",
+   "effect": "Corner radius of code",
+   "value": "var(--rl-radius-tile)"
+  },
+  {
+   "name": "--rl-kbd-radius",
+   "level": "component",
+   "effect": "Corner radius of kbd",
+   "value": "var(--rl-radius-soft)"
+  },
+  {
+   "name": "--rl-surface-shadow",
+   "level": "component",
+   "effect": "Shadow of surface",
+   "value": "var(--rl-shadow-1)"
+  },
+  {
+   "name": "--rl-surface-raised-bg",
+   "level": "component",
+   "effect": "Background of surface raised",
+   "value": "var(--rl-raised-2)"
+  },
+  {
+   "name": "--rl-card-shadow",
+   "level": "component",
+   "effect": "Shadow of card",
+   "value": "var(--rl-shadow-2)"
+  },
+  {
+   "name": "--rl-toast-border",
+   "level": "component",
+   "effect": "Border of toast",
+   "value": "var(--rl-line-strong)"
+  },
+  {
+   "name": "--rl-toast-radius",
+   "level": "component",
+   "effect": "Corner radius of toast",
+   "value": "var(--rl-radius-tile)"
+  },
+  {
+   "name": "--rl-toast-shadow",
+   "level": "component",
+   "effect": "Shadow of toast",
+   "value": "var(--rl-shadow-3)"
+  },
+  {
+   "name": "--rl-metric-size",
+   "level": "component",
+   "effect": "Size of metric",
+   "value": "2.75rem"
+  },
+  {
+   "name": "--rl-plan-shadow",
+   "level": "component",
+   "effect": "Shadow of plan",
+   "value": "var(--rl-shadow-2)"
+  },
+  {
+   "name": "--rl-plan-shadow-featured",
+   "level": "component",
+   "effect": "Featured of plan shadow",
+   "value": "var(--rl-shadow-3)"
+  },
+  {
+   "name": "--rl-price-size",
+   "level": "component",
+   "effect": "Size of price",
+   "value": "3.25rem"
+  },
+  {
+   "name": "--rl-shell-height",
+   "level": "component",
+   "effect": "Height of shell",
+   "value": "100vh"
+  },
+  {
+   "name": "--rl-shell-side",
+   "level": "component",
+   "effect": "Side column width of shell",
+   "value": "15rem"
+  },
+  {
+   "name": "--rl-toc-offset",
+   "level": "component",
+   "effect": "Offset of toc",
+   "value": "5rem"
+  },
+  {
+   "name": "--rl-schedule-time",
+   "level": "component",
+   "effect": "Width of the time column of schedule",
+   "value": "5rem"
+  },
+  {
+   "name": "--rl-chart-height",
+   "level": "component",
+   "effect": "Height of chart",
+   "value": "8rem"
+  },
+  {
+   "name": "--rl-chart-color",
+   "level": "component",
+   "effect": "Color of chart",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-icon-tile-size",
+   "level": "component",
+   "effect": "Size of icon tile",
+   "value": "6.5rem"
+  },
+  {
+   "name": "--rl-example-height",
+   "level": "component",
+   "effect": "Height of example",
+   "value": "14rem"
+  },
+  {
+   "name": "--rl-docs-width",
+   "level": "component",
+   "effect": "Widest the documentation layout grows",
+   "value": "90rem"
+  },
+  {
+   "name": "--rl-scroll-cover",
+   "level": "component",
+   "effect": "Color that hides the scroll shadow of a table region at its end",
+   "value": "var(--rl-surface-bg, var(--rl-raised))"
+  },
+  {
+   "name": "--rl-field-min",
+   "level": "component",
+   "effect": "Narrowest a form field is squeezed to",
+   "value": "12rem"
   }
  ],
  "pages": [
@@ -4639,6 +5387,10 @@
    "page": "components/media.html"
   },
   {
+   "title": "Motion",
+   "page": "components/motion.html"
+  },
+  {
    "title": "Navigation and pagination",
    "page": "components/navigation.html"
   },
@@ -4681,6 +5433,10 @@
   {
    "title": "Ratio",
    "page": "docs/helpers-ratio.html"
+  },
+  {
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "title": "Select",
@@ -4770,6 +5526,7 @@
   "labels",
   "layout",
   "media",
+  "motion",
   "native",
   "nav",
   "navigation",
@@ -4779,6 +5536,7 @@
   "popover",
   "primitives",
   "screen",
+  "screens",
   "select",
   "sidebar",
   "skip",
@@ -4786,5 +5544,16 @@
   "table",
   "tabs",
   "themes"
+ ],
+ "packageExamples": [
+  "accordion",
+  "confirm-dialog",
+  "empty-state",
+  "menu",
+  "pagination",
+  "sign-in",
+  "status-table",
+  "tabs",
+  "toasts"
  ]
 }

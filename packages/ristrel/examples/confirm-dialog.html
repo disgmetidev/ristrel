@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirm dialog</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Server</h1>
+<div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="button" command="show-modal" commandfor="confirm">Delete server</button></div>
+<dialog class="rl-dialog" id="confirm" aria-labelledby="confirm-title">
+  <form class="rl-stack" method="dialog">
+    <h2 id="confirm-title">Delete this server?</h2>
+    <p>Its data is removed after 7 days.</p>
+    <div class="rl-row rl-justify-between"><button class="rl-button" value="cancel" autofocus>Cancel</button><button class="rl-button" data-rl-tone="alert" data-rl-emphasis="solid" value="delete">Delete</button></div>
+  </form>
+</dialog>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 // Writes llms.txt, llms-full.txt and AGENTS.md from what the package ships: the stylesheets, tokens/properties.json, tokens/themes.json,
 // the table of files and tokens/vocabulary.json. The names and the values come from the CSS; only the one-line purpose of each class and
 // attribute (vocabulary.json) and the rules below are written by hand, and a test fails when a name has no purpose or a purpose has no name.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { loadVocabulary } from '../packages/ristrel/cli/check.js';
 import { fileRows, NAME } from './files.js';
@@ -72,6 +72,20 @@ function filesTable(v) {
   return v.files.map((row) => `- \`${row.path}\` (${row.gzip.toLocaleString('en-US')} B gzip): ${row.contents}. ${row.cdn}`).join('\n');
 }
 
+// The examples of the package and the screens of the repository are the markup to copy: read from their files, never retyped.
+export function examples() {
+  return [['packages/ristrel/examples', 'examples/ of the npm package'], ['docs/screens', 'docs/screens of the repository']].flatMap(([folder, where]) => {
+    const directory = new URL(`../${folder}/`, import.meta.url);
+    return readdirSync(directory).filter((name) => name.endsWith('.html')).sort().map((name) => {
+      const html = readFileSync(new URL(name, directory), 'utf8').replaceAll('\r\n', '\n');
+      return { name, where, path: `${folder}/${name}`, title: html.match(/<title>(.*?)<\/title>/)[1], body: html.match(/<body>\n([\s\S]*?)\n(?:<script[\s\S]*?<\/script>\n)?<\/body>/)[1] };
+    });
+  });
+}
+
+const exampleList = () => examples().map((e) => `- ${e.title}: \`${e.name}\` in ${e.where}`).join('\n');
+const exampleMarkup = () => examples().map((e) => `### ${e.title} (${e.path})\n\n\`\`\`html\n${e.body}\n\`\`\``).join('\n\n');
+
 // ---- llms.txt: short, with links ----
 export function renderShort() {
   const v = vocabulary();
@@ -110,6 +124,12 @@ Each page is made with \`ristrel-all.min.css\` only. Its buttons, forms and link
 Two things agents got wrong without a rule: a class that starts with \`rl-\` must be in this list, so a hook for a script gets a name without the prefix (or a \`data-\` attribute) and a thing that shows or hides uses the attribute \`hidden\`; and a table goes in a \`div\` with \`role="region"\`, \`tabindex="0"\` and an \`aria-label\`, as in the recipes, so a wide table scrolls inside it. A button that shows only an initial or an icon keeps its visible text inside its \`aria-label\`.
 
 ${recipeLines()}
+
+## Examples
+
+Each is a whole page with no CSS of its own.
+
+${exampleList()}
 
 ## Rules
 
@@ -179,6 +199,12 @@ Set on any ancestor of the element to change it. Do not set them on \`:root\` un
 
 ${propertyLines}
 
+## Examples
+
+The body of each page. The stylesheet is \`ristrel-all.min.css\`; a page with tabs or a validated form also calls \`init\` of the behavior module.
+
+${exampleMarkup()}
+
 ## Where things are
 
 - Site: ${SITE}
@@ -214,6 +240,10 @@ ${EQUIVALENTS.map(([need, use]) => `| ${need} | ${use} |`).join('\n')}
 ## Files
 
 ${filesTable(v)}
+
+## Examples to copy
+
+${exampleList()}
 
 ## Before you finish
 

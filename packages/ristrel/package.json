@@ -1,6 +1,6 @@
 {
   "name": "@disgmetidev/ristrel",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "CSS components and a small behavior module built on native HTML.",
   "keywords": [
     "css",
@@ -66,6 +66,14 @@
       "types": "./dist/css.d.ts",
       "default": "./dist/ristrel-extras.min.css"
     },
+    "./screens.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-screens.min.css"
+    },
+    "./motion.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-motion.min.css"
+    },
     "./themes.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/ristrel-themes.min.css"
@@ -83,6 +91,7 @@
     "behavior",
     "cli",
     "dist",
+    "examples",
     "tokens/tokens.json",
     "CHANGELOG.md",
     "llms.txt",

@@ -2,8 +2,8 @@
   /* Focused, it spans the top of the page: nothing shows through beside it. */
   .rl-skip {
     position: absolute; z-index: var(--rl-layer-skip); inset-block-start: var(--rl-skip-offset, var(--rl-space-2)); inset-inline: var(--rl-skip-offset, var(--rl-space-2));
-    padding: var(--rl-skip-padding, var(--rl-space-3)); font-weight: var(--rl-skip-weight, var(--rl-weight-strong)); text-decoration: none; color: var(--rl-skip-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-skip-bg, var(--rl-raised-bg, var(--rl-ground)));
-    border: var(--rl-edge-base) solid var(--rl-skip-border, var(--rl-action-border, var(--rl-ink-soft))); border-radius: var(--rl-skip-radius, var(--rl-radius-button));
+    padding: var(--rl-skip-padding, var(--rl-space-3)); font-weight: var(--rl-skip-weight, var(--rl-weight-strong)); text-decoration: none; color: var(--rl-skip-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-skip-bg, var(--rl-raised-bg, var(--rl-raised-2)));
+    border: var(--rl-edge-base) solid var(--rl-skip-border, var(--rl-action-border, var(--rl-field-edge))); border-radius: var(--rl-skip-radius, var(--rl-radius-button));
   }
   /* Hidden by clipping, not by display, so it stays in the tab order. */
   .rl-skip:not(:focus) { inset-inline-end: auto; inline-size: 1px; block-size: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

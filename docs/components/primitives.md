@@ -60,7 +60,7 @@ None.
 
 ## Limitations
 
-The display size is fluid between 2.5rem and 5rem and follows the width of the window, not of the band. A band is a container, so `rl-section` inside it reads the band's width. `data-rl-shape="pill"` rounds every button and field inside the element, including a select. `rl-band` does not set a background: use a utility or `data-rl-theme`.
+The display size is fluid between 2.25rem and 4.25rem and follows the width of the window, not of the band. A band is a container, so `rl-section` inside it reads the band's width. `data-rl-shape="pill"` rounds every button and field inside the element, including a select. `rl-band` does not set a background: use a utility or `data-rl-theme`.
 
 ## Related
 

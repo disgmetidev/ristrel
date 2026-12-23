@@ -3,45 +3,17 @@
     "primitive",
     "Palette entry #ffffff; semantic colors point at it"
   ],
-  "--rl-color-black": [
-    "primitive",
-    "Palette entry #000000; semantic colors point at it"
-  ],
-  "--rl-color-gray-100": [
-    "primitive",
-    "Palette entry #edeef0; semantic colors point at it"
-  ],
-  "--rl-color-gray-300": [
-    "primitive",
-    "Palette entry #b9bdc5; semantic colors point at it"
-  ],
-  "--rl-color-gray-600": [
-    "primitive",
-    "Palette entry #484b51; semantic colors point at it"
-  ],
-  "--rl-color-gray-850": [
-    "primitive",
-    "Palette entry #2a2c31; semantic colors point at it"
-  ],
-  "--rl-color-gray-900": [
-    "primitive",
-    "Palette entry #18191c; semantic colors point at it"
-  ],
   "--rl-color-teal-300": [
     "primitive",
-    "Palette entry #55dbe3; semantic colors point at it"
+    "Palette entry #5fd6db; semantic colors point at it"
   ],
   "--rl-color-teal-700": [
     "primitive",
-    "Palette entry #00656e; semantic colors point at it"
-  ],
-  "--rl-color-red-300": [
-    "primitive",
-    "Palette entry #ff978d; semantic colors point at it"
+    "Palette entry #09747d; semantic colors point at it"
   ],
   "--rl-color-red-700": [
     "primitive",
-    "Palette entry #a82015; semantic colors point at it"
+    "Palette entry #8f2f1a; semantic colors point at it"
   ],
   "--rl-font-body": [
     "primitive",
@@ -1149,7 +1121,7 @@
   ],
   "--rl-text-display": [
     "primitive",
-    "Display size, fluid from 2.5rem to 5rem; optional primitives file"
+    "Display size, fluid from 2.25rem to 4.25rem; optional primitives file"
   ],
   "--rl-text-lead": [
     "primitive",
@@ -1586,5 +1558,385 @@
   "--rl-card-title": [
     "component",
     "Font size of the title of a card"
+  ],
+  "--rl-color-mist-50": [
+    "component",
+    "50 of color mist"
+  ],
+  "--rl-color-navy-950": [
+    "component",
+    "950 of color navy"
+  ],
+  "--rl-color-mist-100": [
+    "component",
+    "100 of color mist"
+  ],
+  "--rl-color-navy-900": [
+    "component",
+    "900 of color navy"
+  ],
+  "--rl-color-navy-850": [
+    "component",
+    "850 of color navy"
+  ],
+  "--rl-color-navy-800": [
+    "component",
+    "800 of color navy"
+  ],
+  "--rl-color-mist-200": [
+    "component",
+    "200 of color mist"
+  ],
+  "--rl-color-navy-700": [
+    "component",
+    "700 of color navy"
+  ],
+  "--rl-color-mist-300": [
+    "component",
+    "300 of color mist"
+  ],
+  "--rl-color-navy-600": [
+    "component",
+    "600 of color navy"
+  ],
+  "--rl-color-slate-500": [
+    "component",
+    "500 of color slate"
+  ],
+  "--rl-color-slate-600": [
+    "component",
+    "600 of color slate"
+  ],
+  "--rl-color-ink-900": [
+    "component",
+    "900 of color ink"
+  ],
+  "--rl-color-ink-50": [
+    "component",
+    "50 of color ink"
+  ],
+  "--rl-color-slate-700": [
+    "component",
+    "700 of color slate"
+  ],
+  "--rl-color-slate-300": [
+    "component",
+    "300 of color slate"
+  ],
+  "--rl-color-teal-950": [
+    "component",
+    "950 of color teal"
+  ],
+  "--rl-color-red-200": [
+    "component",
+    "200 of color red"
+  ],
+  "--rl-color-teal-100": [
+    "component",
+    "100 of color teal"
+  ],
+  "--rl-color-teal-900": [
+    "component",
+    "900 of color teal"
+  ],
+  "--rl-color-teal-800": [
+    "component",
+    "800 of color teal"
+  ],
+  "--rl-color-teal-200": [
+    "component",
+    "200 of color teal"
+  ],
+  "--rl-color-red-100": [
+    "component",
+    "100 of color red"
+  ],
+  "--rl-color-red-950": [
+    "component",
+    "950 of color red"
+  ],
+  "--rl-color-navy-1000": [
+    "component",
+    "1000 of color navy"
+  ],
+  "--rl-raised-2": [
+    "component",
+    "2 of raised"
+  ],
+  "--rl-line-strong": [
+    "component",
+    "Strong of line"
+  ],
+  "--rl-field-edge": [
+    "component",
+    "Edge of field"
+  ],
+  "--rl-on-accent": [
+    "component",
+    "Accent of on"
+  ],
+  "--rl-ok-bg": [
+    "component",
+    "Background of ok"
+  ],
+  "--rl-ok-ink": [
+    "component",
+    "Ink of ok"
+  ],
+  "--rl-warn-bg": [
+    "component",
+    "Background of warn"
+  ],
+  "--rl-warn-ink": [
+    "component",
+    "Ink of warn"
+  ],
+  "--rl-shade": [
+    "component",
+    "Shade of "
+  ],
+  "--rl-control-button": [
+    "component",
+    "Button of control"
+  ],
+  "--rl-radius-tile": [
+    "component",
+    "Tile of radius"
+  ],
+  "--rl-radius-card": [
+    "component",
+    "Card of radius"
+  ],
+  "--rl-radius-chip": [
+    "component",
+    "Chip of radius"
+  ],
+  "--rl-heading-stretch": [
+    "component",
+    "Stretch of heading"
+  ],
+  "--rl-heading-tracking": [
+    "component",
+    "Tracking of heading"
+  ],
+  "--rl-button-alert-bg": [
+    "component",
+    "Background of button alert"
+  ],
+  "--rl-button-alert-solid-bg": [
+    "component",
+    "Background of button alert solid"
+  ],
+  "--rl-button-quiet-fg": [
+    "component",
+    "Text color of button quiet"
+  ],
+  "--rl-button-decoration-hover": [
+    "component",
+    "Hover of button decoration"
+  ],
+  "--rl-button-lift": [
+    "component",
+    "Distance a button moves on hover of button"
+  ],
+  "--rl-button-press": [
+    "component",
+    "Scale of a pressed button of button"
+  ],
+  "--rl-button-glow": [
+    "component",
+    "Glow of a solid button or focused field of button"
+  ],
+  "--rl-input-ring-width": [
+    "component",
+    "Width of input ring"
+  ],
+  "--rl-input-ring-offset": [
+    "component",
+    "Offset of input ring"
+  ],
+  "--rl-input-glow": [
+    "component",
+    "Glow of a solid button or focused field of input"
+  ],
+  "--rl-dialog-radius": [
+    "component",
+    "Corner radius of dialog"
+  ],
+  "--rl-dialog-shadow": [
+    "component",
+    "Shadow of dialog"
+  ],
+  "--rl-popover-radius": [
+    "component",
+    "Corner radius of popover"
+  ],
+  "--rl-popover-shadow": [
+    "component",
+    "Shadow of popover"
+  ],
+  "--rl-popover-mark-width": [
+    "component",
+    "Width of popover mark"
+  ],
+  "--rl-accordion-side-width": [
+    "component",
+    "Width of accordion side"
+  ],
+  "--rl-accordion-radius": [
+    "component",
+    "Corner radius of accordion"
+  ],
+  "--rl-accordion-bg": [
+    "component",
+    "Background of accordion"
+  ],
+  "--rl-accordion-space": [
+    "component",
+    "Space of accordion"
+  ],
+  "--rl-accordion-card-width": [
+    "component",
+    "Width of accordion card"
+  ],
+  "--rl-accordion-mark-width": [
+    "component",
+    "Width of accordion mark"
+  ],
+  "--rl-tab-rest-edge": [
+    "component",
+    "Edge of tab rest"
+  ],
+  "--rl-tab-radius": [
+    "component",
+    "Corner radius of tab"
+  ],
+  "--rl-tab-selected-edge": [
+    "component",
+    "Edge of tab selected"
+  ],
+  "--rl-tab-underline-width": [
+    "component",
+    "Width of tab underline"
+  ],
+  "--rl-tab-mark-line": [
+    "component",
+    "Line of tab mark"
+  ],
+  "--rl-tab-mark-width": [
+    "component",
+    "Width of tab mark"
+  ],
+  "--rl-table-head-size": [
+    "component",
+    "Size of table head"
+  ],
+  "--rl-notice-side-width": [
+    "component",
+    "Width of notice side"
+  ],
+  "--rl-notice-radius": [
+    "component",
+    "Corner radius of notice"
+  ],
+  "--rl-nav-radius": [
+    "component",
+    "Corner radius of nav"
+  ],
+  "--rl-nav-mark-width": [
+    "component",
+    "Width of nav mark"
+  ],
+  "--rl-code-radius": [
+    "component",
+    "Corner radius of code"
+  ],
+  "--rl-kbd-radius": [
+    "component",
+    "Corner radius of kbd"
+  ],
+  "--rl-surface-shadow": [
+    "component",
+    "Shadow of surface"
+  ],
+  "--rl-surface-raised-bg": [
+    "component",
+    "Background of surface raised"
+  ],
+  "--rl-card-shadow": [
+    "component",
+    "Shadow of card"
+  ],
+  "--rl-toast-border": [
+    "component",
+    "Border of toast"
+  ],
+  "--rl-toast-radius": [
+    "component",
+    "Corner radius of toast"
+  ],
+  "--rl-toast-shadow": [
+    "component",
+    "Shadow of toast"
+  ],
+  "--rl-metric-size": [
+    "component",
+    "Size of metric"
+  ],
+  "--rl-plan-shadow": [
+    "component",
+    "Shadow of plan"
+  ],
+  "--rl-plan-shadow-featured": [
+    "component",
+    "Featured of plan shadow"
+  ],
+  "--rl-price-size": [
+    "component",
+    "Size of price"
+  ],
+  "--rl-shell-height": [
+    "component",
+    "Height of shell"
+  ],
+  "--rl-shell-side": [
+    "component",
+    "Side column width of shell"
+  ],
+  "--rl-toc-offset": [
+    "component",
+    "Offset of toc"
+  ],
+  "--rl-schedule-time": [
+    "component",
+    "Width of the time column of schedule"
+  ],
+  "--rl-chart-height": [
+    "component",
+    "Height of chart"
+  ],
+  "--rl-chart-color": [
+    "component",
+    "Color of chart"
+  ],
+  "--rl-icon-tile-size": [
+    "component",
+    "Size of icon tile"
+  ],
+  "--rl-example-height": [
+    "component",
+    "Height of example"
+  ],
+  "--rl-docs-width": [
+    "component",
+    "Widest the documentation layout grows"
+  ],
+  "--rl-scroll-cover": [
+    "component",
+    "Color that hides the scroll shadow of a table region at its end"
+  ],
+  "--rl-field-min": [
+    "component",
+    "Narrowest a form field is squeezed to"
   ]
 }

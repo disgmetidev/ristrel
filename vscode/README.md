@@ -20,7 +20,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -34,7 +34,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
     init(document);
   </script>
   -->

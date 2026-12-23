@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.js",
-    "test": "node scripts/build.js && node packages/ristrel-icons/scripts/build.mjs && node --test --test-concurrency=1 \"tests/*.test.js\" \"web/tests/*.test.js\" \"vscode/tests/*.test.js\"",
+    "test": "node scripts/build.js && node packages/ristrel-icons/scripts/build.mjs && node --test --test-concurrency=1 \"tests/*.test.js\" \"web/tests/*.test.js\" \"vscode/tests/*.test.js\" && node scripts/test-package.js",
     "setup:engines": "node scripts/setup-engines.js",
     "test:engines": "node scripts/build.js && node scripts/test-engines.js",
     "serve": "node scripts/serve.js",

@@ -18,10 +18,15 @@ after(async () => {
   server.close();
 });
 
-async function open(file, run) {
+async function open(file, run, look) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto(`http://localhost:${server.address().port}/docs/examples/${file}`);
+  // The bar beside the current link belongs to the flat look (D82).
+  if (look) {
+    await page.addStyleTag({ url: '/packages/ristrel/dist/ristrel-themes.min.css' });
+    await page.evaluate((name) => document.documentElement.setAttribute('data-rl-look', name), look);
+  }
   try {
     await run(page);
   } finally {
@@ -53,7 +58,7 @@ describe('navigation list', () => {
     assert.deepEqual(await bar(page, 'across'), { start: '0px', end: '3px' });
     assert.deepEqual(await bar(page, 'down'), { start: '3px', end: '0px' });
     assert.equal(await page.$eval('#down a:not([aria-current])', (el) => getComputedStyle(el, '::before').content), 'none');
-  }));
+  }, 'classic'));
 });
 
 describe('code block', () => {

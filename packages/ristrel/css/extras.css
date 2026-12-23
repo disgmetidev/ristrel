@@ -2,11 +2,9 @@
   /* A short message that leaves by itself: popover="manual" and role="status". The behavior module's toast() makes one. */
   .rl-toast {
     position: fixed; inset: auto var(--rl-space-4) var(--rl-space-4) auto; margin: 0; max-inline-size: min(24rem, calc(100vw - 2 * var(--rl-space-4)));
-    padding: var(--rl-space-3) var(--rl-space-4); color: var(--rl-ink); background: var(--rl-raised-bg, var(--rl-ground)); border: var(--rl-edge-thin) solid var(--rl-ink); border-radius: var(--rl-radius-soft); box-shadow: 0 var(--rl-edge-base) 0 var(--rl-line);
+    padding: var(--rl-space-3) var(--rl-space-4); color: var(--rl-ink); background: var(--rl-raised-bg, var(--rl-raised-2)); border: var(--rl-edge-thin) solid var(--rl-toast-border, var(--rl-line-strong)); border-radius: var(--rl-toast-radius, var(--rl-radius-tile)); box-shadow: var(--rl-toast-shadow, var(--rl-shadow-3));
   }
   .rl-toast:not(:popover-open) { display: none; }
-  @keyframes rl-toast-in { from { opacity: 0; transform: translateY(0.5rem); } }
-  @media (prefers-reduced-motion: no-preference) { .rl-toast:popover-open { animation: rl-toast-in 0.2s ease-out; } }
 
   /* A ring that turns while something loads. Give it role="status" and a label. With reduced motion it stands still. */
   .rl-spinner { display: inline-block; flex: none; box-sizing: border-box; inline-size: 1.25em; block-size: 1.25em; vertical-align: -0.25em; border: 0.18em solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
@@ -17,10 +15,10 @@
   .rl-pagination > ul { display: flex; flex-wrap: wrap; gap: var(--rl-space-2); margin: 0; padding: 0; list-style: none; }
 
   /* Rows in a box. A link or a button as a row is a target; aria-current marks the chosen row. */
-  .rl-list-group { margin: 0; padding: 0; list-style: none; border: var(--rl-edge-thin) solid var(--rl-line); border-radius: var(--rl-radius-soft); }
+  .rl-list-group { margin: 0; padding: 0; list-style: none; overflow: hidden; border: var(--rl-edge-thin) solid var(--rl-line); border-radius: var(--rl-radius-tile); }
   .rl-list-group > li + li { border-block-start: var(--rl-edge-thin) solid var(--rl-line); }
   .rl-list-group > li { padding: var(--rl-space-3) var(--rl-space-4); }
   .rl-list-group > li > :is(a, button) { display: block; inline-size: calc(100% + 2 * var(--rl-space-4)); margin: calc(-1 * var(--rl-space-3)) calc(-1 * var(--rl-space-4)); padding: var(--rl-space-3) var(--rl-space-4); font: inherit; color: inherit; text-align: start; text-decoration: none; background: transparent; border: 0; cursor: pointer; }
   .rl-list-group > li > :is(a, button):is(:hover, :focus-visible) { background: var(--rl-hover-bg, var(--rl-plane)); }
-  .rl-list-group > li > [aria-current]:not([aria-current="false"]) { font-weight: var(--rl-weight-heavy); border-inline-start: var(--rl-edge-field) solid var(--rl-accent); padding-inline-start: calc(var(--rl-space-4) - var(--rl-edge-field)); }
+  .rl-list-group > li > [aria-current]:not([aria-current="false"]) { font-weight: var(--rl-weight-heavy); border-inline-start: var(--rl-focus-width) solid var(--rl-accent); padding-inline-start: calc(var(--rl-space-4) - var(--rl-focus-width)); }
 }

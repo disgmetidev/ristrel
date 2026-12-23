@@ -679,3 +679,39 @@ attributes, 287 custom properties), a typo in one gives no error, and the docume
 - D78: the home page cause of "0.4.1 on the home page and 0.5.0 on Installation". The gh-pages checkout of the published 0.5.0 holds only 0.5.0 on both pages, so the generated site was consistent and the stale copy came from the reading service that was caching the page. NO verificado from this machine: the live server. A test now fails when two pages, a README, the extension, a snippet or a text file name different versions.
 - D79: `docs/internal/FROM-BOOTSTRAP.md` is internal. A test checks that it is in no public file and that the packed package holds no recipe, photograph, ASSETS.md or internal document.
 - D80: the strict blind test with recipes: two new briefs (hosting, dashboard), an agent that read only `llms.txt`, `llms-full.txt` and the recipes. Results in PROGRESS.md.
+
+## D81 to D95: visual direction (0.7.0)
+
+- D81: the base look is transcribed from `diagnosis/visual/target/ristrel-reference.css`. Two colors differ: accent `#09747d` (the reference `#0a7d86` measures 4.02:1 on the plane) and field edge `#768799` / `#6f85a3` (the reference values are under 3:1 as the outline of a field).
+- D82: tests that assert the flat look of 0.6.0 (fill colors, 3 px field base, 36 px controls, 6 px and square corners, the accent bar on open and current items) now load the same page with `data-rl-look="classic"`. No accessibility threshold changed.
+- D83: the core is 6,879 B gzip, over the 6,600 B target (6,046 B in 0.6.0). The 833 B are the palette and shadow tokens, the pill and card radii, and the hover, pressed and focus states, which every page uses and cannot move to an optional file. The unit cap is 7,100 B and `tests/core-size.json` records 6,879.
+- D84: `data-rl-look="classic"` costs about 0.8 KB gzip of the themes file, over the 0.5 KB target: it restores palette, fonts, sizes, radii, shadows and the marks of five components, all through custom properties. `ristrel-themes.min.css` is 2,759 B and its cap is 3,072 B.
+- D85: `rl-chip` is an alias of `rl-badge` (one rule, two names). `rl-feature` is not added: `rl-features` already draws the block. `rl-surface`, `rl-card`, `rl-hero` and `rl-avatar` are reused.
+- D86: "no orphan" in a grid is `data-rl-orphan="fill"` on `rl-grid` and the default of `rl-stat-band` and `rl-logos`: the items of the last line share its width. `rl-grid` without it keeps its columns, so existing pages do not move.
+- D87: a card lifts on hover only with `data-rl-hover="lift"`, as before. A card that is not a link does not react to the pointer.
+- D88: a solid button shifts toward `ink` on hover, not toward white, so its text keeps 4.5:1 in both schemes.
+- D89: the focus ring of a field follows `--rl-input-focus-color` (accent), not `--rl-focus-color`, which stays for the outline of everything else.
+- D90: motion is its own file (`ristrel-motion.min.css`, 327 B) and part of `ristrel-all`.
+- D91: a featured plan is drawn with `color-scheme: dark` on the card, so its text, chips and button take the dark values without new colors.
+- D92: the accent is also allowed as the default of the checkbox, quiet button, chart and progress hooks (`scripts/check-consistency.js`).
+- D93: a button with `popovertargetaction` draws no menu chevron: it only shows or hides, it does not open a list.
+- D94: the examples of the package (`packages/ristrel/examples/`, 9) and the screens of the site (`docs/screens/`, 12) are the single source of markup. `scripts/llms.js` copies them into the AI files. The examples add 2,128 B to the tarball.
+- D95: `npm test` ends with `scripts/test-package.js`, which derives the file list from `package.json` and requires every example in the tarball.
+
+## D96 to D104: the site on the package (0.7.0)
+
+- D96. The site loads `ristrel-all.min.css` and a short `web/src/site.css` (code colors, live preview frames, search list, icon panel, a few placements). No font of its own: the package uses system stacks, and no font file means no license to register and nothing to preload. The IBM Plex files are no longer copied.
+- D97. What the site lacked went into the package: a documentation layout with a side navigation that stays in view (`rl-docs-layout`), a bar and a weight on the current heading of `rl-toc`, an outline on the chosen icon tile in forced colors, and long words that wrap in releases.
+- D98. Fix in the package: a form in a narrow box of a wide page took two columns, because a container query on `.rl-form` reads the container above it. The two tracks are now always there and a narrow form spans both. Test in `tests/screens.test.js`.
+- D99. New value `data-rl-scrim="side"` on `rl-media`: dark over the first 55% from the start side, clear at the other, from 64rem. Used by the store recipe instead of the full veil.
+- D100. The home page no longer copies a whole page with the chosen look and color mode. The brief asks for a different screen per look; copying one of those screens as a page is what the Examples and the recipes are for.
+- D101. The Examples page renders `packages/ristrel/examples` inside the page, with the ids prefixed. The captures of `docs/examples` stay in the repository for the component pages.
+- D102. Recipe thumbnails are WebP files of 640 by 400, at most 40 KB, made by `scripts/capture-recipes.js` with the browser that runs the tests, so no image library is needed.
+- D103. The dashboard recipe is an `rl-shell` with the figures in an `rl-stat-band` and the chart beside the load by region. The sign-in recipe has two columns.
+- D104. The changelog page is built from the three `CHANGELOG.md` files. The tags come from the first word of each line (New, Fix, Change).
+- D105. The core is 7,079 B gzip, 479 B over the cap of 6,600 B of the brief (6,879 B at the end of the package phase). The difference pays for scroll shadows on code blocks and table regions, touch targets and the form fix, which the site needed and which belong to the library.
+- D106. `rl-shell` and `rl-docs-layout` answer to their own width and not to the window (container queries), so they stack inside a narrow box. A form field is not squeezed under 12rem (`--rl-field-min`).
+- D107. `rl-hero-stack` is one column with a gap under 48rem and overlaps from 48rem.
+- D108. The display size is `clamp(2.25rem, 1rem + 4vw, 4.25rem)` (before 2.5rem to 5rem) and `data-rl-weights="11-10"` makes the column of the text a little wider; the home headline takes 3 lines or fewer at 1440.
+- D109. Caps raised: labels 1,150 to 1,200 B (the mark of a chosen pill in forced colors), overlay 1,000 to 1,100 B (the side scrim of D99).
+- D110. The Copy button of a code block and the links of the footer are 44px high under 48rem as well as on a coarse pointer. The site tests no longer count `about:srcdoc`, which older WebKit reports for a preview frame, as a third-party request: it is not a network request. The bar of the site logo takes the fill of `.logo` and not a variable, which WebKit resolved to the light color in dark mode.

@@ -27,7 +27,7 @@
 
 ## Unequal columns and a wider item
 
-`data-rl-weights` makes two columns of unequal width (`1-2`, `2-1`, `1-3`, `3-1`) from 40rem, one column below. `data-rl-span` on a child makes it two columns wide (`2`) or the whole row (`full`) from 40rem.
+`data-rl-weights` makes two columns of unequal width (`1-2`, `2-1`, `1-3`, `3-1`, and `11-10` for text a little wider than what is beside it) from 40rem, one column below. `data-rl-span` on a child makes it two columns wide (`2`) or the whole row (`full`) from 40rem.
 
 ```html
 <div class="rl-grid" data-rl-weights="1-3">

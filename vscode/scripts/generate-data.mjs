@@ -90,6 +90,7 @@ export function build() {
     properties: props,
     pages,
     examples,
+    packageExamples: readdirSync(new URL('packages/ristrel/examples/', root)).filter((file) => file.endsWith('.html')).map((file) => file.slice(0, -5)).sort(),
   };
 }
 

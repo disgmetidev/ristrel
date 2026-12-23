@@ -13,7 +13,7 @@ export const sources = ['base', 'layout', 'components/button', 'components/form'
   .map((name) => `css/${name}.css`);
 
 // Files that ship next to the core stylesheet and are imported on their own. The core file does not contain them.
-export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/themes.css'];
+export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/screens.css', 'css/motion.css', 'css/themes.css'];
 
 export function tokenCss(tokens) {
   const { palette, color, overlay, ...scales } = tokens;
@@ -28,7 +28,7 @@ export function tokenCss(tokens) {
   :root {
     ${lines.join('\n    ')}
   }
-  @media (prefers-contrast: more) { :root { --rl-ink-soft: var(--rl-ink); --rl-edge-thin: 2px; --rl-edge-base: 3px; --rl-edge-field: 4px; --rl-edge-strong: 5px; } }
+  @media (prefers-contrast: more) { :root { --rl-ink-soft: var(--rl-ink); --rl-edge-thin: 2px; --rl-edge-base: 3px; --rl-edge-field: 2px; --rl-edge-strong: 5px; } }
   @media (prefers-reduced-motion: reduce) { :root { --rl-duration-state: 0s; } }
 }
 `;

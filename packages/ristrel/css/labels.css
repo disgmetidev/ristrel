@@ -1,26 +1,30 @@
 /* Optional labels: badge, pill and rating. A separate file. The core stylesheet does not contain it.
    The star of the rating is the drawing of star-filled in @disgmetidev/ristrel-icons, as a mask, so the file needs no icon package. */
 @layer rl.components {
-  .rl-badge {
+  /* rl-chip is the same label under the name used beside metrics and tables. */
+  :is(.rl-badge, .rl-chip) {
     display: inline-block; padding: var(--rl-badge-padding-block, 0.125rem) var(--rl-badge-padding-inline, var(--rl-space-2));
     font-size: var(--rl-badge-size, var(--rl-text-sm)); font-weight: var(--rl-badge-weight, var(--rl-weight-strong)); line-height: var(--rl-leading-tight);
     color: var(--rl-badge-fg, var(--rl-ink)); background: var(--rl-badge-bg, var(--rl-plane));
-    border: var(--rl-edge-thin) solid var(--rl-badge-border, var(--rl-ink-soft)); border-radius: var(--rl-badge-radius, var(--rl-radius-none));
+    border: var(--rl-edge-thin) solid var(--rl-badge-border, transparent); border-radius: var(--rl-badge-radius, var(--rl-radius-chip));
   }
-  .rl-badge[data-rl-tone="accent"] { --_fill: var(--rl-badge-accent-bg, var(--rl-accent)); color: var(--rl-badge-accent-fg, var(--rl-ground)); background: var(--_fill); border-color: var(--_fill); }
-  .rl-badge[data-rl-tone="alert"] { --_fill: var(--rl-badge-alert-bg, var(--rl-alert)); color: var(--rl-badge-alert-fg, var(--rl-ground)); background: var(--_fill); border-color: var(--_fill); }
+  :is(.rl-badge, .rl-chip)[data-rl-tone="accent"] { --_fill: var(--rl-badge-accent-bg, var(--rl-accent)); color: var(--rl-badge-accent-fg, var(--rl-on-accent)); background: var(--_fill); border-color: var(--_fill); }
+  :is(.rl-badge, .rl-chip)[data-rl-tone="alert"] { --_fill: var(--rl-badge-alert-bg, var(--rl-alert)); color: var(--rl-badge-alert-fg, var(--rl-ground)); background: var(--_fill); border-color: var(--_fill); }
+  /* Status tints: the text stays dark enough on them in both modes. */
+  :is(.rl-badge, .rl-chip)[data-rl-tone="ok"] { color: var(--rl-ok-ink); background: var(--rl-ok-bg); }
+  :is(.rl-badge, .rl-chip)[data-rl-tone="warn"] { color: var(--rl-warn-ink); background: var(--rl-warn-bg); }
 
   .rl-pill {
     display: inline-flex; align-items: center; gap: var(--rl-space-2); min-block-size: var(--rl-pill-height, var(--rl-control-small)); padding-block: 0; padding-inline: var(--rl-pill-padding-inline, var(--rl-space-3));
     font: inherit; font-size: var(--rl-pill-size, var(--rl-text-sm)); font-weight: var(--rl-pill-weight, var(--rl-weight-strong)); text-decoration: none;
     color: var(--rl-pill-fg, var(--rl-ink)); background: var(--rl-pill-bg, transparent);
-    border: var(--rl-edge-thin) solid var(--rl-pill-border, var(--rl-ink-soft)); border-radius: var(--rl-pill-radius, var(--rl-radius-pill, 999px));
+    border: var(--rl-edge-thin) solid var(--rl-pill-border, var(--rl-field-edge)); border-radius: var(--rl-pill-radius, var(--rl-radius-pill, 999px));
   }
   :is(a, button).rl-pill { cursor: pointer; }
   :is(a, button).rl-pill:hover { background: var(--rl-pill-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
-  .rl-pill:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { color: var(--rl-pill-fg-selected, var(--rl-ground)); background: var(--rl-pill-bg-selected, var(--rl-accent)); border-color: var(--rl-pill-bg-selected, var(--rl-accent)); }
+  .rl-pill:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { color: var(--rl-pill-fg-selected, var(--rl-on-accent)); background: var(--rl-pill-bg-selected, var(--rl-accent)); border-color: var(--rl-pill-bg-selected, var(--rl-accent)); }
   @media (forced-colors: active) {
-    .rl-pill:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { color: HighlightText; background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+    .rl-pill:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { color: HighlightText; background: Highlight; border-color: Highlight; text-decoration: underline; forced-color-adjust: none; }
   }
 
   .rl-rating {

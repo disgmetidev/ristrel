@@ -46,7 +46,7 @@ after(async () => {
   rmSync(dist, { recursive: true, force: true });
 });
 
-const css = `${BASE}lib/ristrel.min.css`;
+const css = `${BASE}lib/dist/ristrel-all.min.css`;
 function document_(source) {
   const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Block</title><base href="${origin}${BASE}demo/"><link rel="stylesheet" href="${origin}${css}">`;
   if (/^<!doctype/i.test(source)) return source.replace('href="ristrel.min.css"', `href="${origin}${css}"`).replace(/href="https:\/\/cdn\.jsdelivr\.net\/npm\/@disgmetidev\/ristrel@[^"]*\.css"/, `href="${origin}${css}"`);

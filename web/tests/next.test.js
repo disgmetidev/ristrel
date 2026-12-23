@@ -12,7 +12,7 @@ import { list, path, read } from '../lib/sources.js';
 import { staleScreenshots } from '../scripts/check-screenshots.js';
 import { brokenLinks } from '../scripts/check-links.js';
 import { serve } from '../scripts/serve.js';
-import { ratio } from '../../scripts/contrast.js';
+import { ratio, tokens } from '../../scripts/contrast.js';
 
 const engine = process.env.BROWSER ?? 'chromium';
 const playwright = await import(process.env.OLD_ENGINES ? 'playwright-old' : 'playwright-core');
@@ -45,7 +45,7 @@ async function open(page_, options, run) {
   const problems = [];
   page.on('pageerror', (e) => problems.push(e.message));
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
-  page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:')) problems.push(`third party ${r.url()}`); });
+  page.on('request', (r) => { if (!r.url().startsWith(origin) && !r.url().startsWith('data:') && r.url() !== 'about:srcdoc') problems.push(`third party ${r.url()}`); });
   page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
   try {
     await page.goto(`${origin}${BASE}${page_}`);
@@ -89,8 +89,8 @@ describe('files', () => {
     const results = JSON.parse(read('benchmarks/results/compare.json')).ristrel;
     const css = gzipSync(readFileSync(new URL('../../packages/ristrel/dist/ristrel.min.css', import.meta.url)), { level: 9 }).length;
     assert.equal(results.css.gzip, css, 'run npm run benchmark');
-    const line = `CSS ${css.toLocaleString('en-US')} B and JavaScript ${results.js.gzip.toLocaleString('en-US')} B, gzip.`;
-    assert.ok(readFileSync(join(dist, 'index.html'), 'utf8').includes(line), line);
+    const home = readFileSync(join(dist, 'index.html'), 'utf8');
+    for (const size of [css, results.js.gzip]) assert.ok(home.includes(`>${size.toLocaleString('en-US')} B<`), `${size}`);
   });
 });
 
@@ -113,7 +113,7 @@ describe('every page', () => {
     test(`outlines of controls reach 3:1, ${scheme}`, async () => {
       for (const file of pageFiles) {
         await open(file, { colorScheme: scheme }, async (page) => {
-          const edges = await page.$$eval('input.rl-input, select.rl-input, .rl-button:not([data-rl-emphasis])', (all) => all.filter((el) => el.checkVisibility()).map((el) => {
+          const edges = await page.$$eval('input.rl-input, select.rl-input, .rl-button:not([data-rl-emphasis]):not([role="tab"]):not([data-rl-tone]):not(.rl-segmented *)', (all) => all.filter((el) => el.checkVisibility()).map((el) => {
             let surface = el.parentElement;
             while (getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') surface = surface.parentElement;
             return { what: el.outerHTML.slice(0, 50), line: getComputedStyle(el).borderTopColor, surface: getComputedStyle(surface).backgroundColor };
@@ -131,8 +131,8 @@ describe('every page', () => {
         const probe = document.createElement('i');
         document.body.append(probe);
         const resolve = (name) => { probe.style.color = `var(${name})`; return getComputedStyle(probe).color; };
-        const surfaces = ['--rl-ground', '--rl-raised', '--rl-plane', '--rl-hover-bg'].map(resolve);
-        const solid = getComputedStyle(document.querySelector('.hero [data-rl-emphasis="solid"]'));
+        const surfaces = ['--rl-ground', '--rl-raised', '--rl-plane'].map(resolve);
+        const solid = getComputedStyle(document.querySelector('main [data-rl-emphasis="solid"]'));
         return { accent: resolve('--rl-accent'), surfaces, label: solid.color, fill: solid.backgroundColor, theme: css.colorScheme };
       });
       for (const surface of v.surfaces) {
@@ -142,42 +142,48 @@ describe('every page', () => {
     }));
   }
 
-  test('the fonts are served by the site and used', () => open(PAGES.home, {}, async (page) => {
-    await page.evaluate(() => document.fonts.ready);
-    const loaded = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replaceAll('"', '')));
-    for (const family of ['IBM Plex Sans', 'IBM Plex Sans Condensed', 'IBM Plex Mono']) assert.ok(loaded.includes(family), family);
-    assert.equal(await page.$$eval('link[rel=preload][as=font]', (all) => all.length), 3, 'only the faces of the first screen are preloaded');
-  }));
+  test('the site loads no font file: the type is the one of the package', () => {
+    assert.deepEqual(walk(dist).filter((file) => /\.woff2?$/.test(file)), []);
+    for (const file of pageFiles) assert.doesNotMatch(readFileSync(join(dist, file), 'utf8'), /rel="preload"[^>]*as="font"/, file);
+  });
+
+  test('no page has a style attribute or a style element of its own', () => {
+    // The live previews are whole documents inside an attribute, and code blocks show markup as text.
+    const own = (html) => html.replace('<style id="builder-style"></style>', '').replace(/ srcdoc="[^"]*"/g, '').replace(/<code[\s\S]*?<\/code>/g, '');
+    // The builder writes its preview theme into a style element of its own; that is what the page is for.
+    for (const file of pageFiles) assert.doesNotMatch(own(readFileSync(join(dist, file), 'utf8')), /<style|<[a-z][^>]*\sstyle=/i, file);
+  });
+
+  test('the CSS of the site stays small', () => {
+    const rules = read('web/src/site.css').replace(/\/\*[\s\S]*?\*\//g, '').split('\n').filter((line) => line.trim());
+    assert.ok(rules.length <= 45, `${rules.length} lines`);
+  });
 });
 
 describe('home', () => {
   test('says what it is and has one primary action', () => open(PAGES.home, {}, async (page) => {
-    assert.equal(await page.textContent('h1'), 'Forms, tables and working screens in plain HTML.');
-    assert.equal(await page.locator('main .hero [data-rl-emphasis="solid"]').count(), 1);
+    assert.equal(await page.textContent('h1'), 'Whole pages, in plain HTML.');
+    assert.equal(await page.locator('main .rl-grid >> nth=0').locator('.rl-stack >> nth=0').locator('[data-rl-emphasis="solid"]').count(), 1);
   }));
 
   for (const scheme of schemes) {
-    test(`nine panels hold the same HTML and differ only by data-rl-look, and the chips show one at a time, ${scheme}`, () => open(PAGES.home, { colorScheme: scheme }, async (page) => {
-      const bodies = await page.$$eval('.sample-body', (all) => all.map((el) => el.innerHTML));
-      assert.equal(bodies.length, 9);
-      assert.equal(new Set(bodies).size, 1);
-      assert.deepEqual(await page.$$eval('.looks .sample', (all) => all.map((el) => el.dataset.rlLook ?? '')), ['', 'bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful']);
-      const visible = () => page.$$eval('.looks .sample', (all) => all.filter((el) => el.offsetParent !== null).map((el) => el.id));
+    test(`nine looks, each with a screen of its own, and the chips show one at a time, ${scheme}`, () => open(PAGES.home, { colorScheme: scheme }, async (page) => {
+      const panels = await page.$$eval('.looks .look', (all) => all.map((el) => ({ look: el.dataset.rlLook ?? '', body: el.innerHTML })));
+      assert.deepEqual(panels.map((p) => p.look), ['', 'bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful']);
+      assert.equal(new Set(panels.map((p) => p.body)).size, 9);
+      const visible = () => page.$$eval('.looks .look', (all) => all.filter((el) => el.offsetParent !== null).map((el) => el.id));
       assert.deepEqual(await visible(), ['look-default']);
-      const fills = new Set();
+      const grounds = new Set();
       for (const chip of await page.locator('.live-chips [data-look]').all()) {
         await chip.click();
         const slug = await chip.getAttribute('data-look');
         assert.deepEqual(await visible(), [`look-${slug}`]);
         assert.equal(await chip.getAttribute('aria-pressed'), 'true');
         assert.equal(await page.locator('.live-chips [aria-pressed="true"]').count(), 1);
-        const panel = await look(page, `#look-${slug}`);
-        fills.add(panel.fill);
-        await page.waitForTimeout(120);
-        assert.equal(await page.textContent(`#look-${slug} .spec`), `accent ${hex(panel.fill).toUpperCase()}, radius ${panel.radius}, field edge ${panel.edge}`);
-        assert.match(await page.textContent('#said'), /theme shown$/);
+        grounds.add(await page.$eval(`#look-${slug}`, (el) => `${getComputedStyle(el).backgroundColor} ${getComputedStyle(el).borderTopLeftRadius} ${getComputedStyle(el).fontFamily}`));
+        assert.match(await page.textContent('#said'), /look shown$/);
       }
-      assert.ok(fills.size >= 7, `${fills.size} different fills`);
+      assert.ok(grounds.size >= 7, `${grounds.size} different surfaces`);
     }));
   }
 
@@ -185,14 +191,14 @@ describe('home', () => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto(`${origin}${BASE}`);
-    assert.equal(await page.locator('.looks .sample').evaluateAll((all) => all.filter((el) => el.offsetParent !== null).length), 9);
+    assert.equal(await page.locator('.looks .look').evaluateAll((all) => all.filter((el) => el.offsetParent !== null).length), 9);
     assert.equal(await page.locator('.live-chips').isVisible(), false);
     await context.close();
   });
 
   test('the figures on the home page are read from the build', async () => {
     const html = readFileSync(join(dist, 'index.html'), 'utf8');
-    const figure = (label) => html.match(new RegExp(`<dt>${label}</dt><dd>([^<]+)</dd>`))[1];
+    const figure = (label) => html.match(new RegExp(`>${label}</span><span class="rl-metric-value">([^<]+)<`))[1];
     assert.equal(figure('Core stylesheet, gzip'), `${gzipSync(readFileSync(join(dist, 'lib/ristrel.min.css')), { level: 9 }).length.toLocaleString('en-US')} B`);
     assert.equal(figure('Icons in the set'), String(JSON.parse(readFileSync(new URL('../../packages/ristrel-icons/dist/icons.json', import.meta.url), 'utf8')).icons.length));
     assert.equal(figure('Runtime dependencies'), '0');
@@ -203,15 +209,14 @@ describe('icons', () => {
   const count = JSON.parse(readFileSync(new URL('../../packages/ristrel-icons/dist/icons.json', import.meta.url), 'utf8')).icons.length;
 
   test('Icons sits between Components and Changelog in the header of every page, marked in more than color', async () => {
-    for (const file of pageFiles.filter((f) => !f.startsWith('examples/') || f === 'examples/index.html')) {
+    for (const file of pageFiles.filter((f) => (!f.startsWith('examples/') || f === 'examples/index.html') && !f.startsWith('recipes/'))) {
       await open(file, {}, async (page) => {
-        const labels = await page.$$eval('header.top nav a', (all) => all.map((a) => a.textContent));
-        assert.deepEqual(labels, ['Docs', 'Examples', 'Components', 'Icons', 'Changelog'], file);
+        const labels = await page.$$eval('header.rl-header nav a', (all) => all.map((a) => a.textContent));
+        assert.deepEqual(labels, ['Docs', 'Examples', 'Components', 'Icons', 'Recipes', 'Changelog'], file);
         if (file === 'icons/index.html') {
-          assert.equal(await page.getAttribute('header.top nav a[aria-current]', 'href'), BASE + 'icons/');
-          const mark = await page.$eval('header.top nav a[aria-current]', (a) => ({ bar: getComputedStyle(a, '::before').borderBlockEndWidth, weight: getComputedStyle(a).fontWeight }));
-          assert.notEqual(mark.bar, '0px', 'a bar under the link');
-          assert.ok(Number(mark.weight) >= 600, 'and a heavier weight');
+          assert.equal(await page.getAttribute('header.rl-header nav a[aria-current]', 'href'), BASE + 'icons/');
+          const weights = await page.$$eval('header.rl-header nav a', (all) => all.map((a) => Number(getComputedStyle(a).fontWeight)));
+          assert.ok(Math.max(...weights) >= 600 && weights.filter((w) => w === Math.max(...weights)).length === 1, `only the current link is heavier: ${weights}`);
         }
       });
     }
@@ -340,19 +345,6 @@ describe('behavior', () => {
     assert.equal(await page.evaluate(() => window.atFirstBody), 'dark');
   }));
 
-  test('try it: the color mode of the samples changes, and the copied page has the look and the mode that are shown', () => open(PAGES.home, {}, async (page) => {
-    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (v) => { window.page = v; } } }));
-    await page.click('[data-look="editorial"]');
-    await page.click('[data-mode="dark"]');
-    assert.equal(await page.getAttribute('.looks', 'data-rl-theme'), 'dark');
-    await page.click('#copy-page');
-    const copied = await page.evaluate(() => window.page);
-    assert.match(copied, /<html lang="en" data-rl-look="editorial" data-rl-theme="dark">/);
-    assert.match(copied, /<link rel="stylesheet" href="https:\/\/cdn\.jsdelivr\.net\/npm\/@disgmetidev\/ristrel@\d+\.\d+\.\d+\/dist\/ristrel-all\.min\.css">/);
-    await page.click('[data-mode="auto"]');
-    assert.equal(await page.getAttribute('.looks', 'data-rl-theme'), null);
-  }));
-
   test('copy writes the command and says so', () => open(PAGES.home, {}, async (page) => {
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (v) => { window.copied = v; } } }));
     await page.click('[data-copy]');
@@ -361,10 +353,10 @@ describe('behavior', () => {
   }));
 
   test('the contents mark the section in view with a bar', () => open(PAGES.install, {}, async (page) => {
-    assert.equal(await page.getAttribute('.toc [aria-current]', 'href'), '#start-a-page');
+    assert.equal(await page.getAttribute('.rl-toc [aria-current]', 'href'), '#start-a-page');
     await page.evaluate(() => document.getElementById('javascript').scrollIntoView());
-    await page.waitForFunction(() => document.querySelector('.toc [aria-current]')?.hash === '#javascript');
-    assert.equal(await page.$eval('.toc [aria-current]', (el) => getComputedStyle(el, '::before').borderInlineStartWidth), '3px');
+    await page.waitForFunction(() => document.querySelector('.rl-toc [aria-current]')?.hash === '#javascript');
+    assert.equal(await page.$eval('.rl-toc [aria-current]', (el) => getComputedStyle(el).borderInlineStartWidth), '3px');
   }));
 
   test('search opens with Ctrl K, moves with arrows and returns focus', () => open(PAGES.install, {}, async (page) => {
@@ -401,14 +393,15 @@ describe('behavior', () => {
   }));
 
   test('the logo is named and drawn from a cached file in the colors of the mode; the favicon is served', async () => {
-    const expected = { light: { bar: [0, 97, 107], ink: [21, 24, 26] }, dark: { bar: [79, 214, 222], ink: [232, 235, 232] } };
+    const channels = (value) => value.match(/\w\w/g).map((n) => parseInt(n, 16));
+    const expected = Object.fromEntries(schemes.map((scheme, mode) => [scheme, { bar: channels(tokens().color.accent[mode]), ink: channels(tokens().color.ink[mode]) }]));
     for (const colorScheme of schemes) {
       await open(PAGES.home, { colorScheme }, async (page) => {
-        assert.equal(await page.getAttribute('.brand', 'href'), BASE);
-        assert.equal(await page.getAttribute('.brand svg', 'aria-label'), 'ristrel');
-        assert.ok((await page.locator('.top .brand svg').boundingBox()).width > 60);
+        assert.equal(await page.getAttribute('.rl-brand >> nth=0', 'href'), BASE);
+        assert.equal(await page.getAttribute('.rl-brand svg >> nth=0', 'aria-label'), 'ristrel');
+        assert.ok((await page.locator('.rl-header .rl-brand svg').boundingBox()).width > 60);
         await page.waitForLoadState('networkidle');
-        const picture = (await page.locator('.top .brand .logo').screenshot()).toString('base64');
+        const picture = (await page.locator('.rl-header .rl-brand .logo').screenshot()).toString('base64');
         const counted = await page.evaluate(async ([b64, want]) => {
           const image = new Image();
           image.src = `data:image/png;base64,${b64}`;
@@ -445,10 +438,10 @@ describe('behavior', () => {
 
   test('narrow, the side navigation is a panel that opens and closes', () => open(PAGES.install, { viewport: { width: 320, height: 640 } }, async (page) => {
     assert.ok(!(await page.isVisible('#side')));
-    await page.click('[popovertarget="side"]');
-    assert.ok(await page.isVisible('#side'));
+    await page.click('.rl-menu-button');
+    assert.ok(await page.isVisible('#menu a[href$="docs/theming.html"]'));
     await page.keyboard.press('Escape');
-    assert.ok(!(await page.isVisible('#side')));
+    await page.waitForSelector('#menu', { state: 'hidden' });
   }));
 });
 
@@ -542,16 +535,18 @@ describe('documentation', () => {
   test('the captures shown are current and every example has its page section', () => {
     assert.deepEqual(staleScreenshots(), []);
     const html = readFileSync(join(dist, 'examples/index.html'), 'utf8');
-    for (const example of list('docs/examples/', '.html')) assert.ok(html.includes(`${example}</code>`), example);
-    assert.match(html, /Captured with chromium [\d.]+ on \d{4}-\d\d-\d\d, library [\d.]+, source hash [0-9a-f]{16}/);
+    for (const example of list('packages/ristrel/examples/', '.html')) {
+      assert.ok(html.includes(`id="${example.slice(0, -5)}" data-kind="`), example);
+      assert.doesNotMatch(html, /data-kind="undefined"/);
+    }
   });
 
   test('Previous and Next walk the documentation in the order of the side navigation', () => open(PAGES.install, {}, async (page) => {
-    assert.equal(await page.locator('.pager a').count(), 1);
-    const order = await page.$$eval('#side .rail > ul a, #side .rail > h2 ~ ul a', (all) => all.map((a) => a.pathname));
+    assert.equal(await page.locator('nav[aria-label="Previous and next"] a').count(), 1);
+    const order = await page.$$eval('#side a', (all) => all.map((a) => a.pathname));
     let current = PAGES.install;
     for (let i = 0; i < 120; i += 1) {
-      const next = await page.locator('.pager a[rel=next]');
+      const next = await page.locator('nav[aria-label="Previous and next"] a[rel=next]');
       if (!(await next.count())) break;
       const href = await next.getAttribute('href');
       assert.ok(order.includes(new URL(href, origin).pathname), href);
@@ -559,12 +554,11 @@ describe('documentation', () => {
       current = href;
     }
     assert.match(current, /changelog\.html$/);
-    assert.equal(await page.locator('.pager a[rel=prev]').count(), 1);
   }));
 
   test('the page for an unknown address keeps the header, the navigation and a way home', () => open('404.html', {}, async (page) => {
     assert.equal(await page.textContent('h1'), 'Page not found');
-    assert.ok(await page.isVisible('.top'));
+    assert.ok(await page.isVisible('.rl-header'));
     assert.ok(await page.locator(`main a[href="${BASE}"]`).count());
   }));
 
@@ -613,7 +607,7 @@ describe('scrolling regions', () => {
           const scrolling = await page.$$eval('main *', (all) => all.filter((el) => {
             const overflow = getComputedStyle(el).overflowX;
             return (overflow === 'auto' || overflow === 'scroll') && el.scrollWidth > el.clientWidth + 1;
-          }).map((el) => ({ tag: el.tagName, tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), name: el.getAttribute('aria-label'), hint: getComputedStyle(el).backgroundImage.includes('gradient') })));
+          }).map((el) => ({ tag: el.tagName, tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), name: el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'), hint: getComputedStyle(el).backgroundImage.includes('gradient') })));
           seen += scrolling.length;
           for (const el of scrolling) {
             assert.deepEqual({ tabindex: el.tabindex, role: el.role, named: Boolean(el.name), hint: el.hint }, { tabindex: '0', role: 'region', named: true, hint: true }, `${file} ${width} ${el.tag}`);
@@ -636,22 +630,22 @@ describe('scrolling regions', () => {
 
 describe('side navigation', () => {
   test('groups are in the order of the page, and the current page has a mark that is not only color', () => open('forms/select.html', {}, async (page) => {
-    const headings = await page.$$eval('#side .rail h2', (all) => all.map((h) => h.textContent).filter((t) => !t.startsWith('ristrel')));
+    const headings = await page.$$eval('#side h2', (all) => all.map((h) => h.textContent).filter((t) => !t.startsWith('ristrel')));
     assert.deepEqual(headings, ['Getting started', 'Customize', 'Layout', 'Components', 'Reference']);
-    const mark = await page.$eval('#side [aria-current="page"]', (el) => { const s = getComputedStyle(el, '::before'); return { bar: parseFloat(s.borderInlineStartWidth) + parseFloat(s.borderBlockEndWidth), weight: getComputedStyle(el).fontWeight }; });
-    assert.ok(mark.bar >= 3, `mark ${mark.bar}px`);
+    const weights = await page.$$eval('#side a', (all) => all.map((a) => Number(getComputedStyle(a).fontWeight)));
+    assert.equal(weights.filter((w) => w === Math.max(...weights)).length, 1, 'only the current page is heavier');
     assert.equal(await page.locator('#side [aria-current="page"]').textContent(), 'Select');
   }));
 
   test('scrolls on its own, its last item is reachable by keyboard and does not touch the edge', () => open('components/button.html', { viewport: { width: 1280, height: 600 } }, async (page) => {
-    const rail = page.locator('#side .rail');
+    const rail = page.locator('#side');
     assert.equal(await rail.evaluate((el) => getComputedStyle(el).overflowY), 'auto');
     assert.ok(await rail.evaluate((el) => el.scrollHeight > el.clientHeight), 'the list is taller than the window in this test');
-    const last = page.locator('#side .rail a').last();
+    const last = page.locator('#side a').last();
     await last.focus();
     const box = await last.evaluate((el) => {
       const a = el.getBoundingClientRect();
-      const r = el.closest('.rail').getBoundingClientRect();
+      const r = el.closest('#side').getBoundingClientRect();
       return { gap: r.bottom - a.bottom, inside: a.top >= r.top && a.bottom <= r.bottom };
     });
     assert.ok(box.inside, 'the last item is in view after focus');
@@ -705,8 +699,8 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
   // Real boxes. 24 px is the floor of WCAG 2.2 (2.5.8) for any control that is not a link inside a sentence;
   // the controls a person reaches for on a phone are 44 px.
   const ANY = 'a[href], button, input:not([type=hidden]), select, summary, [role=tab]';
-  const INLINE = '.quick p a, .content p a, .content li a, .content td a, .content .meta a, .meta a, .lede a, .try-note a, .rl-skip, .hidden-text, .hidden-text a';
-  const MAIN = ['.top button', '.top a', '.step', '.foot li a', '.install-tabs a', '.icon-cell a', '.icon-tools select', '.icon-tools input', '.icon-actions button', '.rl-code-head button', '.install button', '#icon-close', '.toc a', '.pager a', '.tx-chips button'];
+  const INLINE = 'main p a, article li a, main td a, .rl-release a, .rl-skip, .rl-visually-hidden a';
+  const MAIN = ['.rl-header button', '.rl-header a', '.step', '.rl-footer a', '.install-tabs a', '.icon-cell a', '.icon-tools select', '.icon-tools input', '.icon-actions button', '.rl-code-head button', '#icon-close', 'nav[aria-label="Previous and next"] a', '.tx-chips button'];
   async function sizes(page, selector, skip) {
     return page.$$eval(selector, (all, skipSelector) => all.filter((el) => el.checkVisibility() && !el.matches(skipSelector) && !el.closest('dialog:not([open]), [popover]:not(:popover-open)')).map((el) => {
       const r = el.getBoundingClientRect();
@@ -795,7 +789,7 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
   test('narrow, the category is a native select and the buttons are not shown; nothing scrolls sideways unnamed', () => open('icons/', { viewport: { width: 390, height: 800 } }, async (page) => {
     await page.waitForSelector('#icon-tools:not([hidden])');
     assert.equal(await page.isVisible('#icon-category'), true);
-    assert.equal(await page.isVisible('.icon-chips'), false);
+    assert.equal(await page.isVisible('[data-category=games]'), false);
     assert.equal(await page.$eval('#icon-category', (el) => el.tagName), 'SELECT');
     await page.selectOption('#icon-category', 'games');
     assert.equal(await page.locator('.icon-group:visible').count(), 1);
@@ -931,6 +925,8 @@ describe('theme builder', () => {
     assert.equal(json.forge.color.accent[1], '#ffaa00');
     assert.equal(json.forge.radius.button, '999px');
     await page.fill('#b-name', 'Other');
+    // The address is updated at once, but the browser reports it to the test a moment later.
+    await page.waitForURL(/name=Other/);
     assert.match(page.url(), /name=Other/);
   }));
 

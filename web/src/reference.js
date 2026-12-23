@@ -156,7 +156,7 @@ function mediaTable() {
 
 function optimizeFacts() {
   const file = (name) => read(`packages/ristrel/dist/${name}`);
-  const rows = ['ristrel.css', 'ristrel.min.css', 'ristrel-utilities.min.css', 'ristrel-primitives.min.css', 'ristrel-labels.min.css', 'ristrel-surfaces.min.css', 'ristrel-overlay.min.css', 'ristrel-patterns.min.css', 'ristrel-extras.min.css', 'ristrel-themes.min.css'].map((name) => [code(name), num(Buffer.byteLength(file(name))), num(gz(file(name)))]);
+  const rows = ['ristrel.css', 'ristrel.min.css', 'ristrel-utilities.min.css', 'ristrel-primitives.min.css', 'ristrel-labels.min.css', 'ristrel-surfaces.min.css', 'ristrel-overlay.min.css', 'ristrel-patterns.min.css', 'ristrel-extras.min.css', 'ristrel-screens.min.css', 'ristrel-motion.min.css', 'ristrel-themes.min.css'].map((name) => [code(name), num(Buffer.byteLength(file(name))), num(gz(file(name)))]);
   const bundle = (source) => {
     const out = buildSync({ stdin: { contents: source, resolveDir: fileURLToPath(new URL('../../packages/ristrel/behavior/', import.meta.url)), loader: 'js' }, bundle: true, minify: true, write: false, format: 'esm' });
     return gz(out.outputFiles[0].text);

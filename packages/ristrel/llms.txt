@@ -1,11 +1,11 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.6.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.7.0.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
 ```
 
 ## A complete page
@@ -19,7 +19,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -70,6 +70,32 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 - [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
 - [Ledgerline: sign in and settings](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
 - [Nova Wear: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a catalog with filters, a bag in a side panel, a product page. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
+
+## Examples
+
+Each is a whole page with no CSS of its own.
+
+- Accordion: `accordion.html` in examples/ of the npm package
+- Confirm dialog: `confirm-dialog.html` in examples/ of the npm package
+- Avatars and empty state: `empty-state.html` in examples/ of the npm package
+- Dropdown menu: `menu.html` in examples/ of the npm package
+- Pagination and progress: `pagination.html` in examples/ of the npm package
+- Sign-in form: `sign-in.html` in examples/ of the npm package
+- Status table: `status-table.html` in examples/ of the npm package
+- Tabs and segmented control: `tabs.html` in examples/ of the npm package
+- Toasts: `toasts.html` in examples/ of the npm package
+- Application shell: `app-shell.html` in docs/screens of the repository
+- Component page: `component-page.html` in docs/screens of the repository
+- Dashboard: `dashboard.html` in docs/screens of the repository
+- Docs page: `docs-page.html` in docs/screens of the repository
+- Hero: `hero.html` in docs/screens of the repository
+- Icon grid: `icons.html` in docs/screens of the repository
+- Price plans: `pricing.html` in docs/screens of the repository
+- Recipe tiles: `recipe-tile.html` in docs/screens of the repository
+- Changelog release: `release.html` in docs/screens of the repository
+- Schedule: `schedule.html` in docs/screens of the repository
+- Band of figures: `stat-band.html` in docs/screens of the repository
+- Status page: `status.html` in docs/screens of the repository
 
 ## Rules
 

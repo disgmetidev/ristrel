@@ -2,7 +2,7 @@
 // NODES lists the node executables to run the consumer with, separated by ";". Default: this one.
 import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -28,7 +28,11 @@ try {
   const [{ filename, files }] = JSON.parse(npm(['pack', '--json', '--pack-destination', work], join(root, 'packages/ristrel')));
   const paths = files.map((entry) => entry.path).sort();
   console.log(`tarball ${filename}, ${paths.length} files:\n  ${paths.join('\n  ')}`);
-  for (const path of paths) assert.match(path, /^(behavior|cli|dist|tokens)\/|^(package\.json|README\.md|LICENSE|CHANGELOG\.md|llms\.txt|llms-full\.txt)$/);
+  for (const path of paths) assert.match(path, /^(behavior|cli|dist|examples|tokens)\/|^(package\.json|README\.md|LICENSE|CHANGELOG\.md|llms\.txt|llms-full\.txt)$/);
+
+  const examples = readdirSync(join(root, 'packages/ristrel/examples'));
+  assert.ok(examples.length >= 9, 'there are examples');
+  for (const name of examples) assert.ok(paths.includes(`examples/${name}`), `examples/${name} is in the tarball`);
 
   file('package.json', '{ "name": "consumer", "private": true }\n');
   // The site also draws the icons, so the icon package is packed and installed with the core one.
@@ -38,7 +42,9 @@ try {
 
   // The public names are the functions the type file declares: one source for the types and for this check.
   const names = [...readFileSync(join(root, 'packages/ristrel/behavior/index.d.ts'), 'utf8').matchAll(/^export function (\w+)/gm)].map((m) => m[1]).sort().join();
-  const assets = ['css', 'css/min', 'utilities.css', 'primitives.css', 'labels.css', 'surfaces.css', 'overlay.css', 'patterns.css', 'extras.css', 'themes.css', 'all.css', 'tokens.json', 'package.json'].map((entry) => `${NAME}/${entry}`);
+  // Every path the package exports that is a file, read from package.json so a new file cannot be forgotten here.
+  const assets = Object.keys(JSON.parse(readFileSync(new URL('../packages/ristrel/package.json', import.meta.url), 'utf8')).exports)
+    .filter((key) => /css|json/.test(key)).map((key) => `${NAME}${key.slice(1)}`);
   // Importing and calling without a document is what server rendering does.
   file('esm.mjs', `import * as behavior from '${NAME}/behavior';
 import { createRequire } from 'node:module';
@@ -96,7 +102,7 @@ stop();
   cpSync(join(installed, 'dist'), join(site, 'dist'), { recursive: true });
   cpSync(join(installed, 'behavior'), join(site, 'behavior'), { recursive: true });
   cpSync(join(consumer, 'bundled'), join(site, 'bundled'), { recursive: true });
-  const body = '<ul class="rl-row" data-rl-tabs><li><a class="rl-button" href="#one">One</a></li></ul><div id="one">1</div>';
+  const body = '<ul class="rl-row" data-rl-tabs><li><a class="rl-button" href="#one">One</a></li></ul><div id="one">1</div><button class="rl-button" id="plain">Go</button>';
   writeFileSync(join(site, 'plain.html'), `<!doctype html><link rel="stylesheet" href="dist/ristrel.min.css">${body}<script type="module">import { init } from './behavior/index.js'; init();</script>`);
   writeFileSync(join(site, 'bundled.html'), `<!doctype html><link rel="stylesheet" href="bundled/entry.css">${body}<script type="module" src="bundled/entry.js"></script>`);
   const types = { html: 'text/html', js: 'text/javascript', css: 'text/css' };
@@ -112,7 +118,7 @@ stop();
       const page = await browser.newPage();
       await page.goto(`http://127.0.0.1:${server.address().port}/${name}`);
       await page.waitForSelector('[role="tab"][aria-selected="true"]');
-      assert.equal(await page.$eval('.rl-button', (el) => getComputedStyle(el).borderTopLeftRadius), '6px', name);
+      assert.equal(await page.$eval('#plain', (el) => getComputedStyle(el).borderTopLeftRadius), '999px', name);
       await page.close();
       console.log(`ok  ${name}: styled, tabs enhanced`);
     }

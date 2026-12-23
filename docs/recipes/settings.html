@@ -50,13 +50,24 @@
 </dialog>
 <main id="top">
   <section class="rl-band" id="signin" aria-labelledby="signin-title" data-rl-sample>
-    <form class="rl-stack rl-center" action="#">
+    <div class="rl-grid" data-rl-columns="2">
+    <div class="rl-stack">
+      <p class="rl-display">Your books, closed by Friday.</p>
+      <p class="rl-lead">One account for invoices, payments and the month end.</p>
+      <ul class="rl-list-group">
+        <li>Invoices are matched to bank lines overnight.</li>
+        <li>Each change keeps the name of who made it.</li>
+        <li>Exports open in any spreadsheet.</li>
+      </ul>
+    </div>
+    <form class="rl-surface rl-stack" data-rl-level="2" action="#">
       <h1 id="signin-title">Sign in</h1>
       <label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label>
       <label class="rl-field"><span class="rl-label">Password</span><input class="rl-input" type="password" name="password" autocomplete="current-password" required></label>
       <label class="rl-choice"><input type="checkbox" name="remember"> <span>Keep me signed in</span></label>
       <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Sign in</button><a href="#">Forgot your password?</a></div>
     </form>
+    </div>
   </section>
 
   <section class="rl-band" id="settings" data-rl-fill="plane" aria-labelledby="settings-title" data-rl-sample>

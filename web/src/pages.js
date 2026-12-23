@@ -71,7 +71,7 @@ function showExample(example) {
   const { markup, script } = exampleParts(example);
   return `<h3 id="${slug(example)}">${escape(example)}</h3>
 <iframe class="demo" title="Running ${escape(example)}" src="${BASE}demo/${example}" loading="lazy"></iframe>
-<p class="meta"><a href="${BASE}demo/${example}">Open ${escape(example)} alone</a></p>
+<p class="rl-muted rl-text-sm"><a href="${BASE}demo/${example}">Open ${escape(example)} alone</a></p>
 ${codeBlock(markup, `HTML of ${example}`, 'html')}
 ${script ? codeBlock(script, `JavaScript of ${example}`, 'js') : ''}`;
 }
@@ -136,7 +136,7 @@ function usingIconsPage(file, group, area, edit, { count, spriteBytes, spriteGzi
   const figure = (icon, label, attributes = '') => `<figure>${iconUse(icon, 'rl-icon').replace('class="rl-icon"', `class="rl-icon" ${attributes}`)}<figcaption>${label}</figcaption></figure>`;
   const samples = {
     sizes: row([16, 20, 24, 32].map((s) => figure('truck', `${s}`, `data-rl-size="${s}"`))),
-    strokes: row([1, 1.5, 2, 2.5].map((s) => figure('truck', `${s}`, `style="--rl-icon-stroke: ${s}"`).replace('<figure>', '<figure class="stroke">'))),
+    strokes: row([1, 1.5, 2, 2.5].map((s) => figure('truck', `${s}`).replace('<figure>', '<figure class="stroke">'))),
     button: `<div class="icon-row"><button class="rl-button" type="button" aria-label="Add to cart">${iconUse('cart-add').replace('class="rl-icon"', 'class="rl-icon" data-rl-size="20"')}</button></div>`,
     text: `<div class="icon-row"><p class="rl-icon-sample">${iconUse('truck').replace('class="rl-icon"', 'class="rl-icon" data-rl-size="text"')} Delivery in two days</p></div>`,
   };
@@ -248,38 +248,14 @@ function accessibilityPage(file, group, area) {
 // Captures taken by web/scripts/screenshots.js; the manifest says what drew each one.
 const manifest = () => (existsSync(new URL('web/assets/screenshots/manifest.json', root)) ? JSON.parse(read('web/assets/screenshots/manifest.json')) : []);
 export const CAPTURE_WIDTHS = [320, 1280];
-const shot = (s, theme) => `<img class="shot-${theme}" loading="lazy" src="${BASE}assets/screenshots/${s.file}" width="${s.width}" height="${s.height}" alt="${escape(`${s.example.replace('.html', '')}, ${s.state}, ${s.width}px, ${theme}`)}">`;
 
-// The complete screens come first, then the examples of the components.
-const PLACES = [['web/examples/', 'Complete screen', 'examples/'], ['docs/recipes/', 'Recipe', 'recipes/'], ['docs/examples/', 'Example', 'demo/']];
-const exampleList = () => PLACES.flatMap(([folder, kind, served]) => list(folder, '.html').map((example) => ({ folder, kind, served, example })));
-const titleOf = ({ folder, example }) => read(`${folder}${example}`).match(/<h1[^>]*>([^<]+)/)[1];
-
-function examplesPage(file, group, area, componentPages) {
-  const shots = manifest();
-  const usedBy = (example) => componentPages.filter((p) => p.examples?.includes(example)).map((p) => `<a href="${BASE}${p.file}">${escape(p.label)}</a>`);
-  const entries = exampleList();
-  const items = entries.map((entry) => {
-    const { example, kind, served } = entry;
-    const mine = shots.filter((s) => s.example === example);
-    const pick = (theme, width = 1280) => mine.find((s) => s.width === width && s.state === 'default' && s.theme === theme);
-    const [main, dark] = [pick('light'), pick('dark')];
-    const more = [...mine.filter((s) => s.state !== 'default' && s.width === 1280), ...[320, 768].flatMap((w) => mine.filter((s) => s.width === w && s.state === 'default'))];
-    const meta = `Captured with ${main.engine} on ${main.date}, library ${main.library}, source hash ${main.hash}.`;
-    const used = usedBy(example);
-    return `<h2 id="${slug(example)}">${escape(titleOf(entry))}</h2>
-<p class="meta">${kind}: <code>${example}</code>${used.length ? `. Used in ${used.join(', ')}.` : ''} <a href="${BASE}${served}${example}">Run it</a>.</p>
-<figure class="capture">${shot(main, 'light')}${shot(dark, 'dark')}<figcaption>Default state at 1280 px. ${escape(meta)}</figcaption></figure>
-${more.length ? `<details class="rl-accordion"><summary>Other states and widths (${more.length})</summary><div class="rl-grid more">${more.map((s) => `<figure class="capture shot-${s.theme}">${shot(s, s.theme)}<figcaption>${escape(`${s.state}, ${s.width}px, ${s.theme}`)}</figcaption></figure>`).join('')}</div></details>` : ''}`;
-  });
-  const html = `<h1>Examples</h1><p>Each example is a page made only with the library. The captures are taken in a real browser from the built package; the check that they are current fails when the library or the example changes.</p>${items.join('\n')}`;
-  const headings = [{ level: 1, text: 'Examples' }, ...entries.map((entry) => ({ level: 2, id: slug(entry.example), text: titleOf(entry) }))];
-  return page(file, group, area, 'Examples', 'docs/examples/', { html, headings });
-}
+// The examples that are also served alone, in the frames of the component pages.
+const PLACES = [['web/examples/', 'examples/'], ['docs/recipes/', 'recipes/'], ['docs/examples/', 'demo/']];
+const exampleList = () => PLACES.flatMap(([folder, served]) => list(folder, '.html').map((example) => ({ folder, served, example })));
 
 function overviewPage(file, group, area, componentPages) {
-  const cards = componentPages.map((p) => `<li class="card rl-stack"><h2 id="${slug(p.label)}"><a href="${BASE}${p.file}">${escape(p.label)}</a></h2><p>${escape(p.summary)}</p></li>`);
-  const html = `<h1>Components</h1><ul class="rl-grid">${cards.join('')}</ul>`;
+  const cards = componentPages.map((p) => `<li class="rl-card"><h2 class="rl-text-lg" id="${slug(p.label)}"><a href="${BASE}${p.file}">${escape(p.label)}</a></h2><p>${escape(p.summary)}</p></li>`);
+  const html = `<h1>Components</h1><ul class="rl-grid" data-rl-orphan="fill">${cards.join('')}</ul>`;
   return page(file, group, area, 'Components', 'docs/components/', { html, headings: [{ level: 1, text: 'Components' }] });
 }
 
@@ -370,7 +346,7 @@ export function contentPages({ tokens, icons, files }) {
   const changelog = generated('changelog.html', 'Reference', 'changelog', 'Changelog', 'packages/ristrel/CHANGELOG.md',
     `# Changelog\n\nThe changes of each package, newest first. Each package has its own version.\n\n## @disgmetidev/ristrel\n\n${versions('packages/ristrel/CHANGELOG.md')}\n## @disgmetidev/ristrel-icons\n\n${versions('packages/ristrel-icons/CHANGELOG.md')}\n## Visual Studio Code extension\n\n${versions('vscode/CHANGELOG.md')}`);
   const overview = overviewPage('components/index.html', null, 'components', comp);
-  const examples = examplesPage('examples/index.html', null, 'examples', [...comp, ...docs]);
+  const examples = page('examples/index.html', null, 'examples', 'Examples', 'packages/ristrel/examples/', { html: '<h1>Examples</h1>', headings: [{ level: 1, text: 'Examples' }] });
   const recipes = generated('recipes/index.html', null, 'examples', 'Recipes', 'docs/recipes/', `# Recipes
 
 ${recipesOf().length} complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. The eight looks are all used, none more than twice, and each page is the starting point for an agent or a person: copy one and change the content.

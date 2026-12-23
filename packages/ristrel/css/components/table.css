@@ -1,11 +1,12 @@
 @layer rl.components {
   .rl-table { inline-size: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .rl-table caption { padding-block-end: var(--rl-table-caption-space, var(--rl-space-2)); font-family: var(--rl-font-heading); font-size: var(--rl-table-caption-size, var(--rl-text-lg)); font-weight: var(--rl-table-caption-weight, var(--rl-weight-strong)); text-align: start; }
-  .rl-table :is(th, td) { padding-block: var(--rl-table-cell-padding-block, var(--rl-space-2)); padding-inline: var(--rl-table-cell-padding-inline, var(--rl-space-2)); text-align: start; vertical-align: top; border-block-end: var(--rl-table-rule-width, var(--rl-edge-thin)) solid var(--rl-table-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-table :is(th, td) { padding-block: var(--rl-table-cell-padding-block, var(--rl-space-3)); padding-inline: var(--rl-table-cell-padding-inline, var(--rl-space-3)); text-align: start; vertical-align: top; border-block-end: var(--rl-table-rule-width, var(--rl-edge-thin)) solid var(--rl-table-rule-color, var(--rl-container-border, var(--rl-line))); }
   /* The outer cells keep the left and right line of the text around the table. */
   .rl-table :is(th, td):first-child { padding-inline-start: 0; }
   .rl-table :is(th, td):last-child { padding-inline-end: 0; }
-  .rl-table thead th { vertical-align: bottom; color: var(--rl-table-head-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-table-head-weight, var(--rl-weight-strong)); border-block-end: var(--rl-table-head-rule-width, var(--rl-edge-base)) solid var(--rl-table-head-rule, var(--rl-strong-border, var(--rl-ink))); }
+  .rl-table thead th { vertical-align: bottom; color: var(--rl-table-head-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-size: var(--rl-table-head-size, var(--rl-text-sm)); font-weight: var(--rl-table-head-weight, 500); border-block-end: var(--rl-table-head-rule-width, var(--rl-edge-thin)) solid var(--rl-table-head-rule, var(--rl-strong-border, var(--rl-line-strong))); }
   /* A wide table scrolls inside a focusable region, so keyboard users can reach the hidden columns. */
   div[role="region"]:has(> .rl-table) { overflow-x: auto; }
+  [role="region"][tabindex="0"]:has(> .rl-table) { overflow-x: auto; max-inline-size: 100%; background: linear-gradient(to right, var(--rl-scroll-cover, var(--rl-ground)) 1rem, transparent) left / 2rem 100% no-repeat local, linear-gradient(to left, var(--rl-scroll-cover, var(--rl-ground)) 1rem, transparent) right / 2rem 100% no-repeat local, linear-gradient(to right, var(--rl-line-strong), transparent) left / 0.5rem 100% no-repeat scroll, linear-gradient(to left, var(--rl-line-strong), transparent) right / 0.5rem 100% no-repeat scroll; }
 }

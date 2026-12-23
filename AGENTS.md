@@ -1,6 +1,6 @@
 # Building with Ristrel
 
-For an AI agent that writes HTML with @disgmetidev/ristrel 0.6.0. The full vocabulary is in `packages/ristrel/llms-full.txt` (or https://disgmetidev.github.io/ristrel/llms-full.txt). Read it before you write markup.
+For an AI agent that writes HTML with @disgmetidev/ristrel 0.7.0. The full vocabulary is in `packages/ristrel/llms-full.txt` (or https://disgmetidev.github.io/ristrel/llms-full.txt). Read it before you write markup.
 
 ## Rules
 
@@ -22,7 +22,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -36,7 +36,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -69,19 +69,45 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
 
 ## Files
 
-- `dist/ristrel.css` (8,210 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.css
-- `dist/ristrel.min.css` (6,046 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.min.css
-- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-utilities.min.css
-- `dist/ristrel-primitives.min.css` (1,200 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-primitives.min.css
-- `dist/ristrel-labels.min.css` (1,094 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-labels.min.css
-- `dist/ristrel-surfaces.min.css` (528 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-surfaces.min.css
-- `dist/ristrel-overlay.min.css` (989 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-overlay.min.css
-- `dist/ristrel-patterns.min.css` (2,082 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-patterns.min.css
-- `dist/ristrel-extras.min.css` (794 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-extras.min.css
-- `dist/ristrel-themes.min.css` (1,755 B gzip): 8 looks set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-themes.min.css
-- `dist/ristrel-all.min.css` (12,210 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css
-- `behavior/index.js` (267 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js
-- `tokens/tokens.json` (791 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/tokens/tokens.json
+- `dist/ristrel.css` (9,470 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.css
+- `dist/ristrel.min.css` (7,079 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,191 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-labels.min.css` (1,157 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (1,055 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (2,170 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-extras.min.css` (763 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-extras.min.css
+- `dist/ristrel-screens.min.css` (2,604 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-screens.min.css
+- `dist/ristrel-motion.min.css` (327 B gzip): Entry of dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-motion.min.css
+- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (16,273 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css
+- `behavior/index.js` (267 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js
+- `tokens/tokens.json` (1,148 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/tokens/tokens.json
+
+## Examples to copy
+
+- Accordion: `accordion.html` in examples/ of the npm package
+- Confirm dialog: `confirm-dialog.html` in examples/ of the npm package
+- Avatars and empty state: `empty-state.html` in examples/ of the npm package
+- Dropdown menu: `menu.html` in examples/ of the npm package
+- Pagination and progress: `pagination.html` in examples/ of the npm package
+- Sign-in form: `sign-in.html` in examples/ of the npm package
+- Status table: `status-table.html` in examples/ of the npm package
+- Tabs and segmented control: `tabs.html` in examples/ of the npm package
+- Toasts: `toasts.html` in examples/ of the npm package
+- Application shell: `app-shell.html` in docs/screens of the repository
+- Component page: `component-page.html` in docs/screens of the repository
+- Dashboard: `dashboard.html` in docs/screens of the repository
+- Docs page: `docs-page.html` in docs/screens of the repository
+- Hero: `hero.html` in docs/screens of the repository
+- Icon grid: `icons.html` in docs/screens of the repository
+- Price plans: `pricing.html` in docs/screens of the repository
+- Recipe tiles: `recipe-tile.html` in docs/screens of the repository
+- Changelog release: `release.html` in docs/screens of the repository
+- Schedule: `schedule.html` in docs/screens of the repository
+- Band of figures: `stat-band.html` in docs/screens of the repository
+- Status page: `status.html` in docs/screens of the repository
 
 ## Before you finish
 

@@ -1,7 +1,9 @@
 @layer rl.components {
   /* A container, not an action: rows between rules, with no box and no radius. */
-  .rl-accordion { border-block-start: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
-  .rl-accordion:not(:has(+ .rl-accordion)) { border-block-end: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-accordion { border-block-start: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); border-inline: var(--rl-accordion-side-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); border-radius: var(--rl-accordion-radius, var(--rl-radius-tile)); background: var(--rl-accordion-bg, var(--rl-raised)); margin-block-end: var(--rl-accordion-space, var(--rl-space-2)); overflow: hidden; }
+  .rl-accordion:not(:has(+ .rl-accordion)) { border-block-end: var(--rl-accordion-rule-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); }
+  /* As separate cards each item closes itself; rows that share a rule leave that to the last one. */
+  .rl-accordion:has(+ .rl-accordion) { border-block-end: var(--rl-accordion-card-width, var(--rl-edge-thin)) solid var(--rl-accordion-rule-color, var(--rl-container-border, var(--rl-line))); }
   .rl-accordion > summary {
     display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-3); list-style: none;
     min-block-size: var(--rl-accordion-height, var(--rl-control-medium)); padding-block: var(--rl-accordion-padding, var(--rl-space-2)); padding-inline: var(--rl-accordion-indent, var(--rl-space-3));
@@ -10,12 +12,12 @@
   }
   .rl-accordion > summary::-webkit-details-marker { display: none; }
   .rl-accordion > summary::after { content: ""; flex: none; inline-size: 0.5em; block-size: 0.5em; border: solid var(--rl-accordion-marker, var(--rl-muted-fg, var(--rl-ink-soft))); border-width: 0 var(--rl-edge-base) var(--rl-edge-base) 0; transform: rotate(45deg); }
-  .rl-accordion[open] > summary { background: var(--rl-accordion-bg-open, var(--rl-muted-bg, var(--rl-plane))); }
+  .rl-accordion[open] > summary { background: var(--rl-accordion-bg-open, transparent); }
   /* A mark drawn inside the row: the header keeps no side border, and nothing shifts when it opens. */
-  .rl-accordion[open] > summary::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-edge-field) solid var(--rl-accordion-mark, var(--rl-accent)); }
+  .rl-accordion[open] > summary::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-accordion-mark-width, 0px) solid var(--rl-accordion-mark, var(--rl-accent)); }
   .rl-accordion[open] > summary::after { transform: rotate(225deg); }
   .rl-accordion > summary:hover { background: var(--rl-accordion-bg-hover, var(--rl-hover-bg, var(--rl-plane))); text-decoration: underline; }
-  .rl-accordion > summary:focus-visible { outline-color: var(--rl-accordion-focus-color, var(--rl-focus-color, var(--rl-accent))); }
+  .rl-accordion > summary:focus-visible { outline-color: var(--rl-accordion-focus-color, var(--rl-focus-color, var(--rl-ink))); }
   .rl-accordion > :not(summary) { margin-block: var(--rl-space-3) var(--rl-accordion-content-space, var(--rl-space-3)); margin-inline: var(--rl-accordion-indent, var(--rl-space-3)) 0; }
   @media (forced-colors: active) { .rl-accordion[open] > summary::before { border-color: Highlight; } }
 }

@@ -1,0 +1,24 @@
+  /* The flat look of 0.6.0: square fields on a heavy base line, no elevation, condensed headings. */
+  [data-rl-look="classic"] {
+    --rl-ground: light-dark(#fff, #18191c); --rl-raised: var(--rl-ground); --rl-raised-2: var(--rl-ground); --rl-plane: light-dark(#edeef0, #2a2c31);
+    --rl-line: light-dark(#b9bdc5, #484b51); --rl-line-strong: var(--rl-line); --rl-ink: light-dark(#000, #fff); --rl-ink-soft: light-dark(#484b51, #b9bdc5); --rl-field-edge: var(--rl-ink-soft);
+    --rl-accent: light-dark(#00656e, #55dbe3); --rl-alert: light-dark(#a82015, #ff978d); --rl-on-accent: var(--rl-ground); --rl-warn-bg: transparent; --rl-warn-ink: var(--rl-alert);
+    --rl-font-body: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+    --rl-font-heading: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif;
+    --rl-heading-stretch: condensed; --rl-heading-tracking: normal; --rl-heading-weight: 600; --rl-heading-leading: 1.2; --rl-leading-body: 1.5;
+    --rl-control-small: 2rem; --rl-control-medium: 2.25rem; --rl-control-button: 2.25rem; --rl-control-large: 3rem; --rl-duration-state: 120ms; --rl-ease-state: ease-out;
+    --rl-radius-button: 6px; --rl-radius-field: 0; --rl-radius-tile: 0; --rl-radius-card: 0; --rl-radius-chip: 0; --rl-card-radius: 6px; --rl-toast-radius: 6px;
+    --rl-edge-field: 3px; --rl-input-base-width-error: 4px; --rl-input-ring-width: 3px; --rl-input-ring-offset: 3px; --rl-input-glow: none;
+    --rl-input-bg: var(--rl-ground); --rl-input-border-hover: var(--rl-ink); --rl-focus-color: var(--rl-accent); --rl-choice-accent: var(--rl-ink); --rl-progress-color: var(--rl-ink);
+    --rl-button-border-width: var(--rl-edge-base); --rl-button-padding-inline: var(--rl-space-4); --rl-button-padding-small: var(--rl-space-3); --rl-button-padding-large: var(--rl-space-6);
+    --rl-button-lift: 0; --rl-button-press: 1; --rl-button-glow: none; --rl-button-decoration-hover: underline; --rl-button-quiet-fg: var(--rl-ink);
+    --rl-button-alert-bg: transparent; --rl-button-alert-border: var(--rl-alert);
+    --rl-card-shadow: none; --rl-surface-shadow: none; --rl-dialog-shadow: none; --rl-popover-shadow: none; --rl-toast-shadow: 0 2px 0 var(--rl-line); --rl-plan-shadow: none; --rl-plan-shadow-featured: none; --rl-card-padding: var(--rl-space-3);
+    --rl-shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .5)); --rl-shadow-2: 0 4px 12px light-dark(rgb(0 0 0 / .16), rgb(0 0 0 / .5)); --rl-shadow-3: 0 12px 32px light-dark(rgb(0 0 0 / .2), rgb(0 0 0 / .6));
+    --rl-badge-border: var(--rl-ink-soft); --rl-pill-border: var(--rl-ink-soft); --rl-dialog-bg: var(--rl-ground); --rl-dialog-border: var(--rl-ink-soft); --rl-popover-bg: var(--rl-ground); --rl-popover-border: var(--rl-ink-soft); --rl-toast-border: var(--rl-ink);
+    --rl-table-rule-color: var(--rl-ink-soft); --rl-table-head-rule: var(--rl-ink); --rl-table-head-rule-width: 2px; --rl-table-head-fg: var(--rl-ink); --rl-table-head-size: inherit; --rl-table-head-weight: 600; --rl-table-cell-padding-block: var(--rl-space-2); --rl-table-cell-padding-inline: var(--rl-space-2);
+    --rl-accordion-side-width: 0; --rl-accordion-card-width: 0; --rl-accordion-space: 0; --rl-accordion-bg: transparent; --rl-accordion-bg-open: var(--rl-plane); --rl-accordion-mark-width: 3px; --rl-accordion-rule-color: var(--rl-ink-soft);
+    --rl-nav-mark-width: 3px; --rl-nav-radius: 0; --rl-notice-side-width: 0; --rl-notice-border: var(--rl-ink-soft);
+    --rl-tabs-baseline: var(--rl-ink-soft); --rl-tabs-baseline-width: 2px; --rl-tab-radius: 0; --rl-tab-bg: var(--rl-plane); --rl-tab-bg-selected: var(--rl-ground); --rl-tab-fg: var(--rl-ink); --rl-tab-rest-edge: var(--rl-ink-soft); --rl-tab-selected-edge: var(--rl-ground); --rl-tab-border-selected: var(--rl-ink-soft); --rl-tab-border-hover: var(--rl-ink-soft); --rl-tab-mark-line: transparent; --rl-tab-mark: var(--rl-accent); --rl-tab-mark-width: 4px;
+  }
+  [data-rl-look="classic"] .rl-button[data-rl-emphasis="solid"][data-rl-tone="alert"] { --_line: var(--rl-alert); }

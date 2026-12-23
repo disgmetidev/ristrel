@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatars and empty state</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Invoices</h1>
+<div class="rl-row"><ul class="rl-avatars" aria-label="Reviewers"><li class="rl-avatar">AR</li><li class="rl-avatar">MK</li><li class="rl-avatar">JS</li></ul><span>3 reviewers</span></div>
+<div class="rl-empty">
+  <h2>No invoices yet</h2>
+  <p>Create the first one to see it here.</p>
+  <button class="rl-button" data-rl-emphasis="solid" type="button">New invoice</button>
+</div>
+<p aria-live="polite">Loading older invoices.</p>
+<div class="rl-stack" aria-hidden="true"><span class="rl-skeleton"></span><span class="rl-skeleton"></span><span class="rl-skeleton"></span></div>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status page</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<div class="rl-row rl-justify-between"><h1>Status</h1><span class="rl-chip" data-rl-tone="warn">1 service degraded</span></div>
+<div class="rl-surface" role="region" tabindex="0" aria-label="Services">
+<table class="rl-table">
+  <thead><tr><th scope="col">Service</th><th scope="col">State</th><th scope="col" class="rl-align-end">Uptime</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">API</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td><td class="rl-align-end">99.98%</td></tr>
+    <tr><th scope="row">Uploads</th><td><span class="rl-chip" data-rl-tone="warn">Degraded</span></td><td class="rl-align-end">98.10%</td></tr>
+    <tr><th scope="row">Email</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td><td class="rl-align-end">99.95%</td></tr>
+  </tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

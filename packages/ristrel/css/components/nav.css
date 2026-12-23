@@ -1,9 +1,9 @@
 @layer rl.components {
   /* A list of places. No underline: the list itself says these are links, and the current one gets a bar. */
-  .rl-nav a { position: relative; display: flex; align-items: center; min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); padding-inline: var(--rl-nav-item-padding, var(--rl-space-3)); color: var(--rl-nav-item-fg, var(--rl-text-color, var(--rl-ink))); text-decoration: none; }
+  .rl-nav a { position: relative; display: flex; align-items: center; min-block-size: var(--rl-nav-target-size, var(--rl-control-small)); padding-inline: var(--rl-nav-item-padding, var(--rl-space-3)); color: var(--rl-nav-item-fg, var(--rl-text-color, var(--rl-ink))); border-radius: var(--rl-nav-radius, var(--rl-radius-button)); text-decoration: none; }
   .rl-nav a:hover { background: var(--rl-nav-item-bg-hover, var(--rl-hover-bg, var(--rl-plane))); }
   .rl-nav a[aria-current]:not([aria-current="false"]) { background: var(--rl-nav-item-bg-current, var(--rl-raised)); font-weight: var(--rl-nav-current-weight, var(--rl-weight-heavy)); }
-  .rl-nav a[aria-current]:not([aria-current="false"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-edge-field) solid var(--rl-nav-mark, var(--rl-accent)); }
-  .rl-nav .rl-row a[aria-current]:not([aria-current="false"])::before { inset-block: auto 0; inset-inline: 0; border-inline-start: 0; border-block-end: var(--rl-edge-field) solid var(--rl-nav-mark, var(--rl-accent)); }
+  .rl-nav a[aria-current]:not([aria-current="false"])::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; border-inline-start: var(--rl-nav-mark-width, 0px) solid var(--rl-nav-mark, var(--rl-accent)); }
+  .rl-nav .rl-row a[aria-current]:not([aria-current="false"])::before { inset-block: auto 0; inset-inline: 0; border-inline-start: 0; border-block-end: var(--rl-nav-mark-width, 0px) solid var(--rl-nav-mark, var(--rl-accent)); }
   @media (forced-colors: active) { .rl-nav a[aria-current]::before { border-color: Highlight; } }
 }

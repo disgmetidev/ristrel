@@ -1,14 +1,14 @@
 @layer rl.components {
-  .rl-popover { padding: var(--rl-popover-padding, var(--rl-space-1)) 0; color: var(--rl-popover-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-popover-bg, var(--rl-raised-bg, var(--rl-ground))); border: var(--rl-popover-border-width, var(--rl-edge-thin)) solid var(--rl-popover-border, var(--rl-container-border, var(--rl-ink-soft))); }
+  .rl-popover { padding: var(--rl-popover-padding, var(--rl-space-1)) 0; color: var(--rl-popover-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-popover-bg, var(--rl-raised-bg, var(--rl-raised-2))); border: var(--rl-popover-border-width, var(--rl-edge-thin)) solid var(--rl-popover-border, var(--rl-container-border, var(--rl-line))); border-radius: var(--rl-popover-radius, var(--rl-radius-tile)); box-shadow: var(--rl-popover-shadow, var(--rl-shadow-3)); }
   .rl-popover { min-inline-size: var(--rl-popover-min-width, 12rem); }
   .rl-popover > .rl-stack { gap: var(--rl-popover-item-gap, 0); }
   /* In a menu actions are rows: the box already separates them from the page, so an outline per item
      repeats it. A fill and a side mark replace the outline as the sign of what will be pressed. */
   .rl-popover li > .rl-button {
     inline-size: 100%; justify-content: flex-start; min-block-size: var(--rl-popover-row-height, var(--rl-control-small)); padding-inline: var(--rl-popover-row-padding, var(--rl-space-3));
-    border: 0; border-inline-start: var(--rl-edge-field) solid transparent; border-radius: 0; font-weight: var(--rl-popover-row-weight, var(--rl-weight-regular));
+    border: 0; border-inline-start: var(--rl-popover-mark-width, var(--rl-focus-width)) solid transparent; border-radius: 0; font-weight: var(--rl-popover-row-weight, var(--rl-weight-regular));
   }
-  .rl-popover li > .rl-button:is(:hover, :focus-visible) { background: var(--rl-popover-row-bg-hover, var(--rl-hover-bg, var(--rl-plane))); border-inline-start-color: var(--rl-popover-row-mark, var(--rl-strong-border, var(--rl-ink))); text-decoration: none; }
+  .rl-popover li > .rl-button:is(:hover, :focus-visible) { background: var(--rl-popover-row-bg-hover, var(--rl-hover-bg, var(--rl-plane))); border-inline-start-color: var(--rl-popover-row-mark, var(--rl-accent)); text-decoration: none; }
   .rl-popover li > .rl-button:active { background: var(--rl-popover-row-bg-active, var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))); }
   /* Inside the row, so the box never clips the ring. */
   .rl-popover li > .rl-button:focus-visible { outline-offset: calc(-1 * var(--rl-focus-width)); }

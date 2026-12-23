@@ -1,0 +1,117 @@
+// Every example of the package and every screen of the docs, in each look, both schemes and three widths:
+// axe finds nothing, nothing overflows sideways, nothing shifts while loading and ristrel check is silent.
+import { after, before, describe, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readdirSync, readFileSync } from 'node:fs';
+import { serve } from '../scripts/serve.js';
+
+const engine = process.env.BROWSER ?? 'chromium';
+const playwright = await import(process.env.OLD_ENGINES ? 'playwright-old' : 'playwright-core');
+const root = new URL('../', import.meta.url);
+const axe = readFileSync(new URL('node_modules/axe-core/axe.min.js', root), 'utf8');
+const looks = [null, ...Object.keys(JSON.parse(readFileSync(new URL('packages/ristrel/tokens/themes.json', root), 'utf8'))), 'classic'];
+export const folders = ['packages/ristrel/examples', 'docs/screens'];
+const files = folders.flatMap((folder) => readdirSync(new URL(`${folder}/`, root)).filter((name) => name.endsWith('.html')).map((name) => `${folder}/${name}`));
+let server;
+let browser;
+
+before(async () => {
+  server = await serve(0);
+  browser = await playwright[engine].launch(engine === 'chromium' ? { channel: process.env.BROWSER_CHANNEL ?? 'msedge' } : {});
+});
+after(async () => {
+  await browser?.close();
+  server.close();
+});
+
+test('there are examples and screens to hold to account', () => assert.ok(files.length >= 21, `${files.length} files`));
+
+for (const file of files) {
+  describe(file, () => {
+    test('ristrel check has nothing to say but notes', () => {
+      const out = execFileSync(process.execPath, ['packages/ristrel/cli/ristrel.js', 'check', file], { cwd: root, encoding: 'utf8' });
+      assert.match(out, /^0 errors, 0 warnings/m, out);
+    });
+    test('has no CSS of its own', () => {
+      const html = readFileSync(new URL(file, root), 'utf8');
+      assert.doesNotMatch(html, /<style|\sstyle=/);
+    });
+    for (const width of [1440, 768, 360]) {
+      test(`${width}px: axe, overflow and layout shift`, async () => {
+        const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+        const page = await context.newPage();
+        const errors = [];
+        page.on('pageerror', (error) => errors.push(error.message));
+        page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+        await page.addInitScript(() => {
+          window.shift = 0;
+          if (PerformanceObserver.supportedEntryTypes?.includes('layout-shift')) new PerformanceObserver((list) => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shift += entry.value; }).observe({ type: 'layout-shift', buffered: true });
+        });
+        await page.goto(`http://localhost:${server.address().port}/${file}`, { waitUntil: 'networkidle' });
+        assert.ok(await page.evaluate(() => window.shift) <= 0.01, 'layout shift');
+        await page.addScriptTag({ content: axe });
+        const problems = [];
+        for (const scheme of ['light', 'dark']) {
+          await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+          for (const look of looks) {
+            const found = await page.evaluate(async (name) => {
+              if (name) document.documentElement.setAttribute('data-rl-look', name);
+              else document.documentElement.removeAttribute('data-rl-look');
+              const { violations } = await window.axe.run(document);
+              return { violations: violations.map((v) => `${v.id} ${v.nodes[0].target}`), overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+            }, look);
+            for (const violation of found.violations) problems.push(`${look ?? 'base'} ${scheme}: ${violation}`);
+            if (found.overflow > 0) problems.push(`${look ?? 'base'} ${scheme}: overflows by ${found.overflow}px`);
+          }
+        }
+        await context.close();
+        assert.deepEqual(problems, []);
+        assert.deepEqual(errors, []);
+      });
+    }
+  });
+}
+
+// A container query reads the nearest container above the element, never the element itself: a form in a narrow box
+// of a wide page must not take the two columns of a wide one.
+test('a form in a narrow card of a wide page stays in one column', async () => {
+  const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+  await page.goto(`http://localhost:${server.address().port}/packages/ristrel/examples/sign-in.html`);
+  await page.setContent(`<!doctype html><link rel="stylesheet" href="http://localhost:${server.address().port}/packages/ristrel/dist/ristrel-all.min.css"><div class="rl-page"><div style="width: 320px"><form class="rl-form"><div class="rl-field"><label class="rl-label" for="a">Work email</label><input class="rl-input" id="a"></div><div class="rl-field"><label class="rl-label" for="b">Password</label><input class="rl-input" id="b"></div></form></div></div>`, { waitUntil: 'load' });
+  const [a, b] = await page.$$eval('.rl-input', (all) => all.map((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width }; }));
+  await page.close();
+  assert.ok(b.y > a.y && a.x === b.x, `fields side by side: ${JSON.stringify([a, b])}`);
+  assert.ok(a.width > 310, `the field does not fill the box: ${a.width}`);
+});
+
+// The side scrim is only dark over the first 55%: the text of the layer has to end before that.
+test('the text over a side scrim stays in its dark part', async () => {
+  for (const width of [1024, 1280, 1920]) {
+    const page = await browser.newPage({ viewport: { width, height: 800 } });
+    await page.goto(`http://localhost:${server.address().port}/docs/recipes/store.html`, { waitUntil: 'load' });
+    const worst = await page.$eval('[data-rl-scrim="side"]', (box) => {
+      const b = box.getBoundingClientRect();
+      const ends = [...box.querySelectorAll('.rl-overlay > *')].map((el) => { const range = document.createRange(); range.selectNodeContents(el); return Math.max(...[...range.getClientRects()].map((r) => r.right)); });
+      return (Math.max(...ends) - b.left) / b.width;
+    });
+    await page.close();
+    assert.ok(worst <= 0.55, `${width}px: text reaches ${(worst * 100).toFixed(0)}% of the picture`);
+  }
+});
+
+// The scroll shadow of a table hides itself with a patch of the color under it; another color shows as a stripe.
+test('the scroll cover of a table is the color it sits on', async () => {
+  const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
+  const origin = `http://localhost:${server.address().port}`;
+  await page.goto(`${origin}/packages/ristrel/examples/status-table.html`);
+  const region = '<div role="region" tabindex="0" aria-label="t"><table class="rl-table"><tbody><tr><td>a</td></tr></tbody></table></div>';
+  await page.setContent(`<link rel="stylesheet" href="${origin}/packages/ristrel/dist/ristrel-all.min.css"><div class="rl-surface">${region}</div><article class="rl-example"><div>${region}</div><div>x</div></article><section class="rl-band" data-rl-fill="plane">${region}</section><div class="rl-card">${region}</div>`, { waitUntil: 'load' });
+  const found = await page.$$eval('[role="region"]', (all) => all.map((el) => {
+    let under = el.parentElement;
+    while (under && getComputedStyle(under).backgroundColor === 'rgba(0, 0, 0, 0)') under = under.parentElement;
+    return [getComputedStyle(el).backgroundImage.match(/rgb\([^)]*\)/)[0], getComputedStyle(under).backgroundColor, under.className || under.tagName];
+  }));
+  await page.close();
+  for (const [cover, under, where] of found) assert.equal(cover, under, `in ${where}`);
+});

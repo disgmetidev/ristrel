@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<div class="rl-shell">
+<nav class="rl-nav" aria-label="Sections"><ul class="rl-stack"><li><a href="#main" aria-current="page">Overview</a></li><li><a href="#main">Deployments</a></li><li><a href="#main">Servers</a></li><li><a href="#main">Settings</a></li></ul></nav>
+<main class="rl-stack" id="main">
+  <div class="rl-row rl-justify-between"><h1>Overview</h1><div class="rl-segmented" role="group" aria-label="Range"><button type="button" class="rl-button" aria-pressed="true">Day</button><button type="button" class="rl-button" aria-pressed="false">Week</button></div></div>
+  <div class="rl-stat-band">
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Requests</span><span class="rl-metric-value">1,284k <span class="rl-delta" data-rl-tone="ok">+4.2%</span></span></div></div>
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median latency</span><span class="rl-metric-value">38 ms <span class="rl-delta" data-rl-tone="ok">-3 ms</span></span></div></div>
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Errors</span><span class="rl-metric-value">0.42% <span class="rl-delta" data-rl-tone="warn">+0.1%</span></span></div></div>
+</div>
+  <div class="rl-grid" data-rl-weights="2-1">
+    <section class="rl-surface rl-stack"><h2>Traffic</h2><svg class="rl-chart-line" viewBox="0 0 200 60" preserveAspectRatio="none" role="img" aria-label="Traffic rising over the week"><path d="M0 48 L30 40 L60 44 L90 24 L120 32 L150 16 L200 20"/></svg></section>
+    <section class="rl-surface rl-stack"><h2>Deployments</h2><svg class="rl-chart-bar" viewBox="0 0 120 60" preserveAspectRatio="none" role="img" aria-label="Deployments by day, highest on Thursday"><rect x="4" y="30" width="14" height="30"/><rect x="28" y="20" width="14" height="40"/><rect x="52" y="34" width="14" height="26"/><rect x="76" y="6" width="14" height="54"/><rect x="100" y="24" width="14" height="36"/></svg></section>
+  </div>
+</main>
+</div>
+</body>
+</html>

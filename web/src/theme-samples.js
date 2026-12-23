@@ -18,7 +18,7 @@ const SAMPLES = {
     html: () => `<p class="tx-brand"><strong>${sample('Kiln &amp; Co.')}</strong> Brand studio in Lisbon</p>
 <h4 class="rl-display">Brands people cannot walk past</h4>
 <p class="rl-lead">Identity, packaging and campaigns for companies that sell things people hold.</p>
-<ul class="rl-grid" data-rl-columns="3" style="--rl-grid-column-min: 10rem">
+<ul class="rl-grid" data-rl-columns="3" data-tx-narrow="10">
 <li class="rl-stack"><div class="rl-ratio" data-rl-ratio="4x5">${picture('agency-orbit')}</div><h5>${sample('Orbit coffee')}</h5><p>Packaging, 2025</p></li>
 <li class="rl-stack"><div class="rl-ratio" data-rl-ratio="4x5">${picture('agency-stripe')}</div><h5>${sample('Barra Records')}</h5><p>Identity, 2024</p></li>
 <li class="rl-stack"><div class="rl-ratio" data-rl-ratio="4x5">${picture('agency-grid')}</div><h5>${sample('Tile Week')}</h5><p>Campaign, 2024</p></li>
@@ -74,7 +74,7 @@ const SAMPLES = {
     shows: 'A pricing table: three plans, a badge on the middle one and a list of features each.',
     html: () => `<h4>Plans for ${sample('Tallybook')}</h4>
 <p class="rl-lead">Start free. Pay when a second person joins.</p>
-<ul class="rl-grid" data-rl-columns="3" style="--rl-grid-column-min: 11rem">
+<ul class="rl-grid" data-rl-columns="3" data-tx-narrow="11">
 <li class="rl-surface rl-stack" data-rl-elevation="1"><h5>Solo</h5><p class="rl-lead"><strong>0 EUR</strong> a month</p><ul><li>One workspace</li><li>500 invoices a year</li></ul><p><button class="rl-button" type="button">Choose Solo</button></p></li>
 <li class="rl-surface rl-stack" data-rl-elevation="2"><h5>Team <span class="rl-badge" data-rl-tone="accent">Most chosen</span></h5><p class="rl-lead"><strong>19 EUR</strong> a month</p><ul><li>Five seats</li><li>Unlimited invoices</li><li>Bank sync</li></ul><p><button class="rl-button" data-rl-emphasis="solid" type="button">Choose Team</button></p></li>
 <li class="rl-surface rl-stack" data-rl-elevation="1"><h5>Firm</h5><p class="rl-lead"><strong>79 EUR</strong> a month</p><ul><li>Unlimited seats</li><li>Audit log</li></ul><p><button class="rl-button" type="button">Choose Firm</button></p></li>

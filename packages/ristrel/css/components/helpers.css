@@ -9,7 +9,7 @@
   .rl-stretch { position: relative; }
   .rl-stretched::after { content: ""; position: absolute; inset: 0; }
   .rl-stretched:focus-visible { outline: 0; }
-  .rl-stretch:has(.rl-stretched:focus-visible) { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  .rl-stretch:has(.rl-stretched:focus-visible) { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-ink)); outline-offset: var(--rl-focus-offset); }
   /* A box that keeps its shape while its content scales. */
   .rl-ratio { aspect-ratio: var(--rl-ratio, 16 / 9); overflow: hidden; }
   .rl-ratio > :is(img, video, iframe, svg) { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }

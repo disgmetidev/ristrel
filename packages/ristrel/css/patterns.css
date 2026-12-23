@@ -9,7 +9,8 @@
   .rl-header > nav { margin-inline: var(--rl-header-nav-margin, auto); }
   .rl-header > :last-child:not(nav) { margin-inline-start: auto; }
   .rl-header > nav + :last-child { margin-inline-start: 0; }
-  .rl-brand { font-family: var(--rl-font-heading); font-size: var(--rl-brand-size, clamp(1.125rem, 4.5vw, var(--rl-text-xl))); font-weight: var(--rl-brand-weight, var(--rl-weight-heavy)); letter-spacing: var(--rl-brand-tracking, 0.04em); text-transform: var(--rl-brand-case, none); text-decoration: none; color: inherit; white-space: nowrap; }
+  .rl-brand { font-family: var(--rl-font-heading); font-size: var(--rl-brand-size, clamp(1.125rem, 4.5vw, var(--rl-text-xl))); font-weight: var(--rl-brand-weight, var(--rl-weight-heavy)); letter-spacing: var(--rl-brand-tracking, -0.02em); text-transform: var(--rl-brand-case, none); text-decoration: none; color: inherit; white-space: nowrap; }
+  a.rl-brand { display: inline-flex; align-items: center; min-block-size: var(--rl-control-medium); }
   .rl-header > .rl-row { flex-wrap: nowrap; gap: var(--rl-space-2); }
   .rl-menu-button { display: none; }
   @media (max-width: 29.99rem) { .rl-header { --rl-button-padding-inline: var(--rl-space-3); flex-wrap: wrap; padding-block: var(--rl-space-2); } .rl-header > .rl-row { flex-wrap: wrap; } }
@@ -24,13 +25,15 @@
   .rl-hero > .rl-overlay .rl-button { justify-self: var(--_justify, start); }
 
   /* Card: picture in a ratio, label over it, body that grows so the action sits at the bottom of every card in a row. */
-  .rl-card { display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; color: var(--rl-ink); background: var(--rl-card-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-card-border, var(--rl-line)); border-radius: var(--rl-card-radius, var(--rl-radius-soft)); transition: transform var(--rl-duration-state) var(--rl-ease-state), box-shadow var(--rl-duration-state) var(--rl-ease-state); }
+  .rl-card { --rl-scroll-cover: var(--rl-card-bg, var(--rl-raised)); display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; color: var(--rl-ink); background: var(--rl-card-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-card-border, var(--rl-line)); border-radius: var(--rl-card-radius, var(--rl-radius-card)); box-shadow: var(--rl-card-shadow, var(--rl-shadow-2)); transition: transform var(--rl-duration-state) var(--rl-ease-state), box-shadow var(--rl-duration-state) var(--rl-ease-state); }
   .rl-card > .rl-ratio { position: relative; background: var(--rl-plane); }
   .rl-card > .rl-ratio > .rl-badge { position: absolute; inset-block-start: var(--rl-space-3); inset-inline-start: var(--rl-space-3); }
   .rl-card > .rl-stack { flex: 1; padding: var(--rl-card-padding, var(--_pad)); }
-  .rl-card { --_pad: var(--rl-space-3); }
+  .rl-card { --_pad: var(--rl-space-4); }
+  /* A card with no picture and no stack holds its content itself. */
+  .rl-card:not(:has(> .rl-stack, > .rl-ratio, > .rl-media, > img)) { --_pad: var(--rl-space-6); gap: var(--rl-space-3); padding: var(--rl-card-padding, var(--_pad)); }
   .rl-card h3 { margin: 0; font-size: var(--rl-card-title, var(--rl-text-md)); }
-  @container (min-width: 40rem) { .rl-card { --_pad: var(--rl-space-4); } }
+  @container (min-width: 40rem) { .rl-card { --_pad: var(--rl-space-6); } }
   :is(.rl-card, .rl-tile) :is(img, .rl-placeholder) { transition: transform var(--rl-duration-state) var(--rl-ease-state); }
 
   /* Tile: a link that is a picture with its title over it. Used with rl-media. */
@@ -63,6 +66,7 @@
   /* Footer: the brand takes a row, or a wide first column from 56rem; the link blocks share the rest. One column under 36rem. */
   .rl-footer { display: grid; gap: var(--rl-footer-gap, var(--rl-space-8)); }
   .rl-footer a { color: var(--rl-footer-link, inherit); }
+  @media (max-width: 47.99rem), (pointer: coarse) { .rl-footer li > a { display: inline-flex; align-items: center; min-block-size: var(--rl-control-medium); min-inline-size: var(--rl-control-medium); } }
   .rl-footer :is(h2, h3) { margin: 0; font-size: var(--rl-footer-heading, var(--rl-text-lg)); }
   @container (min-width: 36rem) {
     .rl-footer { grid-template-columns: repeat(auto-fit, minmax(var(--rl-footer-min, 10rem), 1fr)); }

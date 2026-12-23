@@ -26,6 +26,7 @@ Example: [surfaces.html](../examples/surfaces.html).
 
 ## Variants
 
+- `data-rl-level="2"` floats a surface and `"3"` is for what sits over the page: a lighter fill and a deeper shadow.
 - `data-rl-elevation` `1`, `2` or `3`: a shadow that grows. Without it, or with `0`, there is none.
 - `data-rl-shape="large"` or `"pill"` on `rl-surface`: a radius of 12px. A panel does not take the pill radius, because 999px on a tall box is not a pill. The attribute is the same one [Primitives](primitives.md) uses for buttons and fields.
 - `data-rl-surface="glass"`: a background that is the raised color at 80%, with the content behind it blurred.

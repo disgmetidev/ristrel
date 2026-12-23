@@ -35,7 +35,7 @@ export function startTabs(version, prefix = 'start') {
   ];
   return `<div class="install-tabs">
 <ul class="rl-row" data-rl-tabs aria-label="How to start">${tabs.map((t) => `<li><a class="rl-button" id="${prefix}-tab-${t.id}" href="#${prefix}-${t.id}">${t.label}</a></li>`).join('')}</ul>
-${tabs.map((t) => `<section class="rl-stack" id="${prefix}-${t.id}"><h3 class="hidden-text">${t.label}</h3>${t.block}</section>`).join('\n')}
+${tabs.map((t) => `<section class="rl-stack" id="${prefix}-${t.id}"><h3 class="rl-visually-hidden">${t.label}</h3>${t.block}</section>`).join('\n')}
 </div>`;
 }
 
@@ -52,7 +52,7 @@ export function installation(page, { version, files, themes, engines }) {
   ];
   const tabbed = `<div class="install-tabs">
 <ul class="rl-row" data-rl-tabs aria-label="How to install">${tabs.map((t) => `<li><a class="rl-button" id="tab-${t.id}" href="#pm-${t.id}">${t.label}</a></li>`).join('')}</ul>
-${tabs.map((t) => `<section class="rl-stack" id="pm-${t.id}"><h3 class="hidden-text">${t.label}</h3>${t.block}</section>`).join('\n')}
+${tabs.map((t) => `<section class="rl-stack" id="pm-${t.id}"><h3 class="rl-visually-hidden">${t.label}</h3>${t.block}</section>`).join('\n')}
 </div>`;
   const optional = files.map((f) => [`<code>${escape(f.name)}</code>`, escape(f.adds), `<span class="nowrap">${number(f.gzip)} B</span>`]);
   const stylesheet = ['import \'@disgmetidev/ristrel/css\';', 'import \'@disgmetidev/ristrel/primitives.css\';', 'import \'@disgmetidev/ristrel/themes.css\';'].join('\n');
@@ -65,8 +65,8 @@ ${tabs.map((t) => `<section class="rl-stack" id="pm-${t.id}"><h3 class="hidden-t
     section('Optional files', `<p>Each file is a separate import. The core never grows when you add one. Sizes are gzip, read from the files of this build.</p>${table(['File', 'Adds', 'gzip'], optional, 'Files and addresses')}`),
     section('Files and addresses', `<p>Every file of the package, with the path to import and the exact address for a <code>link</code>. Link only these: a name that is not here does not exist, and the browser answers 404 without telling the page. <code>ristrel-all.min.css</code> is the core and the six optional files in one link, in the order of the layers. An AI agent gets the rules and the vocabulary from <a href="${BASE}llms.txt">llms.txt</a> and <a href="${BASE}llms-full.txt">llms-full.txt</a>, and <code>npx @disgmetidev/ristrel check page.html</code> checks the page it wrote; see <a href="${BASE}docs/ai.html">For AI agents</a>.</p>${table(['File', 'Import', 'CDN address', 'gzip', 'Holds'], rows.map((r) => [`<code>${escape(r.path)}</code>`, `<code>${escape(r.importPath)}</code>`, `<code>${escape(r.cdn)}</code>`, `<span class="nowrap">${number(r.gzip)} B</span>`, escape(r.contents)]), 'Files of the package')}`),
     section('Your first page', `<p>Link the stylesheet and use the classes. The markup on the left is the one drawn on the right.</p>
-<div class="first"><div>${codeBlock(`<link rel="stylesheet" href="ristrel.min.css">\n${FIRST}`, 'Your first page', 'html fragment wrap')}</div>
-<div class="try" role="group" aria-label="Live result">${RESULT}<p class="try-note">Live result</p></div></div>
+<div class="first rl-grid" data-rl-columns="2"><div>${codeBlock(`<link rel="stylesheet" href="ristrel.min.css">\n${FIRST}`, 'Your first page', 'html fragment wrap')}</div>
+<div class="try rl-surface rl-stack" role="group" aria-label="Live result">${RESULT}<p class="try-note">Live result</p></div></div>
 <p>Classes are components (<code>rl-button</code>), data attributes are variants (<code>data-rl-tone="alert"</code>), and state comes from native attributes (<code>disabled</code>, <code>open</code>, <code>aria-current</code>).</p>`),
     section('Change a variable', `<p>Set a custom property on any element; see <a href="${BASE}docs/css-variables.html">custom properties</a>.</p>${codeBlock('.billing {\n  --rl-button-radius: 0;\n  --rl-link-color: var(--rl-ink);\n}', 'Change a variable', 'css wrap')}<p>The page follows the system color scheme. <code>data-rl-theme="light"</code> or <code>"dark"</code> on any element overrides it. The ${themes} themes of <code>themes.css</code> are chosen with <code>data-rl-look</code>.</p>`),
     section('JavaScript', `<p>Behavior is optional. Without JavaScript the links and every panel stay usable. Tabs, form error messages and <code>command</code> buttons in older browsers need the module. Nothing runs on import.</p>${codeBlock('import { init } from \'@disgmetidev/ristrel/behavior\';\nconst stop = init(document);', 'JavaScript', 'js wrap')}<p><code>stop()</code> restores the markup.</p>`),

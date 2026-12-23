@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in form</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-width="narrow">
+<section class="rl-surface rl-stack" data-rl-level="2">
+  <h1>Sign in</h1>
+  <form class="rl-form" data-rl-validate>
+    <div class="rl-field"><label class="rl-label" for="email">Work email</label><input class="rl-input" id="email" name="email" type="email" autocomplete="username" required><p class="rl-error" id="email-error"></p></div>
+    <div class="rl-field"><label class="rl-label" for="password">Password</label><input class="rl-input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <label class="rl-choice"><input type="checkbox" name="remember"> Keep me signed in</label>
+    <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Sign in</button><a href="#email">Forgot the password?</a></div>
+  </form>
+</section>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

@@ -74,12 +74,16 @@ export function secondaryTable(themes) {
   })));
 }
 
+// The flat look is written by hand: it restores component properties, not only color roles.
+const classic = () => readFileSync(new URL('../packages/ristrel/css/classic.css', import.meta.url), 'utf8').replaceAll('\r\n', '\n').trimEnd();
+
 export function themeCss(themes) {
   const blocks = Object.entries(themes).map(([slug, theme]) => themeBlock(slug, theme));
   return `/* Optional themes. Generated from tokens/themes.json by scripts/build.js: edit the JSON, not this file. A separate file. The core stylesheet does not contain it. */
 @layer rl.tokens {
 ${blocks.join('\n')}
 ${LOOK_RULES}
+${classic()}
 }
 `;
 }

@@ -1,9 +1,33 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
-Not in the 0.6.0 tarball on npm. These changes are in the repository and in the site.
+A new visual direction. No class or attribute was renamed or removed.
 
+### Visual changes
+
+- Change: the default look has rounded corners (field 12px, card 20px, button pill), shadows, a new palette, system font stacks, controls of 44px and 46px, a lift on hover and a 3px focus ring.
+- Change: a field has a thin outline all round, not a heavy bottom border.
+- New: `data-rl-look="classic"` is the flat appearance of 0.6.0. To keep a page as it was, add that attribute to `html`. The looks of `themes.css` keep their own corners, and those without shadows stay without them.
+
+- Change: the display type runs from 2.25rem to 4.25rem, not 2.5rem to 5rem.
+- Change: `rl-shell` and `rl-docs-layout` stack by their own width, and a form field is not squeezed under 12rem.
+- Change: the cards of `rl-hero-stack` are one column under 48rem.
+
+### Added
+
+- New optional file `screens.css`: metric, delta and band of figures, segmented control, price plan, application shell, documentation layout with contents, timeline and schedule, empty state, skeleton, avatar group, charts drawn with SVG, icon grid, releases and example frames.
+- New optional file `motion.css`: entry of dialogs, popovers and toasts, and reveal on scroll, all off with reduced motion.
+- New: `data-rl-weights="11-10"`, for text a little wider than what is beside it.
+- New: `data-rl-scrim="side"` on `rl-media`: dark behind the text at the start side, clear over the rest.
+- New: the package carries nine examples in `examples/`.
+
+### Fixed
+
+- Fix: a form in a narrow box of a wide page took two columns and cut its labels.
+- Fix: a code block and a table in a region that scroll sideways show a shadow at the edge.
+- Fix: the brand link, the small buttons of a code block and the links of the footer are large enough to touch.
+- Fix: the chosen pill and the chosen tab have a mark in forced colors that is not only a fill.
 - Fix: `ristrel check` knows the attributes `data-rl-scroll` (`prev`, `next`) and `data-rl-scroll-for`, which the behavior module reads. Before, a page that used the carousel buttons got two errors.
 - Documentation: the examples of the table, the media and the layout options use the new pieces (a table in a labelled region with the pagination and the progress bar of the extras file, photographs with `srcset`, `sizes`, width and height, the grid options). Every example now passes `ristrel check` with no CSS of its own, except the themes example, which loads only the core and the themes file by design.
 - Documentation: each component page lists the recipes that use it, and the pages of the table and the media say how to wrap a table and how to serve a photograph.

@@ -5,10 +5,10 @@ The number of properties does not measure quality.
 
 | Level | Count | How to set it |
 |---|---:|---|
-| Primitive: palette and scales | 60 | On `:root` |
+| Primitive: palette and scales | 53 | On `:root` |
 | Semantic: roles shared by components | 30 | Base colors on `:root`; the rest on any element |
-| Component: one component, one state | 307 | On any element; applies to its subtree |
-| Total | 397 | |
+| Component: one component, one state | 402 | On any element; applies to its subtree |
+| Total | 485 | |
 
 Semantic and component hooks are not declared by the library, so a value set on an ancestor reaches the
 component. Properties that start with `--_` are private.
@@ -18,18 +18,11 @@ component. Properties that start with `--_` are private.
 | Property | Default | Effect |
 |---|---|---|
 | `--rl-color-white` | `#ffffff` | Palette entry #ffffff; semantic colors point at it |
-| `--rl-color-black` | `#000000` | Palette entry #000000; semantic colors point at it |
-| `--rl-color-gray-100` | `#edeef0` | Palette entry #edeef0; semantic colors point at it |
-| `--rl-color-gray-300` | `#b9bdc5` | Palette entry #b9bdc5; semantic colors point at it |
-| `--rl-color-gray-600` | `#484b51` | Palette entry #484b51; semantic colors point at it |
-| `--rl-color-gray-850` | `#2a2c31` | Palette entry #2a2c31; semantic colors point at it |
-| `--rl-color-gray-900` | `#18191c` | Palette entry #18191c; semantic colors point at it |
-| `--rl-color-teal-300` | `#55dbe3` | Palette entry #55dbe3; semantic colors point at it |
-| `--rl-color-teal-700` | `#00656e` | Palette entry #00656e; semantic colors point at it |
-| `--rl-color-red-300` | `#ff978d` | Palette entry #ff978d; semantic colors point at it |
-| `--rl-color-red-700` | `#a82015` | Palette entry #a82015; semantic colors point at it |
-| `--rl-font-body` | `Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif` | Font stack of text and controls |
-| `--rl-font-heading` | `Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', 'Roboto Condensed', sans-serif` | Font stack of headings and captions |
+| `--rl-color-teal-300` | `#5fd6db` | Palette entry #5fd6db; semantic colors point at it |
+| `--rl-color-teal-700` | `#09747d` | Palette entry #09747d; semantic colors point at it |
+| `--rl-color-red-700` | `#8f2f1a` | Palette entry #8f2f1a; semantic colors point at it |
+| `--rl-font-body` | `ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` | Font stack of text and controls |
+| `--rl-font-heading` | `ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` | Font stack of headings and captions |
 | `--rl-space-1` | `0.25rem` | Spacing step 0.25rem |
 | `--rl-space-2` | `0.5rem` | Spacing step 0.5rem |
 | `--rl-space-3` | `0.75rem` | Spacing step 0.75rem |
@@ -45,28 +38,28 @@ component. Properties that start with `--_` are private.
 | `--rl-weight-strong` | `600` | Weight of labels, buttons and headings |
 | `--rl-weight-heavy` | `700` | Weight of the current page |
 | `--rl-leading-tight` | `1.2` | Line height of headings |
-| `--rl-leading-body` | `1.5` | Line height of running text |
-| `--rl-control-small` | `2rem` | Height of small controls |
-| `--rl-control-medium` | `2.25rem` | Height of controls |
-| `--rl-control-large` | `3rem` | Height of large controls |
+| `--rl-leading-body` | `1.55` | Line height of running text |
+| `--rl-control-small` | `2.25rem` | Height of small controls |
+| `--rl-control-medium` | `2.75rem` | Height of controls |
+| `--rl-control-large` | `3.125rem` | Height of large controls |
 | `--rl-radius-none` | `0` | Square corner |
 | `--rl-radius-soft` | `6px` | Soft corner |
 | `--rl-edge-thin` | `1px` | Line of containers and field outlines |
 | `--rl-edge-base` | `2px` | Line of actions |
-| `--rl-edge-field` | `3px` | Bottom line of a field |
+| `--rl-edge-field` | `1px` | Bottom line of a field |
 | `--rl-edge-strong` | `4px` | Bottom line of an invalid field |
 | `--rl-focus-width` | `3px` | Width of the focus ring |
 | `--rl-focus-offset` | `3px` | Space between element and focus ring |
-| `--rl-duration-state` | `120ms` | Duration of a state change |
-| `--rl-ease-state` | `ease-out` | Curve of a state change |
+| `--rl-duration-state` | `150ms` | Duration of a state change |
+| `--rl-ease-state` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | Curve of a state change |
 | `--rl-layer-skip` | `1` | Stacking order of the focused skip link |
 | `--rl-measure-page` | `64rem` | Widest page |
 | `--rl-measure-label` | `12rem` | Width of the label column |
 | `--rl-measure-field` | `32rem` | Widest field |
 | `--rl-measure-grid-min` | `16rem` | Narrowest grid column and default sidebar |
 | `--rl-measure-prose` | `70ch` | Longest line of text |
-| `--rl-font-code` | `ui-monospace, Consolas, Menlo, monospace` | Font stack of code and key names |
-| `--rl-text-display` | `clamp(2.5rem, 1.25rem + 5vw, 5rem)` | Display size, fluid from 2.5rem to 5rem; optional primitives file |
+| `--rl-font-code` | `ui-monospace, 'SF Mono', Consolas, Menlo, monospace` | Font stack of code and key names |
+| `--rl-text-display` | `clamp(2.25rem, 1rem + 4vw, 4.25rem)` | Display size, fluid from 2.25rem to 4.25rem; optional primitives file |
 | `--rl-text-lead` | `1.25rem` | Size of a lead paragraph; optional primitives file |
 | `--rl-space-12` | `3rem` | Spacing step 3rem; optional primitives file |
 | `--rl-space-24` | `6rem` | Spacing step 6rem; optional primitives file |
@@ -74,57 +67,57 @@ component. Properties that start with `--_` are private.
 | `--rl-measure-narrow` | `44rem` | Page width with data-rl-width="narrow" |
 | `--rl-radius-large` | `12px` | Radius of data-rl-shape="large" |
 | `--rl-radius-pill` | `999px` | Radius of data-rl-shape="pill" |
-| `--rl-shadow-1` | `0 1px 2px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5))` | Shadow of data-rl-elevation="1": a hairline lift; optional surfaces file |
-| `--rl-shadow-2` | `0 4px 12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5))` | Shadow of data-rl-elevation="2": a raised card |
-| `--rl-shadow-3` | `0 12px 32px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.6))` | Shadow of data-rl-elevation="3": a floating panel |
+| `--rl-shadow-1` | `0 1px 2px color-mix(in srgb, var(--rl-shade) 10%, transparent)` | Shadow of data-rl-elevation="1": a hairline lift; optional surfaces file |
+| `--rl-shadow-2` | `0 16px 36px -16px color-mix(in srgb, var(--rl-shade) 28%, transparent), 0 1px 2px color-mix(in srgb, var(--rl-shade) 8%, transparent)` | Shadow of data-rl-elevation="2": a raised card |
+| `--rl-shadow-3` | `0 28px 56px -20px color-mix(in srgb, var(--rl-shade) 45%, transparent)` | Shadow of data-rl-elevation="3": a floating panel |
 
 ## Semantic
 
 | Property | Default | Effect |
 |---|---|---|
-| `--rl-ground` | `light-dark(var(--rl-color-white), var(--rl-color-gray-900))` | Page color |
-| `--rl-plane` | `light-dark(var(--rl-color-gray-100), var(--rl-color-gray-850))` | Second surface: hover, disabled, inactive tab |
-| `--rl-ink` | `light-dark(var(--rl-color-black), var(--rl-color-white))` | Text and action lines |
-| `--rl-ink-soft` | `light-dark(var(--rl-color-gray-600), var(--rl-color-gray-300))` | Secondary text and quiet lines |
+| `--rl-ground` | `light-dark(var(--rl-color-mist-50), var(--rl-color-navy-950))` | Page color |
+| `--rl-plane` | `light-dark(var(--rl-color-mist-100), var(--rl-color-navy-900))` | Second surface: hover, disabled, inactive tab |
+| `--rl-ink` | `light-dark(var(--rl-color-ink-900), var(--rl-color-ink-50))` | Text and action lines |
+| `--rl-ink-soft` | `light-dark(var(--rl-color-slate-700), var(--rl-color-slate-300))` | Secondary text and quiet lines |
 | `--rl-accent` | `light-dark(var(--rl-color-teal-700), var(--rl-color-teal-300))` | Links and focus |
-| `--rl-alert` | `light-dark(var(--rl-color-red-700), var(--rl-color-red-300))` | Errors and destructive actions |
+| `--rl-alert` | `light-dark(var(--rl-color-red-700), var(--rl-color-red-200))` | Errors and destructive actions |
 | `--rl-backdrop` | `rgb(0 0 0 / 0.6)` | Layer behind a modal |
-| `--rl-radius-button` | `var(--rl-radius-soft)` | Corner of actions |
-| `--rl-radius-field` | `var(--rl-radius-none)` | Corner of fields |
+| `--rl-radius-button` | `var(--rl-radius-pill)` | Corner of actions |
+| `--rl-radius-field` | `12px` | Corner of fields |
 | `--rl-text-color` | `var(--rl-ink)` | Text of every component |
 | `--rl-link-color` | `var(--rl-accent)` | Links |
-| `--rl-focus-color` | `var(--rl-accent)` | Focus ring everywhere |
+| `--rl-focus-color` | `var(--rl-ink)` | Focus ring everywhere |
 | `--rl-hover-bg` | `var(--rl-plane)` | Fill under the pointer |
 | `--rl-active-bg` | `color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground))` | Fill while pressed |
 | `--rl-disabled-fg` | `var(--rl-ink-soft)` | Disabled text |
 | `--rl-disabled-bg` | `var(--rl-plane)` | Disabled fill |
 | `--rl-disabled-border` | `var(--rl-ink-soft)` | Disabled line |
-| `--rl-action-border` | `var(--rl-ink-soft)` | Outline of actions and baseline of tabs |
-| `--rl-field-border` | `var(--rl-ink-soft)` | Outline of fields |
-| `--rl-field-base` | `var(--rl-ink-soft)` | Bottom line of fields |
-| `--rl-container-border` | `var(--rl-ink-soft)` | Rules and outlines of containers |
-| `--rl-strong-border` | `var(--rl-ink)` | Heavy rules: table head, menu row mark |
-| `--rl-raised-bg` | `var(--rl-ground)` | Fill of floating surfaces |
+| `--rl-action-border` | `var(--rl-field-edge)` | Outline of actions and baseline of tabs |
+| `--rl-field-border` | `var(--rl-field-edge)` | Outline of fields |
+| `--rl-field-base` | `var(--rl-field-edge)` | Bottom line of fields |
+| `--rl-container-border` | `var(--rl-line)` | Rules and outlines of containers |
+| `--rl-strong-border` | `var(--rl-line-strong)` | Heavy rules: table head, menu row mark |
+| `--rl-raised-bg` | `var(--rl-raised-2)` | Fill of floating surfaces |
 | `--rl-muted-bg` | `var(--rl-plane)` | Fill of notices and inactive tabs |
 | `--rl-muted-fg` | `var(--rl-ink-soft)` | Help text and markers |
 | `--rl-error-color` | `var(--rl-alert)` | Invalid and alert states |
-| `--rl-selected-fg` | `var(--rl-ground)` | Text on a solid fill |
-| `--rl-raised` | `light-dark(var(--rl-color-white), var(--rl-color-gray-900))` | Surface above the page: current navigation item and code |
-| `--rl-line` | `light-dark(var(--rl-color-gray-300), var(--rl-color-gray-600))` | Hairline that separates surfaces; not the edge of a control |
+| `--rl-selected-fg` | `var(--rl-on-accent)` | Text on a solid fill |
+| `--rl-raised` | `light-dark(var(--rl-color-white), var(--rl-color-navy-850))` | Surface above the page: current navigation item and code |
+| `--rl-line` | `light-dark(var(--rl-color-mist-200), var(--rl-color-navy-700))` | Hairline that separates surfaces; not the edge of a control |
 | `--rl-space-band` | `clamp(var(--rl-space-12), 2rem + 6vw, var(--rl-space-24))` | Vertical padding of a band, fluid from space-12 to space-24 |
 
 ## Component
 
 | Property | Default | Effect |
 |---|---|---|
-| `--rl-choice-accent` | `var(--rl-ink)` | Fill of checked boxes and radios |
+| `--rl-choice-accent` | `var(--rl-accent)` | Fill of checked boxes and radios |
 | `--rl-page-bg` | `var(--rl-ground)` | Background of the body and themed regions |
 | `--rl-body-size` | `var(--rl-text-md)` | Body text size |
 | `--rl-body-weight` | `var(--rl-weight-regular)` | Body text weight |
 | `--rl-body-leading` | `var(--rl-leading-body)` | Body line height |
 | `--rl-heading-color` | `var(--rl-text-color, var(--rl-ink))` | Heading text |
-| `--rl-heading-weight` | `var(--rl-weight-strong)` | Heading weight |
-| `--rl-heading-leading` | `var(--rl-leading-tight)` | Heading line height |
+| `--rl-heading-weight` | `var(--rl-weight-heavy)` | Heading weight |
+| `--rl-heading-leading` | `1.08` | Heading line height |
 | `--rl-h1-size` | `var(--rl-text-2xl)` | Size of h1 |
 | `--rl-h2-size` | `var(--rl-text-xl)` | Size of h2 |
 | `--rl-h3-size` | `var(--rl-text-lg)` | Size of h3 |
@@ -151,28 +144,28 @@ component. Properties that start with `--_` are private.
 | `--rl-section-label-width` | `var(--rl-measure-label)` | Heading column of a section |
 | `--rl-section-column-gap` | `var(--rl-space-8)` | Space after the heading column |
 | `--rl-section-heading-offset` | `var(--rl-space-1)` | Drops a section heading to the first label |
-| `--rl-button-border` | `var(--rl-action-border, var(--rl-ink-soft))` | Outline of a button |
+| `--rl-button-border` | `var(--rl-action-border, var(--rl-field-edge))` | Outline of a button |
 | `--rl-button-fg` | `var(--rl-text-color, var(--rl-ink))` | Text of a button |
-| `--rl-button-height` | `var(--rl-control-medium)` | Default height |
+| `--rl-button-height` | `var(--rl-control-button)` | Default height |
 | `--rl-button-padding-inline` | `var(--rl-space-3)` | Side padding |
 | `--rl-button-weight` | `var(--rl-weight-strong)` | Text weight |
 | `--rl-button-bg` | `transparent` | Fill at rest |
-| `--rl-button-border-width` | `var(--rl-edge-base)` | Outline width |
+| `--rl-button-border-width` | `var(--rl-edge-thin)` | Outline width |
 | `--rl-button-radius` | `var(--rl-radius-field)` | Corner |
 | `--rl-button-duration` | `var(--rl-duration-state)` | Duration of the fill change |
 | `--rl-button-ease` | `var(--rl-ease-state)` | Curve of the fill change |
-| `--rl-button-alert-border` | `var(--rl-error-color, var(--rl-alert))` | Outline of the alert tone |
+| `--rl-button-alert-border` | `transparent` | Outline of the alert tone |
 | `--rl-button-alert-fg` | `var(--rl-error-color, var(--rl-alert))` | Text of the alert tone |
 | `--rl-button-height-small` | `var(--rl-control-small)` | Small height |
-| `--rl-button-padding-small` | `var(--rl-space-3)` | Small side padding |
+| `--rl-button-padding-small` | `var(--rl-space-4)` | Small side padding |
 | `--rl-button-size-small` | `var(--rl-text-sm)` | Small text size |
 | `--rl-button-height-large` | `var(--rl-control-large)` | Large height |
-| `--rl-button-padding-large` | `var(--rl-space-6)` | Large side padding |
+| `--rl-button-padding-large` | `var(--rl-space-8)` | Large side padding |
 | `--rl-button-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Outline button under the pointer |
 | `--rl-button-bg-active` | `var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))` | Outline button while pressed |
 | `--rl-button-fg-selected` | `var(--_on)` | Text of solid, pressed and current buttons |
 | `--rl-button-bg-selected` | `var(--rl-accent)` | Fill and outline of solid, pressed and current buttons |
-| `--rl-button-bg-solid-hover` | `color-mix(in srgb, var(--_line) 84%, var(--rl-ink))` | Solid button under the pointer |
+| `--rl-button-bg-solid-hover` | `color-mix(in srgb, var(--_line) 88%, var(--rl-ink))` | Solid button under the pointer |
 | `--rl-button-bg-solid-active` | `color-mix(in srgb, var(--_line) 70%, var(--rl-ink))` | Solid button while pressed |
 | `--rl-button-fg-disabled` | `var(--rl-disabled-fg, var(--rl-ink-soft))` | Disabled text |
 | `--rl-button-bg-disabled` | `var(--rl-disabled-bg, var(--rl-plane))` | Disabled fill |
@@ -192,17 +185,17 @@ component. Properties that start with `--_` are private.
 | `--rl-input-padding-block` | `var(--rl-space-1)` | Padding above and below the value |
 | `--rl-input-padding-inline` | `var(--rl-space-3)` | Side padding |
 | `--rl-input-fg` | `var(--rl-text-color, var(--rl-ink))` | Value text |
-| `--rl-input-bg` | `var(--rl-ground)` | Field fill |
+| `--rl-input-bg` | `var(--rl-raised)` | Field fill |
 | `--rl-input-border-width` | `var(--rl-edge-thin)` | Outline width |
-| `--rl-input-border` | `var(--rl-field-border, var(--rl-ink-soft))` | Outline at rest |
+| `--rl-input-border` | `var(--rl-field-border, var(--rl-field-edge))` | Outline at rest |
 | `--rl-input-base-width` | `var(--rl-edge-field)` | Bottom line width |
-| `--rl-input-base` | `var(--rl-field-base, var(--rl-ink-soft))` | Bottom line at rest |
+| `--rl-input-base` | `var(--rl-field-base, var(--rl-field-edge))` | Bottom line at rest |
 | `--rl-input-radius` | `var(--rl-radius-field)` | Corner |
 | `--rl-textarea-height` | `4.5rem` | Initial height of a text area |
-| `--rl-input-border-hover` | `var(--rl-ink)` | Outline under the pointer |
-| `--rl-input-focus-color` | `var(--rl-focus-color, var(--rl-accent))` | Focus ring of a field |
+| `--rl-input-border-hover` | `var(--rl-ink-soft)` | Outline under the pointer |
+| `--rl-input-focus-color` | `var(--rl-accent)` | Focus ring of a field |
 | `--rl-input-border-error` | `var(--rl-error-color, var(--rl-alert))` | Outline when invalid |
-| `--rl-input-base-width-error` | `var(--rl-edge-strong)` | Bottom line when invalid |
+| `--rl-input-base-width-error` | `var(--rl-edge-base)` | Bottom line when invalid |
 | `--rl-input-fg-disabled` | `var(--rl-disabled-fg, var(--rl-ink-soft))` | Disabled value |
 | `--rl-input-bg-disabled` | `var(--rl-disabled-bg, var(--rl-plane))` | Disabled fill |
 | `--rl-input-border-disabled` | `var(--rl-disabled-border, var(--rl-ink-soft))` | Disabled outline |
@@ -213,59 +206,59 @@ component. Properties that start with `--_` are private.
 | `--rl-dialog-width` | `28rem` | Widest dialog |
 | `--rl-dialog-padding` | `var(--rl-space-6)` | Dialog padding |
 | `--rl-dialog-fg` | `var(--rl-text-color, var(--rl-ink))` | Dialog text |
-| `--rl-dialog-bg` | `var(--rl-raised-bg, var(--rl-ground))` | Dialog fill |
+| `--rl-dialog-bg` | `var(--rl-raised-bg, var(--rl-raised-2))` | Dialog fill |
 | `--rl-dialog-border-width` | `var(--rl-edge-thin)` | Dialog outline width |
-| `--rl-dialog-border` | `var(--rl-container-border, var(--rl-ink-soft))` | Dialog outline |
+| `--rl-dialog-border` | `var(--rl-container-border, var(--rl-line))` | Dialog outline |
 | `--rl-dialog-backdrop` | `var(--rl-backdrop)` | Layer behind the dialog |
 | `--rl-drawer-width` | `22rem` | Drawer width |
 | `--rl-drawer-padding` | `var(--rl-space-6)` | Drawer padding |
 | `--rl-popover-padding` | `var(--rl-space-1)` | Popover padding |
 | `--rl-popover-fg` | `var(--rl-text-color, var(--rl-ink))` | Popover text |
-| `--rl-popover-bg` | `var(--rl-raised-bg, var(--rl-ground))` | Popover fill |
+| `--rl-popover-bg` | `var(--rl-raised-bg, var(--rl-raised-2))` | Popover fill |
 | `--rl-popover-border-width` | `var(--rl-edge-thin)` | Popover outline width |
-| `--rl-popover-border` | `var(--rl-container-border, var(--rl-ink-soft))` | Popover outline |
+| `--rl-popover-border` | `var(--rl-container-border, var(--rl-line))` | Popover outline |
 | `--rl-popover-item-gap` | `0` | Space between items |
 | `--rl-popover-offset` | `var(--rl-space-1)` | Distance from the button |
 | `--rl-accordion-rule-width` | `var(--rl-edge-thin)` | Rule width |
-| `--rl-accordion-rule-color` | `var(--rl-container-border, var(--rl-ink-soft))` | Rule color |
+| `--rl-accordion-rule-color` | `var(--rl-container-border, var(--rl-line))` | Rule color |
 | `--rl-accordion-height` | `var(--rl-control-medium)` | Smallest header |
 | `--rl-accordion-padding` | `var(--rl-space-2)` | Header padding |
 | `--rl-accordion-fg` | `var(--rl-text-color, var(--rl-ink))` | Header text |
 | `--rl-accordion-weight` | `var(--rl-weight-strong)` | Header weight |
 | `--rl-accordion-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Header under the pointer |
-| `--rl-accordion-focus-color` | `var(--rl-focus-color, var(--rl-accent))` | Focus ring of a header |
+| `--rl-accordion-focus-color` | `var(--rl-focus-color, var(--rl-ink))` | Focus ring of a header |
 | `--rl-accordion-marker` | `var(--rl-muted-fg, var(--rl-ink-soft))` | Color of the disclosure chevron |
 | `--rl-accordion-content-space` | `var(--rl-space-3)` | Space under open content |
 | `--rl-accordion-indent` | `var(--rl-space-3)` | Side padding of header and content |
 | `--rl-tabs-panel-space` | `var(--rl-space-4)` | Space between tab list and panel |
 | `--rl-tabs-gap` | `var(--rl-space-1)` | Space between tabs |
-| `--rl-tabs-baseline-width` | `var(--rl-edge-base)` | Baseline width |
-| `--rl-tabs-baseline` | `var(--rl-action-border, var(--rl-ink-soft))` | Baseline color |
-| `--rl-tab-fg` | `var(--rl-text-color, var(--rl-ink))` | Tab text |
-| `--rl-tab-bg` | `var(--rl-muted-bg, var(--rl-plane))` | Inactive tab fill |
-| `--rl-tab-border-hover` | `var(--rl-field-border, var(--rl-ink-soft))` | Tab outline under the pointer |
+| `--rl-tabs-baseline-width` | `var(--rl-edge-thin)` | Baseline width |
+| `--rl-tabs-baseline` | `var(--rl-line-strong)` | Baseline color |
+| `--rl-tab-fg` | `var(--rl-muted-fg, var(--rl-ink-soft))` | Tab text |
+| `--rl-tab-bg` | `transparent` | Inactive tab fill |
+| `--rl-tab-border-hover` | `transparent` | Tab outline under the pointer |
 | `--rl-tab-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Tab under the pointer |
 | `--rl-tab-bg-active` | `var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))` | Tab while pressed |
-| `--rl-tab-focus-color` | `var(--rl-focus-color, var(--rl-accent))` | Focus ring of a tab |
-| `--rl-tab-border-selected` | `var(--rl-action-border, var(--rl-ink-soft))` | Selected tab outline |
+| `--rl-tab-focus-color` | `var(--rl-focus-color, var(--rl-ink))` | Focus ring of a tab |
+| `--rl-tab-border-selected` | `transparent` | Selected tab outline |
 | `--rl-tab-fg-selected` | `var(--rl-text-color, var(--rl-ink))` | Selected tab text |
-| `--rl-tab-bg-selected` | `var(--rl-ground)` | Selected tab and panel join |
+| `--rl-tab-bg-selected` | `transparent` | Selected tab and panel join |
 | `--rl-table-caption-space` | `var(--rl-space-2)` | Space under the caption |
 | `--rl-table-caption-size` | `var(--rl-text-lg)` | Caption size |
 | `--rl-table-caption-weight` | `var(--rl-weight-strong)` | Caption weight |
-| `--rl-table-cell-padding-block` | `var(--rl-space-2)` | Cell padding above and below |
-| `--rl-table-cell-padding-inline` | `var(--rl-space-2)` | Cell side padding |
+| `--rl-table-cell-padding-block` | `var(--rl-space-3)` | Cell padding above and below |
+| `--rl-table-cell-padding-inline` | `var(--rl-space-3)` | Cell side padding |
 | `--rl-table-rule-width` | `var(--rl-edge-thin)` | Row rule width |
-| `--rl-table-rule-color` | `var(--rl-container-border, var(--rl-ink-soft))` | Row rule color |
-| `--rl-table-head-fg` | `var(--rl-text-color, var(--rl-ink))` | Column heading text |
-| `--rl-table-head-weight` | `var(--rl-weight-strong)` | Column heading weight |
-| `--rl-table-head-rule-width` | `var(--rl-edge-base)` | Head rule width |
-| `--rl-table-head-rule` | `var(--rl-strong-border, var(--rl-ink))` | Head rule color |
+| `--rl-table-rule-color` | `var(--rl-container-border, var(--rl-line))` | Row rule color |
+| `--rl-table-head-fg` | `var(--rl-muted-fg, var(--rl-ink-soft))` | Column heading text |
+| `--rl-table-head-weight` | `500` | Column heading weight |
+| `--rl-table-head-rule-width` | `var(--rl-edge-thin)` | Head rule width |
+| `--rl-table-head-rule` | `var(--rl-strong-border, var(--rl-line-strong))` | Head rule color |
 | `--rl-notice-padding` | `var(--rl-space-3)` | Notice padding |
 | `--rl-notice-fg` | `var(--rl-text-color, var(--rl-ink))` | Notice text |
 | `--rl-notice-bg` | `var(--rl-muted-bg, var(--rl-plane))` | Notice fill |
 | `--rl-notice-border-width` | `var(--rl-edge-thin)` | Rule width |
-| `--rl-notice-border` | `var(--rl-container-border, var(--rl-ink-soft))` | Rule color |
+| `--rl-notice-border` | `var(--rl-container-border, var(--rl-line))` | Rule color |
 | `--rl-notice-alert-fg` | `var(--rl-error-color, var(--rl-alert))` | Alert text |
 | `--rl-notice-alert-weight` | `var(--rl-weight-strong)` | Alert text weight |
 | `--rl-notice-alert-border` | `var(--rl-error-color, var(--rl-alert))` | Alert rules |
@@ -274,25 +267,25 @@ component. Properties that start with `--_` are private.
 | `--rl-skip-padding` | `var(--rl-space-3)` | Padding |
 | `--rl-skip-weight` | `var(--rl-weight-strong)` | Text weight |
 | `--rl-skip-fg` | `var(--rl-text-color, var(--rl-ink))` | Text |
-| `--rl-skip-bg` | `var(--rl-raised-bg, var(--rl-ground))` | Fill |
-| `--rl-skip-border` | `var(--rl-action-border, var(--rl-ink-soft))` | Outline |
+| `--rl-skip-bg` | `var(--rl-raised-bg, var(--rl-raised-2))` | Fill |
+| `--rl-skip-border` | `var(--rl-action-border, var(--rl-field-edge))` | Outline |
 | `--rl-skip-radius` | `var(--rl-radius-button)` | Corner |
 | `--rl-trail-gap` | `var(--rl-space-3)` | Space after a separator |
 | `--rl-trail-separator` | `var(--rl-muted-fg, var(--rl-ink-soft))` | Separator color |
 | `--rl-progress-width` | `var(--rl-measure-field)` | Widest bar |
 | `--rl-progress-height` | `var(--rl-space-3)` | Bar height |
-| `--rl-progress-color` | `var(--rl-ink)` | Filled part of progress |
+| `--rl-progress-color` | `var(--rl-accent)` | Filled part of progress |
 | `--rl-popover-min-width` | `12rem` | Narrowest menu |
 | `--rl-popover-row-height` | `var(--rl-control-small)` | Smallest menu row |
 | `--rl-popover-row-padding` | `var(--rl-space-3)` | Side padding of a menu row |
 | `--rl-popover-row-weight` | `var(--rl-weight-regular)` | Text weight of a menu row |
 | `--rl-popover-row-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Menu row under the pointer or with focus |
 | `--rl-popover-row-bg-active` | `var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))` | Menu row while pressed |
-| `--rl-popover-row-mark` | `var(--rl-strong-border, var(--rl-ink))` | Side mark of a menu row |
+| `--rl-popover-row-mark` | `var(--rl-accent)` | Side mark of a menu row |
 | `--rl-accordion-mark` | `var(--rl-accent)` | Start mark of an open section |
-| `--rl-tab-mark` | `var(--rl-accent)` | Top mark of the selected tab |
+| `--rl-tab-mark` | `transparent` | Top mark of the selected tab |
 | `--rl-input-base-focus` | `var(--rl-accent)` | Bottom line with keyboard focus |
-| `--rl-accordion-bg-open` | `var(--rl-muted-bg, var(--rl-plane))` | Header of an open section |
+| `--rl-accordion-bg-open` | `transparent` | Header of an open section |
 | `--rl-nav-item-fg` | `var(--rl-text-color, var(--rl-ink))` | Text of a link in a navigation list |
 | `--rl-nav-item-padding` | `var(--rl-space-3)` | Inline padding of a link in a navigation list |
 | `--rl-nav-item-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Fill of a pointed link in a navigation list |
@@ -304,7 +297,7 @@ component. Properties that start with `--_` are private.
 | `--rl-code-head-bg` | `var(--rl-muted-bg, var(--rl-plane))` | Fill of the code block strip |
 | `--rl-code-padding` | `var(--rl-space-3)` | Padding around the code |
 | `--rl-kbd-bg` | `var(--rl-raised)` | Fill of a key name |
-| `--rl-kbd-border` | `var(--rl-line)` | Frame of a key name |
+| `--rl-kbd-border` | `var(--rl-line-strong)` | Frame of a key name |
 | `--rl-grid-columns` | `2` | Most columns of a grid with data-rl-columns; set by the attribute |
 | `--rl-range-track` | `var(--rl-ink)` | Line of a range |
 | `--rl-range-thumb` | `var(--rl-disabled-fg, var(--rl-ink-soft))` | Handle of a range |
@@ -340,10 +333,10 @@ component. Properties that start with `--_` are private.
 | `--rl-badge-weight` | `var(--rl-weight-strong)` | Font weight of rl-badge |
 | `--rl-badge-fg` | `var(--rl-ink)` | Text color of rl-badge |
 | `--rl-badge-bg` | `var(--rl-plane)` | Background of rl-badge |
-| `--rl-badge-border` | `var(--rl-ink-soft)` | Border color of rl-badge |
-| `--rl-badge-radius` | `var(--rl-radius-none)` | Corner radius of rl-badge |
+| `--rl-badge-border` | `transparent` | Border color of rl-badge |
+| `--rl-badge-radius` | `var(--rl-radius-chip)` | Corner radius of rl-badge |
 | `--rl-badge-accent-bg` | `var(--rl-accent)` | Fill of rl-badge with data-rl-tone="accent" |
-| `--rl-badge-accent-fg` | `var(--rl-ground)` | Text color of rl-badge with data-rl-tone="accent" |
+| `--rl-badge-accent-fg` | `var(--rl-on-accent)` | Text color of rl-badge with data-rl-tone="accent" |
 | `--rl-badge-alert-bg` | `var(--rl-alert)` | Fill of rl-badge with data-rl-tone="alert" |
 | `--rl-badge-alert-fg` | `var(--rl-ground)` | Text color of rl-badge with data-rl-tone="alert" |
 | `--rl-pill-height` | `var(--rl-control-small)` | Minimum height of rl-pill |
@@ -352,10 +345,10 @@ component. Properties that start with `--_` are private.
 | `--rl-pill-weight` | `var(--rl-weight-strong)` | Font weight of rl-pill |
 | `--rl-pill-fg` | `var(--rl-ink)` | Text color of rl-pill |
 | `--rl-pill-bg` | `transparent` | Background of rl-pill |
-| `--rl-pill-border` | `var(--rl-ink-soft)` | Border color of rl-pill |
+| `--rl-pill-border` | `var(--rl-field-edge)` | Border color of rl-pill |
 | `--rl-pill-radius` | `var(--rl-radius-pill, 999px)` | Corner radius of rl-pill |
 | `--rl-pill-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Background of a link or button rl-pill under the pointer |
-| `--rl-pill-fg-selected` | `var(--rl-ground)` | Text color of a pressed or current rl-pill |
+| `--rl-pill-fg-selected` | `var(--rl-on-accent)` | Text color of a pressed or current rl-pill |
 | `--rl-pill-bg-selected` | `var(--rl-accent)` | Fill of a pressed or current rl-pill |
 | `--rl-rating-size` | `1.25rem` | Height of one star of rl-rating; the rating is five stars wide |
 | `--rl-rating-empty-color` | `var(--rl-ink-soft)` | Color of the outline of rl-rating |
@@ -391,14 +384,14 @@ component. Properties that start with `--_` are private.
 | `--rl-header-nav-margin` | `auto` | Margin around the navigation of the header; auto centers it |
 | `--rl-brand-size` | `clamp(1.125rem, 4.5vw, var(--rl-text-xl))` | Font size of the brand name |
 | `--rl-brand-weight` | `var(--rl-weight-heavy)` | Font weight of the brand name |
-| `--rl-brand-tracking` | `0.04em` | Letter spacing of the brand name |
+| `--rl-brand-tracking` | `-0.02em` | Letter spacing of the brand name |
 | `--rl-brand-case` | `none` | Text transform of the brand name |
 | `--rl-hero-height` | `clamp(20rem, 56vh, 36rem)` | Minimum height of the hero |
 | `--rl-hero-align` | `center` | Vertical placement of the hero text: start, center or end |
 | `--rl-hero-measure` | `36rem` | Widest line of the hero text |
 | `--rl-card-bg` | `var(--rl-raised)` | Background of the card |
 | `--rl-card-border` | `var(--rl-line)` | Border color of the card |
-| `--rl-card-radius` | `var(--rl-radius-soft)` | Corner radius of the card |
+| `--rl-card-radius` | `var(--rl-radius-card)` | Corner radius of the card |
 | `--rl-card-padding` | `var(--_pad)` | Padding of the card body |
 | `--rl-card-lift` | `-0.25rem` | How far a card with data-rl-hover="lift" rises on hover |
 | `--rl-hover-zoom` | `1.06` | Scale of the picture of a card or tile on hover |
@@ -424,3 +417,98 @@ component. Properties that start with `--_` are private.
 | `--rl-split-display` | `clamp(2.25rem, 1rem + 3.6vw, 4.5rem)` | Size of an rl-display heading inside a split, which has half the width |
 | `--rl-footer-heading` | `var(--rl-text-lg)` | Font size of the headings of the footer columns |
 | `--rl-card-title` | `var(--rl-text-md)` | Font size of the title of a card |
+| `--rl-color-mist-50` | `#edf3f8` | 50 of color mist |
+| `--rl-color-navy-950` | `#0c1420` | 950 of color navy |
+| `--rl-color-mist-100` | `#e1eaf3` | 100 of color mist |
+| `--rl-color-navy-900` | `#121d2c` | 900 of color navy |
+| `--rl-color-navy-850` | `#19283b` | 850 of color navy |
+| `--rl-color-navy-800` | `#233751` | 800 of color navy |
+| `--rl-color-mist-200` | `#d6e1ec` | 200 of color mist |
+| `--rl-color-navy-700` | `#263a52` | 700 of color navy |
+| `--rl-color-mist-300` | `#b6c6d6` | 300 of color mist |
+| `--rl-color-navy-600` | `#33496a` | 600 of color navy |
+| `--rl-color-slate-500` | `#768799` | 500 of color slate |
+| `--rl-color-slate-600` | `#6f85a3` | 600 of color slate |
+| `--rl-color-ink-900` | `#0f1b2a` | 900 of color ink |
+| `--rl-color-ink-50` | `#e9f1f9` | 50 of color ink |
+| `--rl-color-slate-700` | `#4a5f75` | 700 of color slate |
+| `--rl-color-slate-300` | `#9db2c8` | 300 of color slate |
+| `--rl-color-teal-950` | `#06222a` | 950 of color teal |
+| `--rl-color-red-200` | `#f4b3a3` | 200 of color red |
+| `--rl-color-teal-100` | `#d8f1f2` | 100 of color teal |
+| `--rl-color-teal-900` | `#12383d` | 900 of color teal |
+| `--rl-color-teal-800` | `#065a61` | 800 of color teal |
+| `--rl-color-teal-200` | `#7fe3e7` | 200 of color teal |
+| `--rl-color-red-100` | `#fbe3dc` | 100 of color red |
+| `--rl-color-red-950` | `#3a1f19` | 950 of color red |
+| `--rl-color-navy-1000` | `#020810` | 1000 of color navy |
+| `--rl-raised-2` | `light-dark(var(--rl-color-white), var(--rl-color-navy-800))` | 2 of raised |
+| `--rl-line-strong` | `light-dark(var(--rl-color-mist-300), var(--rl-color-navy-600))` | Strong of line |
+| `--rl-field-edge` | `light-dark(var(--rl-color-slate-500), var(--rl-color-slate-600))` | Edge of field |
+| `--rl-on-accent` | `light-dark(var(--rl-color-white), var(--rl-color-teal-950))` | Accent of on |
+| `--rl-ok-bg` | `light-dark(var(--rl-color-teal-100), var(--rl-color-teal-900))` | Background of ok |
+| `--rl-ok-ink` | `light-dark(var(--rl-color-teal-800), var(--rl-color-teal-200))` | Ink of ok |
+| `--rl-warn-bg` | `light-dark(var(--rl-color-red-100), var(--rl-color-red-950))` | Background of warn |
+| `--rl-warn-ink` | `light-dark(var(--rl-color-red-700), var(--rl-color-red-200))` | Ink of warn |
+| `--rl-shade` | `light-dark(var(--rl-color-ink-900), var(--rl-color-navy-1000))` | Shade of  |
+| `--rl-control-button` | `2.875rem` | Button of control |
+| `--rl-radius-tile` | `14px` | Tile of radius |
+| `--rl-radius-card` | `20px` | Card of radius |
+| `--rl-radius-chip` | `var(--rl-radius-pill)` | Chip of radius |
+| `--rl-heading-stretch` | `normal` | Stretch of heading |
+| `--rl-heading-tracking` | `-0.03em` | Tracking of heading |
+| `--rl-button-alert-bg` | `var(--rl-warn-bg)` | Background of button alert |
+| `--rl-button-alert-solid-bg` | `var(--rl-error-color, var(--rl-alert))` | Background of button alert solid |
+| `--rl-button-quiet-fg` | `var(--rl-accent)` | Text color of button quiet |
+| `--rl-button-decoration-hover` | `none` | Hover of button decoration |
+| `--rl-button-lift` | `-1px` | Distance a button moves on hover of button |
+| `--rl-button-press` | `0.98` | Scale of a pressed button of button |
+| `--rl-button-glow` | `0 10px 24px -10px color-mix(in srgb, var(--_line) 60%, transparent)` | Glow of a solid button or focused field of button |
+| `--rl-input-ring-width` | `var(--rl-edge-base)` | Width of input ring |
+| `--rl-input-ring-offset` | `-1px` | Offset of input ring |
+| `--rl-input-glow` | `0 0 0 4px color-mix(in srgb, var(--rl-accent) 25%, transparent)` | Glow of a solid button or focused field of input |
+| `--rl-dialog-radius` | `var(--rl-radius-card)` | Corner radius of dialog |
+| `--rl-dialog-shadow` | `var(--rl-shadow-3)` | Shadow of dialog |
+| `--rl-popover-radius` | `var(--rl-radius-tile)` | Corner radius of popover |
+| `--rl-popover-shadow` | `var(--rl-shadow-3)` | Shadow of popover |
+| `--rl-popover-mark-width` | `var(--rl-focus-width)` | Width of popover mark |
+| `--rl-accordion-side-width` | `var(--rl-edge-thin)` | Width of accordion side |
+| `--rl-accordion-radius` | `var(--rl-radius-tile)` | Corner radius of accordion |
+| `--rl-accordion-bg` | `var(--rl-raised)` | Background of accordion |
+| `--rl-accordion-space` | `var(--rl-space-2)` | Space of accordion |
+| `--rl-accordion-card-width` | `var(--rl-edge-thin)` | Width of accordion card |
+| `--rl-accordion-mark-width` | `0px` | Width of accordion mark |
+| `--rl-tab-rest-edge` | `transparent` | Edge of tab rest |
+| `--rl-tab-radius` | `var(--rl-radius-field)` | Corner radius of tab |
+| `--rl-tab-selected-edge` | `transparent` | Edge of tab selected |
+| `--rl-tab-underline-width` | `3px` | Width of tab underline |
+| `--rl-tab-mark-line` | `var(--rl-accent)` | Line of tab mark |
+| `--rl-tab-mark-width` | `var(--rl-edge-thin)` | Width of tab mark |
+| `--rl-table-head-size` | `var(--rl-text-sm)` | Size of table head |
+| `--rl-notice-side-width` | `var(--rl-edge-thin)` | Width of notice side |
+| `--rl-notice-radius` | `var(--rl-radius-tile)` | Corner radius of notice |
+| `--rl-nav-radius` | `var(--rl-radius-button)` | Corner radius of nav |
+| `--rl-nav-mark-width` | `0px` | Width of nav mark |
+| `--rl-code-radius` | `var(--rl-radius-tile)` | Corner radius of code |
+| `--rl-kbd-radius` | `var(--rl-radius-soft)` | Corner radius of kbd |
+| `--rl-surface-shadow` | `var(--rl-shadow-1)` | Shadow of surface |
+| `--rl-surface-raised-bg` | `var(--rl-raised-2)` | Background of surface raised |
+| `--rl-card-shadow` | `var(--rl-shadow-2)` | Shadow of card |
+| `--rl-toast-border` | `var(--rl-line-strong)` | Border of toast |
+| `--rl-toast-radius` | `var(--rl-radius-tile)` | Corner radius of toast |
+| `--rl-toast-shadow` | `var(--rl-shadow-3)` | Shadow of toast |
+| `--rl-metric-size` | `2.75rem` | Size of metric |
+| `--rl-plan-shadow` | `var(--rl-shadow-2)` | Shadow of plan |
+| `--rl-plan-shadow-featured` | `var(--rl-shadow-3)` | Featured of plan shadow |
+| `--rl-price-size` | `3.25rem` | Size of price |
+| `--rl-shell-height` | `100vh` | Height of shell |
+| `--rl-shell-side` | `15rem` | Side column width of shell |
+| `--rl-toc-offset` | `5rem` | Offset of toc |
+| `--rl-schedule-time` | `5rem` | Width of the time column of schedule |
+| `--rl-chart-height` | `8rem` | Height of chart |
+| `--rl-chart-color` | `var(--rl-accent)` | Color of chart |
+| `--rl-icon-tile-size` | `6.5rem` | Size of icon tile |
+| `--rl-example-height` | `14rem` | Height of example |
+| `--rl-docs-width` | `90rem` | Widest the documentation layout grows |
+| `--rl-scroll-cover` | `var(--rl-surface-bg, var(--rl-raised))` | Color that hides the scroll shadow of a table region at its end |
+| `--rl-field-min` | `12rem` | Narrowest a form field is squeezed to |

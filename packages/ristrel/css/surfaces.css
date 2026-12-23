@@ -1,18 +1,15 @@
 /* Optional surfaces: a panel, elevation on any element, a glass variant. A separate file. The core stylesheet does not contain it. */
-@layer rl.tokens {
-  :root {
-    --rl-shadow-1: 0 1px 2px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
-    --rl-shadow-2: 0 4px 12px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
-    --rl-shadow-3: 0 12px 32px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.6));
-  }
-}
-
 @layer rl.components {
   .rl-surface {
+    --rl-scroll-cover: var(--rl-surface-bg, var(--rl-raised));
     padding: var(--rl-surface-padding, var(--rl-space-6)); color: var(--rl-surface-fg, var(--rl-ink)); background: var(--rl-surface-bg, var(--rl-raised));
-    border: var(--rl-edge-thin) solid var(--rl-surface-border, var(--rl-line)); border-radius: var(--rl-surface-radius, var(--rl-radius-none));
+    border: var(--rl-edge-thin) solid var(--rl-surface-border, var(--rl-line)); border-radius: var(--rl-surface-radius, var(--rl-radius-card)); box-shadow: var(--rl-surface-shadow, var(--rl-shadow-1));
   }
   .rl-surface:is([data-rl-shape="large"], [data-rl-shape="pill"]) { --rl-surface-radius: var(--rl-radius-large, 12px); }
+  /* data-rl-level is the depth of a surface: 2 floats it, 3 is for what sits over the page. */
+  .rl-surface[data-rl-level="2"] { box-shadow: var(--rl-shadow-2); }
+  .rl-surface[data-rl-level="3"] { --rl-scroll-cover: var(--rl-surface-raised-bg, var(--rl-raised-2)); box-shadow: var(--rl-shadow-3); background: var(--rl-surface-raised-bg, var(--rl-raised-2)); }
+  [data-rl-elevation="0"] { box-shadow: none; }
   [data-rl-elevation="1"] { box-shadow: var(--rl-shadow-1); }
   [data-rl-elevation="2"] { box-shadow: var(--rl-shadow-2); }
   [data-rl-elevation="3"] { box-shadow: var(--rl-shadow-3); }

@@ -44,7 +44,7 @@ test('completion offers attribute values and custom properties, and nothing else
   try {
     const provider = env.registered.completion[0].provider;
     const ask = (source, options) => { const { text, offset } = at(source); const doc = document(text, options); return provider.provideCompletionItems(doc, doc.positionAt(offset)); };
-    assert.deepEqual(ask('<b data-rl-tone="|">').map((i) => i.label), ['accent', 'alert']);
+    assert.deepEqual(ask('<b data-rl-tone="|">').map((i) => i.label), ['accent', 'alert', 'ok', 'warn']);
     assert.ok(ask('.a { gap: var(--rl-sp|) }', { languageId: 'css' }).some((i) => i.label === '--rl-space-2'));
     assert.ok(ask('<b data-rl-|>').find((i) => i.label === 'data-rl-emphasis').insertText.value.includes('quiet,solid'));
     assert.equal(ask('<p>plain text|</p>'), undefined);

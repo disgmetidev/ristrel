@@ -181,11 +181,15 @@ export function themeBlock(slug, theme) {
   if (theme.font?.heading) lines.push(`--rl-font-heading: ${theme.font.heading};`);
   if (theme.font?.body) lines.push(`--rl-font-body: ${theme.font.body};`);
   for (const [key, value] of Object.entries(theme.radius ?? {})) lines.push(`--rl-radius-${key}: ${value};`);
+  // Cards, tiles and chips follow the radii of the theme, never the large ones of the base look.
+  const { button = '6px', field = '0', large = field } = theme.radius ?? {};
+  lines.push(`--rl-radius-tile: ${large};`, `--rl-radius-card: ${large};`, `--rl-radius-chip: ${button};`);
   if (theme.edge?.field) lines.push(`--rl-edge-field: ${theme.edge.field};`);
   if (theme.edge?.base) lines.push(`--rl-edge-base: ${theme.edge.base};`);
   const n = theme.notice;
   if (n) lines.push(`--rl-notice-bg: color-mix(in srgb, var(--rl-${n.from}) ${n.tint}%, var(--rl-plane));`, `--rl-notice-border: color-mix(in srgb, var(--rl-${n.from}) ${n.rule}%, var(--rl-ground));`, `--rl-notice-border-width: ${n.width};`);
   if (theme.shadow) SHADOWS[theme.shadow].forEach((value, i) => lines.push(`--rl-shadow-${i + 1}: ${value};`));
+  if (theme.shadow !== 'soft') lines.push('--rl-button-glow: none;');
   if (theme.density) [2, 3, 4, 6, 8].forEach((step) => lines.push(`--rl-space-${step}: ${unit(step / 4, theme.density)};`));
   const h = theme.heading ?? {};
   for (const [name, value] of [['heading-weight', h.weight], ['heading-leading', h.leading], ['h1-size', h.h1], ['h2-size', h.h2], ['display-size', h.display], ['display-weight', h.displayWeight], ['display-leading', h.displayLeading], ['display-tracking', h.tracking]]) if (value !== undefined) lines.push(`--rl-${name}: ${value};`);
@@ -196,7 +200,8 @@ export function themeBlock(slug, theme) {
 }
 
 // The two rules that follow the blocks of a sheet: the look sets the base text and ground, and the placeholder color.
-export const LOOK_RULES = `  [data-rl-look] { font-family: var(--rl-font-body); color: var(--rl-ink); background: var(--rl-ground); }
+// The roles the base look has and a theme does not name are made from the eight it does.
+export const LOOK_RULES = `  [data-rl-look] { font-family: var(--rl-font-body); color: var(--rl-ink); background: var(--rl-ground); --rl-raised-2: var(--rl-raised); --rl-line-strong: color-mix(in srgb, var(--rl-ink) 22%, var(--rl-ground)); --rl-field-edge: var(--rl-ink-soft); --rl-on-accent: var(--rl-ground); --rl-ok-bg: color-mix(in srgb, var(--rl-accent) 12%, var(--rl-ground)); --rl-ok-ink: var(--rl-ink); --rl-warn-bg: color-mix(in srgb, var(--rl-alert) 12%, var(--rl-ground)); --rl-warn-ink: var(--rl-alert); --rl-shade: #000; --rl-heading-tracking: normal; }
   [data-rl-look] ::placeholder { ${PLACEHOLDER} }`;
 
 // The sheet around the blocks. `layer` is where the rules go; a person's own theme goes in a layer named user.

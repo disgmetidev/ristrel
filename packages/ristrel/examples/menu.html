@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dropdown menu</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Invoice 2041</h1>
+<div class="rl-row"><button class="rl-button" type="button" popovertarget="actions">Actions</button></div>
+<div class="rl-popover" id="actions" popover>
+  <ul class="rl-stack">
+    <li><button class="rl-button" type="button">Rename</button></li>
+    <li><button class="rl-button" type="button">Duplicate</button></li>
+    <li><button class="rl-button" type="button" data-rl-tone="alert">Delete</button></li>
+  </ul>
+</div>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

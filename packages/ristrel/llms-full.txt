@@ -1,6 +1,6 @@
-# Ristrel 0.6.0: vocabulary for AIs
+# Ristrel 0.7.0: vocabulary for AIs
 
-> Everything the stylesheets of @disgmetidev/ristrel 0.6.0 expose, generated from the build. A name that is not in this file does not exist.
+> Everything the stylesheets of @disgmetidev/ristrel 0.7.0 expose, generated from the build. A name that is not in this file does not exist.
 
 ## Rules
 
@@ -22,7 +22,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -36,7 +36,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -67,19 +67,21 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 
 Link only these. Each is a stylesheet except where it says otherwise. Load the core first, then the optional files, or load `ristrel-all.min.css` alone.
 
-- `dist/ristrel.css` (8,210 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.css
-- `dist/ristrel.min.css` (6,046 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.min.css
-- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-utilities.min.css
-- `dist/ristrel-primitives.min.css` (1,200 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-primitives.min.css
-- `dist/ristrel-labels.min.css` (1,094 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-labels.min.css
-- `dist/ristrel-surfaces.min.css` (528 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-surfaces.min.css
-- `dist/ristrel-overlay.min.css` (989 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-overlay.min.css
-- `dist/ristrel-patterns.min.css` (2,082 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-patterns.min.css
-- `dist/ristrel-extras.min.css` (794 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-extras.min.css
-- `dist/ristrel-themes.min.css` (1,755 B gzip): 8 looks set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-themes.min.css
-- `dist/ristrel-all.min.css` (12,210 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css
-- `behavior/index.js` (267 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js
-- `tokens/tokens.json` (791 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/tokens/tokens.json
+- `dist/ristrel.css` (9,470 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.css
+- `dist/ristrel.min.css` (7,079 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,191 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-labels.min.css` (1,157 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (1,055 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (2,170 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-extras.min.css` (763 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-extras.min.css
+- `dist/ristrel-screens.min.css` (2,604 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-screens.min.css
+- `dist/ristrel-motion.min.css` (327 B gzip): Entry of dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-motion.min.css
+- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (16,273 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css
+- `behavior/index.js` (267 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js
+- `tokens/tokens.json` (1,148 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/tokens/tokens.json
 
 ## What to use for what
 
@@ -112,6 +114,7 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-align-end`: Utility: text-align: end.
 - `rl-align-start`: Utility: text-align: start.
 - `rl-avatar`: A round box for initials or a photograph. data-rl-size small or large. In ristrel-primitives.min.css.
+- `rl-avatars`: A row of overlapping rl-avatar, such as the people on a task. In ristrel-screens.min.css.
 - `rl-badge`: A short boxed label on a span, such as New or Last units. data-rl-tone accent or alert. In ristrel-labels.min.css.
 - `rl-band`: A section that fills the window width and keeps its content at page width. Top level only, never inside rl-page. In ristrel-primitives.min.css.
 - `rl-brand`: The name of the site in a header: heading face, no underline. In ristrel-patterns.min.css.
@@ -119,6 +122,10 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-card`: A product or content card: a picture in rl-ratio, a body in rl-stack, the action anchored to the bottom. In ristrel-patterns.min.css.
 - `rl-catalog`: A ul of rl-card: two columns on a phone, three from 40rem and four from 56rem, with no card alone in the last row. In ristrel-patterns.min.css.
 - `rl-center`: Narrows a block to the measure of prose and centers it. In ristrel-primitives.min.css.
+- `rl-chart-area`: An inline svg chart drawn as a filled area in the accent. Give it role="img" and an aria-label. In ristrel-screens.min.css.
+- `rl-chart-bar`: An inline svg chart of bars (rect elements) in the accent. Give it role="img" and an aria-label. In ristrel-screens.min.css.
+- `rl-chart-line`: An inline svg chart drawn as a line in the accent. Give it role="img" and an aria-label. In ristrel-screens.min.css.
+- `rl-chip`: The same label as rl-badge, under the name used beside metrics and tables. data-rl-tone ok, warn, accent or alert. In ristrel-labels.min.css.
 - `rl-choice`: A native checkbox or radio next to its text, as a pair. On a label.
 - `rl-clearfix`: Makes a box contain its floated children.
 - `rl-code`: A block of code with an optional head. On a div that holds a pre.
@@ -127,9 +134,13 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-d-flex`: Utility: display: flex.
 - `rl-d-grid`: Utility: display: grid.
 - `rl-d-none`: Utility: display: none.
+- `rl-delta`: The change beside an rl-metric value. data-rl-tone ok or warn. In ristrel-screens.min.css.
 - `rl-dialog`: A native dialog. With data-rl-side start or end it is a side panel, used for a menu or a cart.
 - `rl-display`: A very large heading for a hero. On an h1 or h2. In ristrel-primitives.min.css.
+- `rl-docs-layout`: A docs page: an aside of sections, a main and an rl-toc, which fold into one column. In ristrel-screens.min.css.
+- `rl-empty`: What a list shows when it has nothing: a title, a line and an action. In ristrel-screens.min.css.
 - `rl-error`: The error message of a field. In rl-field, after the control.
+- `rl-example`: A preview over its name and a link to its code. In ristrel-screens.min.css.
 - `rl-features`: A row of short statements with a rule between them, such as three benefits. On a ul. In ristrel-patterns.min.css.
 - `rl-field`: A label, a control and its messages as one unit. On a div or a label.
 - `rl-flex-column`: Utility: flex-direction: column.
@@ -150,13 +161,16 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-header`: The top bar: brand, navigation and actions on one line, fixed while scrolling. In ristrel-patterns.min.css.
 - `rl-help`: Help text of a field. In rl-field, after the control.
 - `rl-hero`: With rl-media: a hero with a picture, a scrim and a text block. In ristrel-patterns.min.css.
+- `rl-hero-stack`: Cards laid over each other at the top of a page. In ristrel-screens.min.css.
 - `rl-hide-lg-down`: Utility: hidden when the window matches (max-width: calc(64rem - 0.01rem)).
 - `rl-hide-lg-up`: Utility: hidden when the window matches (min-width: 64rem).
 - `rl-hide-md-down`: Utility: hidden when the window matches (max-width: calc(48rem - 0.01rem)).
 - `rl-hide-md-up`: Utility: hidden when the window matches (min-width: 48rem).
 - `rl-hide-sm-down`: Utility: hidden when the window matches (max-width: calc(36rem - 0.01rem)).
 - `rl-hide-sm-up`: Utility: hidden when the window matches (min-width: 36rem).
+- `rl-icon-grid`: A grid of rl-icon-tile. In ristrel-screens.min.css.
 - `rl-icon-link`: A link that holds an svg and text, side by side.
+- `rl-icon-tile`: A button or link with an icon over its name. aria-pressed marks the chosen one. In ristrel-screens.min.css.
 - `rl-input`: The outline of a native input, select or textarea.
 - `rl-items-center`: Utility: align-items: center.
 - `rl-items-end`: Utility: align-items: flex-end.
@@ -169,6 +183,7 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-label`: The label of a field. On a label or a span.
 - `rl-lead`: The paragraph under a display heading, larger and softer. In ristrel-primitives.min.css.
 - `rl-list-group`: A list of rows in a box. A link or button as a row is a target, and aria-current marks the chosen row.
+- `rl-logos`: A row of names or marks, centered, with no gap in the last line. In ristrel-screens.min.css.
 - `rl-mbe-1`: Utility: margin-block-end: var(--rl-space-1).
 - `rl-mbe-2`: Utility: margin-block-end: var(--rl-space-2).
 - `rl-mbe-3`: Utility: margin-block-end: var(--rl-space-3).
@@ -184,6 +199,9 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-mbs-8`: Utility: margin-block-start: var(--rl-space-8).
 - `rl-media`: A picture, video or placeholder that fills its box, with an optional scrim and an rl-overlay layer. In ristrel-overlay.min.css.
 - `rl-menu-button`: The button that opens the menu dialog; it shows only under the collapse width of an rl-header. In ristrel-patterns.min.css.
+- `rl-metric`: A number with its label. Holds rl-metric-label and rl-metric-value. In ristrel-screens.min.css.
+- `rl-metric-label`: The name of an rl-metric. In ristrel-screens.min.css.
+- `rl-metric-value`: The number of an rl-metric, large and tabular. In ristrel-screens.min.css.
 - `rl-mie-auto`: Utility: margin-inline-end: auto.
 - `rl-mis-auto`: Utility: margin-inline-start: auto.
 - `rl-muted`: Utility: color: var(--rl-ink-soft).
@@ -201,6 +219,8 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-pagination`: A nav of links that are buttons, one per page: aria-current="page" marks the current one.
 - `rl-pill`: A rounded label on a span, a link or a button. With aria-pressed it is a filter. In ristrel-labels.min.css.
 - `rl-placeholder`: A tonal block made from the theme, for a picture that does not exist yet. In rl-ratio, rl-media, rl-card and rl-split. In ristrel-patterns.min.css.
+- `rl-plan`: A price card: name, rl-plan-price, list and action. data-rl-featured marks one. In ristrel-screens.min.css.
+- `rl-plan-price`: The price of an rl-plan. In ristrel-screens.min.css.
 - `rl-popover`: A native popover panel.
 - `rl-px-1`: Utility: padding-inline: var(--rl-space-1).
 - `rl-px-2`: Utility: padding-inline: var(--rl-space-2).
@@ -218,15 +238,21 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-range`: A native range slider.
 - `rl-rating`: Five stars filled up to data-rl-value 0 to 5. In ristrel-labels.min.css.
 - `rl-ratio`: A box with a fixed shape that crops its picture. data-rl-ratio 16x9, 4x5 and others.
+- `rl-release`: The panel of one release: a heading, a line and a ul of changes. In ristrel-screens.min.css.
 - `rl-row`: A wrapping line of items with a gap.
 - `rl-rule`: A thin visible line, on hr. In ristrel-primitives.min.css.
+- `rl-schedule`: A ul of rows, each with a time element and what happens. In ristrel-screens.min.css.
 - `rl-scroll-row`: A row of items that scrolls sideways. On a ul with tabindex 0 and an aria-label. In ristrel-overlay.min.css.
 - `rl-section`: A heading and its content; the heading moves to a column beside the content when it is wide.
+- `rl-segmented`: A pill switch: buttons with aria-pressed, or a list with data-rl-tabs. In ristrel-screens.min.css.
+- `rl-shell`: An application frame: a side column and the work beside it. In ristrel-screens.min.css.
 - `rl-sidebar`: Content beside a side column that wraps by its own width. The side column is an aside or a nav.
+- `rl-skeleton`: A grey shape where content will arrive. Hide it with aria-hidden and say so in text. In ristrel-screens.min.css.
 - `rl-skip`: A link to the main content that shows when it takes focus. First element of the body.
 - `rl-spinner`: A ring that turns while something loads. Give it role="status" and a label. It stands still with reduced motion.
 - `rl-split`: A picture and a text block side by side, filling the width. data-rl-order reverse puts the picture last. In ristrel-patterns.min.css.
 - `rl-stack`: A vertical list of children with a gap. Its children fill its width: see data-rl-justify.
+- `rl-stat-band`: A row of metrics that never leaves a gap in its last line. In ristrel-screens.min.css.
 - `rl-sticky-top`: Utility: position: sticky; inset-block-start: 0; z-index: var(--rl-header-layer, 10).
 - `rl-stretch`: A box that a link with rl-stretched covers as a whole.
 - `rl-stretched`: The link inside an rl-stretch that covers the whole box.
@@ -236,10 +262,13 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-text-sm`: Utility: font-size: var(--rl-text-sm).
 - `rl-tile`: With rl-media: a link that is a picture with its title over it, for a category. In ristrel-patterns.min.css.
 - `rl-tiles`: A ul of rl-media rl-tile links, for categories: a row that scrolls sideways on a phone and a grid from 40rem. Give it tabindex 0 and an aria-label. In ristrel-patterns.min.css.
+- `rl-timeline`: A list of events in order, with a dot at each one. In ristrel-screens.min.css.
 - `rl-toast`: A short message that leaves by itself: popover="manual" and role="status". The behavior module's toast() makes one.
+- `rl-toc`: The headings of this page, beside the text in an rl-docs-layout. In ristrel-screens.min.css.
 - `rl-toolbar`: A search, the filters and a sort control on one line that wraps. In ristrel-patterns.min.css.
 - `rl-trail`: A breadcrumb trail. On an ol inside nav.
 - `rl-truncate`: One line that ends in an ellipsis instead of wrapping.
+- `rl-version-list`: The versions of a project, as links. aria-current marks the one shown. In ristrel-screens.min.css.
 - `rl-visually-hidden`: Utility: position: absolute; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap.
 - `rl-vr`: An empty element that draws a vertical rule between items of an rl-row.
 
@@ -249,19 +278,22 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `data-rl-anchor` (`end`): end on a child of rl-stack: pushes it to the bottom of the stack, so the actions of cards in a row line up.
 - `data-rl-collapse` (`large`, `small`): small or large on rl-header: the width under which the navigation becomes the menu button. Default 48rem.
 - `data-rl-columns` (`2`, `3`, `4`, `5`, `6`): On rl-grid: the number of columns it aims at.
-- `data-rl-elevation` (`1`, `2`, `3`): 1, 2 or 3 on any element: a shadow of that height.
+- `data-rl-elevation` (`0`, `1`, `2`, `3`): 1, 2 or 3 on any element: a shadow of that height.
 - `data-rl-emphasis` (`quiet`, `solid`): solid or quiet on rl-button: the filled or the plain button.
+- `data-rl-featured`: On an rl-plan: the one to look at, drawn as a dark panel.
 - `data-rl-fill` (`plane`): plane on rl-band: the band takes the plane color of the theme.
 - `data-rl-hint` (`fade`): fade on rl-scroll-row: the end of the row fades while there is more to scroll.
 - `data-rl-hover` (`lift`, `zoom`): lift or zoom on rl-card: the effect on hover, off with reduced motion.
 - `data-rl-justify` (`center`, `end`, `start`): start, center or end on a child of rl-stack, rl-page or rl-band, and on the rl-overlay of rl-hero: gives the child its natural width, or the text of the hero its place, on that side.
-- `data-rl-look` (`bold-agency`, `clean-saas`, `dark-dev`, `dark-security`, `editorial`, `playful`, `sober-consulting`, `warm-craft`): The name of a theme on html or any element. The eight themes are in ristrel-themes.min.css.
+- `data-rl-level` (`2`, `3`): On an rl-surface: 2 floats it, 3 is for what sits over the page.
+- `data-rl-look` (`bold-agency`, `classic`, `clean-saas`, `dark-dev`, `dark-security`, `editorial`, `playful`, `sober-consulting`, `warm-craft`): The name of a theme on html or any element. The eight themes are in ristrel-themes.min.css.
 - `data-rl-message`: On a control inside a data-rl-validate form: the message to show when it is invalid.
 - `data-rl-order` (`reverse`): reverse on rl-split: the picture goes last.
-- `data-rl-orphan` (`span`): span on rl-grid: an odd last item takes both columns on a narrow window.
+- `data-rl-orphan` (`fill`, `span`): span on rl-grid: an odd last item takes both columns on a narrow window. fill makes the items of the last line share its width.
 - `data-rl-ratio` (`16x9`, `1x1`, `21x9`, `2x3`, `3x4`, `4x3`, `4x5`, `9x16`): On rl-ratio: the shape of the box, such as 16x9, 4x5 or 1x1.
+- `data-rl-reveal`: A block that appears as it is scrolled to, where the browser supports scroll timelines. In ristrel-motion.min.css.
 - `data-rl-sample`: Marks content that was made up for a page or a recipe and must be replaced. It has no style and no script.
-- `data-rl-scrim` (`bottom`, `dark`, `light`): dark, light or bottom on rl-media: the layer that keeps the text over a picture readable.
+- `data-rl-scrim` (`bottom`, `dark`, `light`, `side`): dark, light, bottom or side on rl-media: the layer that keeps the text over a picture readable.
 - `data-rl-scroll`: On a button: `prev` or `next` moves the scroll row named by `data-rl-scroll-for` by nearly one width. Read by `initScroll`; it has no style.
 - `data-rl-scroll-for`: On a button with `data-rl-scroll`: the `id` of the `rl-scroll-row` to move.
 - `data-rl-shape` (`large`, `pill`): large or pill on rl-surface: the corner radius.
@@ -271,10 +303,10 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `data-rl-surface` (`glass`): glass on rl-surface: a translucent panel.
 - `data-rl-tabs`: On a ul of links to ids: the behavior module turns it into tabs.
 - `data-rl-theme` (`dark`, `light`): light or dark on html or any element: forces the color scheme of that subtree.
-- `data-rl-tone` (`accent`, `alert`): accent or alert on rl-badge, rl-button and rl-notice: the color of the message.
+- `data-rl-tone` (`accent`, `alert`, `ok`, `warn`): accent or alert on rl-badge, rl-button and rl-notice: the color of the message. ok and warn tint a chip, a badge or an rl-delta.
 - `data-rl-validate`: On a form: the behavior module shows the messages of its fields.
 - `data-rl-value` (`0`, `0.5`, `1`, `1.5`, `2`, `2.5`, `3`, `3.5`, `4`, `4.5`, `5`): 0 to 5 on rl-rating: the number of filled stars.
-- `data-rl-weights` (`1-2`, `1-3`, `2-1`, `3-1`): On rl-grid: 1-2, 2-1, 1-3 or 3-1, two unequal columns once its container is at least 40rem wide. One column below.
+- `data-rl-weights` (`1-2`, `1-3`, `11-10`, `2-1`, `3-1`): On rl-grid: 1-2, 2-1, 1-3, 3-1 or 11-10, two unequal columns once its container is at least 40rem wide. One column below.
 - `data-rl-wide` (`2`, `3`, `4`, `5`, `6`): On rl-grid: 2 to 6, the number of columns it aims at when its container is at least 60rem wide. It overrides data-rl-columns there.
 - `data-rl-width` (`narrow`, `wide`): wide or narrow on rl-page or rl-band: another page width.
 
@@ -287,18 +319,24 @@ Set on `html` with `data-rl-look`: `bold-agency` (Bold agency), `editorial` (Edi
 Set on any ancestor of the element to change it. Do not set them on `:root` unless you mean the whole page.
 
 - `--rl-accent`: Links and focus
+- `--rl-accordion-bg`: Background of accordion
 - `--rl-accordion-bg-hover`: Header under the pointer
 - `--rl-accordion-bg-open`: Header of an open section
+- `--rl-accordion-card-width`: Width of accordion card
 - `--rl-accordion-content-space`: Space under open content
 - `--rl-accordion-fg`: Header text
 - `--rl-accordion-focus-color`: Focus ring of a header
 - `--rl-accordion-height`: Smallest header
 - `--rl-accordion-indent`: Side padding of header and content
 - `--rl-accordion-mark`: Start mark of an open section
+- `--rl-accordion-mark-width`: Width of accordion mark
 - `--rl-accordion-marker`: Color of the disclosure chevron
 - `--rl-accordion-padding`: Header padding
+- `--rl-accordion-radius`: Corner radius of accordion
 - `--rl-accordion-rule-color`: Rule color
 - `--rl-accordion-rule-width`: Rule width
+- `--rl-accordion-side-width`: Width of accordion side
+- `--rl-accordion-space`: Space of accordion
 - `--rl-accordion-weight`: Header weight
 - `--rl-action-border`: Outline of actions and baseline of tabs
 - `--rl-active-bg`: Fill while pressed
@@ -331,8 +369,10 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-brand-size`: Font size of the brand name
 - `--rl-brand-tracking`: Letter spacing of the brand name
 - `--rl-brand-weight`: Font weight of the brand name
+- `--rl-button-alert-bg`: Background of button alert
 - `--rl-button-alert-border`: Outline of the alert tone
 - `--rl-button-alert-fg`: Text of the alert tone
+- `--rl-button-alert-solid-bg`: Background of button alert solid
 - `--rl-button-bg`: Fill at rest
 - `--rl-button-bg-active`: Outline button while pressed
 - `--rl-button-bg-disabled`: Disabled fill
@@ -343,17 +383,22 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-button-border`: Outline of a button
 - `--rl-button-border-disabled`: Disabled outline
 - `--rl-button-border-width`: Outline width
+- `--rl-button-decoration-hover`: Hover of button decoration
 - `--rl-button-duration`: Duration of the fill change
 - `--rl-button-ease`: Curve of the fill change
 - `--rl-button-fg`: Text of a button
 - `--rl-button-fg-disabled`: Disabled text
 - `--rl-button-fg-selected`: Text of solid, pressed and current buttons
+- `--rl-button-glow`: Glow of a solid button or focused field of button
 - `--rl-button-height`: Default height
 - `--rl-button-height-large`: Large height
 - `--rl-button-height-small`: Small height
+- `--rl-button-lift`: Distance a button moves on hover of button
 - `--rl-button-padding-inline`: Side padding
 - `--rl-button-padding-large`: Large side padding
 - `--rl-button-padding-small`: Small side padding
+- `--rl-button-press`: Scale of a pressed button of button
+- `--rl-button-quiet-fg`: Text color of button quiet
 - `--rl-button-radius`: Corner
 - `--rl-button-size-small`: Small text size
 - `--rl-button-weight`: Text weight
@@ -364,9 +409,12 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-card-lift`: How far a card with data-rl-hover="lift" rises on hover
 - `--rl-card-padding`: Padding of the card body
 - `--rl-card-radius`: Corner radius of the card
+- `--rl-card-shadow`: Shadow of card
 - `--rl-card-title`: Font size of the title of a card
 - `--rl-catalog-gap`: Gap between the cards of a catalog or the tiles of a row
 - `--rl-center-width`: Width of rl-center
+- `--rl-chart-color`: Color of chart
+- `--rl-chart-height`: Height of chart
 - `--rl-choice-accent`: Fill of checked boxes and radios
 - `--rl-choice-gap`: Space between box and label
 - `--rl-choice-height`: Smallest choice row
@@ -376,13 +424,42 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-code-head-bg`: Fill of the code block strip
 - `--rl-code-head-fg`: Text of the code block strip
 - `--rl-code-padding`: Padding around the code
+- `--rl-code-radius`: Corner radius of code
+- `--rl-color-ink-50`: 50 of color ink
+- `--rl-color-ink-900`: 900 of color ink
+- `--rl-color-mist-100`: 100 of color mist
+- `--rl-color-mist-200`: 200 of color mist
+- `--rl-color-mist-300`: 300 of color mist
+- `--rl-color-mist-50`: 50 of color mist
+- `--rl-color-navy-1000`: 1000 of color navy
+- `--rl-color-navy-600`: 600 of color navy
+- `--rl-color-navy-700`: 700 of color navy
+- `--rl-color-navy-800`: 800 of color navy
+- `--rl-color-navy-850`: 850 of color navy
+- `--rl-color-navy-900`: 900 of color navy
+- `--rl-color-navy-950`: 950 of color navy
+- `--rl-color-red-100`: 100 of color red
+- `--rl-color-red-200`: 200 of color red
+- `--rl-color-red-950`: 950 of color red
+- `--rl-color-slate-300`: 300 of color slate
+- `--rl-color-slate-500`: 500 of color slate
+- `--rl-color-slate-600`: 600 of color slate
+- `--rl-color-slate-700`: 700 of color slate
+- `--rl-color-teal-100`: 100 of color teal
+- `--rl-color-teal-200`: 200 of color teal
+- `--rl-color-teal-800`: 800 of color teal
+- `--rl-color-teal-900`: 900 of color teal
+- `--rl-color-teal-950`: 950 of color teal
 - `--rl-container-border`: Rules and outlines of containers
+- `--rl-control-button`: Button of control
 - `--rl-dialog-backdrop`: Layer behind the dialog
 - `--rl-dialog-bg`: Dialog fill
 - `--rl-dialog-border`: Dialog outline
 - `--rl-dialog-border-width`: Dialog outline width
 - `--rl-dialog-fg`: Dialog text
 - `--rl-dialog-padding`: Dialog padding
+- `--rl-dialog-radius`: Corner radius of dialog
+- `--rl-dialog-shadow`: Shadow of dialog
 - `--rl-dialog-width`: Widest dialog
 - `--rl-disabled-bg`: Disabled fill
 - `--rl-disabled-border`: Disabled line
@@ -391,16 +468,20 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-display-size`: Font size of rl-display
 - `--rl-display-tracking`: Letter spacing of rl-display
 - `--rl-display-weight`: Font weight of rl-display
+- `--rl-docs-width`: Widest the documentation layout grows
 - `--rl-drawer-padding`: Drawer padding
 - `--rl-drawer-width`: Drawer width
 - `--rl-error-color`: Invalid and alert states
 - `--rl-error-message-fg`: Error text
 - `--rl-error-weight`: Error text weight
+- `--rl-example-height`: Height of example
 - `--rl-features-align`: Text alignment of the features
 - `--rl-features-min`: Narrowest item of the features row before it wraps
 - `--rl-field-base`: Bottom line of fields
 - `--rl-field-border`: Outline of fields
+- `--rl-field-edge`: Edge of field
 - `--rl-field-gap`: Space between label, control and message
+- `--rl-field-min`: Narrowest a form field is squeezed to
 - `--rl-field-width`: Widest field
 - `--rl-figure-gap`: Space between a picture and its caption
 - `--rl-float-fg`: Label while it rests inside the field
@@ -433,6 +514,8 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-header-nav-margin`: Margin around the navigation of the header; auto centers it
 - `--rl-heading-color`: Heading text
 - `--rl-heading-leading`: Heading line height
+- `--rl-heading-stretch`: Stretch of heading
+- `--rl-heading-tracking`: Tracking of heading
 - `--rl-heading-weight`: Heading weight
 - `--rl-help-fg`: Help text
 - `--rl-hero-align`: Vertical placement of the hero text: start, center or end
@@ -442,6 +525,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-hover-zoom`: Scale of the picture of a card or tile on hover
 - `--rl-icon-link-gap`: Space between the icon and the text of a link
 - `--rl-icon-link-size`: Size of the icon in a link
+- `--rl-icon-tile-size`: Size of icon tile
 - `--rl-ink`: Text and action lines
 - `--rl-ink-soft`: Secondary text and quiet lines
 - `--rl-input-base`: Bottom line at rest
@@ -458,16 +542,21 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-input-fg`: Value text
 - `--rl-input-fg-disabled`: Disabled value
 - `--rl-input-focus-color`: Focus ring of a field
+- `--rl-input-glow`: Glow of a solid button or focused field of input
 - `--rl-input-height`: Field height
 - `--rl-input-padding-block`: Padding above and below the value
 - `--rl-input-padding-inline`: Side padding
 - `--rl-input-radius`: Corner
+- `--rl-input-ring-offset`: Offset of input ring
+- `--rl-input-ring-width`: Width of input ring
 - `--rl-kbd-bg`: Fill of a key name
 - `--rl-kbd-border`: Frame of a key name
+- `--rl-kbd-radius`: Corner radius of kbd
 - `--rl-label-fg`: Label text
 - `--rl-label-weight`: Label weight
 - `--rl-lead-size`: Font size of rl-lead
 - `--rl-line`: Hairline that separates surfaces; not the edge of a control
+- `--rl-line-strong`: Strong of line
 - `--rl-link-color`: Links
 - `--rl-link-hover-thickness`: Underline under the pointer
 - `--rl-link-offset`: Distance of the link underline
@@ -475,6 +564,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-media-min`: Minimum height of a media box
 - `--rl-media-position`: Which part of the picture stays in view when it is cropped
 - `--rl-message-size`: Help and error text size
+- `--rl-metric-size`: Size of metric
 - `--rl-muted-bg`: Fill of notices and inactive tabs
 - `--rl-muted-fg`: Help text and markers
 - `--rl-nav-current-fg`: Current page text
@@ -485,6 +575,8 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-nav-item-gap`: Space between vertical navigation items
 - `--rl-nav-item-padding`: Inline padding of a link in a navigation list
 - `--rl-nav-mark`: Bar of the current link in a navigation list
+- `--rl-nav-mark-width`: Width of nav mark
+- `--rl-nav-radius`: Corner radius of nav
 - `--rl-nav-target-size`: Smallest page number or crumb
 - `--rl-notice-alert-border`: Alert rules
 - `--rl-notice-alert-border-width`: Alert rule width
@@ -495,6 +587,11 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-notice-border-width`: Rule width
 - `--rl-notice-fg`: Notice text
 - `--rl-notice-padding`: Notice padding
+- `--rl-notice-radius`: Corner radius of notice
+- `--rl-notice-side-width`: Width of notice side
+- `--rl-ok-bg`: Background of ok
+- `--rl-ok-ink`: Ink of ok
+- `--rl-on-accent`: Accent of on
 - `--rl-on-media-accent`: Accent color inside a layer over a picture; the default is the accent mixed toward the scrim so that links and solid buttons keep their contrast
 - `--rl-overlay-align`: Vertical place of the layer over a picture: start, center or end
 - `--rl-overlay-padding`: Vertical padding of the layer over a picture; the sides follow the page column
@@ -515,29 +612,39 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-pill-size`: Font size of rl-pill
 - `--rl-pill-weight`: Font weight of rl-pill
 - `--rl-placeholder-tint`: How much of the accent color the placeholder takes, as a percentage
+- `--rl-plan-shadow`: Shadow of plan
+- `--rl-plan-shadow-featured`: Featured of plan shadow
 - `--rl-plane`: Second surface: hover, disabled, inactive tab
 - `--rl-popover-bg`: Popover fill
 - `--rl-popover-border`: Popover outline
 - `--rl-popover-border-width`: Popover outline width
 - `--rl-popover-fg`: Popover text
 - `--rl-popover-item-gap`: Space between items
+- `--rl-popover-mark-width`: Width of popover mark
 - `--rl-popover-min-width`: Narrowest menu
 - `--rl-popover-offset`: Distance from the button
 - `--rl-popover-padding`: Popover padding
+- `--rl-popover-radius`: Corner radius of popover
 - `--rl-popover-row-bg-active`: Menu row while pressed
 - `--rl-popover-row-bg-hover`: Menu row under the pointer or with focus
 - `--rl-popover-row-height`: Smallest menu row
 - `--rl-popover-row-mark`: Side mark of a menu row
 - `--rl-popover-row-padding`: Side padding of a menu row
 - `--rl-popover-row-weight`: Text weight of a menu row
+- `--rl-popover-shadow`: Shadow of popover
+- `--rl-price-size`: Size of price
 - `--rl-progress-color`: Filled part of progress
 - `--rl-progress-height`: Bar height
 - `--rl-progress-width`: Widest bar
 - `--rl-prose-width`: Longest paragraph line
 - `--rl-quote-size`: Font size of an rl-quote; default is the lead size
 - `--rl-radius-button`: Corner of actions
+- `--rl-radius-card`: Card of radius
+- `--rl-radius-chip`: Chip of radius
 - `--rl-radius-field`: Corner of fields
+- `--rl-radius-tile`: Tile of radius
 - `--rl-raised`: Surface above the page: current navigation item and code
+- `--rl-raised-2`: 2 of raised
 - `--rl-raised-bg`: Fill of floating surfaces
 - `--rl-range-height`: Height of the range control
 - `--rl-range-radius`: Corner of the handle
@@ -552,7 +659,9 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-row-gap`: Space in a row
 - `--rl-rule-color`: Color of an rl-rule; default is the line color
 - `--rl-rule-width`: Thickness of an rl-rule; default is the thin edge
+- `--rl-schedule-time`: Width of the time column of schedule
 - `--rl-scrim-strength`: Opacity of the scrim over a picture; the text contrast guarantee holds at the default
+- `--rl-scroll-cover`: Color that hides the scroll shadow of a table region at its end
 - `--rl-scroll-row-fade`: Width of the fade at the end of a scroll row that has data-rl-hint="fade"
 - `--rl-scroll-row-gap`: Space between the items of a scroll row
 - `--rl-scroll-row-item`: Width of each item in a scroll row
@@ -562,6 +671,9 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-section-label-width`: Heading column of a section
 - `--rl-select-list-padding`: Padding of a list select
 - `--rl-selected-fg`: Text on a solid fill
+- `--rl-shade`: Shade of 
+- `--rl-shell-height`: Height of shell
+- `--rl-shell-side`: Side column width of shell
 - `--rl-sidebar-content-min`: Content share below which the columns stack
 - `--rl-sidebar-gap`: Space between content and side column
 - `--rl-sidebar-width`: Width of the side column before it wraps
@@ -585,6 +697,8 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-surface-fg`: Text color of rl-surface
 - `--rl-surface-padding`: Padding of rl-surface
 - `--rl-surface-radius`: Corner radius of rl-surface; data-rl-shape sets it
+- `--rl-surface-raised-bg`: Background of surface raised
+- `--rl-surface-shadow`: Shadow of surface
 - `--rl-tab-bg`: Inactive tab fill
 - `--rl-tab-bg-active`: Tab while pressed
 - `--rl-tab-bg-hover`: Tab under the pointer
@@ -595,6 +709,12 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-tab-fg-selected`: Selected tab text
 - `--rl-tab-focus-color`: Focus ring of a tab
 - `--rl-tab-mark`: Top mark of the selected tab
+- `--rl-tab-mark-line`: Line of tab mark
+- `--rl-tab-mark-width`: Width of tab mark
+- `--rl-tab-radius`: Corner radius of tab
+- `--rl-tab-rest-edge`: Edge of tab rest
+- `--rl-tab-selected-edge`: Edge of tab selected
+- `--rl-tab-underline-width`: Width of tab underline
 - `--rl-table-caption-size`: Caption size
 - `--rl-table-caption-space`: Space under the caption
 - `--rl-table-caption-weight`: Caption weight
@@ -603,6 +723,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-table-head-fg`: Column heading text
 - `--rl-table-head-rule`: Head rule color
 - `--rl-table-head-rule-width`: Head rule width
+- `--rl-table-head-size`: Size of table head
 - `--rl-table-head-weight`: Column heading weight
 - `--rl-table-rule-color`: Row rule color
 - `--rl-table-rule-width`: Row rule width
@@ -616,6 +737,10 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-tile-size`: Font size of the title over a tile
 - `--rl-tiles-item`: Width of a tile while the row scrolls
 - `--rl-tiles-min`: Narrowest tile once the row is a grid
+- `--rl-toast-border`: Border of toast
+- `--rl-toast-radius`: Corner radius of toast
+- `--rl-toast-shadow`: Shadow of toast
+- `--rl-toc-offset`: Offset of toc
 - `--rl-toolbar-gap`: Row and column gap of the toolbar
 - `--rl-toolbar-search`: Basis width of the search field of the toolbar
 - `--rl-touch`: Minimum height of the controls of a pattern on a narrow window or a touch screen
@@ -623,6 +748,398 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-trail-separator`: Separator color
 - `--rl-vr-color`: Color of a vertical rule
 - `--rl-vr-width`: Width of a vertical rule
+- `--rl-warn-bg`: Background of warn
+- `--rl-warn-ink`: Ink of warn
+
+## Examples
+
+The body of each page. The stylesheet is `ristrel-all.min.css`; a page with tabs or a validated form also calls `init` of the behavior module.
+
+### Accordion (packages/ristrel/examples/accordion.html)
+
+```html
+<main class="rl-page">
+<h1>Questions</h1>
+<div>
+<details class="rl-accordion" name="faq"><summary>Shipping</summary><p>Orders leave within two working days.</p></details>
+<details class="rl-accordion" name="faq" open><summary>Returns</summary><p>Free for 30 days on unworn items.</p></details>
+<details class="rl-accordion" name="faq"><summary>Invoices</summary><p>Sent by email when the order ships.</p></details>
+</div>
+</main>
+```
+
+### Confirm dialog (packages/ristrel/examples/confirm-dialog.html)
+
+```html
+<main class="rl-page">
+<h1>Server</h1>
+<div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="button" command="show-modal" commandfor="confirm">Delete server</button></div>
+<dialog class="rl-dialog" id="confirm" aria-labelledby="confirm-title">
+  <form class="rl-stack" method="dialog">
+    <h2 id="confirm-title">Delete this server?</h2>
+    <p>Its data is removed after 7 days.</p>
+    <div class="rl-row rl-justify-between"><button class="rl-button" value="cancel" autofocus>Cancel</button><button class="rl-button" data-rl-tone="alert" data-rl-emphasis="solid" value="delete">Delete</button></div>
+  </form>
+</dialog>
+</main>
+```
+
+### Avatars and empty state (packages/ristrel/examples/empty-state.html)
+
+```html
+<main class="rl-page">
+<h1>Invoices</h1>
+<div class="rl-row"><ul class="rl-avatars" aria-label="Reviewers"><li class="rl-avatar">AR</li><li class="rl-avatar">MK</li><li class="rl-avatar">JS</li></ul><span>3 reviewers</span></div>
+<div class="rl-empty">
+  <h2>No invoices yet</h2>
+  <p>Create the first one to see it here.</p>
+  <button class="rl-button" data-rl-emphasis="solid" type="button">New invoice</button>
+</div>
+<p aria-live="polite">Loading older invoices.</p>
+<div class="rl-stack" aria-hidden="true"><span class="rl-skeleton"></span><span class="rl-skeleton"></span><span class="rl-skeleton"></span></div>
+</main>
+```
+
+### Dropdown menu (packages/ristrel/examples/menu.html)
+
+```html
+<main class="rl-page">
+<h1>Invoice 2041</h1>
+<div class="rl-row"><button class="rl-button" type="button" popovertarget="actions">Actions</button></div>
+<div class="rl-popover" id="actions" popover>
+  <ul class="rl-stack">
+    <li><button class="rl-button" type="button">Rename</button></li>
+    <li><button class="rl-button" type="button">Duplicate</button></li>
+    <li><button class="rl-button" type="button" data-rl-tone="alert">Delete</button></li>
+  </ul>
+</div>
+</main>
+```
+
+### Pagination and progress (packages/ristrel/examples/pagination.html)
+
+```html
+<main class="rl-page">
+<h1>Uploads</h1>
+<div class="rl-stack"><label class="rl-label" for="upload">Uploading report.pdf, 64%</label><progress id="upload" max="100" value="64">64%</progress></div>
+<nav class="rl-pagination" aria-label="Pages">
+  <ul>
+    <li><a class="rl-button" href="#upload">1</a></li>
+    <li><a class="rl-button" href="#upload" aria-current="page">2</a></li>
+    <li><a class="rl-button" href="#upload">3</a></li>
+    <li><a class="rl-button" href="#upload">4</a></li>
+  </ul>
+</nav>
+</main>
+```
+
+### Sign-in form (packages/ristrel/examples/sign-in.html)
+
+```html
+<main class="rl-page" data-rl-width="narrow">
+<section class="rl-surface rl-stack" data-rl-level="2">
+  <h1>Sign in</h1>
+  <form class="rl-form" data-rl-validate>
+    <div class="rl-field"><label class="rl-label" for="email">Work email</label><input class="rl-input" id="email" name="email" type="email" autocomplete="username" required><p class="rl-error" id="email-error"></p></div>
+    <div class="rl-field"><label class="rl-label" for="password">Password</label><input class="rl-input" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <label class="rl-choice"><input type="checkbox" name="remember"> Keep me signed in</label>
+    <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Sign in</button><a href="#email">Forgot the password?</a></div>
+  </form>
+</section>
+</main>
+```
+
+### Status table (packages/ristrel/examples/status-table.html)
+
+```html
+<main class="rl-page">
+<h1>Service status</h1>
+<div role="region" tabindex="0" aria-label="Servers">
+<table class="rl-table">
+  <thead><tr><th scope="col">Server</th><th scope="col">State</th><th scope="col" class="rl-align-end">Latency</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">api-eu-1</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td><td class="rl-align-end">38 ms</td></tr>
+    <tr><th scope="row">api-us-2</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td><td class="rl-align-end">61 ms</td></tr>
+    <tr><th scope="row">api-sa-1</th><td><span class="rl-chip" data-rl-tone="warn">Degraded</span></td><td class="rl-align-end">212 ms</td></tr>
+  </tbody>
+</table>
+</div>
+</main>
+```
+
+### Tabs and segmented control (packages/ristrel/examples/tabs.html)
+
+```html
+<main class="rl-page">
+<h1>Project</h1>
+<div class="rl-segmented" role="group" aria-label="Range">
+  <button type="button" class="rl-button" aria-pressed="true">Day</button>
+  <button type="button" class="rl-button" aria-pressed="false">Week</button>
+  <button type="button" class="rl-button" aria-pressed="false">Month</button>
+</div>
+<div>
+<ul class="rl-row" data-rl-tabs aria-label="Sections">
+  <li><a class="rl-button" href="#overview">Overview</a></li>
+  <li><a class="rl-button" href="#activity">Activity</a></li>
+  <li><a class="rl-button" href="#settings">Settings</a></li>
+</ul>
+<section class="rl-stack" id="overview"><h2>Overview</h2><p>Three deployments this week, none failed.</p></section>
+<section class="rl-stack" id="activity"><h2>Activity</h2><p>Ana merged the billing change on Tuesday.</p></section>
+<section class="rl-stack" id="settings"><h2>Settings</h2><p>Only owners can rename the project.</p></section>
+</div>
+</main>
+```
+
+### Toasts (packages/ristrel/examples/toasts.html)
+
+```html
+<main class="rl-page">
+<h1>Messages</h1>
+<div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button" popovertarget="saved" popovertargetaction="show">Save changes</button></div>
+<p class="rl-toast" id="saved" popover="manual" role="status">Changes saved. <button class="rl-button" data-rl-size="small" data-rl-emphasis="quiet" type="button" popovertarget="saved" popovertargetaction="hide">Close</button></p>
+<div class="rl-notice" role="status"><p>The connection is slow. Uploads can take longer.</p></div>
+</main>
+```
+
+### Application shell (docs/screens/app-shell.html)
+
+```html
+<div class="rl-shell">
+<nav class="rl-nav" aria-label="Sections"><ul class="rl-stack"><li><a href="#main" aria-current="page">Inbox</a></li><li><a href="#main">Drafts</a></li><li><a href="#main">Archive</a></li></ul></nav>
+<main class="rl-stack" id="main">
+  <h1>Inbox</h1>
+  <ul class="rl-list-group">
+    <li><a href="#main">Quarterly report, from Ana</a></li>
+    <li><a href="#main">Invoice 2041, from billing</a></li>
+    <li><a href="#main">Room booking, from Marek</a></li>
+  </ul>
+</main>
+</div>
+```
+
+### Component page (docs/screens/component-page.html)
+
+```html
+<main class="rl-page">
+<h1>Button</h1>
+<p class="rl-lead">One class, with emphasis, tone and size.</p>
+<div class="rl-surface rl-stack">
+  <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Save changes</button><button class="rl-button" type="button">Cancel</button><button class="rl-button" data-rl-emphasis="quiet" type="button">Skip for now</button><button class="rl-button" data-rl-tone="alert" type="button">Delete</button></div>
+  <div class="rl-row"><button class="rl-button" data-rl-size="small" type="button">Small</button><button class="rl-button" type="button">Medium</button><button class="rl-button" data-rl-size="large" type="button">Large</button></div>
+  <div class="rl-row"><button class="rl-button" type="button"><span class="rl-spinner" aria-hidden="true"></span> Saving</button><button class="rl-button" type="button" disabled>Unavailable</button></div>
+</div>
+<div class="rl-logos" aria-label="Used by" role="group"><span>Northwind</span><span>Alder Works</span><span>Tessel</span><span>Harbor Co</span></div>
+</main>
+```
+
+### Dashboard (docs/screens/dashboard.html)
+
+```html
+<div class="rl-shell">
+<nav class="rl-nav" aria-label="Sections"><ul class="rl-stack"><li><a href="#main" aria-current="page">Overview</a></li><li><a href="#main">Deployments</a></li><li><a href="#main">Servers</a></li><li><a href="#main">Settings</a></li></ul></nav>
+<main class="rl-stack" id="main">
+  <div class="rl-row rl-justify-between"><h1>Overview</h1><div class="rl-segmented" role="group" aria-label="Range"><button type="button" class="rl-button" aria-pressed="true">Day</button><button type="button" class="rl-button" aria-pressed="false">Week</button></div></div>
+  <div class="rl-stat-band">
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Requests</span><span class="rl-metric-value">1,284k <span class="rl-delta" data-rl-tone="ok">+4.2%</span></span></div></div>
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median latency</span><span class="rl-metric-value">38 ms <span class="rl-delta" data-rl-tone="ok">-3 ms</span></span></div></div>
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Errors</span><span class="rl-metric-value">0.42% <span class="rl-delta" data-rl-tone="warn">+0.1%</span></span></div></div>
+</div>
+  <div class="rl-grid" data-rl-weights="2-1">
+    <section class="rl-surface rl-stack"><h2>Traffic</h2><svg class="rl-chart-line" viewBox="0 0 200 60" preserveAspectRatio="none" role="img" aria-label="Traffic rising over the week"><path d="M0 48 L30 40 L60 44 L90 24 L120 32 L150 16 L200 20"/></svg></section>
+    <section class="rl-surface rl-stack"><h2>Deployments</h2><svg class="rl-chart-bar" viewBox="0 0 120 60" preserveAspectRatio="none" role="img" aria-label="Deployments by day, highest on Thursday"><rect x="4" y="30" width="14" height="30"/><rect x="28" y="20" width="14" height="40"/><rect x="52" y="34" width="14" height="26"/><rect x="76" y="6" width="14" height="54"/><rect x="100" y="24" width="14" height="36"/></svg></section>
+  </div>
+</main>
+</div>
+```
+
+### Docs page (docs/screens/docs-page.html)
+
+```html
+<div class="rl-docs-layout">
+<nav class="rl-nav" aria-label="Docs"><ul class="rl-stack"><li><a href="#columns" aria-current="page">Columns</a></li><li><a href="#columns">Spacing</a></li><li><a href="#columns">Utilities</a></li></ul></nav>
+<main class="rl-stack">
+  <h1 id="columns">Columns</h1>
+  <p class="rl-lead">Put children in a grid with one attribute.</p>
+  <h2 id="adapt">Adaptable columns</h2>
+  <p>Set the number of columns for wide containers. A narrow one stacks them.</p>
+  <div class="rl-code"><div class="rl-code-head">HTML</div><pre tabindex="0" role="region" aria-label="Example markup"><code>&lt;div class="rl-grid" data-rl-columns="3"&gt;...&lt;/div&gt;</code></pre></div>
+  <h2 id="attributes">Attributes</h2>
+  <div role="region" tabindex="0" aria-label="Attributes"><table class="rl-table"><thead><tr><th scope="col">Attribute</th><th scope="col">Effect</th></tr></thead><tbody><tr><th scope="row">data-rl-columns</th><td>Number of columns.</td></tr></tbody></table></div>
+</main>
+<nav class="rl-toc" aria-label="On this page"><a href="#adapt" aria-current="true">Adaptable columns</a><a href="#attributes">Attributes</a></nav>
+</div>
+```
+
+### Hero (docs/screens/hero.html)
+
+```html
+<main class="rl-page">
+<div class="rl-grid" data-rl-columns="2">
+  <div class="rl-stack">
+    <h1 class="rl-display">Whole pages, in plain HTML.</h1>
+    <p class="rl-lead">Cards, numbers, prices and schedules from one stylesheet.</p>
+    <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#start">Start a page</a><a class="rl-button" data-rl-size="large" href="#start">Read the docs</a></div>
+  </div>
+  <div class="rl-hero-stack" id="start">
+    <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Orders today</span><span class="rl-metric-value">214 <span class="rl-delta" data-rl-tone="ok">+12</span></span></div></div>
+    <div class="rl-surface" data-rl-level="2"><h2>Deploy 8f2c</h2><svg class="rl-chart-area" viewBox="0 0 200 60" preserveAspectRatio="none" role="img" aria-label="Traffic rising over the week"><path d="M0 48 L30 40 L60 44 L90 24 L120 32 L150 16 L200 20 L200 60 L0 60 Z"/></svg></div>
+    <div class="rl-card"><div class="rl-row rl-justify-between"><h3>Workshop</h3><span class="rl-chip" data-rl-tone="ok">Open</span></div><p>Thursday 10:30, room 2.</p></div>
+  </div>
+</div>
+</main>
+```
+
+### Icon grid (docs/screens/icons.html)
+
+```html
+<main class="rl-page">
+<h1>Icons</h1>
+<div class="rl-grid" data-rl-weights="2-1">
+  <ul class="rl-icon-grid">
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V11L12 3L20 11V20Z M10 20V14H14V20"/></svg>home</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4H12L16 8V12L12 16H8L4 12V8Z M14 14L21 21"/></svg>search</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 6L10 3H14L17 6V9L14 12H10L7 9Z M4 21V20L7 17H17L20 20V21"/></svg>user</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18V10L9 7H15L18 10V18 M3 18H21 M12 3V7 M10 21H14"/></svg>bell</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H10 M14 15H16"/></svg>calendar</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4H6V16H20 M6 8H21V13H6 M5 20H8 M15 20H18"/></svg>cart</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12L10 17L19 8"/></svg>check</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5L19 19 M19 5L5 19"/></svg>close</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4V20 M4 12H20"/></svg>plus</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12H20"/></svg>minus</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L15 9L21 10L16 14L18 21L12 17L6 21L8 14L3 10L9 9Z"/></svg>star</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5H21L14 12V19H10V12Z"/></svg>filter</button></li>
+  </ul>
+  <aside class="rl-surface rl-stack" data-rl-level="2" aria-label="Selected icon">
+    <h2>calendar</h2>
+    <p>Outline, 24 px grid.</p>
+    <div class="rl-row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H10 M14 15H16"/></svg></div>
+    <button class="rl-button" data-rl-emphasis="solid" type="button">Copy SVG</button>
+  </aside>
+</div>
+</main>
+```
+
+### Price plans (docs/screens/pricing.html)
+
+```html
+<main class="rl-page">
+<h1>Pricing</h1>
+<div class="rl-grid" data-rl-orphan="fill">
+  <article class="rl-plan">
+    <h2>Solo</h2>
+    <p><span class="rl-plan-price">$9</span> per month</p>
+    <ul><li>1 seat</li><li>5 projects</li><li>Email support</li></ul>
+    <button class="rl-button" type="button">Choose Solo</button>
+  </article>
+  <article class="rl-plan" data-rl-featured>
+    <h2>Team</h2>
+    <p><span class="rl-plan-price">$29</span> per month</p>
+    <ul><li>5 seats</li><li>Unlimited projects</li><li>Audit log</li></ul>
+    <button class="rl-button" data-rl-emphasis="solid" type="button">Choose Team</button>
+  </article>
+  <article class="rl-plan">
+    <h2>Company</h2>
+    <p><span class="rl-plan-price">$99</span> per month</p>
+    <ul><li>25 seats</li><li>Single sign-on</li><li>Priority support</li></ul>
+    <button class="rl-button" type="button">Choose Company</button>
+  </article>
+</div>
+</main>
+```
+
+### Recipe tiles (docs/screens/recipe-tile.html)
+
+```html
+<main class="rl-page" id="main">
+<h1>Recipes</h1>
+<div class="rl-grid" data-rl-orphan="fill">
+  <article class="rl-example">
+    <div><span class="rl-placeholder rl-ratio" role="img" aria-label="Preview of the Store page"></span></div>
+    <div><div class="rl-stack"><div class="rl-row rl-justify-between"><h2>Store</h2><span class="rl-chip">Commerce</span></div><p>Catalog, filters and a cart.</p><a href="#main">Open the page</a></div></div>
+  </article>
+  <article class="rl-example">
+    <div><span class="rl-placeholder rl-ratio" role="img" aria-label="Preview of the Dashboard page"></span></div>
+    <div><div class="rl-stack"><div class="rl-row rl-justify-between"><h2>Dashboard</h2><span class="rl-chip">Data</span></div><p>Figures, a chart and a table.</p><a href="#main">Open the page</a></div></div>
+  </article>
+  <article class="rl-example">
+    <div><span class="rl-placeholder rl-ratio" role="img" aria-label="Preview of the Conference page"></span></div>
+    <div><div class="rl-stack"><div class="rl-row rl-justify-between"><h2>Conference</h2><span class="rl-chip">Events</span></div><p>Schedule and tickets.</p><a href="#main">Open the page</a></div></div>
+  </article>
+</div>
+</main>
+```
+
+### Changelog release (docs/screens/release.html)
+
+```html
+<main class="rl-page">
+<h1>Changelog</h1>
+<div class="rl-sidebar">
+  <aside aria-label="Versions"><ul class="rl-version-list"><li><a href="#r24" aria-current="true">2.4 <span class="rl-chip" data-rl-tone="warn">Draft</span></a></li><li><a href="#r23">2.3</a></li></ul></aside>
+  <div class="rl-stack">
+    <article class="rl-release" id="r24">
+      <h2>2.4</h2>
+      <p>Visual direction. No class or attribute was renamed.</p>
+      <ul>
+        <li><span class="rl-chip" data-rl-tone="warn">Changed</span><span>The default look uses radius and elevation tokens.</span></li>
+        <li><span class="rl-chip" data-rl-tone="ok">Added</span><span>The classic look keeps the previous flat appearance.</span></li>
+      </ul>
+    </article>
+    <article class="rl-release" id="r23"><h2>2.3</h2><p>Structure for building whole pages.</p></article>
+  </div>
+</div>
+</main>
+```
+
+### Schedule (docs/screens/schedule.html)
+
+```html
+<main class="rl-page" data-rl-width="narrow">
+<h1>Thursday</h1>
+<ul class="rl-schedule">
+  <li><time datetime="09:00">09:00</time><div><strong>Opening</strong><p>Main hall.</p></div></li>
+  <li><time datetime="10:30">10:30</time><div><strong>Layout workshop</strong><p>Room 2, bring a laptop.</p></div></li>
+  <li><time datetime="14:00">14:00</time><div><strong>Open questions</strong><p>Main hall.</p></div></li>
+</ul>
+<h2>History</h2>
+<ol class="rl-timeline">
+  <li><strong>Venue booked</strong><p>12 October.</p></li>
+  <li><strong>Speakers confirmed</strong><p>3 November.</p></li>
+  <li><strong>Tickets open</strong><p>1 December.</p></li>
+</ol>
+</main>
+```
+
+### Band of figures (docs/screens/stat-band.html)
+
+```html
+<main class="rl-page">
+<h1>This week</h1>
+<div class="rl-stat-band">
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Requests</span><span class="rl-metric-value">1,284k <span class="rl-delta" data-rl-tone="ok">+4.2%</span></span></div></div>
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median latency</span><span class="rl-metric-value">38 ms <span class="rl-delta" data-rl-tone="ok">-3 ms</span></span></div></div>
+  <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Errors</span><span class="rl-metric-value">0.42% <span class="rl-delta" data-rl-tone="warn">+0.1%</span></span></div></div>
+</div>
+</main>
+```
+
+### Status page (docs/screens/status.html)
+
+```html
+<main class="rl-page">
+<div class="rl-row rl-justify-between"><h1>Status</h1><span class="rl-chip" data-rl-tone="warn">1 service degraded</span></div>
+<div class="rl-surface" role="region" tabindex="0" aria-label="Services">
+<table class="rl-table">
+  <thead><tr><th scope="col">Service</th><th scope="col">State</th><th scope="col" class="rl-align-end">Uptime</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">API</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td><td class="rl-align-end">99.98%</td></tr>
+    <tr><th scope="row">Uploads</th><td><span class="rl-chip" data-rl-tone="warn">Degraded</span></td><td class="rl-align-end">98.10%</td></tr>
+    <tr><th scope="row">Email</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td><td class="rl-align-end">99.95%</td></tr>
+  </tbody>
+</table>
+</div>
+</main>
+```
 
 ## Where things are
 

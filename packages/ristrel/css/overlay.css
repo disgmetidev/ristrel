@@ -9,9 +9,16 @@
   .rl-media[data-rl-scrim]::after { content: ""; grid-area: 1 / 1; z-index: 1; }
   /* The scrim is a fixed color, and the text takes the scheme that matches it, so light-dark() tokens follow the scrim and not the page. */
   .rl-media[data-rl-scrim="light"] { color-scheme: light; --_scrim: rgb(255 255 255 / var(--rl-scrim-strength, 0.65)); --_accent: color-mix(in srgb, var(--rl-accent) 30%, black); --_on: #fff; }
-  .rl-media:is([data-rl-scrim="dark"], [data-rl-scrim="bottom"]) { color-scheme: dark; --_scrim: rgb(0 0 0 / var(--rl-scrim-strength, 0.65)); --_accent: color-mix(in srgb, var(--rl-accent) 30%, white); --_on: #000; }
+  .rl-media:is([data-rl-scrim="dark"], [data-rl-scrim="bottom"], [data-rl-scrim="side"]) { color-scheme: dark; --_scrim: rgb(0 0 0 / var(--rl-scrim-strength, 0.65)); --_accent: color-mix(in srgb, var(--rl-accent) 30%, white); --_on: #000; }
   .rl-media[data-rl-scrim]::after { background: var(--_scrim); }
   .rl-media[data-rl-scrim="bottom"]::after { background: linear-gradient(rgb(0 0 0 / 0) 35%, var(--_scrim)); }
+  /* Dark behind the text at the start side, clear over the rest of the picture. The text is held inside the dark
+     part; on a window under 64rem it would not fit there, so the veil covers the whole picture. */
+  @media (min-width: 64rem) {
+    .rl-media[data-rl-scrim="side"]::after { background: linear-gradient(to right, var(--_scrim) 55%, rgb(0 0 0 / 0) 90%); }
+    .rl-media[data-rl-scrim="side"]:dir(rtl)::after { background: linear-gradient(to left, var(--_scrim) 55%, rgb(0 0 0 / 0) 90%); }
+    .rl-media[data-rl-scrim="side"] > .rl-overlay > * { max-inline-size: 30rem; }
+  }
   .rl-media[data-rl-scrim] > .rl-overlay { color: var(--rl-ink); --rl-accent: var(--rl-on-media-accent, var(--_accent)); --rl-button-fg-selected: var(--_on); }
   @media (forced-colors: active) {
     .rl-media[data-rl-scrim]::after { display: none; }

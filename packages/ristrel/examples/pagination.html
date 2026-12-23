@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagination and progress</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Uploads</h1>
+<div class="rl-stack"><label class="rl-label" for="upload">Uploading report.pdf, 64%</label><progress id="upload" max="100" value="64">64%</progress></div>
+<nav class="rl-pagination" aria-label="Pages">
+  <ul>
+    <li><a class="rl-button" href="#upload">1</a></li>
+    <li><a class="rl-button" href="#upload" aria-current="page">2</a></li>
+    <li><a class="rl-button" href="#upload">3</a></li>
+    <li><a class="rl-button" href="#upload">4</a></li>
+  </ul>
+</nav>
+</main>
+</body>
+</html>

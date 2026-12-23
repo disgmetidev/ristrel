@@ -1,11 +1,12 @@
 @layer rl.reset {
   *, ::before, ::after { box-sizing: border-box; }
-  :root { color-scheme: light dark; accent-color: var(--rl-choice-accent, var(--rl-ink)); }
+  :root { color-scheme: light dark; accent-color: var(--rl-choice-accent, var(--rl-accent)); scrollbar-color: var(--rl-line-strong) transparent; }
+  ::selection { background: color-mix(in srgb, var(--rl-accent) 35%, transparent); }
   [data-rl-theme="light"] { color-scheme: light; }
   [data-rl-theme="dark"] { color-scheme: dark; }
   body, [data-rl-theme] { color: var(--rl-text-color, var(--rl-ink)); background: var(--rl-page-bg, var(--rl-ground)); }
   body { margin: 0; font-family: var(--rl-font-body); font-size: var(--rl-body-size, var(--rl-text-md)); font-weight: var(--rl-body-weight, var(--rl-weight-regular)); line-height: var(--rl-body-leading, var(--rl-leading-body)); overflow-wrap: break-word; }
-  h1, h2, h3 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-strong)); font-stretch: condensed; line-height: var(--rl-heading-leading, var(--rl-leading-tight)); text-wrap: balance; }
+  h1, h2, h3 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-heading-weight, var(--rl-weight-heavy)); font-stretch: var(--rl-heading-stretch, normal); letter-spacing: var(--rl-heading-tracking, -0.03em); line-height: var(--rl-heading-leading, 1.08); text-wrap: balance; }
   h1 { font-size: var(--rl-h1-size, var(--rl-text-2xl)); }
   h2 { font-size: var(--rl-h2-size, var(--rl-text-xl)); }
   h3 { font-size: var(--rl-h3-size, var(--rl-text-lg)); }
@@ -21,7 +22,7 @@
   :where(img, video) { max-inline-size: 100%; block-size: auto; }
   figure { display: grid; gap: var(--rl-figure-gap, var(--rl-space-2)); margin: 0; }
   figcaption { color: var(--rl-caption-fg, var(--rl-muted-fg, var(--rl-ink-soft))); font-size: var(--rl-caption-size, var(--rl-text-sm)); }
-  :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-accent)); outline-offset: var(--rl-focus-offset); }
+  :focus-visible { outline: var(--rl-focus-width) solid var(--rl-focus-color, var(--rl-ink)); outline-offset: var(--rl-focus-offset); }
   @media (forced-colors: active) { :focus-visible { outline-color: Highlight; } }
 }
 /* The attribute hidden is meant to hide, and a component that sets display would otherwise show it again. */

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+Names are those of Ristrel 0.7.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.
+
+- Completion, hover and checks know the classes, attributes and properties of `screens.css` and `motion.css`, and the look `classic`.
+- New snippets from the examples of the package.
+- No other change: the film and the gallery are those of 0.4.0.
+
 ## 0.6.0
 
 Names are those of Ristrel 0.6.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.

@@ -81,6 +81,9 @@ const checks = {
   async nav() {
     for (const [dir, thick, thin] of [['ltr', 'borderLeftWidth', 'borderRightWidth'], ['rtl', 'borderRightWidth', 'borderLeftWidth']]) {
       await open('nav.html', dir, async (page) => {
+        // The bar belongs to the flat look (D82).
+        await page.addStyleTag({ url: '/packages/ristrel/dist/ristrel-themes.min.css' });
+        await page.evaluate(() => document.documentElement.setAttribute('data-rl-look', 'classic'));
         const widths = await page.$eval('#down [aria-current]', (el, [a, b]) => { const s = getComputedStyle(el, '::before'); return [s[a], s[b]]; }, [thick, thin]);
         assert.deepEqual(widths, ['3px', '0px'], dir);
       });

@@ -1,7 +1,10 @@
 @layer rl.components {
   /* Labels share one column sized to the longest one: subgrid, no per-field widths. */
   .rl-form { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-form-gap, var(--rl-space-3)); }
-  .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: 0; max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
+  /* The query below reads the box above the form for the form itself, so a narrow form in a wide page can get two
+     tracks: its children then span both. */
+  .rl-form > * { grid-column: 1 / -1; }
+  .rl-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-field-gap, var(--rl-space-1)); margin: 0; padding: 0; border: 0; min-inline-size: min(var(--rl-field-min, 12rem), 100%); max-inline-size: var(--rl-field-width, var(--rl-measure-field)); }
   .rl-label { padding: 0; color: var(--rl-label-fg, var(--rl-text-color, var(--rl-ink))); font-weight: var(--rl-label-weight, var(--rl-weight-strong)); }
   .rl-help, .rl-error { font-size: var(--rl-message-size, var(--rl-text-sm)); }
   .rl-help { color: var(--rl-help-fg, var(--rl-muted-fg, var(--rl-ink-soft))); }
@@ -9,16 +12,17 @@
   .rl-error:empty { display: none; }
   .rl-input {
     inline-size: 100%; min-block-size: var(--rl-input-height, var(--rl-control-medium)); padding-block: var(--rl-input-padding-block, var(--rl-space-1)); padding-inline: var(--rl-input-padding-inline, var(--rl-space-3));
-    font: inherit; color: var(--rl-input-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-input-bg, var(--rl-ground));
+    font: inherit; color: var(--rl-input-fg, var(--rl-text-color, var(--rl-ink))); background: var(--rl-input-bg, var(--rl-raised));
     /* A field: a thin outline all round and a heavy bottom border to write on. */
-    border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-ink-soft))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-ink-soft))); border-radius: var(--rl-input-radius, var(--rl-radius-field));
+    border: var(--rl-input-border-width, var(--rl-edge-thin)) solid var(--rl-input-border, var(--rl-field-border, var(--rl-field-edge))); border-block-end: var(--rl-input-base-width, var(--rl-edge-field)) solid var(--rl-input-base, var(--rl-field-base, var(--rl-field-edge))); border-radius: var(--rl-input-radius, var(--rl-radius-field));
+    transition: border-color var(--rl-duration-state), box-shadow var(--rl-duration-state);
   }
   textarea.rl-input { min-block-size: var(--rl-textarea-height, 4.5rem); resize: vertical; }
-  .rl-input:where(:hover:not(:disabled)) { border-color: var(--rl-input-border-hover, var(--rl-ink)); }
-  .rl-input:focus-visible { outline-color: var(--rl-input-focus-color, var(--rl-focus-color, var(--rl-accent))); border-block-end-color: var(--rl-input-base-focus, var(--rl-accent)); }
+  .rl-input:where(:hover:not(:disabled)) { border-color: var(--rl-input-border-hover, var(--rl-ink-soft)); }
+  .rl-input:focus-visible { outline: var(--rl-input-ring-width, var(--rl-edge-base)) solid var(--rl-input-focus-color, var(--rl-accent)); outline-offset: var(--rl-input-ring-offset, -1px); border-block-end-color: var(--rl-input-base-focus, var(--rl-accent)); box-shadow: var(--rl-input-glow, 0 0 0 4px color-mix(in srgb, var(--rl-accent) 25%, transparent)); }
   .rl-input:is(:user-invalid, [aria-invalid="true"]) {
-    border-color: var(--rl-input-border-error, var(--rl-error-color, var(--rl-alert))); border-block-end-width: var(--rl-input-base-width-error, var(--rl-edge-strong));
-    padding-block-end: calc(var(--rl-input-padding-block, var(--rl-space-1)) - var(--rl-input-base-width-error, var(--rl-edge-strong)) + var(--rl-input-base-width, var(--rl-edge-field)));
+    border-color: var(--rl-input-border-error, var(--rl-error-color, var(--rl-alert))); border-block-end-width: var(--rl-input-base-width-error, var(--rl-edge-base));
+    padding-block-end: calc(var(--rl-input-padding-block, var(--rl-space-1)) - var(--rl-input-base-width-error, var(--rl-edge-base)) + var(--rl-input-base-width, var(--rl-edge-field)));
   }
   /* Disabled keeps the whole outline, even and dashed: nothing to write on. */
   .rl-input:disabled {

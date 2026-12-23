@@ -25,13 +25,24 @@ after(async () => {
   server.close();
 });
 
+// The tests that hold the flat look of 0.6.0 to its word run the same pages with data-rl-look="classic" (D82).
+const wearClassic = (page) => page.evaluate(async () => {
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/packages/ristrel/dist/ristrel-themes.min.css' });
+  const loaded = new Promise((done) => { link.onload = done; });
+  document.head.append(link);
+  await loaded;
+  document.documentElement.setAttribute('data-rl-look', 'classic');
+});
+
 async function open(file, options = {}, run) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...options });
+  const { look, ...context_ } = options;
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...context_ });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
   await page.goto(`http://localhost:${server.address().port}/docs/examples/${file}`);
+  if (options.look === 'classic') await wearClassic(page);
   try {
     await run(page);
     assert.deepEqual(errors, []);
@@ -277,7 +288,7 @@ describe('theming and modes', () => {
     assert.equal(await style(page, 'body a:not([class])', 'color'), 'rgb(128, 0, 128)');
   }));
 
-  test('the system preference applies and data-rl-theme overrides it on any element', () => open('button.html', { colorScheme: 'dark' }, async (page) => {
+  test('the system preference applies and data-rl-theme overrides it on any element', () => open('button.html', { look: 'classic', colorScheme: 'dark' }, async (page) => {
     assert.equal(await style(page, 'body', 'backgroundColor'), 'rgb(24, 25, 28)');
     await page.evaluate(() => { document.querySelector('main').dataset.rlTheme = 'light'; });
     assert.equal(await style(page, 'main', 'backgroundColor'), 'rgb(255, 255, 255)');
@@ -306,7 +317,7 @@ describe('theming and modes', () => {
     assert.equal(await style(page, '.rl-button', 'transitionDuration'), '0s');
   }));
 
-  test('more contrast strengthens lines', (t) => open('button.html', { contrast: 'more' }, async (page) => {
+  test('more contrast strengthens lines', (t) => open('button.html', { look: 'classic', contrast: 'more' }, async (page) => {
     if (!(await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches))) return t.skip('cannot emulate prefers-contrast here');
     assert.equal(await style(page, '.rl-button', 'borderTopWidth'), '3px');
   }));
@@ -344,7 +355,7 @@ describe('surfaces', () => {
   });
   const hex = (rgb) => `#${rgb.match(/\d+/g).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('')}`;
 
-  test('a field is a thin outline on a heavy bottom border, not a shadow', () => open('form.html', {}, async (page) => {
+  test('a field is a thin outline on a heavy bottom border, not a shadow', () => open('form.html', { look: 'classic' }, async (page) => {
     for (const selector of ['#name', '#yard', '#notes']) {
       const { top, side, bottom, radius, shadow } = await box(page, selector);
       assert.deepEqual({ top, side, bottom, radius, shadow }, { top: '1px', side: '1px', bottom: '3px', radius: '0px', shadow: 'none' }, selector);
@@ -401,7 +412,7 @@ describe('joined tabs', () => {
     }));
   }
 
-  test('the selected tab opens into the panel and the others are not underlined links', () => open('tabs.html', {}, async (page) => {
+  test('the selected tab opens into the panel and the others are not underlined links', () => open('tabs.html', { look: 'classic' }, async (page) => {
     assert.equal(await style(page, '#tab-delivery', 'borderBottomColor'), await style(page, 'body', 'backgroundColor'));
     for (const hover of [false, true]) {
       if (hover) await page.hover('#tab-billing');
@@ -433,7 +444,7 @@ describe('content and sidebar', () => {
 });
 
 describe('notice', () => {
-  test('the alert tone uses the alert color for text and rules', () => open('notice.html', {}, async (page) => {
+  test('the alert tone uses the alert color for text and rules', () => open('notice.html', { look: 'classic' }, async (page) => {
     const alert = '.rl-notice[data-rl-tone="alert"]';
     assert.equal(await style(page, alert, 'color'), 'rgb(168, 32, 21)');
     assert.equal(await style(page, alert, 'borderTopColor'), 'rgb(168, 32, 21)');
@@ -540,7 +551,7 @@ describe('states', () => {
     assert.notEqual(await style(page, '#name', 'borderTopColor'), rest);
   }));
 
-  test('a component property changes one subtree only', () => open('button.html', {}, async (page) => {
+  test('a component property changes one subtree only', () => open('button.html', { look: 'classic' }, async (page) => {
     await page.evaluate(() => document.querySelector('.rl-section').style.setProperty('--rl-button-radius', '0px'));
     assert.deepEqual(await page.$$eval('.rl-section', (all) => all.slice(0, 2).map((s) => getComputedStyle(s.querySelector('.rl-button')).borderTopLeftRadius)), ['0px', '6px']);
   }));
@@ -589,7 +600,7 @@ describe('identity', () => {
       for (const { fill, text } of [rest, hover, pressed]) assert.ok(contrast(text, fill) >= 4.5, `${text} on ${fill}`);
     }));
 
-    test(`the selected tab keeps its shape and adds an accent mark (${colorScheme})`, () => open('tabs.html', { colorScheme }, async (page) => {
+    test(`the selected tab keeps its shape and adds an accent mark (${colorScheme})`, () => open('tabs.html', { look: 'classic', colorScheme }, async (page) => {
       const read = (id) => page.$eval(id, (el) => {
         const s = getComputedStyle(el);
         return { top: parseFloat(s.borderTopWidth), mark: s.borderTopColor, side: s.borderLeftColor, fill: s.backgroundColor };
@@ -601,7 +612,7 @@ describe('identity', () => {
       assert.notEqual(on.mark, on.side);
     }));
 
-    test(`the open section has an accent mark at its start and stays aligned (${colorScheme})`, () => open('accordion.html', { colorScheme }, async (page) => {
+    test(`the open section has an accent mark at its start and stays aligned (${colorScheme})`, () => open('accordion.html', { look: 'classic', colorScheme }, async (page) => {
       await page.mouse.move(0, 0);
       const [open, closed] = await page.$$eval('.rl-accordion > summary', (all) => all.map((el) => {
         const mark = getComputedStyle(el, '::before');
@@ -716,14 +727,14 @@ describe('menu rows', () => {
 });
 
 describe('density and accordion', () => {
-  test('controls are 36px so a form shows more without smaller text', () => open('screen.html', {}, async (page) => {
+  test('controls are 36px so a form shows more without smaller text', () => open('screen.html', { look: 'classic' }, async (page) => {
     const height = (selector) => page.$eval(selector, (el) => el.getBoundingClientRect().height);
     assert.equal(await height('input.rl-input'), 36);
     assert.equal(await height('button[type=submit]'), 36);
     assert.equal(await style(page, 'body', 'fontSize'), '16px');
   }));
 
-  test('the open item is filled and every header has a mark at its end', () => open('accordion.html', {}, async (page) => {
+  test('the open item is filled and every header has a mark at its end', () => open('accordion.html', { look: 'classic' }, async (page) => {
     await page.mouse.move(0, 0);
     const [first, second] = await page.$$eval('.rl-accordion > summary', (all) => all.map((el) => ({
       fill: getComputedStyle(el).backgroundColor, mark: getComputedStyle(el, '::after').content, turn: getComputedStyle(el, '::after').transform,
@@ -741,7 +752,7 @@ describe('defects found by the marketing page diagnosis', () => {
     for (const height of heights) assert.ok(height >= 32, `link is ${height}px tall`);
   }));
 
-  test('a button inside a group takes its radius from --rl-radius-field, like the fields beside it', () => open('nav.html', {}, async (page) => {
+  test('a button inside a group takes its radius from --rl-radius-field, like the fields beside it', () => open('nav.html', { look: 'classic' }, async (page) => {
     await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<div class="rl-group" id="probe"><input class="rl-input" aria-label="Probe"><button class="rl-button" type="button">Go</button></div>'));
     const corner = () => page.$eval('#probe .rl-button', (button) => getComputedStyle(button).borderTopRightRadius);
     assert.equal(await corner(), '0px', 'default: square, as before');
@@ -803,11 +814,11 @@ describe('primitives', () => {
     }
   }));
 
-  test('display type is fluid between 2.5rem and 5rem', () => open('primitives.html', {}, async (page) => {
+  test('display type is fluid between 2.25rem and 4.25rem', () => open('primitives.html', {}, async (page) => {
     const size = async (width) => { await page.setViewportSize({ width, height: 900 }); return parseFloat(await style(page, '.rl-display', 'fontSize')); };
-    near(await size(320), 40, 'smallest');
-    near(await size(768), 58.4, 'in between', 0.2);
-    near(await size(1900), 80, 'largest');
+    near(await size(320), 36, 'smallest');
+    near(await size(768), 46.7, 'in between', 0.2);
+    near(await size(1900), 68, 'largest');
   }));
 
   test('rl-center centers a block at the measure of prose', () => open('primitives.html', {}, async (page) => {
@@ -823,7 +834,7 @@ describe('primitives', () => {
     near(form.width, 44 * 16 - 2 * 16, 'narrow content width');
   }));
 
-  test('data-rl-shape rounds buttons and fields, keeps a text area from turning into an oval, and the group follows', () => open('primitives.html', {}, async (page) => {
+  test('data-rl-shape rounds buttons and fields, keeps a text area from turning into an oval, and the group follows', () => open('primitives.html', { look: 'classic' }, async (page) => {
     assert.equal(await style(page, '.rl-group > .rl-button', 'borderTopRightRadius'), '999px');
     assert.equal(await style(page, '.rl-group > .rl-input', 'borderTopLeftRadius'), '999px');
     assert.equal(await style(page, 'textarea', 'borderTopLeftRadius'), '12px');
@@ -861,7 +872,7 @@ describe('labels: badge, pill and rating', () => {
   const rgb = (page, selector, property = 'backgroundColor') => style(page, selector, property);
   const starPath = readFileSync(new URL('../packages/ristrel-icons/src/icons/star-filled.svg', import.meta.url), 'utf8').match(/ d="([^"]+)"/)[1];
 
-  test('a badge is a small boxed label; the tones change the fill, and the text keeps 4.5:1 on it', () => open('labels.html', {}, async (page) => {
+  test('a badge is a small boxed label; the tones change the fill, and the text keeps 4.5:1 on it', () => open('labels.html', { look: 'classic' }, async (page) => {
     const ratio = (a, b) => { const l = (c) => c.match(/\d+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); const [lo, hi] = [l(a), l(b)].sort((x, y) => x - y); return (hi + 0.05) / (lo + 0.05); };
     const fills = new Set();
     for (const tone of ['', '[data-rl-tone="accent"]', '[data-rl-tone="alert"]']) {
@@ -951,14 +962,14 @@ describe('optional surfaces file', () => {
   const parse = (css) => css.match(/[\d.]+/g).slice(0, 3).map(Number).map((v) => (css.startsWith('color(') ? Math.round(v * 255) : v));
   const alphaOf = (css) => parseFloat(css.match(/[,/]\s*([\d.]+)\)$/)?.[1] ?? '1');
 
-  test('a surface is a bordered panel with padding, square in Plano, and it takes its radius from data-rl-shape', () => open('surfaces.html', {}, async (page) => {
+  test('a surface is a bordered panel with padding, square in Plano, and it takes its radius from data-rl-shape', () => open('surfaces.html', { look: 'classic' }, async (page) => {
     assert.equal(await style(page, '.rl-surface', 'borderTopLeftRadius'), '0px');
     assert.notEqual(await style(page, '.rl-surface', 'borderTopWidth'), '0px');
     assert.notEqual(await style(page, '.rl-surface', 'paddingTop'), '0px');
     assert.equal(await style(page, '[data-rl-shape="large"].rl-surface', 'borderTopLeftRadius'), '12px');
   }));
 
-  test('elevation 0 to 3 adds a shadow that grows, and none means no shadow', () => open('surfaces.html', {}, async (page) => {
+  test('elevation 0 to 3 adds a shadow that grows, and none means no shadow', () => open('surfaces.html', { look: 'classic' }, async (page) => {
     assert.equal(await style(page, '.rl-surface:not([data-rl-elevation])', 'boxShadow'), 'none');
     const blur = (value) => page.$eval(`[data-rl-elevation="${value}"]`, (el) => parseFloat(getComputedStyle(el).boxShadow.match(/(-?[\d.]+)px (-?[\d.]+)px ([\d.]+)px/)[3]));
     assert.ok(await blur('1') < await blur('2'));
@@ -1172,7 +1183,7 @@ describe('optional themes file', () => {
   }
 
   test('a theme paints its own panel and leaves the rest of the page alone', () => open('themes.html', { colorScheme: 'light' }, async (page) => {
-    assert.equal(hexOf(await style(page, 'body', 'backgroundColor')), '#ffffff');
+    assert.equal(hexOf(await style(page, 'body', 'backgroundColor')), '#edf3f8');
     assert.equal(hexOf(await style(page, section('bold-agency'), 'backgroundColor')), themes['bold-agency'].color.ground[0]);
     assert.equal(hexOf(await style(page, section('editorial'), 'backgroundColor')), themes.editorial.color.ground[0]);
   }));

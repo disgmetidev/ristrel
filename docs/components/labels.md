@@ -23,6 +23,8 @@ Example: [labels.html](../examples/labels.html).
 <span class="rl-rating" role="img" aria-label="Rated 4.5 out of 5" data-rl-value="4.5"></span>
 ```
 
+`rl-chip` is the same label as `rl-badge`, the name used beside figures and tables. It takes `data-rl-tone="ok"` and `"warn"` too.
+
 ## Variants
 
 - `data-rl-tone` on `rl-badge`: `accent` or `alert`. Without it the badge is a quiet box.

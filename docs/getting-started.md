@@ -23,7 +23,7 @@ From a CDN, with nothing to install. Pin the version.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -37,7 +37,7 @@ From a CDN, with nothing to install. Pin the version.
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -84,10 +84,10 @@ https://cdn.jsdelivr.net/npm/package@version/file
 For Ristrel the package is `@disgmetidev/ristrel`, with its scope. Link the stylesheet and, if the page needs tabs, form messages or `command` buttons in older browsers, load the module:
 
 ```html fragment
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.min.css">
 
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
   init(document);
 </script>
 ```
@@ -96,25 +96,27 @@ For Ristrel the package is `@disgmetidev/ristrel`, with its scope. Link the styl
 
 | File | Import | CDN address | gzip | Holds |
 | --- | --- | --- | ---: | --- |
-| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.css` | 8,210 B | The core, not minified |
-| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel.min.css` | 6,046 B | The core: tokens, base styles, layout and the components |
-| `dist/ristrel-utilities.min.css` | `@disgmetidev/ristrel/utilities.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-utilities.min.css` | 775 B | The static utility classes; the generator writes the rest |
-| `dist/ristrel-primitives.min.css` | `@disgmetidev/ristrel/primitives.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-primitives.min.css` | 1,200 B | Display type, band, rule, quote, avatar, ratio, grid options |
-| `dist/ristrel-labels.min.css` | `@disgmetidev/ristrel/labels.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-labels.min.css` | 1,094 B | Badge, pill, rating |
-| `dist/ristrel-surfaces.min.css` | `@disgmetidev/ristrel/surfaces.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-surfaces.min.css` | 528 B | Surface, elevation, glass |
-| `dist/ristrel-overlay.min.css` | `@disgmetidev/ristrel/overlay.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-overlay.min.css` | 989 B | Media, overlay, scroll row |
-| `dist/ristrel-patterns.min.css` | `@disgmetidev/ristrel/patterns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-patterns.min.css` | 2,082 B | Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder |
-| `dist/ristrel-extras.min.css` | `@disgmetidev/ristrel/extras.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-extras.min.css` | 794 B | Toast, spinner, pagination, list group |
-| `dist/ristrel-themes.min.css` | `@disgmetidev/ristrel/themes.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-themes.min.css` | 1,755 B | 8 looks set by data-rl-look |
-| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/dist/ristrel-all.min.css` | 12,210 B | The core and the optional files above, in layer order, in one file |
-| `behavior/index.js` | `@disgmetidev/ristrel/behavior` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/behavior/index.js` | 267 B | The optional behavior module (ES module) |
-| `tokens/tokens.json` | `@disgmetidev/ristrel/tokens.json` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/tokens/tokens.json` | 791 B | The design tokens as JSON |
+| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.css` | 9,470 B | The core, not minified |
+| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.min.css` | 7,079 B | The core: tokens, base styles, layout and the components |
+| `dist/ristrel-utilities.min.css` | `@disgmetidev/ristrel/utilities.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-utilities.min.css` | 775 B | The static utility classes; the generator writes the rest |
+| `dist/ristrel-primitives.min.css` | `@disgmetidev/ristrel/primitives.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-primitives.min.css` | 1,191 B | Display type, band, rule, quote, avatar, ratio, grid options |
+| `dist/ristrel-labels.min.css` | `@disgmetidev/ristrel/labels.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-labels.min.css` | 1,157 B | Badge, pill, rating |
+| `dist/ristrel-surfaces.min.css` | `@disgmetidev/ristrel/surfaces.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-surfaces.min.css` | 520 B | Surface, elevation, glass |
+| `dist/ristrel-overlay.min.css` | `@disgmetidev/ristrel/overlay.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-overlay.min.css` | 1,055 B | Media, overlay, scroll row |
+| `dist/ristrel-patterns.min.css` | `@disgmetidev/ristrel/patterns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-patterns.min.css` | 2,170 B | Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder |
+| `dist/ristrel-extras.min.css` | `@disgmetidev/ristrel/extras.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-extras.min.css` | 763 B | Toast, spinner, pagination, list group |
+| `dist/ristrel-screens.min.css` | `@disgmetidev/ristrel/screens.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-screens.min.css` | 2,604 B | Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes |
+| `dist/ristrel-motion.min.css` | `@disgmetidev/ristrel/motion.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-motion.min.css` | 327 B | Entry of dialogs, popovers and toasts, and reveal on scroll |
+| `dist/ristrel-themes.min.css` | `@disgmetidev/ristrel/themes.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-themes.min.css` | 2,759 B | 8 looks and classic, set by data-rl-look |
+| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css` | 16,273 B | The core and the optional files above, in layer order, in one file |
+| `behavior/index.js` | `@disgmetidev/ristrel/behavior` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js` | 267 B | The optional behavior module (ES module) |
+| `tokens/tokens.json` | `@disgmetidev/ristrel/tokens.json` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/tokens/tokens.json` | 1,148 B | The design tokens as JSON |
 
 <!-- files:end -->
 
 A name that is not in the table does not exist: the browser answers 404 and ignores the link without a message. `ristrel-all.min.css` is the core and the six optional files in one link. An AI agent gets the rules and the vocabulary from `llms.txt`, `llms-full.txt` and `AGENTS.md`, and `npx @disgmetidev/ristrel check page.html` checks the page it wrote.
 
-Pin the version, as above: a version that is published does not change. `@0` takes the latest 0.x and no version takes the latest, which can change what the page looks like. The root of the package, `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.6.0/`, lists its files.
+Pin the version, as above: a version that is published does not change. `@0` takes the latest 0.x and no version takes the latest, which can change what the page looks like. The root of the package, `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/`, lists its files.
 
 The address works once the version is on npm. A version published a few minutes ago may answer 404 for a short time.
 

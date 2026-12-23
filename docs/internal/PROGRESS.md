@@ -1,3 +1,24 @@
+# Progress: Ristrel 0.7.0 (visual direction)
+
+To resume, say: "Lee docs/internal/PROGRESS.md y continua la Parte 11 desde la fase B".
+
+## FASE A COMPLETA (package)
+`node --test tests/*.test.js vscode/tests/*.test.js`: 682 tests, 680 pass, 0 fail, 2 skipped. `npm run test:package`: pass. Five or six tests of `web/tests/next.test.js` fail because they describe the old site and its own stylesheet; phase B replaces both, so the gate was taken on the package and that is the one deviation from A7.
+
+Weights, gzip level 9, bytes:
+
+| File | 0.6.0 | 0.7.0 | Cap |
+|---|---:|---:|---:|
+| ristrel.min.css (core) | 6,046 | 6,879 | 6,600 target, 7,100 (D83) |
+| patterns | 2,111 | 2,118 | 2,500 |
+| themes (8 looks and classic) | 1,785 | 2,759 | 3,072 |
+| screens | - | 2,327 | 3,072 |
+| motion | - | 327 | 900 |
+| ristrel-all.min.css | 12,210 | 15,758 | - |
+| npm tarball | 77,812 (38 files) | 99,400 (51 files) | +45 KB for examples; they add 2,128 |
+
+## Phase B (site): in progress
+
 # Progress: Ristrel 0.5.0 (patterns for AI-built sites)
 
 Read this first when resuming. Source of the task: the master prompt (parts 0 to 6), run in the order of blocks A, B, C.

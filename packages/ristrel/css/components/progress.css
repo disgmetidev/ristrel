@@ -1,4 +1,4 @@
 @layer rl.components {
   /* Native elements, sized like a field so a label and its bar read as one. */
-  :where(progress, meter) { inline-size: min(100%, var(--rl-progress-width, var(--rl-measure-field))); block-size: var(--rl-progress-height, var(--rl-space-3)); accent-color: var(--rl-progress-color, var(--rl-ink)); }
+  :where(progress, meter) { inline-size: min(100%, var(--rl-progress-width, var(--rl-measure-field))); block-size: var(--rl-progress-height, var(--rl-space-3)); accent-color: var(--rl-progress-color, var(--rl-accent)); }
 }

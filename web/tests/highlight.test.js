@@ -51,7 +51,7 @@ describe('tokens by language', () => {
 
 describe('colors', () => {
   const css = read('web/src/site.css');
-  const found = [...css.matchAll(/--tok-(\w+): light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\)/g)];
+  const found = [...css.matchAll(/\.t-(\w)\b[^{]*\{ color: light-dark\((#[0-9a-f]{6}), (#[0-9a-f]{6})\)/g)];
   test('every token color is declared and reaches 4.5:1 on the code surface and on the plane, in both modes', () => {
     assert.ok(found.length >= 8);
     const { color } = tokens();
