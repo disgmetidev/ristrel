@@ -43,4 +43,6 @@ None.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Blog](../recipes/blog.html), [Cooking](../recipes/cooking.html), [Courses](../recipes/courses.html), [Dashboard](../recipes/dashboard.html). Copy the page that is closest to yours and change its content.
+
 [Form](form.md), [utilities](utilities.md).

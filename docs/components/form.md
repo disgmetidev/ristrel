@@ -44,4 +44,6 @@ A floating label is cut with an ellipsis when it is longer than the field; keep 
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Conference](../recipes/conference.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
+
 [Button](button.md), [notice](notice.md).

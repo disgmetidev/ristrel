@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+Not in the 0.6.0 tarball on npm. These changes are in the repository and in the site.
+
+- Fix: `ristrel check` knows the attributes `data-rl-scroll` (`prev`, `next`) and `data-rl-scroll-for`, which the behavior module reads. Before, a page that used the carousel buttons got two errors.
+- Documentation: the examples of the table, the media and the layout options use the new pieces (a table in a labelled region with the pagination and the progress bar of the extras file, photographs with `srcset`, `sizes`, width and height, the grid options). Every example now passes `ristrel check` with no CSS of its own, except the themes example, which loads only the core and the themes file by design.
+- Documentation: each component page lists the recipes that use it, and the pages of the table and the media say how to wrap a table and how to serve a photograph.
+- Documentation: the behavior reference lists `initScroll` and `toast`, and "For AI agents" links `llms.txt`, `llms-full.txt` and `AGENTS.md`.
+- Tests: the exports of the behavior module, its two type files and the CommonJS build are compared in `npm test`, and `test:package` reads the expected names from the type file.
+
 ## 0.6.0
 
 Core 6,046 B gzip (5,919 B before the grid options), under the cap of 6,600 B. New optional file `extras.css` (818 B gzip). `ristrel-all.min.css` now also holds the short list of utility classes.

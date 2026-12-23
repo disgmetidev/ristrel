@@ -33,6 +33,7 @@ test('every CDN address and every version written in the READMEs, the guides, th
 });
 
 test('the changelogs start with the current version', () => {
-  assert.match(text('packages/ristrel/CHANGELOG.md'), new RegExp(`^# Changelog\\n\\n## ${version.replaceAll('.', '\\.')}\\n`));
+  // A section named Unreleased may come first: it holds what the repository has and the published package does not.
+  assert.match(text('packages/ristrel/CHANGELOG.md').replace(/^## Unreleased\n[\s\S]*?\n(?=## )/m, ''), new RegExp(`^# Changelog\\n\\n## ${version.replaceAll('.', '\\.')}\\n`));
   assert.match(text('vscode/CHANGELOG.md'), new RegExp(`^# Changelog\\n\\n## ${version.replaceAll('.', '\\.')}\\n`));
 });

@@ -40,4 +40,6 @@ In Chrome before 129, Firefox before 147 and Safari before 26 the popover opens 
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
+
 [Dialog](dialog.md), [button](button.md).

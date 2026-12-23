@@ -63,4 +63,6 @@ Pills that are links or buttons use the keys of a link or a button. Nothing else
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Blog](../recipes/blog.html), [Cooking](../recipes/cooking.html), [Courses](../recipes/courses.html), [Dashboard](../recipes/dashboard.html), [Hosting](../recipes/hosting.html). Copy the page that is closest to yours and change its content.
+
 [Primitives](primitives.md), [Button](button.md).

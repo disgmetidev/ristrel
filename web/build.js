@@ -54,6 +54,8 @@ function resolveLink(from) {
     if (from === 'components' && COMPONENTS[component]) return `${BASE}components/${component}.html`;
     if (pages[name]) return BASE + pages[name];
     if (href.includes('internal/')) return null;
+    // This generator does not build the recipes; the newer one does, and they are on the published site.
+    if (href.includes('recipes/')) return `https://disgmetidev.github.io/ristrel/recipes/${name.replace(/^index\.html$/, '')}`;
     throw new Error(`no page for the link ${href}`);
   };
 }
@@ -244,6 +246,8 @@ export function build(out = path('web/dist')) {
   // The site consumes the built package; nothing of the library is reimplemented here.
   for (const folder of ['dist', 'behavior']) cpSync(path(`packages/ristrel/${folder}`), resolve(out, 'lib', folder), { recursive: true });
   cpSync(path('web/assets'), resolve(out, 'assets'), { recursive: true });
+  // The media example loads its photographs from ../photos.
+  cpSync(path('docs/photos'), resolve(out, 'photos'), { recursive: true });
   write('assets/search.json', JSON.stringify(Object.entries(built).filter(([file]) => file !== '404.html').map(([file, [name, content]]) => ({
     title: name,
     url: BASE + file.replace(/index\.html$/, ''),

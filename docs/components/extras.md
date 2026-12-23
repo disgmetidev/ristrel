@@ -43,4 +43,6 @@ There is no tooltip. A tooltip that appears on hover and focus has no accessible
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Conference](../recipes/conference.html), [Courses](../recipes/courses.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
+
 [Popover](popover.md), [Overlay](overlay.md), [Notice](notice.md), [Progress](progress.md).

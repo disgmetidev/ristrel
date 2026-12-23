@@ -20,7 +20,7 @@ export function loadVocabulary() {
     if (value === undefined) bare.add(name); else values.get(name).add(value);
   }
   // Attributes without style: the behavior module reads some; data-rl-sample only marks made-up content.
-  for (const name of ['data-rl-tabs', 'data-rl-validate', 'data-rl-message', 'data-rl-sample']) { if (!values.has(name)) values.set(name, new Set()); bare.add(name); }
+  for (const name of ['data-rl-tabs', 'data-rl-validate', 'data-rl-message', 'data-rl-sample', 'data-rl-scroll', 'data-rl-scroll-for']) { if (!values.has(name)) values.set(name, new Set()); bare.add(name); }
   const tokens = JSON.parse(readFileSync(root('tokens/tokens.json'), 'utf8'));
   const pkg = JSON.parse(readFileSync(root('package.json'), 'utf8'));
   const walk = (directory) => readdirSync(root(directory), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(`${directory}/${entry.name}`) : [`${directory}/${entry.name}`]));

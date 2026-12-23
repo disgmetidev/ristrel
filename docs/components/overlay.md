@@ -80,4 +80,6 @@ Set on any ancestor: `--rl-media-*`, `--rl-scrim-*`, `--rl-overlay-*`, `--rl-scr
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Conference](../recipes/conference.html), [Hosting](../recipes/hosting.html), [Store](../recipes/store.html). Copy the page that is closest to yours and change its content.
+
 [Surfaces](surfaces.md), [Primitives](primitives.md), [Media](media.md).

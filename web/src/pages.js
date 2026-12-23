@@ -44,6 +44,7 @@ const FORMS = { 'forms-range': 'range', 'forms-group': 'input-group', 'forms-flo
 function link(href) {
   if (/^https?:|^#/.test(href)) return href;
   if (href === '@icons') return `${BASE}icons/`;
+  if (/^(\.\.\/)?(llms|llms-full)\.txt$/.test(href)) return `${BASE}${href.replace('../', '')}`;
   const [file, anchor = ''] = href.split('#');
   const name = file.split('/').pop().replace(/\.(md|html)$/, '').toLowerCase();
   const hash = anchor ? `#${anchor}` : '';

@@ -34,4 +34,6 @@ None.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Store](../recipes/store.html), [Dashboard](../recipes/dashboard.html), [Settings](../recipes/settings.html), [Saas](../recipes/saas.html). Copy the page that is closest to yours and change its content.
+
 [Form](form.md).

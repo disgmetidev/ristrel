@@ -63,4 +63,6 @@ None.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Dashboard](../recipes/dashboard.html), [Hosting](../recipes/hosting.html), [Saas](../recipes/saas.html). Copy the page that is closest to yours and change its content.
+
 [Primitives](primitives.md), [Labels](labels.md), [Notice](notice.md).

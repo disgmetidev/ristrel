@@ -34,4 +34,6 @@ Enter and Space toggle.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Hosting](../recipes/hosting.html), [Restaurant](../recipes/restaurant.html), [Saas](../recipes/saas.html). Copy the page that is closest to yours and change its content.
+
 [Tabs](tabs.md).

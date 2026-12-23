@@ -101,6 +101,8 @@
     "data-rl-width": "wide or narrow on rl-page or rl-band: another page width."
   },
   "markers": {
-    "data-rl-sample": "Marks content that was made up for a page or a recipe and must be replaced. It has no style and no script."
+    "data-rl-sample": "Marks content that was made up for a page or a recipe and must be replaced. It has no style and no script.",
+    "data-rl-scroll": "On a button: `prev` or `next` moves the scroll row named by `data-rl-scroll-for` by nearly one width. Read by `initScroll`; it has no style.",
+    "data-rl-scroll-for": "On a button with `data-rl-scroll`: the `id` of the `rl-scroll-row` to move."
   }
 }

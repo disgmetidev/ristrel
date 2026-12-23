@@ -48,7 +48,7 @@ after(async () => {
 
 const css = `${BASE}lib/ristrel.min.css`;
 function document_(source) {
-  const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Block</title><link rel="stylesheet" href="${origin}${css}">`;
+  const head = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Block</title><base href="${origin}${BASE}demo/"><link rel="stylesheet" href="${origin}${css}">`;
   if (/^<!doctype/i.test(source)) return source.replace('href="ristrel.min.css"', `href="${origin}${css}"`).replace(/href="https:\/\/cdn\.jsdelivr\.net\/npm\/@disgmetidev\/ristrel@[^"]*\.css"/, `href="${origin}${css}"`);
   // A block with its own main is a page. One with its own h1 gets a main and no second h1; one that starts at h3 gets an h2 before it, as it would have on a page.
   const body = /<main/.test(source) ? source : `<main>${/<h1/.test(source) ? '' : '<h1>Block</h1>'}${/<h3/.test(source) && !/<h2/.test(source) ? '<h2>Section</h2>' : ''}${source}</main>`;
