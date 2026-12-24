@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+Names are those of Ristrel 0.9.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.
+
+- New: completion and hover for `rl-theme-button`, `rl-icon`, `rl-icon-button`, `data-rl-theme-toggle`, `data-rl-enter`, `data-rl-transition` and the new values of `data-rl-hover` and `data-rl-reveal`.
+- New: snippets `rl:theme` and `rl:icon-button`.
+
 ## 0.8.0
 
 Names are those of Ristrel 0.8.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0. Version 0.7.1 was not published.

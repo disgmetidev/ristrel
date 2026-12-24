@@ -243,11 +243,11 @@
   },
   "Ristrel icon button": {
     "prefix": "rl:icon-button",
-    "description": "Button with only an icon and an accessible name",
+    "description": "Button that holds only an icon",
     "body": [
-      "<button class=\"rl-button\" type=\"button\" aria-label=\"${1:Add to cart}\">",
-      "  <svg class=\"rl-icon\" data-rl-size=\"20\" width=\"20\" height=\"20\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/sprite.svg#${2:cart-add}\"/></svg>",
-      "</button>$0"
+      "<button class=\"rl-button rl-icon-button\" type=\"button\" aria-label=\"${1:Add}\">",
+      "  <svg class=\"rl-icon\" data-rl-size=\"${2|20,16,24,32|}\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"${3:M12 4V20 M4 12H20}\"/></svg>",
+      "</button>"
     ]
   },
   "Ristrel header": {
@@ -538,7 +538,7 @@
   },
   "Ristrel starter page": {
     "prefix": "rl-starter",
-    "description": "A complete page that loads Ristrel 0.8.0 from a CDN",
+    "description": "A complete page that loads Ristrel 0.9.0 from a CDN",
     "body": [
       "<!DOCTYPE html>",
       "<html lang=\"en\" data-rl-look=\"clean-saas\">",
@@ -546,7 +546,7 @@
       "  <meta charset=\"utf-8\">",
       "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
       "  <title>My page</title>",
-      "  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css\">",
+      "  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css\">",
       "</head>",
       "<body>",
       "  <main>",
@@ -560,12 +560,19 @@
       "  </main>",
       "  <!-- Optional: tabs, form messages and the command attribute in older browsers.",
       "  <script type=\"module\">",
-      "    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';",
+      "    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';",
       "    init(document);",
       "  </script>",
       "  -->",
       "</body>",
       "</html>"
+    ]
+  },
+  "Ristrel theme button": {
+    "prefix": "rl:theme",
+    "description": "Button for light and dark; needs the behavior module",
+    "body": [
+      "<button class=\"rl-button rl-theme-button\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"${1:Dark theme}\" data-rl-theme-toggle></button>"
     ]
   }
 }

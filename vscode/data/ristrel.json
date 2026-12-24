@@ -1,5 +1,5 @@
 {
- "ristrel": "0.8.0",
+ "ristrel": "0.9.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -68,9 +68,9 @@
   {
    "name": "rl-card",
    "kind": "component",
-   "text": "`rl-card`: a `li` or `article` with an `rl-ratio` that holds the picture (a badge may sit in it), then an `rl-stack` with the text.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "`lift` and `zoom` on an `rl-card` or an `rl-tile` come from the patterns file and look the same.",
+   "title": "Motion",
+   "page": "components/motion.html"
   },
   {
    "name": "rl-carousel",
@@ -323,6 +323,20 @@
    "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
    "title": "Screens",
    "page": "components/screens.html"
+  },
+  {
+   "name": "rl-icon",
+   "kind": "component",
+   "text": "`rl-icon` sizes an inline `svg` of 24 by 24, and takes the color of the text.",
+   "title": "Labels",
+   "page": "components/labels.html"
+  },
+  {
+   "name": "rl-icon-button",
+   "kind": "component",
+   "text": "A button that holds only an icon is an `rl-icon-button`, 44 px square, and its name is an `aria-label`.",
+   "title": "Labels",
+   "page": "components/labels.html"
   },
   {
    "name": "rl-icon-grid",
@@ -668,11 +682,18 @@
    "page": "components/table.html"
   },
   {
+   "name": "rl-theme-button",
+   "kind": "component",
+   "text": "For the light and the dark, a button with `rl-theme-button` and `data-rl-theme-toggle` draws a moon or a sun and changes the page.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
+  },
+  {
    "name": "rl-tile",
    "kind": "component",
-   "text": "`rl-tiles`: a `ul` of `rl-media rl-tile` links with a title in the overlay.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "`lift` and `zoom` on an `rl-card` or an `rl-tile` come from the patterns file and look the same.",
+   "title": "Motion",
+   "page": "components/motion.html"
   },
   {
    "name": "rl-tiles",
@@ -2183,6 +2204,17 @@
    "page": "components/button.html"
   },
   {
+   "name": "data-rl-enter",
+   "values": [
+    "fade",
+    "scale",
+    "stagger"
+   ],
+   "text": "`data-rl-enter`: the block rises once, when the page opens.",
+   "title": "Motion",
+   "page": "components/motion.html"
+  },
+  {
    "name": "data-rl-featured",
    "values": [],
    "text": "`data-rl-featured` on one plan draws it as a dark panel.",
@@ -2211,12 +2243,14 @@
   {
    "name": "data-rl-hover",
    "values": [
+    "glow",
+    "grow",
     "lift",
     "zoom"
    ],
-   "text": "`data-rl-hover` on `rl-card`: `lift` raises the card, `zoom` scales the picture.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "`data-rl-hover=\"lift\"`, `\"grow\"`, `\"zoom\"` or `\"glow\"`: what happens to the block under the pointer.",
+   "title": "Motion",
+   "page": "components/motion.html"
   },
   {
    "name": "data-rl-justify",
@@ -2313,8 +2347,11 @@
   },
   {
    "name": "data-rl-reveal",
-   "values": [],
-   "text": "`data-rl-reveal` on a block reveals it as it is scrolled to.",
+   "values": [
+    "fade",
+    "scale"
+   ],
+   "text": "`data-rl-reveal`: the same entry as the block is scrolled to, with `\"fade\"` and `\"scale\"`.",
    "title": "Motion",
    "page": "components/motion.html"
   },
@@ -2377,9 +2414,14 @@
   {
    "name": "data-rl-size",
    "values": [
+    "16",
+    "20",
+    "24",
+    "32",
     "full",
     "large",
     "small",
+    "text",
     "tight"
    ],
    "text": "`data-rl-size=\"small\"` or `\"large\"`.",
@@ -2446,9 +2488,9 @@
   {
    "name": "data-rl-spy",
    "values": [],
-   "text": "Two attributes read by the behavior module: `data-rl-spy` marks the link of the section in view, `data-rl-toggle` shows and hides a region.",
-   "title": "Scrollspy and collapse",
-   "page": "components/scrollspy.html"
+   "text": "When the links go to sections of the same page, `data-rl-spy` on the `nav` marks the one that is read.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
   },
   {
    "name": "data-rl-start",
@@ -2533,6 +2575,13 @@
    "page": "components/primitives.html"
   },
   {
+   "name": "data-rl-theme-toggle",
+   "values": [],
+   "text": "For the light and the dark, a button with `rl-theme-button` and `data-rl-theme-toggle` draws a moon or a sun and changes the page.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
+  },
+  {
    "name": "data-rl-toggle",
    "values": [],
    "text": "Two attributes read by the behavior module: `data-rl-spy` marks the link of the section in view, `data-rl-toggle` shows and hides a region.",
@@ -2550,6 +2599,16 @@
    "text": "`data-rl-tone=\"alert\"` for destructive actions.",
    "title": "Button",
    "page": "components/button.html"
+  },
+  {
+   "name": "data-rl-transition",
+   "values": [
+    "fast",
+    "slow"
+   ],
+   "text": "`data-rl-transition`: a change of color, border, shadow or place takes 200 ms;",
+   "title": "Motion",
+   "page": "components/motion.html"
   },
   {
    "name": "data-rl-validate",
@@ -3153,7 +3212,7 @@
    "name": "--rl-page-padding-inline",
    "level": "component",
    "effect": "Space beside the page",
-   "value": "var(--rl-space-4)"
+   "value": "var(--rl-gutter)"
   },
   {
    "name": "--rl-stack-gap",
@@ -4869,7 +4928,7 @@
    "name": "--rl-split-padding",
    "level": "component",
    "effect": "Padding of the text block of a split",
-   "value": "clamp(var(--rl-space-6), 5vw, var(--rl-space-12))"
+   "value": "var(--_pad)"
   },
   {
    "name": "--rl-features-min",
@@ -5445,7 +5504,7 @@
    "name": "--rl-metric-size",
    "level": "component",
    "effect": "Size of metric",
-   "value": "2.75rem"
+   "value": "1.875rem"
   },
   {
    "name": "--rl-plan-shadow",
@@ -5620,6 +5679,54 @@
    "level": "component",
    "effect": "Corner radius of the slides of a carousel",
    "value": "var(--rl-radius-card)"
+  },
+  {
+   "name": "--rl-gutter",
+   "level": "primitive",
+   "effect": "Side margin of a page, a band, a header and a split: 1rem on a phone, up to 2rem by the width of the container",
+   "value": "clamp(var(--rl-space-4), min(8cqi - var(--rl-space-6), var(--rl-space-8) - (100cqi - var(--rl-measure-page)) / 2), var(--rl-space-8))"
+  },
+  {
+   "name": "--rl-icon-size",
+   "level": "component",
+   "effect": "Width and height of an icon",
+   "value": "1rem"
+  },
+  {
+   "name": "--rl-icon-stroke",
+   "level": "component",
+   "effect": "Width of the line of an icon, in units of its 24 by 24 grid",
+   "value": "2"
+  },
+  {
+   "name": "--rl-icon-button-size",
+   "level": "component",
+   "effect": "Width and height of a button that holds only an icon",
+   "value": "2.75rem"
+  },
+  {
+   "name": "--rl-motion-duration",
+   "level": "component",
+   "effect": "Time of a hover effect and of a change with data-rl-transition",
+   "value": "120ms"
+  },
+  {
+   "name": "--rl-hover-lift",
+   "level": "component",
+   "effect": "How far a block with data-rl-hover=\"lift\" moves; negative is up",
+   "value": "-0.25rem"
+  },
+  {
+   "name": "--rl-hover-grow",
+   "level": "component",
+   "effect": "Scale of a block with data-rl-hover=\"grow\" under the pointer",
+   "value": "1.03"
+  },
+  {
+   "name": "--rl-enter-duration",
+   "level": "component",
+   "effect": "Time of the entry of a block with data-rl-enter",
+   "value": "500ms"
   }
  ],
  "pages": [
