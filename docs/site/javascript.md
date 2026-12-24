@@ -30,6 +30,7 @@ You can call each one alone, or import it alone: `@disgmetidev/ristrel/behavior/
 | `initTooltips(root)` | Ties an `rl-tooltip` to its control, closes it with Escape and keeps it inside the window |
 | `initCarousel(root)` | Connects the buttons of an `rl-carousel` and fills its dots |
 | `initSpy(root)` | Marks the link of the section in view in a `nav` with `data-rl-spy` |
+| `initTheme(root)` | Makes a button with `data-rl-theme-toggle` change the page between light and dark, and keeps the choice |
 | `initCollapse(root)` | Makes a button with `data-rl-toggle` show and hide the region of its `aria-controls` |
 | `initDismiss(root)` | Makes a button with `data-rl-dismiss` remove the notice, card or surface it is in |
 | `toast(text, options)` | Shows a short message in a live region and removes it after `options.ms` (4000 by default); `options.tone` is `ok` or `warn`; returns the element |
@@ -44,7 +45,7 @@ The events start at the element that changed and bubble to the document. The val
 |---|---|---|---|
 | `rl:open` | A dialog, a popover, a `details` or the region of a `data-rl-toggle` | `kind`: `dialog`, `popover`, `details` or `collapse` | Only for `collapse` |
 | `rl:close` | The same, and a notice closed with `data-rl-dismiss` | `kind`, which can also be `dismiss`; `returnValue` for a dialog | For `collapse` and `dismiss` |
-| `rl:change` | A list of tabs, a carousel or a `nav` with `data-rl-spy` | `index` and `id` for tabs, `index` for a carousel, `id` for the section | No |
+| `rl:change` | A list of tabs, a carousel, a `nav` with `data-rl-spy` or a theme button | `index` and `id` for tabs, `index` for a carousel, `id` for the section, `theme` for the theme button | No |
 
 ```js
 document.addEventListener('rl:close', (event) => {

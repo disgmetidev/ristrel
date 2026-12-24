@@ -19,11 +19,11 @@ Example: [scrollspy.html](../examples/scrollspy.html).
 
 ## Variants
 
-The navigation can be an `rl-toc`, an `rl-nav` or any list of links.
+The navigation can be an `rl-toc`, the `rl-nav` of a header or any list of links.
 
 ## States
 
-The link of the current section has `aria-current="true"`, and the navigation emits `rl:change` with `detail.id`. The button has `aria-expanded`, and the region emits `rl:open` and `rl:close`; both can be stopped with `preventDefault()`.
+The link of the current section has `aria-current="true"`. A link that was followed stays marked until the reader scrolls, also when its section is too short to reach the top. Before the first section no link is marked. When it changes,  the navigation emits `rl:change` with `detail.id`. The button has `aria-expanded`, and the region emits `rl:open` and `rl:close`; both can be stopped with `preventDefault()`.
 
 ## Properties
 

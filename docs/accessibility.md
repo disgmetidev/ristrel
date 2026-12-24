@@ -12,7 +12,7 @@ The target is WCAG 2.2 level AA. This page says what was checked and what was no
 
 ## Not checked
 
-- No screen reader has been used. The manual scripts below are waiting for a person to run them.
+- No screen reader has been used.
 - No physical phone or tablet, and no Safari on Apple hardware.
 
 Passing these checks does not make a product accessible: content, order and labels are written by the

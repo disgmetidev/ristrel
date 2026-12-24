@@ -1,3 +1,15 @@
+# Progress: Ristrel 0.9.0 (icons, light and dark, effects, responsive)
+
+State: ready to publish, committed locally and not pushed. To resume, say: "Lee docs/internal/PROGRESS.md: la 0.9.0 esta lista; comprueba lo publicado con scripts/verify-published.js".
+
+- `npm test`: 1,010 tests, 1,009 pass, 1 skipped, and the package tests pass. Firefox and WebKit, current: 539 tests, 515 pass, 24 skipped each. WebKit older: 513 pass, 26 skipped. Firefox 132: 512 pass, 26 skipped, 1 failed: the test turned the wheel once, and that version moves one window for each event. The test was fixed and the recipes file run again there.
+- Not verified: screen readers, physical phones, Safari on Apple hardware, the published CDN and site.
+
+- Package: menu and theme buttons as icons, `rl-icon`, `rl-icon-button`, `data-rl-hover`, `-transition`, `-enter`, `-reveal`, `initTheme`, `data-rl-spy` in a header, `--rl-gutter`. Decisions D144 to D153.
+- Recipes: `docs/recipes/theme.js`, the button beside "All recipes", icons, the navigation marks the section being read.
+- Site: icons, six parts on the home, light and dark pictures of the recipes, previews that stay in their frame, changelog without its lead, no manual scripts on the accessibility page, the side navigation in the menu under 56rem.
+- Tests: `tests/icons-motion.test.js`, `web/tests/polish.test.js` and two in `tests/recipes.test.js`.
+
 # Progress: Ristrel 0.8.0 (whole pages without own CSS)
 
 To resume, say: "Lee docs/internal/PROGRESS.md y continua la Parte 12 desde la Fase 5".

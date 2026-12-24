@@ -5,10 +5,10 @@ The number of properties does not measure quality.
 
 | Level | Count | How to set it |
 |---|---:|---|
-| Primitive: palette and scales | 54 | On `:root` |
+| Primitive: palette and scales | 55 | On `:root` |
 | Semantic: roles shared by components | 30 | Base colors on `:root`; the rest on any element |
-| Component: one component, one state | 417 | On any element; applies to its subtree |
-| Total | 501 | |
+| Component: one component, one state | 424 | On any element; applies to its subtree |
+| Total | 509 | |
 
 Semantic and component hooks are not declared by the library, so a value set on an ancestor reaches the
 component. Properties that start with `--_` are private.
@@ -71,6 +71,7 @@ component. Properties that start with `--_` are private.
 | `--rl-shadow-2` | `0 16px 36px -16px color-mix(in srgb, var(--rl-shade) 28%, transparent), 0 1px 2px color-mix(in srgb, var(--rl-shade) 8%, transparent)` | Shadow of data-rl-elevation="2": a raised card |
 | `--rl-shadow-3` | `0 28px 56px -20px color-mix(in srgb, var(--rl-shade) 45%, transparent)` | Shadow of data-rl-elevation="3": a floating panel |
 | `--rl-text-section` | `clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem)` | Size of the title of a band or a split |
+| `--rl-gutter` | `clamp(var(--rl-space-4), min(8cqi - var(--rl-space-6), var(--rl-space-8) - (100cqi - var(--rl-measure-page)) / 2), var(--rl-space-8))` | Side margin of a page, a band, a header and a split: 1rem on a phone, up to 2rem by the width of the container |
 
 ## Semantic
 
@@ -132,7 +133,7 @@ component. Properties that start with `--_` are private.
 | `--rl-page-gap` | `var(--rl-space-8)` | Space between page blocks |
 | `--rl-page-width` | `var(--rl-measure-wide)` | Widest page content |
 | `--rl-page-padding-block` | `var(--rl-space-6)` | Space above and below the page |
-| `--rl-page-padding-inline` | `var(--rl-space-4)` | Space beside the page |
+| `--rl-page-padding-inline` | `var(--rl-gutter)` | Space beside the page |
 | `--rl-stack-gap` | `var(--rl-space-4)` | Space in a vertical list |
 | `--rl-row-gap` | `var(--rl-space-3)` | Space in a row |
 | `--rl-grid-column-min` | `var(--rl-measure-grid-min)` | Narrowest grid column |
@@ -403,7 +404,7 @@ component. Properties that start with `--_` are private.
 | `--rl-split-min` | `24rem` | Narrowest column of a split before it stacks |
 | `--rl-split-bg` | `var(--rl-plane)` | Background of a split |
 | `--rl-split-height` | `18rem` | Minimum height of the picture of a split |
-| `--rl-split-padding` | `clamp(var(--rl-space-6), 5vw, var(--rl-space-12))` | Padding of the text block of a split |
+| `--rl-split-padding` | `var(--_pad)` | Padding of the text block of a split |
 | `--rl-features-min` | `14rem` | Narrowest item of the features row before it wraps |
 | `--rl-features-align` | `center` | Text alignment of the features |
 | `--rl-footer-gap` | `var(--rl-space-8)` | Gap between the columns of the footer |
@@ -499,7 +500,7 @@ component. Properties that start with `--_` are private.
 | `--rl-toast-border` | `var(--rl-line-strong)` | Border of toast |
 | `--rl-toast-radius` | `var(--rl-radius-tile)` | Corner radius of toast |
 | `--rl-toast-shadow` | `var(--rl-shadow-3)` | Shadow of toast |
-| `--rl-metric-size` | `2.75rem` | Size of metric |
+| `--rl-metric-size` | `1.875rem` | Size of metric |
 | `--rl-plan-shadow` | `var(--rl-shadow-2)` | Shadow of plan |
 | `--rl-plan-shadow-featured` | `var(--rl-shadow-3)` | Featured of plan shadow |
 | `--rl-price-size` | `3.25rem` | Size of price |
@@ -528,3 +529,10 @@ component. Properties that start with `--_` are private.
 | `--rl-tooltip-radius` | `8px` | Corner radius of a tooltip |
 | `--rl-carousel-gap` | `var(--rl-space-4)` | Space between the slides of a carousel |
 | `--rl-carousel-radius` | `var(--rl-radius-card)` | Corner radius of the slides of a carousel |
+| `--rl-icon-size` | `1rem` | Width and height of an icon |
+| `--rl-icon-stroke` | `2` | Width of the line of an icon, in units of its 24 by 24 grid |
+| `--rl-icon-button-size` | `2.75rem` | Width and height of a button that holds only an icon |
+| `--rl-motion-duration` | `120ms` | Time of a hover effect and of a change with data-rl-transition |
+| `--rl-hover-lift` | `-0.25rem` | How far a block with data-rl-hover="lift" moves; negative is up |
+| `--rl-hover-grow` | `1.03` | Scale of a block with data-rl-hover="grow" under the pointer |
+| `--rl-enter-duration` | `500ms` | Time of the entry of a block with data-rl-enter |

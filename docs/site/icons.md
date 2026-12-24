@@ -14,7 +14,7 @@ The package has no dependencies and does not need the Ristrel core. Load the sma
 <link rel="stylesheet" href="node_modules/@disgmetidev/ristrel-icons/css/icons.css">
 ```
 
-It is {{cssGzip}} B gzip. It sets one class, `rl-icon`, and the properties below.
+It is {{cssGzip}} B gzip. It sets one class, `rl-icon`, and the properties below. A page that loads `ristrel-all.min.css` or `ristrel-labels.min.css` has that class already and does not need it.
 
 ## Three ways to use them
 

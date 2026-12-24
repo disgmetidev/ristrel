@@ -47,7 +47,7 @@ node vscode/scripts/generate-data.mjs
 - Native elements first: `dialog`, `popover`, `details`, `progress`. JavaScript only for what they do not do, and the page works without it.
 - A new class has its page in `docs/components/`, an example, and a test that fails without it.
 - A change of size passes the limits in `tests/unit.test.js`. If it does not, raise the limit in the same commit and say why.
-- Accessibility tests are not relaxed or skipped.
+- Accessibility tests are not relaxed or skipped. The scripts to try a component by hand with a screen reader are in `docs/a11y`.
 - A recipe has no `style` element or attribute and no stylesheet of its own. `node scripts/recipes-check.mjs` checks it. If a page needs something, add it to the package.
 - A picture needs a row in `ASSETS.md` with its author, its source and its license.
 - Figures in the documentation come from the build or from `benchmarks/results`.

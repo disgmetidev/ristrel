@@ -1,16 +1,29 @@
 # Motion
 
-Entry of dialogs, popovers and toasts, and blocks that appear as they are scrolled to, in the optional file `ristrel-motion.min.css`.
+Hover effects, timed changes, blocks that enter when the page opens or as they are scrolled to, and the entry of dialogs, popovers and toasts, in the optional file `ristrel-motion.min.css`.
 
 Example: [motion.html](../examples/motion.html).
 
 ## Anatomy
 
-Loading the file is enough for dialogs, popovers and toasts. `data-rl-reveal` on a block reveals it as it is scrolled to.
+Loading the file is enough for dialogs, popovers and toasts. The rest are attributes on any block, and they can be combined.
+
+```html
+<ul class="rl-grid" data-rl-cols="1 sm:3" data-rl-enter="stagger">
+  <li class="rl-surface" data-rl-hover="lift"><h3>Lift</h3><p>Rises under the pointer.</p></li>
+  <li class="rl-surface" data-rl-hover="grow"><h3>Grow</h3><p>Gets a little larger.</p></li>
+  <li class="rl-surface" data-rl-hover="glow"><h3>Glow</h3><p>Takes a ring of the accent color.</p></li>
+</ul>
+```
 
 ## Variants
 
-None.
+- `data-rl-hover="lift"`, `"grow"`, `"zoom"` or `"glow"`: what happens to the block under the pointer. `zoom` is for a block with a picture.
+- `data-rl-transition`: a change of color, border, shadow or place takes 200 ms; `"fast"` takes 120 and `"slow"` 450.
+- `data-rl-enter`: the block rises once, when the page opens. `"fade"` and `"scale"` change how, and `"stagger"` moves its children one after the other.
+- `data-rl-reveal`: the same entry as the block is scrolled to, with `"fade"` and `"scale"`.
+
+`lift` and `zoom` on an `rl-card` or an `rl-tile` come from the patterns file and look the same.
 
 ## States
 
@@ -18,7 +31,7 @@ Open or closed, held by the element.
 
 ## Properties
 
-None of its own. The time and the curve come from the tokens.
+Set on any ancestor: `--rl-motion-duration`, `--rl-hover-lift`, `--rl-hover-grow`, `--rl-hover-zoom`, `--rl-enter-duration`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
 
 ## Tokens
 
@@ -26,7 +39,7 @@ None of its own. The time and the curve come from the tokens.
 
 ## Accessibility
 
-Everything in this file is inside `prefers-reduced-motion: no-preference`. With reduced motion nothing moves. Where scroll timelines are missing, a revealed block is shown from the start.
+Everything in this file is inside `prefers-reduced-motion: no-preference`. With reduced motion nothing moves and every block is shown. A block with `lift` that takes the focus of the keyboard rises too. Hover adds nothing that is not in the page: do not hide content behind it. Where scroll timelines are missing, a revealed block is shown from the start.
 
 ## Keyboard
 

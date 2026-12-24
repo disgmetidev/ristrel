@@ -16,8 +16,13 @@ also sets the text color and the background there, so a dark panel can sit on a 
 
 ## A mode chosen by the person
 
-The library does not store a choice. An application that offers a switch keeps it, and sets the attribute on
-`html`. To avoid a flash of the wrong mode, set it from a script in the `head`, before the first paint. This is
+A button with `data-rl-theme-toggle` changes `data-rl-theme` on `html`. It needs the behavior module. `rl-theme-button` draws it as a moon in the light and a sun in the dark.
+
+```html
+<button class="rl-button rl-theme-button" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button>
+```
+
+The choice is kept in `localStorage` under `ristrel-theme`, so the other pages and tabs of the same site follow it. To avoid a flash of the wrong mode, read it from a script in the `head`, before the first paint. This is
 the script of this site:
 
 ```js

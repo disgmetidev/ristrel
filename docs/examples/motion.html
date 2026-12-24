@@ -14,6 +14,12 @@
     <button class="rl-button" type="button" popovertarget="info">Details</button>
     <div class="rl-popover" id="info" popover><p>Enters with a short rise.</p></div>
   </div>
+  <ul class="rl-grid" data-rl-cols="1 sm:2 lg:4" data-rl-enter="stagger">
+    <li class="rl-surface" data-rl-hover="lift"><h2>Lift</h2><p>Rises under the pointer.</p></li>
+    <li class="rl-surface" data-rl-hover="grow"><h2>Grow</h2><p>Gets a little larger.</p></li>
+    <li class="rl-surface" data-rl-hover="glow"><h2>Glow</h2><p>Takes a ring of the accent color.</p></li>
+    <li class="rl-surface" data-rl-hover="lift" data-rl-transition="slow"><h2>Slow</h2><p>The same lift, in 450 ms.</p></li>
+  </ul>
   <section class="rl-surface" data-rl-reveal><h2>Revealed</h2><p>Appears as it is scrolled to.</p></section>
 </main>
 </body>

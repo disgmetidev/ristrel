@@ -1,6 +1,6 @@
 # Labels
 
-A badge for a status, a pill for a filter or a tag, and a rating of stars, in a file of their own.
+A badge for a status, a pill for a filter or a tag, a rating of stars and the class of an icon, in a file of their own.
 
 Example: [labels.html](../examples/labels.html).
 
@@ -25,9 +25,20 @@ Example: [labels.html](../examples/labels.html).
 
 `rl-chip` is the same label as `rl-badge`, the name used beside figures and tables. It takes `data-rl-tone="ok"` and `"warn"` too.
 
+### Icons
+
+`rl-icon` sizes an inline `svg` of 24 by 24, and takes the color of the text. A button that holds only an icon is an `rl-icon-button`, 44 px square, and its name is an `aria-label`.
+
+```html
+<button class="rl-button rl-icon-button" type="button" aria-label="Add to the bag">
+  <svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V20 M4 12H20"/></svg>
+</button>
+```
+
 ## Variants
 
 - `data-rl-tone` on `rl-badge`: `accent` or `alert`. Without it the badge is a quiet box.
+- `data-rl-size` on `rl-icon`: `16`, `20`, `24`, `32` or `text`.
 - `data-rl-value` on `rl-rating`: `0` to `5` in steps of `0.5`.
 
 ## States
@@ -38,7 +49,7 @@ Example: [labels.html](../examples/labels.html).
 
 ## Properties
 
-Set on any ancestor: `--rl-badge-*`, `--rl-pill-*`, `--rl-rating-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md). A pill takes its radius from `--rl-pill-radius`, then from `--rl-radius-pill` of [Primitives](primitives.md), then 999px.
+Set on any ancestor: `--rl-badge-*`, `--rl-pill-*`, `--rl-rating-*`, `--rl-icon-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md). A pill takes its radius from `--rl-pill-radius`, then from `--rl-radius-pill` of [Primitives](primitives.md), then 999px.
 
 ## Tokens
 

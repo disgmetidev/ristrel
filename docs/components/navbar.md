@@ -6,7 +6,7 @@ Example: [navbar.html](../examples/navbar.html).
 
 ## Anatomy
 
-`header.rl-header` holds the brand, a `nav.rl-nav` with `popover` and an `id`, and an `rl-row` with the actions. The `rl-menu-button` opens the navigation with `popovertarget`; it shows only when the links do not.
+`header.rl-header` holds the brand, a `nav.rl-nav` with `popover` and an `id`, and an `rl-row` with the actions. The `rl-menu-button` opens the navigation with `popovertarget`; it shows only when the links do not. It is drawn as an icon, and as a cross while the menu is open; the text inside is its name.
 
 ```html
 <header class="rl-header">
@@ -28,6 +28,18 @@ Example: [navbar.html](../examples/navbar.html).
 
 - `data-rl-collapse="small"` or `"large"` on the header: the links collapse under 36rem or 64rem. The default is 48rem.
 - `data-rl-side="start"` or `"end"` on the `nav`: the menu is a panel on that side, over a backdrop. Put an `rl-close` with `popovertarget` and `popovertargetaction="hide"` as its first child.
+
+### Theme button
+
+For the light and the dark, a button with `rl-theme-button` and `data-rl-theme-toggle` draws a moon or a sun and changes the page. It needs the behavior module.
+
+```html
+<button class="rl-button rl-theme-button" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button>
+```
+
+### Sections of the same page
+
+When the links go to sections of the same page, `data-rl-spy` on the `nav` marks the one that is read. Do not write `aria-current` by hand on those links: it would stay on the first. See [scrollspy](scrollspy.md).
 
 ## States
 
