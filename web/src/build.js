@@ -34,6 +34,9 @@ const logoFile = brand('ristrel-logo')
   .replace('fill="#00616B"', '')
   .replaceAll('#15181A', 'currentColor')
   .replace(/\d+\.\d{2,}/g, (n) => Number(n).toFixed(1)); // the outlines are drawn at 22 px, more digits only weigh
+// The address the site is published at, for the tags that need a whole one.
+const ORIGIN = 'https://disgmetidev.github.io';
+const DESCRIPTION = 'Complete web pages from native HTML, with no CSS of your own: layout, components, looks and a small behavior module.';
 const logo = `<svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="${BASE}assets/logo.svg#logo"/></svg>`;
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 0 82 82"><style>.o{fill:none;stroke:#15181A;stroke-width:12}.b{fill:#00616B}@media (prefers-color-scheme:dark){.o{stroke:#ECEFF1}.b{fill:#4FD6DE}}</style>${brand('ristrel-mark').match(/<g [^>]*>([\s\S]*)<\/g>/)[1].replace('fill="none" stroke="#15181A" stroke-width="12"', 'class="o"').replace('fill="#00616B"', 'class="b"')}</svg>\n`;
 
@@ -58,9 +61,11 @@ const FOOT = (version) => [
   ['Project', [['Repository', REPO, true], ['Limitations', 'docs/limitations.html'], ['License', REPO + '/blob/main/LICENSE', true]]],
 ];
 const footer = (version) => `<footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
-<div class="rl-stack"><a class="rl-brand" href="${BASE}">${logo}</a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p><p class="rl-muted rl-text-sm">ristrel ${version}. Sizes and versions on this site are read from the build.</p></div>
+<div class="rl-stack"><a class="rl-brand" href="${BASE}">${logo}</a><p>Whole pages on native HTML, with no CSS of your own.</p></div>
 ${FOOT(version).map(([name, list]) => `<nav aria-label="${name}" class="rl-stack"><h2>${name}</h2><ul class="rl-stack">${list.map(([label, url, external]) => `<li><a href="${external ? url : BASE + url}">${label}</a></li>`).join('')}</ul></nav>`).join('\n')}
-</div></footer>`;
+</div>
+<hr class="rl-rule">
+<p class="rl-muted rl-text-sm">ristrel ${version}. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>`;
 
 const dialog = `<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
 <h2 id="find-title">Search</h2>
@@ -141,6 +146,11 @@ export function build(out = path('web/dist-next'), from = (specifier) => import.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
+<meta name="description" content="${DESCRIPTION}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${DESCRIPTION}">
+<meta property="og:image" content="${ORIGIN}${BASE}assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.js = '';</script>
 <script>${read('web/src/theme.js')}</script>
@@ -170,7 +180,7 @@ ${footer(version)}
   const icons = { count: set.data.icons.length, spriteBytes: spriteText.length, spriteGzip: gzipSync(spriteText, { level: 9 }).length, cssGzip: gzipSync(readFileSync(set.css), { level: 9 }).length };
   const gz = (file) => gzipSync(readFileSync(file), { level: 9 }).length;
   const themeCount = Object.keys(JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'))).length;
-  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['motion.css', 'Entry of dialogs and popovers, reveal on scroll', '/motion.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
+  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['columns.css', 'Columns, spans, starts and order by size', '/columns.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['interactive.css', 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones', '/interactive.css'], ['motion.css', 'Entry of dialogs and popovers, reveal on scroll', '/motion.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
     .map(([name, adds, entry]) => ({ name, adds, gzip: gz(exported(entry)) }));
   const { docs, comp, reference, changelog, overview, examples, recipes } = contentPages({ tokens, icons, files: { version, list } });
   // The order of the side navigation is the order of Previous and Next.
@@ -197,11 +207,11 @@ ${footer(version)}
     figures: [[`${n(list[0].gzip)} B`, 'Core stylesheet, gzip'], [`${n(behaviorGzip)} B`, 'Behavior module, gzip'], [String(dependencies), 'Runtime dependencies'], [String(icons.count), 'Icons in the set']],
   };
   const files = {
-    'index.html': shell('', 'ristrel', main(home({ version, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html', drawerFor('')),
+    'index.html': shell('', 'ristrel', main(home({ version, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html'),
     [PAGES.notFound]: shell('', 'Page not found, ristrel', plain('<h1>Page not found</h1><p>This address has no page. Start from the <a href="' + BASE + '">home page</a>, or press Ctrl K to search.</p>')),
   };
   ordered.forEach((p, i) => { files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, reading(p, ordered[i - 1], ordered[i + 1], side(p.file, ordered)), p.file, drawerFor(p.file)); });
-  files[gallery.file] = shell('icons', 'Icons, ristrel', main(iconsPage({ version: set.data.version, ...set.data })), gallery.file);
+  files[gallery.file] = shell('icons', 'Icons, ristrel', plain(iconsPage({ version: set.data.version, ...set.data })), gallery.file);
   const builderFile = PAGES.builder + 'index.html';
   files[builderFile] = shell('builder', 'Theme builder, ristrel', plain(builderPage({ version })), builderFile);
   for (const p of [examples, recipes]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, plain(p.body), p.file);
@@ -210,10 +220,13 @@ ${footer(version)}
   for (const [file, html] of Object.entries(files)) write(file, html);
   for (const [file, html] of demoFiles()) write(file, html);
 
+  cpSync(path('docs/brand/social.jpg'), resolve(out, 'assets/social.jpg'));
   cpSync(exported('/css/min'), resolve(out, 'lib/ristrel.min.css'));
   cpSync(exported('/css'), resolve(out, 'lib/dist/ristrel.css'));
   cpSync(exported('/utilities.css'), resolve(out, 'lib/dist/ristrel-utilities.min.css'));
   cpSync(exported('/primitives.css'), resolve(out, 'lib/dist/ristrel-primitives.min.css'));
+  cpSync(exported('/columns.css'), resolve(out, 'lib/dist/ristrel-columns.min.css'));
+  cpSync(exported('/interactive.css'), resolve(out, 'lib/dist/ristrel-interactive.min.css'));
   cpSync(exported('/labels.css'), resolve(out, 'lib/dist/ristrel-labels.min.css'));
   cpSync(exported('/surfaces.css'), resolve(out, 'lib/dist/ristrel-surfaces.min.css'));
   cpSync(exported('/overlay.css'), resolve(out, 'lib/dist/ristrel-overlay.min.css'));

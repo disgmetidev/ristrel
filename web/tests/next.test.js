@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { build, PAGES } from '../src/build.js';
+import { CDN } from '../../scripts/recipes-local.mjs';
 import { BASE } from '../config.js';
 import { list, path, read } from '../lib/sources.js';
 import { staleScreenshots } from '../scripts/check-screenshots.js';
@@ -211,7 +212,7 @@ describe('icons', () => {
   test('Icons sits between Components and Changelog in the header of every page, marked in more than color', async () => {
     for (const file of pageFiles.filter((f) => (!f.startsWith('examples/') || f === 'examples/index.html') && !f.startsWith('recipes/'))) {
       await open(file, {}, async (page) => {
-        const labels = await page.$$eval('header.rl-header nav a', (all) => all.map((a) => a.textContent));
+        const labels = await page.$$eval('body > header.rl-header nav a', (all) => all.map((a) => a.textContent));
         assert.deepEqual(labels, ['Docs', 'Examples', 'Components', 'Icons', 'Recipes', 'Changelog'], file);
         if (file === 'icons/index.html') {
           assert.equal(await page.getAttribute('header.rl-header nav a[aria-current]', 'href'), BASE + 'icons/');
@@ -449,7 +450,7 @@ describe('documentation', () => {
   test('the recipes, the page for AI agents, the files for agents and the all-in-one file are in the site', () => {
     const at = (file) => readFileSync(join(dist, file), 'utf8');
     for (const recipe of list('docs/recipes/', '.html')) {
-      assert.ok(at(`recipes/${recipe}`).includes('../lib/dist/ristrel-all.min.css'), recipe);
+      assert.ok(at(`recipes/${recipe}`).includes(`${CDN}dist/ristrel-all.min.css`), recipe);
       assert.ok(at('recipes/index.html').includes(recipe), recipe);
     }
     assert.ok(existsSync(join(dist, 'lib/dist/ristrel-all.min.css')));
@@ -495,7 +496,7 @@ describe('documentation', () => {
 
   test('what the library does not have has no page', () => {
     const files = built.map((p) => p.file).join(' ');
-    for (const missing of ['sass', 'options', 'picture', 'carousel', 'modal-stack']) assert.doesNotMatch(files, new RegExp(missing), missing);
+    for (const missing of ['sass', 'options', 'picture', 'command-palette', 'modal-stack']) assert.doesNotMatch(files, new RegExp(missing), missing);
   });
 
   test('every value asked of the sources was written, and no page keeps a placeholder', () => {
@@ -607,9 +608,11 @@ describe('scrolling regions', () => {
           const scrolling = await page.$$eval('main *', (all) => all.filter((el) => {
             const overflow = getComputedStyle(el).overflowX;
             return (overflow === 'auto' || overflow === 'scroll') && el.scrollWidth > el.clientWidth + 1;
-          }).map((el) => ({ tag: el.tagName, tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), name: el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'), hint: getComputedStyle(el).backgroundImage.includes('gradient') })));
+          }).map((el) => ({ track: el.matches('.rl-carousel-track'), bar: Boolean(el.closest('.rl-carousel[aria-label], .rl-carousel[aria-labelledby]')?.querySelector('.rl-carousel-bar button')), tag: el.tagName, tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), name: el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'), hint: getComputedStyle(el).backgroundImage.includes('gradient') })));
           seen += scrolling.length;
           for (const el of scrolling) {
+            // The track of a carousel is a list inside a named section, and its hint is the bar of buttons and dots.
+            if (el.track) { assert.deepEqual({ tabindex: el.tabindex, named: Boolean(el.name), bar: el.bar }, { tabindex: '0', named: true, bar: true }, `${file} ${width} carousel`); continue; }
             assert.deepEqual({ tabindex: el.tabindex, role: el.role, named: Boolean(el.name), hint: el.hint }, { tabindex: '0', role: 'region', named: true, hint: true }, `${file} ${width} ${el.tag}`);
           }
         });
@@ -779,6 +782,26 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
     await context.close();
   });
 
+  test('the title, the search and the icons keep a margin at the side of the window', async () => {
+    for (const [width, least] of [[375, 16], [768, 16], [1440, 100]]) {
+      await open('icons/', { viewport: { width, height: 900 } }, async (page) => {
+        await page.waitForSelector('#icon-tools:not([hidden])');
+        const lefts = await page.evaluate(() => ['h1', '#icon-tools', '.icon-cell'].map((s) => Math.round(document.querySelector(`main ${s}, main${s}`).getBoundingClientRect().left)));
+        for (const left of lefts) assert.ok(left >= least, `${width}: ${lefts}`);
+        assert.ok(Math.max(...lefts) - Math.min(...lefts) <= 1, `${width}: the three start on one line, ${lefts}`);
+      });
+    }
+  });
+
+  test('a search with no result shows an empty state, and its button brings the icons back', () => open('icons/', {}, async (page) => {
+    await page.waitForSelector('#icon-tools:not([hidden])');
+    await page.fill('#icon-tools input[type=search]', 'zzzz');
+    await page.waitForSelector('#icon-reset:visible');
+    assert.equal(await page.locator('.icon-cell:visible').count(), 0);
+    await page.click('#icon-reset');
+    assert.equal(await page.locator('.icon-cell:visible').count(), count);
+  }));
+
   test('at 1280 by 900 the panel and the first rows of icons are in the first screen', () => open('icons/', { viewport: { width: 1280, height: 900 } }, async (page) => {
     await page.waitForSelector('#icon-panel:not([hidden])');
     const box = await page.evaluate(() => ({ panel: document.getElementById('icon-panel').getBoundingClientRect().bottom, row: document.querySelector('.icon-cell').getBoundingClientRect().bottom, second: document.querySelectorAll('.icon-cell')[8].getBoundingClientRect().bottom }));
@@ -812,7 +835,7 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
 
   test('the optional files table lists the files of the build, with their gzip size', () => {
     const html = readFileSync(join(dist, 'docs/installation.html'), 'utf8');
-    for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['patterns.css', 'lib/dist/ristrel-patterns.min.css'], ['extras.css', 'lib/dist/ristrel-extras.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
+    for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['columns.css', 'lib/dist/ristrel-columns.min.css'], ['interactive.css', 'lib/dist/ristrel-interactive.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['patterns.css', 'lib/dist/ristrel-patterns.min.css'], ['extras.css', 'lib/dist/ristrel-extras.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
       const size = gzipSync(readFileSync(join(dist, entry)), { level: 9 }).length.toLocaleString('en-US');
       assert.ok(html.includes(`<code>${name}</code></td><td>`) && html.includes(`${size} B</span>`), `${name} ${size}`);
     }
@@ -1146,4 +1169,21 @@ describe('themes page', async () => {
     const [on, off] = await Promise.all(['editorial', 'playful'].map((s) => page.$eval(`#tx-editorial [data-look="${s}"]`, (el) => { const c = getComputedStyle(el); return `${c.backgroundColor}|${c.color}|${c.borderTopColor}|${c.textDecorationLine}|${c.outlineStyle}`; })));
     assert.notEqual(on, off);
   }));
+});
+
+describe('home and footer', () => {
+  test('the footer has four columns and does not repeat the lists of the side menu', () => {
+    const html = readFileSync(join(dist, 'index.html'), 'utf8');
+    const footer = html.slice(html.lastIndexOf('<footer'));
+    assert.deepEqual([...footer.matchAll(/<h2[^>]*>([^<]+)/g)].map((m) => m[1]), ['Docs', 'Library', 'Tools', 'Project']);
+    for (const group of ['Getting started', 'Customize', 'Layout', 'Reference']) assert.ok(!footer.includes(`>${group}<`), group);
+  });
+
+  test('the page shown on the home has the lines of HTML it says, one stylesheet and no CSS of its own', () => {
+    const html = readFileSync(join(dist, 'index.html'), 'utf8');
+    const store = read('docs/recipes/store.html');
+    assert.ok(html.includes(`>${store.trimEnd().split('\n').length}<`), 'the count of lines');
+    assert.equal(store.match(/rel="stylesheet"/g).length, 1);
+    assert.doesNotMatch(store, /<style|style="/);
+  });
 });

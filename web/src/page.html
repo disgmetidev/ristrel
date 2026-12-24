@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-rl-look="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tallyhouse</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@{{version}}/dist/ristrel-all.min.css">
+</head>
+<body>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Tallyhouse</a>
+  <nav class="rl-nav" id="menu" popover aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Product</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#contact">Start free</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+<main id="top">
+  <section class="rl-band">
+    <div class="rl-stack" data-rl-align="center">
+      <h1 class="rl-display">Close the books in a day</h1>
+      <p class="rl-lead">Tallyhouse matches invoices, bank lines and receipts while you sleep.</p>
+      <div class="rl-row">
+        <a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#contact">Start free</a>
+        <a class="rl-button" data-rl-size="large" href="#pricing">See pricing</a>
+      </div>
+    </div>
+  </section>
+  <section class="rl-band" id="pricing" data-rl-fill="plane">
+    <h2 data-rl-justify="center">Pricing</h2>
+    <div class="rl-grid" data-rl-columns="3">
+      <div class="rl-plan"><h3>Starter</h3><p class="rl-plan-price">$0</p><ul><li>One company</li><li>100 lines a month</li></ul><a class="rl-button" href="#contact">Start free</a></div>
+      <div class="rl-plan" data-rl-featured><h3>Team</h3><p class="rl-plan-price">$49</p><ul><li>Five companies</li><li>Unlimited lines</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#contact">Start the trial</a></div>
+      <div class="rl-plan"><h3>Firm</h3><p class="rl-plan-price">$199</p><ul><li>Unlimited companies</li><li>Roles and audit trail</li></ul><a class="rl-button" href="#contact">Talk to us</a></div>
+    </div>
+  </section>
+  <section class="rl-band" id="contact">
+    <div class="rl-grid" data-rl-columns="2" data-rl-align="center">
+      <div class="rl-stack"><h2>Start this week</h2><p class="rl-lead">We import the last three months for you.</p></div>
+      <form class="rl-surface rl-stack">
+        <div class="rl-field"><label class="rl-label" for="name">Name</label><input class="rl-input" id="name" autocomplete="name" required></div>
+        <div class="rl-field"><label class="rl-label" for="email">Email</label><input class="rl-input" id="email" type="email" autocomplete="email" required></div>
+        <button class="rl-button" data-rl-emphasis="solid">Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="rl-band" data-rl-size="tight">
+  <div class="rl-row" data-rl-justify="between"><span>Tallyhouse</span><a href="#top">Back to the top</a></div>
+</footer>
+</body>
+</html>

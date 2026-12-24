@@ -14,7 +14,7 @@ export function brokenLinks(dist = fileURLToPath(new URL('../dist', import.meta.
     const page = relative(dist, file).replaceAll('\\', '/');
     const url = new URL(BASE + page, 'http://site');
     for (const [, target] of markup(file).matchAll(/(?<![-\w])(?:href|src)="([^"]*)"/g)) {
-      if (/^(data:|https?:|mailto:)/.test(target) || target === '#') continue;
+      if (/^(data:|https?:|mailto:|tel:)/.test(target) || target === '#') continue;
       const { pathname, hash } = new URL(target, url);
       if (!pathname.startsWith(BASE)) { broken.push(`${page}: ${target} leaves ${BASE}`); continue; }
       let destination = join(dist, decodeURIComponent(pathname.slice(BASE.length)));

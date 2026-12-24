@@ -28,7 +28,7 @@ html { scroll-padding-block-start: 5rem; }
   :root:not([data-rl-theme="light"]) .shot-dark { display: block; }
 }
 .icons-body { --rl-sidebar-width: 20rem; align-items: start; }
-.icon-panel { position: sticky; inset-block-start: 5rem; max-block-size: calc(100vh - 22rem); overflow-y: auto; }
+.icon-panel { position: sticky; inset-block-start: 5rem; max-block-size: calc(100vh - 17rem); overflow-y: auto; }
 .icon-cell[hidden], .icon-panel[hidden] { display: none; }
 .icon-preview { display: grid; place-items: center; min-block-size: 9rem; }
 .icon-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rl-space-6); }

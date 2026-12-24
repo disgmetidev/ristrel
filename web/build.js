@@ -10,7 +10,7 @@ import { properties } from '../scripts/variables.js';
 const COMPONENTS = {
   accordion: 'components/accordion', breadcrumb: 'components/trail', button: 'components/button', code: 'components/code', dialog: 'components/dialog',
   form: 'components/form', navigation: 'base', notice: 'components/notice', popover: 'components/popover',
-  progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', patterns: 'patterns', themes: 'themes', extras: 'extras', screens: 'screens', motion: 'motion', table: 'components/table', tabs: 'components/tabs',
+  progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', patterns: 'patterns', themes: 'themes', extras: 'extras', screens: 'screens', navbar: 'interactive', carousel: 'interactive', tooltip: 'interactive', steps: 'interactive', 'button-group': 'interactive', scrollspy: 'screens', motion: 'motion', table: 'components/table', tabs: 'components/tabs',
 };
 const APPS = {
   'first-page-1': ['First page, step 1', 'A band with content.', 'band'],

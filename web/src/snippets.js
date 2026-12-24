@@ -10,8 +10,10 @@ export function snippet(folder, name, prefix) {
     // A second main is not allowed in a page. One with an id keeps it, as a plain box, so that a link to it works.
     .replace(/<main([^>]*)>\n?/g, (all, attributes) => (attributes.includes(' id=') ? `<div${attributes.match(/ id="[^"]*"/)[0]}>` : '<div>'))
     .replace(/<\/main>/g, '</div>')
+    // The page around it has a navigation with this name already.
+    .replace(/aria-label="Main"/g, 'aria-label="Main, in the example"')
     .replace(/<h1([^>]*)>[\s\S]*?<\/h1>\n?/g, (all, attributes) => (attributes.match(/ id="[^"]*"/) ? `<span${attributes.match(/ id="[^"]*"/)[0]}></span>` : ''))
-    .replace(/\s(id|for|commandfor|popovertarget|aria-labelledby|name)="([^"]+)"/g, (all, attribute, value) => (attribute === 'name' && !/<details/.test(body) ? all : ` ${attribute}="${prefix}-${value}"`))
+    .replace(/\s(id|for|commandfor|popovertarget|aria-labelledby|aria-controls|name)="([^"]+)"/g, (all, attribute, value) => (attribute === 'name' && !/<details/.test(body) ? all : ` ${attribute}="${prefix}-${value}"`))
     .replace(/href="#([^"]*)"/g, (all, id) => `href="#${prefix}${body.includes(`id="${id}"`) ? `-${id}` : ''}"`);
   return { name, title, body, placed };
 }

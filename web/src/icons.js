@@ -57,7 +57,7 @@ export function iconsPage({ version, icons, categories }) {
 ${tools}
 <p class="rl-muted rl-text-sm" id="icon-count" role="status"></p>
 <div class="rl-stack" id="icon-sections">${sections.join('\n')}
-<p class="rl-notice" id="icon-empty" hidden>No icon matches. Try a shorter word, or choose All.</p></div>
+<div class="rl-empty" id="icon-empty" hidden><h2>No icon matches</h2><p>Try a shorter word, or a tag such as arrow, money or file.</p><button type="button" class="rl-button" id="icon-reset">Show all icons</button></div></div>
 </div>
 ${panel}
 </div>

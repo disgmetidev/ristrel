@@ -12,6 +12,7 @@ const FOLDER = 'packages/ristrel/examples';
 export const KINDS = {
   accordion: 'Feedback', 'confirm-dialog': 'Overlays', 'empty-state': 'Feedback', menu: 'Overlays', pagination: 'Navigation',
   'sign-in': 'Forms', 'status-table': 'Tables', tabs: 'Navigation', toasts: 'Overlays',
+  carousel: 'Content', columns: 'Layout', modal: 'Overlays', navbar: 'Navigation', scrollspy: 'Navigation', steps: 'Navigation', tooltip: 'Overlays',
 };
 const filters = (kinds, label) => `<div class="rl-row" role="group" aria-label="${label}" data-filters>${['All', ...new Set(kinds)].map((k) => `<button type="button" class="rl-pill" data-filter="${k}" aria-pressed="${k === 'All'}">${k}</button>`).join('')}</div>`;
 
@@ -26,7 +27,7 @@ export function examplesBody() {
   return `<div class="rl-stack"><h1 class="rl-display">Examples</h1>
 <p class="rl-lead">Small, focused pieces from the package. Copy the markup and change the content. For complete pages, see the <a href="${BASE}recipes/">recipes</a>.</p>
 ${filters(Object.values(KINDS).sort(), 'Kind')}
-<div class="rl-grid" data-rl-orphan="fill">${cards.join('\n')}</div></div>`;
+<div class="rl-grid" data-rl-cols="1 md:2">${cards.join('\n')}</div></div>`;
 }
 
 export const examplesContents = () => names(FOLDER).map((name) => ({ id: name, text: snippet(FOLDER, name, name).title }));
@@ -38,7 +39,7 @@ export function recipesBody() {
 <p class="rl-lead">${recipeList().length} complete pages made only with <code>ristrel-all.min.css</code>: no CSS of their own.</p>
 <p class="rl-notice">These pages are a simulation. Their buttons, links and forms do not work, and nothing is sent or saved.</p>
 ${filters(recipeList().map(group).sort(), 'Kind')}
-<div class="rl-grid" data-rl-orphan="fill">${cards.join('\n')}</div>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:3">${cards.join('\n')}</div>
 <p>Check a page of your own with <code>npx @disgmetidev/ristrel check page.html</code>. The vocabulary they use is on the <a href="${BASE}components/patterns.html">patterns</a> page.</p></div>`;
 }
 
@@ -72,6 +73,6 @@ export function changelogBody(weights) {
   return {
     toc,
     body: `<div class="rl-stack"><h1 class="rl-display">Changelog</h1><p class="rl-lead">Every release, newest first. Sizes are gzip level 9, read from the build. <a href="https://github.com/disgmetidev/ristrel/edit/main/packages/ristrel/CHANGELOG.md">Edit the changelog of the package</a>.</p>
-<div class="rl-sidebar"><nav aria-label="Versions">${versions.join('')}</nav><div class="rl-stack">${sections.join('\n')}</div></div></div>`,
+<div class="rl-grid rl-gap-8" data-rl-cols="12"><nav class="rl-stack rl-gap-2" data-rl-span="12 md:3" aria-label="Versions">${versions.join('')}</nav><div class="rl-stack rl-gap-6" data-rl-span="12 md:9">${sections.join('\n')}</div></div></div>`,
   };
 }
