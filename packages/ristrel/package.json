@@ -1,6 +1,6 @@
 {
   "name": "@disgmetidev/ristrel",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Complete web pages from native HTML, with no CSS of your own: layout, components, themes and a small behavior module. No build step, no dependencies.",
   "keywords": [
     "css",

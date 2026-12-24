@@ -5,7 +5,7 @@
   .rl-media { display: grid; overflow: hidden; isolation: isolate; min-block-size: var(--rl-media-min, 20rem); background: var(--rl-plane); }
   .rl-media > * { grid-area: 1 / 1; }
   .rl-media > :is(img, video, picture) { inline-size: 100%; block-size: 100%; object-fit: var(--rl-media-fit, cover); object-position: var(--rl-media-position, center); }
-  .rl-media > .rl-overlay { z-index: 2; align-self: var(--rl-overlay-align, end); padding-block: var(--rl-overlay-padding, var(--rl-space-6)); padding-inline: calc(max(0px, (100% - var(--rl-page-width, var(--rl-measure-page))) / 2) + var(--rl-page-padding-inline, var(--rl-space-4))); }
+  .rl-media > .rl-overlay { z-index: 2; align-self: var(--rl-overlay-align, end); padding-block: var(--rl-overlay-padding, var(--rl-space-6)); padding-inline: max(var(--rl-page-padding-inline, var(--rl-gutter)), (100% - var(--rl-page-width, var(--rl-measure-page))) / 2 + var(--rl-page-padding-inline, var(--rl-gutter))); }
   .rl-media[data-rl-scrim]::after { content: ""; grid-area: 1 / 1; z-index: 1; }
   /* The scrim is a fixed color, and the text takes the scheme that matches it, so light-dark() tokens follow the scrim and not the page. */
   .rl-media[data-rl-scrim="light"] { color-scheme: light; --_scrim: rgb(255 255 255 / var(--rl-scrim-strength, 0.65)); --_accent: color-mix(in srgb, var(--rl-accent) 30%, black); --_on: #fff; }

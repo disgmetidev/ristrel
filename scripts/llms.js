@@ -48,6 +48,11 @@ export const RULES = [
 
 export const EQUIVALENTS = [
   ['A side panel for a cart or a filter', '`dialog.rl-dialog` with `data-rl-side="end"`, opened by `command="show-modal"` and `commandfor`'],
+  ['A button for light and dark', '`button.rl-button.rl-theme-button` with `role="switch"`, `aria-checked="false"`, `aria-label="Dark theme"` and `data-rl-theme-toggle`; needs `init`'],
+  ['A navigation that marks the section being read', '`data-rl-spy` on the `nav`, with no `aria-current` written on its links; needs `init`'],
+  ['A button with only an icon', '`rl-button rl-icon-button` with an `aria-label` and an `svg.rl-icon`'],
+  ['An effect under the pointer', '`data-rl-hover="lift"`, `grow`, `zoom` or `glow` on the block'],
+  ['Blocks that enter one after the other', '`data-rl-enter="stagger"` on their parent; `data-rl-reveal` on a block shows it as it is scrolled to'],
   ['A mobile menu', '`rl-header` with a `nav.rl-nav` that has `popover` and an `id`, and an `rl-menu-button` with `popovertarget`: the links are written once. `data-rl-side="end"` on the `nav` makes it a side panel'],
   ['A set number of columns at each size', '`rl-grid` with `data-rl-cols="1 sm:2 lg:4"`; for twelve columns `data-rl-cols="12"` and `data-rl-span="12 md:8"` on each child'],
   ['A centered block of text', '`rl-stack` with `data-rl-align="center"`'],

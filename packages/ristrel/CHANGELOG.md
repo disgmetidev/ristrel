@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.9.0
+
+Icons for the controls of a header, light and dark with one button, effects by attribute and a steadier margin on phones and tablets. No class or attribute was renamed or removed.
+
+### Visual changes
+
+- Change: `rl-menu-button` is drawn as an icon, and as a cross while the menu is open. Its text is still its name.
+- Change: the side margin of a page, a band, a header and a split is one value, 16 px on a phone and up to 32 px, in `--rl-gutter`.
+- Change: `rl-shell` and `rl-docs-layout` have two columns from 56rem, not 48rem.
+- Change: a band of four figures is two by two on a phone and a tablet.
+- Change: tabs are closer together on a phone, so four fit in one row, and `rl-version-list` runs in rows there.
+
+### Added
+
+- New: `rl-theme-button` and `data-rl-theme-toggle`, a button that changes the page between light and dark and keeps the choice.
+- New: `rl-icon` and `rl-icon-button`, for an inline icon and for a button that holds only one.
+- New: `data-rl-hover` takes `lift`, `grow`, `zoom` and `glow` on any block.
+- New: `data-rl-transition`, `data-rl-enter` with `fade`, `scale` and `stagger`, and `data-rl-reveal` with `fade` and `scale`. All off with reduced motion.
+
+### Behavior
+
+- New: `initTheme`, also as `@disgmetidev/ristrel/behavior/theme`. It sends `rl:change` with `theme`.
+- Fix: `data-rl-spy` works in the navigation of a header, keeps the link that was followed marked until the reader scrolls, and marks none before the first section.
+
 ## 0.8.0
 
 Whole pages with one link and no CSS of your own. No class or attribute was renamed or removed. Version 0.7.1 was not published; its fixes are here.

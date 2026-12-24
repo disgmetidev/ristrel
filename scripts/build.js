@@ -47,7 +47,7 @@ const minify = (css) => css
   .trim();
 
 // The modules of behavior/, the one the others import first.
-export const MODULES = ['emit', 'invokers', 'tabs', 'validation', 'scroll', 'toast', 'events', 'menu', 'tooltip', 'carousel', 'spy', 'collapse', 'dismiss'];
+export const MODULES = ['emit', 'invokers', 'tabs', 'validation', 'scroll', 'toast', 'events', 'menu', 'tooltip', 'carousel', 'spy', 'collapse', 'dismiss', 'theme'];
 
 // Node 18 cannot require() an ES module, so CommonJS gets one file made from the same sources.
 // Each module keeps its own scope, because two of them declare a counter with the same name.

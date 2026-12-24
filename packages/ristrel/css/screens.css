@@ -4,6 +4,9 @@
   :is(.rl-stat-band, .rl-logos, .rl-grid[data-rl-orphan="fill"]) { display: flex; flex-wrap: wrap; gap: var(--rl-grid-column-gap, var(--rl-space-6)); margin: 0; padding: 0; list-style: none; }
   :is(.rl-stat-band, .rl-logos, .rl-grid[data-rl-orphan="fill"]) > * { flex: 1 1 min(100%, var(--_min, var(--rl-grid-column-min, var(--rl-measure-grid-min)))); min-inline-size: 0; }
   .rl-stat-band { --_min: 12rem; }
+  /* Four figures are one row or two rows of two, never three and one. On a phone figures go in pairs, a little smaller. */
+  @container (max-width: 53.99rem) { .rl-stat-band:has(> :nth-child(4):last-child) { --_min: 40%; } }
+  @container (max-width: 29.99rem) { .rl-stat-band { --_min: 40%; gap: var(--rl-space-3); --rl-metric-size: 1.875rem; } .rl-stat-band > .rl-surface { padding: var(--rl-space-3); } }
   .rl-logos { --_min: 8rem; align-items: center; color: var(--rl-ink-soft); font-weight: var(--rl-weight-strong); text-align: center; }
 
   /* A number with its name above it and the change beside it. */
@@ -41,22 +44,22 @@
      places them side by side when there is room. */
   .rl-shell { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, var(--rl-shell-side, 15rem)) minmax(0, 1fr); grid-template-rows: auto 1fr; min-block-size: var(--rl-shell-height, 100vh); background: var(--rl-ground); }
   .rl-shell > * { grid-column: 1 / -1; min-inline-size: 0; }
-  .rl-shell > :first-child { padding: var(--rl-space-4); background: var(--rl-plane); }
-  .rl-shell > :last-child { padding: var(--rl-space-6) var(--rl-space-4); }
-  @container (min-width: 48rem) { .rl-shell > :first-child { grid-area: 1 / 1 / -1; } .rl-shell > :last-child { grid-area: 1 / 2 / -1; padding: var(--rl-space-8); } }
+  .rl-shell > :first-child { padding: var(--rl-space-4) var(--rl-gutter); background: var(--rl-plane); }
+  .rl-shell > :last-child { padding: var(--rl-space-6) var(--rl-gutter); }
+  @container (min-width: 56rem) { .rl-shell > :first-child { grid-area: 1 / 1 / -1; padding-inline: var(--rl-space-4); } .rl-shell > :last-child { grid-area: 1 / 2 / -1; padding: var(--rl-space-8); } }
   :is(.rl-shell, .rl-docs-layout) nav :is(.rl-stack, .rl-row) > li > a:not([class]) { justify-content: flex-start; }
   /* Stacked above the content, the list of links runs in rows so the content stays near the top. */
-  @container (max-width: 47.99rem) { :is(.rl-shell, .rl-docs-layout) > :first-child:is(nav) > .rl-stack, :is(.rl-shell, .rl-docs-layout) > :first-child nav > .rl-stack { display: flex; flex-wrap: wrap; } }
+  @container (max-width: 55.99rem) { :is(.rl-shell, .rl-docs-layout) > :first-child:is(nav) > .rl-stack, :is(.rl-shell, .rl-docs-layout) > :first-child nav > .rl-stack { display: flex; flex-wrap: wrap; } }
   :is(.rl-shell, .rl-docs-layout) > .rl-stack > * + section { margin-block-start: var(--rl-space-6); }
 
   /* A docs page: the sections, the text and the headings of this page. */
-  .rl-docs-layout { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); grid-auto-columns: 13rem; align-items: start; gap: var(--rl-space-8); padding: var(--rl-space-6) var(--rl-space-4); }
+  .rl-docs-layout { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); grid-auto-columns: 13rem; align-items: start; gap: var(--rl-space-8); padding: var(--rl-space-6) var(--rl-gutter); }
   .rl-docs-layout > * { grid-column: 1 / -1; min-inline-size: 0; }
   .rl-docs-layout { max-inline-size: var(--rl-docs-width, 90rem); margin-inline: auto; }
   .rl-docs-layout article > :is(p, ul, ol, .rl-code, .rl-notice) { max-inline-size: var(--rl-measure-prose); }
   .rl-docs-layout article > h2 { font-size: var(--rl-docs-title, 1.75rem); padding-block-start: var(--rl-space-4); }
   .rl-docs-layout article > :is(h2, h3) { margin-block-start: var(--rl-space-6); scroll-margin-block-start: var(--rl-toc-offset, 5rem); }
-  @container (min-width: 48rem) {
+  @container (min-width: 56rem) {
     .rl-docs-layout > :first-child { grid-column: 1; }
     .rl-docs-layout > :not(:first-child) { grid-column: 2; }
     /* The navigation of a documentation page stays in view and scrolls on its own. */
@@ -119,6 +122,7 @@
 
   /* The releases of a project: the versions on one side, a panel for each. */
   .rl-version-list { display: grid; gap: var(--rl-space-1); margin: 0; padding: 0; list-style: none; }
+  @container (max-width: 47.99rem) { .rl-version-list { display: flex; flex-wrap: wrap; } }
   .rl-version-list a { display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-2); min-block-size: var(--rl-control-small); padding-inline: var(--rl-space-3); border-radius: var(--rl-radius-tile); color: var(--rl-ink-soft); text-decoration: none; }
   .rl-version-list a:is(:hover, [aria-current]) { color: var(--rl-ink); background: var(--rl-plane); }
   .rl-release, .rl-version-list { overflow-wrap: anywhere; }
@@ -135,7 +139,7 @@
   /* The preview is a container, so what is in it answers to its width and not to the page. */
   .rl-example > :first-child { container-type: inline-size; --rl-scroll-cover: var(--rl-plane); display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-3); flex: 1; min-block-size: var(--rl-example-height, 14rem); padding: var(--rl-space-6); background: var(--rl-plane); }
   /* A picture alone fills the preview to its edges. */
-  .rl-example > :first-child:has(> img:only-child) { flex: none; min-block-size: 0; padding: 0; }
+  .rl-example > :first-child:has(> img):not(:has(> :not(img))) { flex: none; min-block-size: 0; padding: 0; }
   .rl-example > :last-child > .rl-stack { flex: 1; }
   .rl-example > :last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rl-space-3); padding: var(--rl-space-4) var(--rl-space-6); }
 }

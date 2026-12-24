@@ -15,7 +15,7 @@
 }
 
 @layer rl.layout {
-  .rl-band { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-band-gap, var(--rl-page-gap, var(--rl-space-8))); padding-block: var(--rl-band-padding, var(--rl-space-band)); padding-inline: calc(max(0px, (100% - var(--rl-page-width, var(--rl-measure-page))) / 2) + var(--rl-page-padding-inline, var(--rl-space-4))); }
+  .rl-band { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--rl-band-gap, var(--rl-page-gap, var(--rl-space-8))); padding-block: var(--rl-band-padding, var(--rl-space-band)); padding-inline: max(var(--rl-page-padding-inline, var(--rl-gutter)), (100% - var(--rl-page-width, var(--rl-measure-page))) / 2 + var(--rl-page-padding-inline, var(--rl-gutter))); }
   .rl-band[data-rl-size="small"] { --rl-band-padding: var(--rl-space-12); }
   .rl-band[data-rl-size="tight"] { --rl-band-padding: var(--rl-space-6); }
   .rl-band[data-rl-fill="plane"] { background: var(--rl-band-bg, var(--rl-plane)); }

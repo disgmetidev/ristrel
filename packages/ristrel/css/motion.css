@@ -1,13 +1,40 @@
-/* Optional motion: what opens fades in, and a block with data-rl-reveal appears as it is scrolled to. A separate file. All of it is off with reduced motion. */
+/* Optional motion: what opens fades in, blocks that enter or appear on scroll, hover effects and timed changes. A separate file. All of it is off with reduced motion. */
 @layer rl.components {
   @media (prefers-reduced-motion: no-preference) {
     :is(.rl-dialog, .rl-popover, .rl-toast) { transition: opacity 200ms, translate 200ms, display 200ms allow-discrete, overlay 200ms allow-discrete; opacity: 0; translate: 0 0.5rem; }
     :is(.rl-dialog[open], .rl-popover:popover-open, .rl-toast:popover-open) { opacity: 1; translate: 0 0; }
     @starting-style { :is(.rl-dialog[open], .rl-popover:popover-open, .rl-toast:popover-open) { opacity: 0; translate: 0 0.5rem; } }
-    /* A browser without scroll timelines shows the block as it is. */
+
+    /* A change of color, border, shadow or place takes a moment instead of a jump. */
+    [data-rl-transition] { transition: color var(--_t), background-color var(--_t), border-color var(--_t), box-shadow var(--_t), opacity var(--_t), translate var(--_t), scale var(--_t); --_t: var(--rl-motion-duration, 200ms) var(--rl-ease-state); }
+    [data-rl-transition="fast"] { --rl-motion-duration: 120ms; }
+    [data-rl-transition="slow"] { --rl-motion-duration: 450ms; }
+
+    /* Under the pointer, or with the focus of the keyboard. A card and a tile have their own lift and zoom in the patterns file. */
+    [data-rl-hover]:not(.rl-card, .rl-tile), [data-rl-hover="zoom"]:not(.rl-card, .rl-tile) img { transition: translate var(--_t), scale var(--_t), box-shadow var(--_t); --_t: var(--rl-motion-duration, 200ms) var(--rl-ease-state); }
+    [data-rl-hover="zoom"]:not(.rl-card, .rl-tile) { overflow: hidden; }
+    @media (hover: hover) {
+      [data-rl-hover="lift"]:not(.rl-card):hover { translate: 0 var(--rl-hover-lift, -0.25rem); box-shadow: var(--rl-shadow-3); }
+      [data-rl-hover="grow"]:hover { scale: var(--rl-hover-grow, 1.03); }
+      [data-rl-hover="zoom"]:not(.rl-card, .rl-tile):hover img { scale: var(--rl-hover-zoom, 1.06); }
+      [data-rl-hover="glow"]:hover { box-shadow: 0 0 0 3px color-mix(in srgb, var(--rl-accent) 45%, transparent), var(--rl-shadow-2); }
+    }
+    [data-rl-hover="lift"]:not(.rl-card):focus-visible { translate: 0 var(--rl-hover-lift, -0.25rem); }
+
+    /* Once, when the page opens: rise by default, fade, scale, or the children one after the other. */
+    [data-rl-enter]:not([data-rl-enter="stagger"]), [data-rl-enter="stagger"] > * { animation: rl-enter var(--rl-enter-duration, 500ms) var(--rl-ease-state) backwards; }
+    [data-rl-enter="stagger"] > :nth-child(2) { animation-delay: 70ms; }
+    [data-rl-enter="stagger"] > :nth-child(3) { animation-delay: 140ms; }
+    [data-rl-enter="stagger"] > :nth-child(4) { animation-delay: 210ms; }
+    [data-rl-enter="stagger"] > :nth-child(5) { animation-delay: 280ms; }
+    [data-rl-enter="stagger"] > :nth-child(n + 6) { animation-delay: 350ms; }
+    :is([data-rl-enter], [data-rl-reveal]):is([data-rl-enter="fade"], [data-rl-reveal="fade"]) { --_rise: 0; }
+    :is([data-rl-enter], [data-rl-reveal]):is([data-rl-enter="scale"], [data-rl-reveal="scale"]) { --_rise: 0; --_scale: 0.94; }
+
+    /* As it is scrolled to. A browser without scroll timelines shows the block as it is. */
     @supports (animation-timeline: view()) {
-      [data-rl-reveal] { animation: rl-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+      [data-rl-reveal] { animation: rl-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
     }
   }
 }
-@keyframes rl-reveal { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes rl-enter { from { opacity: 0; translate: 0 var(--_rise, 1.25rem); scale: var(--_scale, 1); } }

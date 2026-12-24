@@ -18,7 +18,7 @@ export function surfaceGroups() {
   return {
     'Component and layout classes': classes,
     'Utility classes': [...utilities(tokens()).keys()],
-    'Data attributes': [...new Set([...unique(`${css}\n${behavior}`, /(data-rl-[a-z]+)/g), ...datasetNames(behavior)])].sort(),
+    'Data attributes': [...new Set([...unique(`${css}\n${behavior}`, /(data-rl-[a-z]+(?:-[a-z]+)*)/g), ...datasetNames(behavior)])].sort(),
     'Custom properties': properties().map(({ name }) => name).sort(),
     'Exported functions': ['init', ...read('behavior/index.js').match(/^export \{ (.*) \};$/m)[1].split(', ')].sort(),
     'CLI commands': ['ristrel utilities'],

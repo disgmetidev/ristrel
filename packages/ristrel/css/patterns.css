@@ -3,7 +3,7 @@
   /* Header: brand, navigation and actions on one line, fixed at the top. Under the collapse width the navigation gives way to a menu button. */
   .rl-header {
     position: sticky; inset-block-start: 0; z-index: var(--rl-header-layer, 10); display: flex; align-items: center; gap: var(--rl-header-gap, var(--rl-space-4));
-    min-block-size: var(--rl-header-height, 4rem); padding-inline: calc(max(0px, (100% - var(--rl-page-width, var(--rl-measure-page))) / 2) + var(--rl-page-padding-inline, var(--rl-space-4)));
+    min-block-size: var(--rl-header-height, 4rem); padding-inline: max(var(--rl-page-padding-inline, var(--rl-gutter)), (100% - var(--rl-page-width, var(--rl-measure-page))) / 2 + var(--rl-page-padding-inline, var(--rl-gutter)));
     background: var(--rl-header-bg, var(--rl-ground)); border-block-end: var(--rl-edge-thin) solid var(--rl-header-line, var(--rl-line));
   }
   .rl-header > nav { margin-inline: var(--rl-header-nav-margin, auto); }
@@ -12,7 +12,17 @@
   .rl-brand { font-family: var(--rl-font-heading); font-size: var(--rl-brand-size, clamp(1.125rem, 4.5vw, var(--rl-text-xl))); font-weight: var(--rl-brand-weight, var(--rl-weight-heavy)); letter-spacing: var(--rl-brand-tracking, -0.02em); text-transform: var(--rl-brand-case, none); text-decoration: none; color: inherit; white-space: nowrap; }
   a.rl-brand { display: inline-flex; align-items: center; min-block-size: var(--rl-control-medium); }
   .rl-header > .rl-row { flex-wrap: nowrap; gap: var(--rl-space-2); }
-  .rl-menu-button { display: none; }
+  .rl-menu-button { display: none; --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 6H20 M4 12H20 M4 18H20'/%3E%3C/svg%3E"); }
+  .rl-header:has(> nav:popover-open) .rl-menu-button { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M5 5L19 19 M19 5L5 19'/%3E%3C/svg%3E"); }
+  /* Two buttons that are an icon. The text of the menu button stays its name, for a screen reader and for a voice command.
+     The theme button shows what a press gives: a moon in the light, a sun in the dark. */
+  .rl-theme-button { --_icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M14 3H11L5 9V15L11 21H14L10 17V7Z'/%3E%3C/svg%3E"); --_sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M8 11L11 8H13L16 11V13L13 16H11L8 13Z M12 3V5 M12 19V21 M3 12H5 M19 12H21 M5 5L7 7 M19 5L17 7 M5 19L7 17 M19 19L17 17'/%3E%3C/svg%3E"); }
+  :root[data-rl-theme="dark"] .rl-theme-button { --_icon: var(--_sun); }
+  @media (prefers-color-scheme: dark) { :root:not([data-rl-theme="light"]) .rl-theme-button { --_icon: var(--_sun); } }
+  .rl-button.rl-button:is(.rl-menu-button, .rl-theme-button) { flex: none; min-inline-size: var(--rl-touch, 2.75rem); min-block-size: var(--rl-touch, 2.75rem); padding: 0; font-size: 0; }
+  .rl-button:is(.rl-menu-button, .rl-theme-button)::before { content: ""; inline-size: 1.5rem; block-size: 1.5rem; background: currentColor; mask: var(--_icon) center / contain no-repeat; }
+  .rl-button.rl-button.rl-menu-button::after { content: none; }
+  @media (forced-colors: active) { .rl-button:is(.rl-menu-button, .rl-theme-button)::before { forced-color-adjust: none; background: ButtonText; } }
   @media (max-width: 29.99rem) { .rl-header { --rl-button-padding-inline: var(--rl-space-3); flex-wrap: wrap; padding-block: var(--rl-space-2); } .rl-header > .rl-row { flex-wrap: wrap; } }
   @media (max-width: 47.99rem) { .rl-header:not([data-rl-collapse]) > nav { display: none; } .rl-header:not([data-rl-collapse]) .rl-menu-button { display: inline-flex; } }
   @media (max-width: 35.99rem) { .rl-header[data-rl-collapse="small"] > nav { display: none; } .rl-header[data-rl-collapse="small"] .rl-menu-button { display: inline-flex; } }
@@ -59,13 +69,16 @@
   /* Split: a picture and a text block side by side, the picture first or last. */
   .rl-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--rl-split-min, 24rem)), 1fr)); background: var(--rl-split-bg, var(--rl-plane)); }
   .rl-split > :is(img, picture, .rl-media, .rl-placeholder) { inline-size: 100%; block-size: 100%; min-block-size: var(--rl-split-height, 18rem); object-fit: cover; }
-  .rl-split > .rl-stack { align-content: center; padding: var(--rl-split-padding, clamp(var(--rl-space-6), 5vw, var(--rl-space-12))); }
+  .rl-split { --_pad: clamp(var(--rl-space-6), 5vw, var(--rl-space-12)); }
+  .rl-split > .rl-stack { align-content: center; padding: var(--rl-split-padding, var(--_pad)); }
   .rl-split .rl-display { --rl-display-size: var(--rl-split-display, clamp(2.25rem, 1rem + 3.6vw, 4.5rem)); overflow-wrap: break-word; }
   .rl-split > .rl-stack > .rl-button { justify-self: start; }
   .rl-split[data-rl-order="reverse"] > :first-child { order: 2; }
+  /* On a phone the text of a split across the page starts where the text of a band does. */
+  @media (max-width: 47.99rem) { :is(body, main) > .rl-split { --_pad: var(--rl-page-padding-inline, var(--rl-gutter)); } :is(body, main) > .rl-split > .rl-stack { padding-block: max(var(--rl-space-6), var(--rl-split-padding, var(--_pad))); } }
   /* A split across the whole page: the outer edge of its text is the edge of the column of a band. */
   @media (min-width: 48rem) {
-    :is(body, main) > .rl-split { --_edge: max(var(--rl-split-padding, clamp(var(--rl-space-6), 5vw, var(--rl-space-12))), 100% - var(--rl-page-width, var(--rl-measure-page)) / 2 + var(--rl-page-padding-inline, var(--rl-space-4))); }
+    :is(body, main) > .rl-split { --_edge: max(var(--rl-split-padding, var(--_pad)), 100% - var(--rl-page-width, var(--rl-measure-page)) / 2 + var(--rl-page-padding-inline, var(--rl-gutter))); }
     :is(body, main) > .rl-split:not([data-rl-order="reverse"]) > .rl-stack:first-child, :is(body, main) > .rl-split[data-rl-order="reverse"] > .rl-stack:last-child { padding-inline-start: var(--_edge); }
     :is(body, main) > .rl-split:not([data-rl-order="reverse"]) > .rl-stack:last-child, :is(body, main) > .rl-split[data-rl-order="reverse"] > .rl-stack:first-child { padding-inline-end: var(--_edge); }
   }

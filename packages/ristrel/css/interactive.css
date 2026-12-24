@@ -35,11 +35,13 @@
   /* Notices say what kind they are in words; the tint only repeats it. */
   .rl-notice[data-rl-tone="ok"] { color: var(--rl-ok-ink); background: var(--rl-ok-bg); border-color: currentColor; }
   .rl-notice[data-rl-tone="warn"] { color: var(--rl-warn-ink); background: var(--rl-warn-bg); border-color: currentColor; }
-  .rl-notice:has(> .rl-close) { display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-3); }
+  .rl-notice:has(> .rl-close, > .rl-theme-button) { display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-3); }
   .rl-notice > .rl-close { --rl-close-size: var(--rl-control-small); }
 
   /* A notice straight in the body is a bar across the page. */
-  body > .rl-notice { padding-block: var(--rl-space-2); border-width: 0 0 var(--rl-edge-thin); border-radius: 0; font-size: var(--rl-text-sm); text-align: center; }
+  body > .rl-notice:has(> .rl-theme-button) { --_bar: 0px; }
+  body > .rl-notice > p:has(+ .rl-theme-button) { flex: 1; max-inline-size: none; }
+  body > .rl-notice { padding-block: var(--_bar, var(--rl-space-2)); border-width: 0 0 var(--rl-edge-thin); border-radius: 0; font-size: var(--rl-text-sm); text-align: center; }
 
   /* A checkbox with role="switch" is drawn as one. */
   .rl-choice > input[role="switch"] { appearance: none; position: relative; flex: none; inline-size: 2.5rem; block-size: 1.5rem; margin: 0; background: var(--rl-field-edge); border: var(--rl-edge-thin) solid transparent; border-radius: 1rem; cursor: pointer; transition: background-color var(--rl-duration-state) var(--rl-ease-state); }
@@ -47,6 +49,9 @@
   .rl-choice > input[role="switch"]:checked { background: var(--rl-accent); }
   .rl-choice > input[role="switch"]:checked::before { inset-inline: auto 2px; }
   .rl-choice > input[role="switch"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Four short tabs fit in one row of a phone. */
+  @media (max-width: 35.99rem) { [data-rl-tabs] .rl-button { padding-inline: var(--rl-space-4); } }
 
   .rl-button-group { display: inline-flex; max-inline-size: 100%; justify-self: start; }
   .rl-button-group > .rl-button { position: relative; border-radius: 0; box-shadow: none; transform: none; padding-inline: var(--rl-button-group-padding, var(--rl-space-4)); }

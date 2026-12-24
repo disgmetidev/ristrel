@@ -27,6 +27,16 @@
     .rl-pill:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) { color: HighlightText; background: Highlight; border-color: Highlight; text-decoration: underline; forced-color-adjust: none; }
   }
 
+  /* An outline icon in an inline svg, 24 by 24. The same class and sizes as the stylesheet of @disgmetidev/ristrel-icons. */
+  .rl-icon { flex: none; inline-size: var(--rl-icon-size, 1.5rem); block-size: var(--rl-icon-size, 1.5rem); fill: none; stroke: currentColor; stroke-width: var(--rl-icon-stroke, 2); vertical-align: middle; }
+  .rl-icon[data-rl-size="16"] { --rl-icon-size: 1rem; }
+  .rl-icon[data-rl-size="20"] { --rl-icon-size: 1.25rem; }
+  .rl-icon[data-rl-size="24"] { --rl-icon-size: 1.5rem; }
+  .rl-icon[data-rl-size="32"] { --rl-icon-size: 2rem; }
+  .rl-icon[data-rl-size="text"] { --rl-icon-size: 1em; }
+  /* A square button that holds one icon. Its name is its aria-label. */
+  .rl-button.rl-button.rl-icon-button { flex: none; min-inline-size: var(--rl-icon-button-size, 2.75rem); min-block-size: var(--rl-icon-button-size, 2.75rem); padding: 0; }
+
   .rl-rating {
     --_size: var(--rl-rating-size, 1.25rem);
     position: relative; display: inline-block; flex: none; direction: ltr; vertical-align: middle;

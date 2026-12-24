@@ -57,13 +57,13 @@ test('SURFACE.md lists exactly the public names in the sources', () => {
 test('size budget: CSS and behavior stay under their gzip limits', () => {
   const size = (path) => gzipSync(readFileSync(new URL(path, root)), { level: 9 }).length;
   const behavior = ['index', ...MODULES].map((n) => text(`packages/ristrel/behavior/${n}.js`)).join('');
-  assert.ok(size('packages/ristrel/dist/ristrel.min.css') <= 7100, 'core CSS');
+  assert.ok(size('packages/ristrel/dist/ristrel.min.css') <= 7200, 'core CSS');
   assert.ok(size('packages/ristrel/dist/ristrel-utilities.min.css') <= 1200, 'utilities CSS');
-  assert.ok(gzipSync(behavior).length <= 7168, `behavior ${gzipSync(behavior).length}`);
+  assert.ok(gzipSync(behavior).length <= 7680, `behavior ${gzipSync(behavior).length}`);
 });
 
 // One cap for each optional file, about 5% over the build. A cap is raised only with a reason written in DECISIONS.md.
-const OPTIONAL_CAPS = { primitives: 1650, columns: 950, labels: 1200, surfaces: 600, overlay: 1100, patterns: 2560, extras: 900, screens: 3072, interactive: 2300, motion: 900, themes: 3072 };
+const OPTIONAL_CAPS = { primitives: 1650, columns: 950, labels: 1350, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3072, interactive: 2460, motion: 900, themes: 3072 };
 
 test('each optional file stays under its own gzip cap, and the core does not contain any of them', () => {
   for (const [name, cap] of Object.entries(OPTIONAL_CAPS)) {

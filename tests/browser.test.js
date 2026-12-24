@@ -77,13 +77,14 @@ describe('every example', () => {
 });
 
 // Help and error text are 14px by design and are not body text; so is a floating label while it is raised.
+// The menu and theme buttons draw an icon: their text is only their name.
 describe('body text', () => {
   for (const file of examples) {
     test(`${file}: at least 16px at 320, 768, 1280`, () => open(file, {}, async (page) => {
       for (const width of [320, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         const small = await page.$$eval('p, li, label, legend, input:not([type="checkbox"], [type="radio"]), select, textarea, summary, .rl-button:not([data-rl-size="small"])',
-          (all) => all.filter((el) => !el.matches('.rl-help, .rl-error, .rl-float > .rl-label') && parseFloat(getComputedStyle(el).fontSize) < 16).map((el) => el.outerHTML.slice(0, 60)));
+          (all) => all.filter((el) => !el.matches('.rl-help, .rl-error, .rl-float > .rl-label, .rl-menu-button, .rl-theme-button') && parseFloat(getComputedStyle(el).fontSize) < 16).map((el) => el.outerHTML.slice(0, 60)));
         assert.deepEqual(small, [], `${width}`);
       }
     }));

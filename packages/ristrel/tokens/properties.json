@@ -2002,5 +2002,37 @@
   "--rl-carousel-radius": [
     "component",
     "Corner radius of the slides of a carousel"
+  ],
+  "--rl-gutter": [
+    "primitive",
+    "Side margin of a page, a band, a header and a split: 1rem on a phone, up to 2rem by the width of the container"
+  ],
+  "--rl-icon-size": [
+    "component",
+    "Width and height of an icon"
+  ],
+  "--rl-icon-stroke": [
+    "component",
+    "Width of the line of an icon, in units of its 24 by 24 grid"
+  ],
+  "--rl-icon-button-size": [
+    "component",
+    "Width and height of a button that holds only an icon"
+  ],
+  "--rl-motion-duration": [
+    "component",
+    "Time of a hover effect and of a change with data-rl-transition"
+  ],
+  "--rl-hover-lift": [
+    "component",
+    "How far a block with data-rl-hover=\"lift\" moves; negative is up"
+  ],
+  "--rl-hover-grow": [
+    "component",
+    "Scale of a block with data-rl-hover=\"grow\" under the pointer"
+  ],
+  "--rl-enter-duration": [
+    "component",
+    "Time of the entry of a block with data-rl-enter"
   ]
 }
