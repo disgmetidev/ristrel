@@ -8,15 +8,15 @@ export const RAW = 'https://raw.githubusercontent.com/disgmetidev/ristrel/main/d
 
 // Page you need -> the recipe to copy.
 export const KINDS = {
-  'store.html': 'An online store: a catalog with filters, a bag in a side panel, a product page',
-  'agency.html': 'A studio or agency: a hero over a picture, projects, a contact form',
+  'store.html': 'An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes',
+  'agency.html': 'A studio or agency: a hero beside a picture, projects of different sizes, a contact form',
   'saas.html': 'A software product: a landing page with features, pricing and questions',
   'blog.html': 'A blog or magazine: a featured article, a list, a reading column',
-  'hosting.html': 'Game server hosting: plans with a billing switch, a live status table',
-  'news.html': 'A news site: a front page with a lead story, sections, a ticker',
+  'hosting.html': 'Game server hosting: games in a carousel, a price that follows a slider, a status table',
+  'news.html': 'A news site: a front page with a lead story, the last hour, sections, a letter to sign up for',
   'cooking.html': 'A cooking site: dishes you can filter, a recipe whose quantities follow the servings',
   'dashboard.html': 'A dashboard: figures that update, a table, side navigation',
-  'restaurant.html': 'A restaurant: a menu in tabs, opening hours, a booking dialog, questions',
+  'restaurant.html': 'A restaurant: a menu in tabs, opening hours, a booking dialog',
   'courses.html': 'Online courses: a catalog, lessons with a progress bar, plans',
   'conference.html': 'A conference or event: a schedule in tabs, a venue, tickets and registration',
   'settings.html': 'Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog',

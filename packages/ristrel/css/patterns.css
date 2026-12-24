@@ -18,6 +18,11 @@
   @media (max-width: 35.99rem) { .rl-header[data-rl-collapse="small"] > nav { display: none; } .rl-header[data-rl-collapse="small"] .rl-menu-button { display: inline-flex; } }
   @media (max-width: 63.99rem) { .rl-header[data-rl-collapse="large"] > nav { display: none; } .rl-header[data-rl-collapse="large"] .rl-menu-button { display: inline-flex; } }
 
+  /* With the navigation put away the actions go to the end of the line. */
+  @media (max-width: 35.99rem) { .rl-header > nav + :last-child { margin-inline-start: auto; } }
+  @media (max-width: 47.99rem) { .rl-header:not([data-rl-collapse="small"]) > nav + :last-child { margin-inline-start: auto; } }
+  @media (max-width: 63.99rem) { .rl-header[data-rl-collapse="large"] > nav + :last-child { margin-inline-start: auto; } }
+
   /* Hero: a picture, a scrim and a text block, in the media box. */
   .rl-hero { --rl-media-min: var(--rl-hero-height, clamp(20rem, 56vh, 36rem)); --rl-overlay-align: var(--rl-hero-align, center); }
   .rl-hero > .rl-overlay { display: grid; justify-items: var(--_justify, start); text-align: var(--_justify, start); }
@@ -38,6 +43,8 @@
 
   /* Tile: a link that is a picture with its title over it. Used with rl-media. */
   .rl-tile { inline-size: 100%; aspect-ratio: var(--rl-tile-ratio, 4 / 5); text-decoration: none; color: inherit; }
+  /* In a column that was given a width, the tile takes the height of the row, so the row ends in one line. */
+  .rl-grid > [data-rl-span] > .rl-tile { block-size: 100%; aspect-ratio: auto; --rl-media-min: var(--rl-tile-height, clamp(18rem, 36cqi, 28rem)); }
   .rl-tile > .rl-overlay { font-family: var(--rl-font-heading); font-size: var(--rl-tile-size, var(--rl-text-xl)); font-weight: var(--rl-weight-heavy); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .rl-card[data-rl-hover="lift"]:hover { transform: translateY(var(--rl-card-lift, -0.25rem)); box-shadow: var(--rl-shadow-2, none); }
@@ -47,7 +54,7 @@
   /* Toolbar: the search takes the room, the filters follow, the sort goes to the end. */
   .rl-toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--rl-toolbar-gap, var(--rl-space-3) var(--rl-space-6)); }
   .rl-toolbar > :first-child { flex: 1 1 var(--rl-toolbar-search, 16rem); }
-  .rl-toolbar > :last-child:not(:first-child) { margin-inline-start: auto; }
+  @container (min-width: 40rem) { .rl-toolbar > :last-child:not(:first-child) { margin-inline-start: auto; } }
 
   /* Split: a picture and a text block side by side, the picture first or last. */
   .rl-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--rl-split-min, 24rem)), 1fr)); background: var(--rl-split-bg, var(--rl-plane)); }
@@ -56,6 +63,12 @@
   .rl-split .rl-display { --rl-display-size: var(--rl-split-display, clamp(2.25rem, 1rem + 3.6vw, 4.5rem)); overflow-wrap: break-word; }
   .rl-split > .rl-stack > .rl-button { justify-self: start; }
   .rl-split[data-rl-order="reverse"] > :first-child { order: 2; }
+  /* A split across the whole page: the outer edge of its text is the edge of the column of a band. */
+  @media (min-width: 48rem) {
+    :is(body, main) > .rl-split { --_edge: max(var(--rl-split-padding, clamp(var(--rl-space-6), 5vw, var(--rl-space-12))), 100% - var(--rl-page-width, var(--rl-measure-page)) / 2 + var(--rl-page-padding-inline, var(--rl-space-4))); }
+    :is(body, main) > .rl-split:not([data-rl-order="reverse"]) > .rl-stack:first-child, :is(body, main) > .rl-split[data-rl-order="reverse"] > .rl-stack:last-child { padding-inline-start: var(--_edge); }
+    :is(body, main) > .rl-split:not([data-rl-order="reverse"]) > .rl-stack:last-child, :is(body, main) > .rl-split[data-rl-order="reverse"] > .rl-stack:first-child { padding-inline-end: var(--_edge); }
+  }
 
   /* Features: short statements in a row with a rule between them. */
   .rl-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--rl-features-min, 14rem)), 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; text-align: var(--rl-features-align, center); }
@@ -92,7 +105,7 @@
   }
   @container (min-width: 56rem) {
     .rl-catalog, .rl-catalog:has(> :last-child:nth-child(3n + 1)) { --_c: 4; --_s: 1; }
-    .rl-catalog:has(> :last-child:nth-child(4n + 1)) { --_c: 3; }
+    .rl-catalog:has(> :last-child:nth-child(4n + 1)), .rl-catalog:has(> :last-child:nth-child(3n)):not(:has(> :last-child:nth-child(4n))) { --_c: 3; }
     .rl-catalog:has(> :last-child:nth-child(4n + 1)):has(> :last-child:nth-child(3n + 1)) { --_c: 2; --_s: 2; }
   }
 
@@ -100,6 +113,24 @@
   .rl-tiles { display: grid; grid-auto-flow: column; grid-auto-columns: var(--rl-tiles-item, 70%); gap: var(--rl-catalog-gap, var(--rl-space-4)); margin: 0; padding: 0; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
   .rl-tiles > * { scroll-snap-align: start; }
   @container (min-width: 40rem) { .rl-tiles { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit, minmax(var(--rl-tiles-min, 12rem), 1fr)); overflow: visible; } }
+
+  /* Item: a picture beside its text, on any width. For news, dishes, tracks and people. */
+  .rl-item { display: grid; grid-template-columns: var(--rl-item-media, 6rem) minmax(0, 1fr); gap: var(--rl-space-4); align-items: start; }
+  .rl-item > :first-child:is(img, .rl-placeholder) { inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--rl-radius-tile); }
+  .rl-item[data-rl-size="large"] { --rl-item-media: clamp(7rem, 30%, 14rem); }
+  .rl-item[data-rl-size="large"] > :first-child:is(img, .rl-placeholder) { aspect-ratio: 4 / 3; }
+  .rl-item h3 { font-size: var(--rl-card-title, var(--rl-text-md)); line-height: 1.3; }
+
+  /* A title that is a link, and the links of a footer: the place says it is a link, so the line shows on hover. */
+  :is(h2, h3, h4) > a:not([class]) { color: inherit; }
+  :is(h2, h3, h4) > a:not([class], :hover), :is(.rl-footer nav, footer nav, .rl-schedule) a:not([class], :hover) { text-decoration: none; }
+  /* Fields fill the panel, the dialog or the column they are in. */
+  :is(.rl-surface, .rl-dialog, .rl-grid) { --rl-field-width: 100%; }
+  /* The column gives the width. WebKit takes the 100% of the minimum from the whole grid, and the group left its column. */
+  .rl-grid > .rl-group { min-inline-size: 0; }
+
+  /* Two cards beside each other on a phone leave little room for the text of a button. */
+  @container (max-width: 39.99rem) { .rl-catalog .rl-button { padding-inline: var(--rl-space-3); } }
 
   /* Touch: controls of a pattern are at least 44px on a narrow window or a touch screen. */
   @media (max-width: 47.99rem), (pointer: coarse) { :is(.rl-header, .rl-card, .rl-toolbar, .rl-split) :is(.rl-button, .rl-pill, .rl-input) { min-block-size: var(--rl-touch, 2.75rem); } }

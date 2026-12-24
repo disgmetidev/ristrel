@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { checkHtml, loadVocabulary } from '../packages/ristrel/cli/check.js';
+import { page as readmePage } from '../scripts/readme.js';
 import { starter, snippetBody, fenced, TARGETS, version } from '../scripts/starter.js';
 
 const engine = process.env.BROWSER ?? 'chromium';
@@ -35,19 +36,21 @@ test('every copy of the starter equals the source, byte for byte', () => {
   assert.equal(`${snippet.body.join('\n')}\n`, starter());
 });
 
-test('ristrel check finds nothing in the starter, apart from the note about a version it cannot read', () => {
-  const report = checkHtml(starter(version()), loadVocabulary());
-  assert.deepEqual(report.problems.filter((p) => p.level !== 'note'), []);
-  assert.equal(report.ownCss.styleLines + report.ownCss.styleAttributes, 0);
+test('ristrel check finds nothing in the starter and in the page of the README, apart from the note about a version it cannot read', () => {
+  for (const html of [starter(version()), readmePage()]) {
+    const report = checkHtml(html, loadVocabulary());
+    assert.deepEqual(report.problems.filter((p) => p.level !== 'note'), []);
+    assert.equal(report.ownCss.styleLines + report.ownCss.styleAttributes, 0);
+  }
 });
 
-for (const colorScheme of ['light', 'dark']) {
-  test(`the starter passes axe and does not overflow at 360 and 390, ${colorScheme}`, async () => {
+for (const [name, html] of [['starter', () => starter(version())], ['page of the README', () => readmePage()]]) for (const colorScheme of ['light', 'dark']) {
+  test(`the ${name} passes axe and does not overflow at 360 and 390, ${colorScheme}`, async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme });
     const page = await context.newPage();
     // The page asks the CDN for the version of the package; the files of this build answer.
     await page.route('https://cdn.jsdelivr.net/**', (route) => route.fulfill({ contentType: 'text/css', body: css }));
-    await page.setContent(starter(version()), { waitUntil: 'load' });
+    await page.setContent(html(), { waitUntil: 'load' });
     await page.addScriptTag({ path: axePath });
     // A transition that is still running on a cold start would be measured half way: let every one end first.
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));

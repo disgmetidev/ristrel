@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip and button group</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Editor</h1>
+<div class="rl-row">
+  <div class="rl-button-group" role="group" aria-label="Alignment">
+    <button class="rl-button" type="button" aria-pressed="true">Left</button>
+    <button class="rl-button" type="button" aria-pressed="false">Center</button>
+    <button class="rl-button" type="button" aria-pressed="false">Right</button>
+  </div>
+  <span class="rl-tip"><button class="rl-button" type="button">Publish</button><span class="rl-tooltip" role="tooltip">Visible to everyone at once</span></span>
+</div>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

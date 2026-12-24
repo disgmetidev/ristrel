@@ -13,26 +13,36 @@ const server = await serve(0);
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', colorScheme: 'light' });
 const encoder = await browser.newPage();
-for (const { name } of recipeList()) {
-  await page.goto(`http://localhost:${server.address().port}/docs/recipes/${name}`, { waitUntil: 'networkidle' });
-  const shot = `data:image/png;base64,${(await page.screenshot()).toString('base64')}`;
-  // The browser scales and encodes, so no image library is needed.
+// The browser scales and encodes, so no image library is needed.
+async function webp(shot, width, height, limit) {
   let data;
   for (const quality of [0.8, 0.7, 0.6, 0.5, 0.4, 0.3]) {
-    const url = await encoder.evaluate(async ([source, q]) => {
+    const url = await encoder.evaluate(async ([source, q, w, h]) => {
       const image = new Image();
       image.src = source;
       await image.decode();
-      const canvas = Object.assign(document.createElement('canvas'), { width: 640, height: 400 });
-      canvas.getContext('2d').drawImage(image, 0, 0, 640, 400);
+      const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+      canvas.getContext('2d').drawImage(image, 0, 0, w, h);
       return canvas.toDataURL('image/webp', q);
-    }, [shot, quality]);
+    }, [shot, quality, width, height]);
     data = Buffer.from(url.split(',')[1], 'base64');
-    if (data.length <= LIMIT) break;
+    if (data.length <= limit) break;
   }
+  return data;
+}
+for (const { name } of recipeList()) {
+  await page.goto(`http://localhost:${server.address().port}/docs/recipes/${name}`, { waitUntil: 'networkidle' });
+  const shot = `data:image/png;base64,${(await page.screenshot()).toString('base64')}`;
+  const data = await webp(shot, 640, 400, LIMIT);
   writeFileSync(new URL(name.replace('.html', '.webp'), out), data);
   console.log(`${name} ${data.length} B`);
 }
+// The page of the home and of the README: the top of the store, taller than a window.
+await page.setViewportSize({ width: 1280, height: 1120 });
+await page.goto(`http://localhost:${server.address().port}/docs/recipes/store.html`, { waitUntil: 'networkidle' });
+await page.$$eval('img', (all) => Promise.all(all.map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })));
+const top = await page.screenshot();
+writeFileSync(new URL('page.webp', out), await webp(`data:image/png;base64,${top.toString('base64')}`, 960, 840, 90 * 1024));
 await browser.close();
 server.close();
 console.log(fileURLToPath(out));

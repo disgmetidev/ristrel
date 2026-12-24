@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steps</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Checkout</h1>
+<ol class="rl-steps" aria-label="Checkout">
+  <li><span>Bag</span></li>
+  <li><span>Address</span></li>
+  <li aria-current="step"><span>Payment</span></li>
+  <li><span>Review</span></li>
+</ol>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

@@ -1527,6 +1527,10 @@
     "component",
     "Gap between the cards of a catalog or the tiles of a row"
   ],
+  "--rl-tile-height": [
+    "component",
+    "Smallest height of a tile that is the child of a spanned column"
+  ],
   "--rl-tiles-item": [
     "component",
     "Width of a tile while the row scrolls"
@@ -1903,6 +1907,10 @@
     "component",
     "Side column width of shell"
   ],
+  "--rl-docs-title": [
+    "component",
+    "Size of the section titles of a documentation page"
+  ],
   "--rl-toc-offset": [
     "component",
     "Offset of toc"
@@ -1938,5 +1946,61 @@
   "--rl-field-min": [
     "component",
     "Narrowest a form field is squeezed to"
+  ],
+  "--rl-text-section": [
+    "primitive",
+    "Size of the title of a band or a split"
+  ],
+  "--rl-section-title": [
+    "component",
+    "Size of the title of a band or a split"
+  ],
+  "--rl-item-media": [
+    "component",
+    "Width of the picture of an rl-item"
+  ],
+  "--rl-checks-mark": [
+    "component",
+    "Color of the tick of a list of what is included"
+  ],
+  "--rl-close-size": [
+    "component",
+    "Width and height of the close button"
+  ],
+  "--rl-close-bg-hover": [
+    "component",
+    "Fill of the close button under the pointer"
+  ],
+  "--rl-button-group-padding": [
+    "component",
+    "Padding at the sides of a button in a group"
+  ],
+  "--rl-tooltip-layer": [
+    "component",
+    "z-index of a tooltip"
+  ],
+  "--rl-tooltip-width": [
+    "component",
+    "Largest width of a tooltip"
+  ],
+  "--rl-tooltip-fg": [
+    "component",
+    "Text color of a tooltip"
+  ],
+  "--rl-tooltip-bg": [
+    "component",
+    "Fill of a tooltip"
+  ],
+  "--rl-tooltip-radius": [
+    "component",
+    "Corner radius of a tooltip"
+  ],
+  "--rl-carousel-gap": [
+    "component",
+    "Space between the slides of a carousel"
+  ],
+  "--rl-carousel-radius": [
+    "component",
+    "Corner radius of the slides of a carousel"
   ]
 }

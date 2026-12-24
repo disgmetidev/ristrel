@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Rooms</h1>
+<section class="rl-carousel" aria-label="Rooms" aria-roledescription="carousel">
+  <ul class="rl-carousel-track" data-rl-columns="2" tabindex="0" aria-label="Slides">
+    <li class="rl-card"><div class="rl-ratio"><div class="rl-placeholder" role="img" aria-label="A room with a view of the garden"></div></div><div class="rl-stack"><h2>Garden room</h2><p>Two beds and a door to the lawn.</p></div></li>
+    <li class="rl-card"><div class="rl-ratio"><div class="rl-placeholder" role="img" aria-label="A room under the roof"></div></div><div class="rl-stack"><h2>Attic</h2><p>One wide bed under the beams.</p></div></li>
+    <li class="rl-card"><div class="rl-ratio"><div class="rl-placeholder" role="img" aria-label="A room with a stove"></div></div><div class="rl-stack"><h2>Stove room</h2><p>The warmest one in January.</p></div></li>
+  </ul>
+  <div class="rl-carousel-bar">
+    <button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="prev">Previous</button>
+    <div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div>
+    <button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="next">Next</button>
+  </div>
+</section>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

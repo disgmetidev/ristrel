@@ -1,7 +1,8 @@
 // The one table of the files of the package: the name in dist, the path to import, the exact CDN address,
 // the gzip weight of the build and what each file holds. Everything is read from package.json and dist/;
 // only the one-line description of each file is written here, and a test checks that none is missing.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { writeText } from './write.js';
 import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
@@ -16,16 +17,18 @@ const CONTENTS = {
   'dist/ristrel.min.css': () => 'The core: tokens, base styles, layout and the components',
   'dist/ristrel-utilities.min.css': () => 'The static utility classes; the generator writes the rest',
   'dist/ristrel-primitives.min.css': () => 'Display type, band, rule, quote, avatar, ratio, grid options',
+  'dist/ristrel-columns.min.css': () => 'Columns, spans, starts and order by size',
   'dist/ristrel-labels.min.css': () => 'Badge, pill, rating',
   'dist/ristrel-surfaces.min.css': () => 'Surface, elevation, glass',
   'dist/ristrel-overlay.min.css': () => 'Media, overlay, scroll row',
   'dist/ristrel-patterns.min.css': () => 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder',
   'dist/ristrel-extras.min.css': () => 'Toast, spinner, pagination, list group',
   'dist/ristrel-screens.min.css': () => 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes',
+  'dist/ristrel-interactive.min.css': () => 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones',
   'dist/ristrel-motion.min.css': () => 'Entry of dialogs, popovers and toasts, and reveal on scroll',
   'dist/ristrel-themes.min.css': () => `${lookCount()} looks and classic, set by data-rl-look`,
   'dist/ristrel-all.min.css': () => 'The core and the optional files above, in layer order, in one file',
-  'behavior/index.js': () => 'The optional behavior module (ES module)',
+  'behavior/index.js': () => 'The entry of the optional behavior: it imports the modules beside it',
   'tokens/tokens.json': () => 'The design tokens as JSON',
 };
 
@@ -56,7 +59,7 @@ export function fileRows(version = JSON.parse(read('package.json')).version) {
 
 export const linkTag = (row) => `<link rel="stylesheet" href="${row.cdn}">`;
 
-// The table written between the markers of the two READMEs and the guide.
+// The table written between the markers of the README and the guide.
 export function filesMarkdown(version) {
   const rows = fileRows(version);
   const head = '| File | Import | CDN address | gzip | Holds |\n| --- | --- | --- | ---: | --- |';
@@ -65,7 +68,7 @@ export function filesMarkdown(version) {
 }
 
 export const MARKERS = ['<!-- files:start -->', '<!-- files:end -->'];
-export const TARGETS = ['README.md', 'packages/ristrel/README.md', 'docs/getting-started.md'];
+export const TARGETS = ['README.md', 'docs/getting-started.md'];
 
 export function withTable(text, version) {
   const [start, end] = MARKERS;
@@ -79,7 +82,7 @@ export function writeTables() {
   const { version } = JSON.parse(read('package.json'));
   for (const target of TARGETS) {
     const url = new URL(`../${target}`, import.meta.url);
-    writeFileSync(url, withTable(readFileSync(url, 'utf8'), version));
+    writeText(url, withTable(readFileSync(url, 'utf8'), version));
   }
 }
 

@@ -5,10 +5,10 @@ The number of properties does not measure quality.
 
 | Level | Count | How to set it |
 |---|---:|---|
-| Primitive: palette and scales | 53 | On `:root` |
+| Primitive: palette and scales | 54 | On `:root` |
 | Semantic: roles shared by components | 30 | Base colors on `:root`; the rest on any element |
-| Component: one component, one state | 402 | On any element; applies to its subtree |
-| Total | 485 | |
+| Component: one component, one state | 417 | On any element; applies to its subtree |
+| Total | 501 | |
 
 Semantic and component hooks are not declared by the library, so a value set on an ancestor reaches the
 component. Properties that start with `--_` are private.
@@ -53,7 +53,7 @@ component. Properties that start with `--_` are private.
 | `--rl-duration-state` | `150ms` | Duration of a state change |
 | `--rl-ease-state` | `cubic-bezier(0.2, 0.7, 0.2, 1)` | Curve of a state change |
 | `--rl-layer-skip` | `1` | Stacking order of the focused skip link |
-| `--rl-measure-page` | `64rem` | Widest page |
+| `--rl-measure-page` | `72rem` | Widest page |
 | `--rl-measure-label` | `12rem` | Width of the label column |
 | `--rl-measure-field` | `32rem` | Widest field |
 | `--rl-measure-grid-min` | `16rem` | Narrowest grid column and default sidebar |
@@ -70,6 +70,7 @@ component. Properties that start with `--_` are private.
 | `--rl-shadow-1` | `0 1px 2px color-mix(in srgb, var(--rl-shade) 10%, transparent)` | Shadow of data-rl-elevation="1": a hairline lift; optional surfaces file |
 | `--rl-shadow-2` | `0 16px 36px -16px color-mix(in srgb, var(--rl-shade) 28%, transparent), 0 1px 2px color-mix(in srgb, var(--rl-shade) 8%, transparent)` | Shadow of data-rl-elevation="2": a raised card |
 | `--rl-shadow-3` | `0 28px 56px -20px color-mix(in srgb, var(--rl-shade) 45%, transparent)` | Shadow of data-rl-elevation="3": a floating panel |
+| `--rl-text-section` | `clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem)` | Size of the title of a band or a split |
 
 ## Semantic
 
@@ -85,8 +86,8 @@ component. Properties that start with `--_` are private.
 | `--rl-radius-button` | `var(--rl-radius-pill)` | Corner of actions |
 | `--rl-radius-field` | `12px` | Corner of fields |
 | `--rl-text-color` | `var(--rl-ink)` | Text of every component |
-| `--rl-link-color` | `var(--rl-accent)` | Links |
-| `--rl-focus-color` | `var(--rl-ink)` | Focus ring everywhere |
+| `--rl-link-color` | `var(--rl-on-accent)` | Links |
+| `--rl-focus-color` | `var(--rl-on-accent)` | Focus ring everywhere |
 | `--rl-hover-bg` | `var(--rl-plane)` | Fill under the pointer |
 | `--rl-active-bg` | `color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground))` | Fill while pressed |
 | `--rl-disabled-fg` | `var(--rl-ink-soft)` | Disabled text |
@@ -161,11 +162,11 @@ component. Properties that start with `--_` are private.
 | `--rl-button-size-small` | `var(--rl-text-sm)` | Small text size |
 | `--rl-button-height-large` | `var(--rl-control-large)` | Large height |
 | `--rl-button-padding-large` | `var(--rl-space-8)` | Large side padding |
-| `--rl-button-bg-hover` | `var(--rl-hover-bg, var(--rl-plane))` | Outline button under the pointer |
+| `--rl-button-bg-hover` | `color-mix(in srgb, var(--rl-on-accent) 14%, transparent)` | Outline button under the pointer |
 | `--rl-button-bg-active` | `var(--rl-active-bg, color-mix(in srgb, var(--rl-ink) 18%, var(--rl-ground)))` | Outline button while pressed |
-| `--rl-button-fg-selected` | `var(--_on)` | Text of solid, pressed and current buttons |
-| `--rl-button-bg-selected` | `var(--rl-accent)` | Fill and outline of solid, pressed and current buttons |
-| `--rl-button-bg-solid-hover` | `color-mix(in srgb, var(--_line) 88%, var(--rl-ink))` | Solid button under the pointer |
+| `--rl-button-fg-selected` | `var(--rl-accent)` | Text of solid, pressed and current buttons |
+| `--rl-button-bg-selected` | `var(--rl-on-accent)` | Fill and outline of solid, pressed and current buttons |
+| `--rl-button-bg-solid-hover` | `color-mix(in srgb, var(--rl-on-accent) 90%, var(--rl-accent))` | Solid button under the pointer |
 | `--rl-button-bg-solid-active` | `color-mix(in srgb, var(--_line) 70%, var(--rl-ink))` | Solid button while pressed |
 | `--rl-button-fg-disabled` | `var(--rl-disabled-fg, var(--rl-ink-soft))` | Disabled text |
 | `--rl-button-bg-disabled` | `var(--rl-disabled-bg, var(--rl-plane))` | Disabled fill |
@@ -174,7 +175,7 @@ component. Properties that start with `--_` are private.
 | `--rl-form-label-width` | `var(--rl-measure-label)` | Widest label column |
 | `--rl-form-column-gap` | `var(--rl-space-4)` | Space after the label column |
 | `--rl-field-gap` | `var(--rl-space-1)` | Space between label, control and message |
-| `--rl-field-width` | `var(--rl-measure-field)` | Widest field |
+| `--rl-field-width` | `100%` | Widest field |
 | `--rl-label-fg` | `var(--rl-text-color, var(--rl-ink))` | Label text |
 | `--rl-label-weight` | `var(--rl-weight-strong)` | Label weight |
 | `--rl-message-size` | `var(--rl-text-sm)` | Help and error text size |
@@ -203,7 +204,7 @@ component. Properties that start with `--_` are private.
 | `--rl-choice-gap` | `var(--rl-space-2)` | Space between box and label |
 | `--rl-choice-height` | `var(--rl-control-small)` | Smallest choice row |
 | `--rl-choice-size` | `1.25rem` | Checkbox and radio size |
-| `--rl-dialog-width` | `28rem` | Widest dialog |
+| `--rl-dialog-width` | `22rem` | Widest dialog |
 | `--rl-dialog-padding` | `var(--rl-space-6)` | Dialog padding |
 | `--rl-dialog-fg` | `var(--rl-text-color, var(--rl-ink))` | Dialog text |
 | `--rl-dialog-bg` | `var(--rl-raised-bg, var(--rl-raised-2))` | Dialog fill |
@@ -409,6 +410,7 @@ component. Properties that start with `--_` are private.
 | `--rl-footer-link` | `inherit` | Color of the links of the footer |
 | `--rl-footer-min` | `10rem` | Narrowest link column of the footer |
 | `--rl-catalog-gap` | `var(--rl-space-4)` | Gap between the cards of a catalog or the tiles of a row |
+| `--rl-tile-height` | `clamp(18rem, 36cqi, 28rem)` | Smallest height of a tile that is the child of a spanned column |
 | `--rl-tiles-item` | `70%` | Width of a tile while the row scrolls |
 | `--rl-tiles-min` | `12rem` | Narrowest tile once the row is a grid |
 | `--rl-touch` | `2.75rem` | Minimum height of the controls of a pattern on a narrow window or a touch screen |
@@ -463,7 +465,7 @@ component. Properties that start with `--_` are private.
 | `--rl-button-decoration-hover` | `none` | Hover of button decoration |
 | `--rl-button-lift` | `-1px` | Distance a button moves on hover of button |
 | `--rl-button-press` | `0.98` | Scale of a pressed button of button |
-| `--rl-button-glow` | `0 10px 24px -10px color-mix(in srgb, var(--_line) 60%, transparent)` | Glow of a solid button or focused field of button |
+| `--rl-button-glow` | `none` | Glow of a solid button or focused field of button |
 | `--rl-input-ring-width` | `var(--rl-edge-base)` | Width of input ring |
 | `--rl-input-ring-offset` | `-1px` | Offset of input ring |
 | `--rl-input-glow` | `0 0 0 4px color-mix(in srgb, var(--rl-accent) 25%, transparent)` | Glow of a solid button or focused field of input |
@@ -503,6 +505,7 @@ component. Properties that start with `--_` are private.
 | `--rl-price-size` | `3.25rem` | Size of price |
 | `--rl-shell-height` | `100vh` | Height of shell |
 | `--rl-shell-side` | `15rem` | Side column width of shell |
+| `--rl-docs-title` | `1.75rem` | Size of the section titles of a documentation page |
 | `--rl-toc-offset` | `5rem` | Offset of toc |
 | `--rl-schedule-time` | `5rem` | Width of the time column of schedule |
 | `--rl-chart-height` | `8rem` | Height of chart |
@@ -512,3 +515,16 @@ component. Properties that start with `--_` are private.
 | `--rl-docs-width` | `90rem` | Widest the documentation layout grows |
 | `--rl-scroll-cover` | `var(--rl-surface-bg, var(--rl-raised))` | Color that hides the scroll shadow of a table region at its end |
 | `--rl-field-min` | `12rem` | Narrowest a form field is squeezed to |
+| `--rl-section-title` | `var(--rl-text-section)` | Size of the title of a band or a split |
+| `--rl-item-media` | `clamp(7rem, 30%, 14rem)` | Width of the picture of an rl-item |
+| `--rl-checks-mark` | `var(--rl-accent)` | Color of the tick of a list of what is included |
+| `--rl-close-size` | `var(--rl-control-small)` | Width and height of the close button |
+| `--rl-close-bg-hover` | `color-mix(in srgb, currentColor 12%, transparent)` | Fill of the close button under the pointer |
+| `--rl-button-group-padding` | `var(--rl-space-4)` | Padding at the sides of a button in a group |
+| `--rl-tooltip-layer` | `20` | z-index of a tooltip |
+| `--rl-tooltip-width` | `16rem` | Largest width of a tooltip |
+| `--rl-tooltip-fg` | `var(--rl-ground)` | Text color of a tooltip |
+| `--rl-tooltip-bg` | `var(--rl-ink)` | Fill of a tooltip |
+| `--rl-tooltip-radius` | `8px` | Corner radius of a tooltip |
+| `--rl-carousel-gap` | `var(--rl-space-4)` | Space between the slides of a carousel |
+| `--rl-carousel-radius` | `var(--rl-radius-card)` | Corner radius of the slides of a carousel |

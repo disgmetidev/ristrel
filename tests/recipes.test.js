@@ -7,6 +7,8 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { serve } from '../scripts/serve.js';
+import { problems } from '../scripts/recipes-check.mjs';
+import { CDN } from '../scripts/recipes-local.mjs';
 import { checkHtml, loadVocabulary } from '../packages/ristrel/cli/check.js';
 
 const engine = process.env.BROWSER ?? 'chromium';
@@ -30,6 +32,23 @@ test('there are twelve recipes: a store, an agency, a SaaS landing, a blog, game
 });
 
 const read = (file) => readFileSync(new URL(`../docs/recipes/${file}`, import.meta.url), 'utf8');
+test('every recipe loads one stylesheet, from the CDN at the version of the package, and has no CSS of its own', () => {
+  for (const file of recipes) assert.deepEqual(problems(read(file)), [], file);
+});
+
+test('recipes-check finds a style element, a style attribute, a local sheet, a second sheet and another version', () => {
+  const page = read('store.html');
+  const link = `<link rel="stylesheet" href="${CDN}dist/ristrel-all.min.css">`;
+  assert.ok(page.includes(link));
+  for (const broken of [
+    page.replace('</head>', '<style>p{color:red}</style></head>'),
+    page.replace('<h1 ', '<h1 style="color:red" '),
+    page.replace(link, '<link rel="stylesheet" href="store.css">'),
+    page.replace(link, `${link}<link rel="stylesheet" href="extra.css">`),
+    page.replace(CDN, CDN.replace(/@[\d.]+\/$/, '@latest/')),
+  ]) assert.notDeepEqual(problems(broken), []);
+});
+
 const assets = readFileSync(new URL('../ASSETS.md', import.meta.url), 'utf8');
 
 test('every recipe says at the top that it is a simulation, and loads the demonstration script', () => {
@@ -200,7 +219,7 @@ test('a link to nowhere and a form say that this is a simulation, and the page d
 test('the store: filters and search hide and show cards, and a bag button raises the counter and says it is not real', async () => {
   const { page, close } = await open('store.html');
   const total = await shown(page, '.rl-catalog > li');
-  assert.equal(total, 4);
+  assert.equal(total, 6);
   await page.click('.rl-pill:has-text("Women")');
   assert.equal(await shown(page, '.rl-catalog > li'), 1);
   assert.equal(await page.getAttribute('.rl-pill:has-text("Women")', 'aria-pressed'), 'true');
@@ -208,6 +227,12 @@ test('the store: filters and search hide and show cards, and a bag button raises
   await page.click('.rl-pill:has-text("All")');
   await page.fill('#search', 'bag');
   assert.equal(await shown(page, '.rl-catalog > li'), 1);
+  // Nothing found: the page says so and offers the way back.
+  await page.fill('#search', 'zzz');
+  assert.equal(await shown(page, '.rl-catalog > li'), 0);
+  assert.equal(await page.locator('[data-sim="empty"]').isVisible(), true);
+  await page.click('[data-sim="clear"]');
+  assert.equal(await page.locator('[data-sim="empty"]').isVisible(), false);
   await page.fill('#search', '');
   assert.equal(await shown(page, '.rl-catalog > li'), total);
   const before = Number(await page.textContent('[data-sim="count"]'));

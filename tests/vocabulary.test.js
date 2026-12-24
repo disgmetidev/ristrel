@@ -25,7 +25,7 @@ describe('the vocabulary', () => {
 
   test('the values listed for an attribute are the values of the CSS', () => {
     const css = ['ristrel-all.min.css'].map((name) => text(`packages/ristrel/dist/${name}`)).join('');
-    for (const { name, values } of v.attributes) for (const value of values) assert.ok(css.includes(`[${name}="${value}"]`), `${name}="${value}"`);
+    for (const { name, values } of v.attributes) for (const value of values) assert.ok(css.includes(`[${name}="${value}"]`) || css.includes(`[${name}~="${value}"]`), `${name}="${value}"`);
     assert.ok(v.attributes.find((a) => a.name === 'data-rl-look').values.length >= 8);
     assert.deepEqual(v.attributes.find((a) => a.name === 'data-rl-collapse').values, ['large', 'small']);
   });

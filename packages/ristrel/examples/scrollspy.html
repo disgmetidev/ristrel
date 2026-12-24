@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page with a current section</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>House rules</h1>
+<div class="rl-sidebar">
+  <nav class="rl-toc" data-rl-spy aria-label="On this page"><a href="#arrival">Arrival</a><a href="#noise">Noise</a><a href="#leaving">Leaving</a></nav>
+  <div class="rl-stack">
+    <section class="rl-stack" id="arrival"><h2>Arrival</h2><p>The door opens at three. The key is in the box beside it.</p></section>
+    <section class="rl-stack" id="noise"><h2>Noise</h2><p>Quiet after eleven. The neighbors work early.</p>
+      <div><button class="rl-button" type="button" data-rl-toggle aria-controls="exceptions">Exceptions</button></div>
+      <p class="rl-surface" id="exceptions" hidden>New Year and the town festival.</p></section>
+    <section class="rl-stack" id="leaving"><h2>Leaving</h2><p>Leave by noon and put the key back in the box.</p></section>
+  </div>
+</div>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

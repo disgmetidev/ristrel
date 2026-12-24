@@ -7,7 +7,7 @@ Example: [screens.html](../examples/screens.html).
 ## Anatomy
 
 - Figures: `div.rl-metric` with `rl-metric-label` and `rl-metric-value`, and an `rl-delta` for the change. `div.rl-stat-band` holds a row of them.
-- Plans: `article.rl-plan` with a heading, `rl-plan-price`, a list and a button.
+- Plans: `article.rl-plan` with a heading, `rl-plan-price`, a list and a button. The list has a tick before each item; `ul.rl-checks` is the same list outside a plan.
 - Segmented control: `div.rl-segmented[role="group"]` of buttons with `aria-pressed`.
 - Frames: `div.rl-shell` is a side column and the work beside it. `div.rl-docs-layout` is a navigation, the text and an `nav.rl-toc`.
 - Time: `ul.rl-schedule` of rows that start with `time`; `ol.rl-timeline` of events.
@@ -26,7 +26,7 @@ Example: [screens.html](../examples/screens.html).
 
 ## Properties
 
-Set on any ancestor: `--rl-metric-*`, `--rl-plan-*`, `--rl-shell-*`, `--rl-chart-*`, `--rl-toc-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
+Set on any ancestor: `--rl-metric-*`, `--rl-plan-*`, `--rl-checks-*`, `--rl-shell-*`, `--rl-chart-*`, `--rl-toc-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
 
 ## Tokens
 

@@ -15,17 +15,20 @@ export function loadVocabulary() {
   const classes = new Set([...css.matchAll(/\.(rl-[a-z0-9-]+)/g)].map((m) => m[1]));
   const values = new Map();
   const bare = new Set();
-  for (const [, name, value] of css.matchAll(/\[(data-rl-[a-z-]+)(?:="([^"]*)")?\]/g)) {
+  // Attributes that take a list of values, such as data-rl-cols="1 md:3": the CSS reads them with ~=.
+  const lists = new Set();
+  for (const [, name, value] of css.matchAll(/\[(data-rl-[a-z-]+)(?:~?="([^"]*)")?\]/g)) {
     if (!values.has(name)) values.set(name, new Set());
     if (value === undefined) bare.add(name); else values.get(name).add(value);
   }
+  for (const [, name] of css.matchAll(/\[(data-rl-[a-z-]+)~=/g)) lists.add(name);
   // Attributes without style: the behavior module reads some; data-rl-sample only marks made-up content.
-  for (const name of ['data-rl-tabs', 'data-rl-validate', 'data-rl-message', 'data-rl-sample', 'data-rl-scroll', 'data-rl-scroll-for']) { if (!values.has(name)) values.set(name, new Set()); bare.add(name); }
+  for (const name of ['data-rl-tabs', 'data-rl-validate', 'data-rl-message', 'data-rl-sample', 'data-rl-scroll', 'data-rl-scroll-for', 'data-rl-spy', 'data-rl-toggle', 'data-rl-dismiss']) { if (!values.has(name)) values.set(name, new Set()); bare.add(name); }
   const tokens = JSON.parse(readFileSync(root('tokens/tokens.json'), 'utf8'));
   const pkg = JSON.parse(readFileSync(root('package.json'), 'utf8'));
   const walk = (directory) => readdirSync(root(directory), { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(`${directory}/${entry.name}`) : [`${directory}/${entry.name}`]));
   const files = new Set([...walk('dist'), ...walk('behavior'), 'tokens/tokens.json', 'package.json']);
-  return { version: pkg.version, name: pkg.name, classes, values, bare, utilities: new Set(utilities(tokens).keys()), files };
+  return { version: pkg.version, name: pkg.name, classes, values, bare, lists, utilities: new Set(utilities(tokens).keys()), files };
 }
 
 // ---- a small tolerant HTML reader: tags, attributes, text of style and script ----
@@ -136,7 +139,7 @@ export function checkHtml(html, vocabulary) {
       const allowed = vocabulary.values.get(key);
       if (allowed.size === 0) continue;
       if (value === '' && vocabulary.bare.has(key)) continue;
-      if (!allowed.has(value)) { const near = closest(value, [...allowed], 2); add('error', node.line, 'invalid-value', `${key}="${value}" is not a value of ${key}; they are ${[...allowed].join(', ')}${near ? `. Did you mean ${near}?` : ''}`); }
+      for (const part of vocabulary.lists.has(key) ? value.split(/\s+/).filter(Boolean) : [value]) if (!allowed.has(part)) { const near = closest(part, [...allowed], 2); add('error', node.line, 'invalid-value', `${key}="${part}" is not a value of ${key}; they are ${[...allowed].join(', ')}${near ? `. Did you mean ${near}?` : ''}`); }
     }
   });
 
@@ -145,6 +148,8 @@ export function checkHtml(html, vocabulary) {
     const above = ancestors(node);
     if (hasClass(node, 'rl-page') && above.some((a) => hasClass(a, 'rl-band'))) add('warning', node.line, 'page-in-band', 'rl-page inside rl-band adds a second column: the band already keeps its content at page width');
     if (hasClass(node, 'rl-table') && node.tag === 'table' && !above.some((a) => a.attrs.role === 'region')) add('warning', node.line, 'table-region', 'a table wider than a phone scrolls the whole page: wrap it in a div with role="region", tabindex="0" and an aria-label');
+    if (node.attrs['data-rl-cols'] !== undefined && /:/.test(node.attrs['data-rl-cols'] + (node.children.map((c) => c.attrs['data-rl-span'] ?? '').join(' '))) && !above.some((a) => ['rl-page', 'rl-band', 'rl-form', 'rl-shell', 'rl-docs-layout', 'rl-carousel'].some((name) => hasClass(a, name)))) add('warning', node.line, 'columns-without-container', 'the sizes of data-rl-cols and data-rl-span are widths of a container, and nothing above this grid is one: put it in an rl-band or an rl-page');
+    for (const name of ['data-rl-span', 'data-rl-start']) if (/[:]|^(?:[3-9]|1[0-2])\b/.test(node.attrs[name] ?? '') && node.parent?.attrs['data-rl-cols'] === undefined) add('warning', node.line, 'span-without-columns', `${name}="${node.attrs[name]}" does nothing: the parent is not a grid with data-rl-cols`);
     if (hasClass(node, 'rl-page') && above.some((a) => hasClass(a, 'rl-page'))) add('warning', node.line, 'page-in-page', 'rl-page inside rl-page: use rl-stack for the inner block');
     if (hasClass(node, 'rl-band') && above.some((a) => hasClass(a, 'rl-page'))) add('warning', node.line, 'band-in-page', 'rl-band inside rl-page stops at the column of the page and does not reach the edges of the window; put the bands outside rl-page');
     if (hasClass(node, 'rl-button') && node.parent && hasClass(node.parent, 'rl-stack') && node.attrs['data-rl-justify'] === undefined && node.attrs['data-rl-anchor'] === undefined && node.parent.attrs['data-rl-anchor'] === undefined && node.attrs.type !== 'submit' && !above.some((a) => a.tag === 'dialog') && !(node.parent.parent && hasClass(node.parent.parent, 'rl-split'))) add('note', node.line, 'stretched-button', 'a button that is a child of rl-stack fills the line; data-rl-justify="start" gives it its own width');

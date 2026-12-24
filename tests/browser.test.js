@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 import { readdirSync, readFileSync } from 'node:fs';
 import { serve } from '../scripts/serve.js';
 import { ratio } from '../scripts/contrast.js';
+import { MODULES } from '../scripts/build.js';
 
 // BROWSER picks the engine. OLD_ENGINES=1 uses builds that predate invoker commands and anchor positioning.
 const engine = process.env.BROWSER ?? 'chromium';
@@ -637,7 +638,7 @@ describe('the CommonJS build', () => {
       stop();
       return [Object.keys(module.exports).sort().join(), on, document.querySelector('#box a').getAttribute('role')];
     });
-    assert.deepEqual(roles, ['init,initInvokers,initScroll,initTabs,initValidation,toast', 'tab', null]);
+    assert.deepEqual(roles, [['init', ...MODULES.filter((name) => name !== 'emit').map((name) => ({ toast: 'toast', tooltip: 'initTooltips' })[name] ?? `init${name[0].toUpperCase()}${name.slice(1)}`)].sort().join(), 'tab', null]);
   }));
 });
 
@@ -775,10 +776,12 @@ describe('what the documentation says about layers and columns', () => {
     assert.equal(await page.$eval('.rl-button', (button) => getComputedStyle(button).backgroundColor), 'rgb(4, 5, 6)');
   }));
 
-  test('four columns need 68.5rem and fall to three in a page; a smaller minimum gives four', () => open('grid.html', {}, async (page) => {
+  test('four columns need 68.5rem: a page of 1280 px holds them and one of 1100 px holds three; a smaller minimum gives four', () => open('grid.html', {}, async (page) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.evaluate(() => document.body.insertAdjacentHTML('beforeend', '<main class="rl-page" id="probe"><ul class="rl-grid" data-rl-columns="4"><li>1</li><li>2</li><li>3</li><li>4</li></ul></main>'));
     const columns = () => page.$eval('#probe .rl-grid', (grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
+    assert.equal(await columns(), 4);
+    await page.setViewportSize({ width: 1100, height: 900 });
     assert.equal(await columns(), 3);
     await page.evaluate(() => document.getElementById('probe').style.setProperty('--rl-grid-column-min', '12rem'));
     assert.equal(await columns(), 4);

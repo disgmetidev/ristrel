@@ -4,6 +4,8 @@
     position: fixed; inset: auto var(--rl-space-4) var(--rl-space-4) auto; margin: 0; max-inline-size: min(24rem, calc(100vw - 2 * var(--rl-space-4)));
     padding: var(--rl-space-3) var(--rl-space-4); color: var(--rl-ink); background: var(--rl-raised-bg, var(--rl-raised-2)); border: var(--rl-edge-thin) solid var(--rl-toast-border, var(--rl-line-strong)); border-radius: var(--rl-toast-radius, var(--rl-radius-tile)); box-shadow: var(--rl-toast-shadow, var(--rl-shadow-3));
   }
+  .rl-toast[data-rl-tone="ok"] { color: var(--rl-ok-ink); background: var(--rl-ok-bg); }
+  .rl-toast[data-rl-tone="warn"] { color: var(--rl-warn-ink); background: var(--rl-warn-bg); }
   .rl-toast:not(:popover-open) { display: none; }
 
   /* A ring that turns while something loads. Give it role="status" and a label. With reduced motion it stands still. */

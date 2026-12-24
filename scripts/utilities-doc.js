@@ -1,5 +1,6 @@
 // Rewrites the part of docs/components/utilities.md that lists the classes, from the generator and the static file.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import { writeText } from './write.js';
 import { categorized, MEDIA, STATIC_UTILITIES } from '../packages/ristrel/cli/utilities.js';
 
 const root = new URL('../', import.meta.url);
@@ -36,5 +37,5 @@ export function writeUtilitiesDoc() {
   const start = text.indexOf(START);
   const end = text.indexOf(END);
   if (start < 0 || end < 0) throw new Error('docs/components/utilities.md has no utilities markers');
-  writeFileSync(file, `${text.slice(0, start + START.length)}\n${utilitiesTable()}\n${text.slice(end)}`);
+  writeText(file, `${text.slice(0, start + START.length)}\n${utilitiesTable()}\n${text.slice(end)}`);
 }

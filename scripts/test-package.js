@@ -30,6 +30,9 @@ try {
   console.log(`tarball ${filename}, ${paths.length} files:\n  ${paths.join('\n  ')}`);
   for (const path of paths) assert.match(path, /^(behavior|cli|dist|examples|tokens)\/|^(package\.json|README\.md|LICENSE|CHANGELOG\.md|llms\.txt|llms-full\.txt)$/);
 
+  // Every file of the exports is in the tarball: a build that lost one must not be published.
+  const targets = (value) => (typeof value === 'string' ? [value] : Object.values(value).flatMap(targets));
+  for (const path of targets(JSON.parse(readFileSync(join(root, 'packages/ristrel/package.json'), 'utf8')).exports)) if (!path.includes('*')) assert.ok(paths.includes(path.replace('./', '')), `${path} is in the tarball`);
   const examples = readdirSync(join(root, 'packages/ristrel/examples'));
   assert.ok(examples.length >= 9, 'there are examples');
   for (const name of examples) assert.ok(paths.includes(`examples/${name}`), `examples/${name} is in the tarball`);

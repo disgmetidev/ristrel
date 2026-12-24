@@ -1,12 +1,14 @@
 // Browser tests in Firefox and WebKit, current and pre-invoker-command builds.
-// Needs `npm run setup:engines` once.
+// Needs `npm run setup:engines` once. To run only some: node scripts/test-engines.js firefox webkit-older
 import { spawnSync } from 'node:child_process';
 import { browsersPath, engines, engineSets } from './engines.js';
 
+const chosen = process.argv.slice(2);
 const summary = [];
 for (const set of engineSets) {
   for (const engine of engines) {
     const { browserVersion, revision } = set.pinned[engine];
+    if (chosen.length && !chosen.includes(`${engine}${set.old ? '-older' : ''}`)) continue;
     const label = `${engine} ${browserVersion} (build ${revision}${set.old ? ', older' : ''})`;
     console.log(`\n== ${label}`);
     const run = spawnSync(process.execPath, ['--test', '--test-concurrency=1', 'tests/browser.test.js', 'tests/nesting.test.js', 'tests/patterns.test.js', 'tests/recipes.test.js', 'tests/support.test.js', 'tests/direction.test.js', 'web/tests/site.test.js', 'web/tests/next.test.js', 'web/tests/rtl.test.js'], {

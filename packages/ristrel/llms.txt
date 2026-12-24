@@ -1,11 +1,11 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.7.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.8.0.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 ```
 
 ## A complete page
@@ -19,7 +19,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -58,32 +58,39 @@ Each page is made with `ristrel-all.min.css` only. Its buttons, forms and links 
 
 Two things agents got wrong without a rule: a class that starts with `rl-` must be in this list, so a hook for a script gets a name without the prefix (or a `data-` attribute) and a thing that shows or hides uses the attribute `hidden`; and a table goes in a `div` with `role="region"`, `tabindex="0"` and an `aria-label`, as in the recipes, so a wide table scrolls inside it. A button that shows only an initial or an icon keeps its visible text inside its `aria-label`.
 
-- [Halftone: agency recipe](https://disgmetidev.github.io/ristrel/recipes/agency.html): A studio or agency: a hero over a picture, projects, a contact form. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/agency.html
+- [Halftone: agency recipe](https://disgmetidev.github.io/ristrel/recipes/agency.html): A studio or agency: a hero beside a picture, projects of different sizes, a contact form. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/agency.html
 - [Field Notes: blog recipe](https://disgmetidev.github.io/ristrel/recipes/blog.html): A blog or magazine: a featured article, a list, a reading column. Look `editorial`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/blog.html
-- [Frontier Summit: conference](https://disgmetidev.github.io/ristrel/recipes/conference.html): A conference or event: a schedule in tabs, a venue, tickets and registration. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/conference.html
-- [Saltbox: cooking recipe](https://disgmetidev.github.io/ristrel/recipes/cooking.html): A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/cooking.html
-- [Nightclass: online courses](https://disgmetidev.github.io/ristrel/recipes/courses.html): Online courses: a catalog, lessons with a progress bar, plans. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/courses.html
+- [Plain Text 26: conference recipe](https://disgmetidev.github.io/ristrel/recipes/conference.html): A conference or event: a schedule in tabs, a venue, tickets and registration. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/conference.html
+- [Tuesday Table: cooking recipe](https://disgmetidev.github.io/ristrel/recipes/cooking.html): A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/cooking.html
+- [Handmade School: courses recipe](https://disgmetidev.github.io/ristrel/recipes/courses.html): Online courses: a catalog, lessons with a progress bar, plans. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/courses.html
 - [Beacon: dashboard recipe](https://disgmetidev.github.io/ristrel/recipes/dashboard.html): A dashboard: figures that update, a table, side navigation. Look `dark-security`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/dashboard.html
-- [Pixelpit: game server hosting recipe](https://disgmetidev.github.io/ristrel/recipes/hosting.html): Game server hosting: plans with a billing switch, a live status table. Look `dark-dev`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/hosting.html
-- [The Meridian Post: news recipe](https://disgmetidev.github.io/ristrel/recipes/news.html): A news site: a front page with a lead story, sections, a ticker. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/news.html
-- [Ember and Oak: restaurant](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, opening hours, a booking dialog, questions. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
+- [Pixelpit: game hosting recipe](https://disgmetidev.github.io/ristrel/recipes/hosting.html): Game server hosting: games in a carousel, a price that follows a slider, a status table. Look `dark-dev`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/hosting.html
+- [The Meridian Post: news recipe](https://disgmetidev.github.io/ristrel/recipes/news.html): A news site: a front page with a lead story, the last hour, sections, a letter to sign up for. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/news.html
+- [Ember: restaurant recipe](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, opening hours, a booking dialog. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
 - [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
-- [Ledgerline: sign in and settings](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
-- [Nova Wear: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a catalog with filters, a bag in a side panel, a product page. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
+- [Ledgerline: sign in and settings recipe](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
+- [Northfold: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
 
 ## Examples
 
 Each is a whole page with no CSS of its own.
 
 - Accordion: `accordion.html` in examples/ of the npm package
+- Carousel: `carousel.html` in examples/ of the npm package
+- Columns by size: `columns.html` in examples/ of the npm package
 - Confirm dialog: `confirm-dialog.html` in examples/ of the npm package
 - Avatars and empty state: `empty-state.html` in examples/ of the npm package
 - Dropdown menu: `menu.html` in examples/ of the npm package
+- Dialog with a form: `modal.html` in examples/ of the npm package
+- Navigation bar: `navbar.html` in examples/ of the npm package
 - Pagination and progress: `pagination.html` in examples/ of the npm package
+- Page with a current section: `scrollspy.html` in examples/ of the npm package
 - Sign-in form: `sign-in.html` in examples/ of the npm package
 - Status table: `status-table.html` in examples/ of the npm package
+- Steps: `steps.html` in examples/ of the npm package
 - Tabs and segmented control: `tabs.html` in examples/ of the npm package
 - Toasts: `toasts.html` in examples/ of the npm package
+- Tooltip and button group: `tooltip.html` in examples/ of the npm package
 - Application shell: `app-shell.html` in docs/screens of the repository
 - Component page: `component-page.html` in docs/screens of the repository
 - Dashboard: `dashboard.html` in docs/screens of the repository

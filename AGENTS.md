@@ -1,6 +1,6 @@
 # Building with Ristrel
 
-For an AI agent that writes HTML with @disgmetidev/ristrel 0.7.0. The full vocabulary is in `packages/ristrel/llms-full.txt` (or https://disgmetidev.github.io/ristrel/llms-full.txt). Read it before you write markup.
+For an AI agent that writes HTML with @disgmetidev/ristrel 0.8.0. The full vocabulary is in `packages/ristrel/llms-full.txt` (or https://disgmetidev.github.io/ristrel/llms-full.txt). Read it before you write markup.
 
 ## Rules
 
@@ -22,7 +22,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -36,7 +36,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -49,7 +49,17 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
 | Need | Use |
 | --- | --- |
 | A side panel for a cart or a filter | `dialog.rl-dialog` with `data-rl-side="end"`, opened by `command="show-modal"` and `commandfor` |
-| A mobile menu | `rl-header` with `rl-menu-button` and a `dialog.rl-dialog` with `data-rl-side="start"` |
+| A mobile menu | `rl-header` with a `nav.rl-nav` that has `popover` and an `id`, and an `rl-menu-button` with `popovertarget`: the links are written once. `data-rl-side="end"` on the `nav` makes it a side panel |
+| A set number of columns at each size | `rl-grid` with `data-rl-cols="1 sm:2 lg:4"`; for twelve columns `data-rl-cols="12"` and `data-rl-span="12 md:8"` on each child |
+| A centered block of text | `rl-stack` with `data-rl-align="center"` |
+| A title at one end and a link at the other | `rl-row` with `data-rl-justify="between"` |
+| A picture beside a short text, at any width | `rl-item`, with the picture first |
+| Slides | `rl-carousel` with an `rl-carousel-track` and an `rl-carousel-bar`; needs `init` |
+| A tooltip | `rl-tip` around the control and a `span.rl-tooltip` with `role="tooltip"` |
+| A dropdown menu | `div.rl-popover` with `popover` and a list, opened by `popovertarget` |
+| The steps of a process | `ol.rl-steps` with `aria-current="step"` |
+| A list of what is included | `ul.rl-checks`; the list of an `rl-plan` has the ticks already |
+| A message after an action | `toast(text)` from the behavior module, or an `rl-notice` with `data-rl-tone="ok"` |
 | Filters | `rl-pill` buttons with `aria-pressed` inside `rl-toolbar` |
 | A label such as New or Sold out | `rl-badge`, with `data-rl-tone="accent"` or `"alert"` |
 | A star rating | `rl-rating` with `data-rl-value` and an `aria-label` |
@@ -69,33 +79,42 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
 
 ## Files
 
-- `dist/ristrel.css` (9,470 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.css
-- `dist/ristrel.min.css` (7,079 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel.min.css
-- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-utilities.min.css
-- `dist/ristrel-primitives.min.css` (1,191 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-primitives.min.css
-- `dist/ristrel-labels.min.css` (1,157 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-labels.min.css
-- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-surfaces.min.css
-- `dist/ristrel-overlay.min.css` (1,055 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-overlay.min.css
-- `dist/ristrel-patterns.min.css` (2,170 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-patterns.min.css
-- `dist/ristrel-extras.min.css` (763 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-extras.min.css
-- `dist/ristrel-screens.min.css` (2,604 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-screens.min.css
-- `dist/ristrel-motion.min.css` (327 B gzip): Entry of dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-motion.min.css
-- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-themes.min.css
-- `dist/ristrel-all.min.css` (16,273 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css
-- `behavior/index.js` (267 B gzip): The optional behavior module (ES module). https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js
-- `tokens/tokens.json` (1,148 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/tokens/tokens.json
+- `dist/ristrel.css` (9,469 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel.css
+- `dist/ristrel.min.css` (7,078 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,528 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-columns.min.css` (933 B gzip): Columns, spans, starts and order by size. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-columns.min.css
+- `dist/ristrel-labels.min.css` (1,157 B gzip): Badge, pill, rating. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (1,055 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (2,554 B gzip): Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-extras.min.css` (802 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-extras.min.css
+- `dist/ristrel-screens.min.css` (2,806 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-screens.min.css
+- `dist/ristrel-interactive.min.css` (2,285 B gzip): Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-interactive.min.css
+- `dist/ristrel-motion.min.css` (327 B gzip): Entry of dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-motion.min.css
+- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (19,455 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css
+- `behavior/index.js` (373 B gzip): The entry of the optional behavior: it imports the modules beside it. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js
+- `tokens/tokens.json` (1,147 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/tokens/tokens.json
 
 ## Examples to copy
 
 - Accordion: `accordion.html` in examples/ of the npm package
+- Carousel: `carousel.html` in examples/ of the npm package
+- Columns by size: `columns.html` in examples/ of the npm package
 - Confirm dialog: `confirm-dialog.html` in examples/ of the npm package
 - Avatars and empty state: `empty-state.html` in examples/ of the npm package
 - Dropdown menu: `menu.html` in examples/ of the npm package
+- Dialog with a form: `modal.html` in examples/ of the npm package
+- Navigation bar: `navbar.html` in examples/ of the npm package
 - Pagination and progress: `pagination.html` in examples/ of the npm package
+- Page with a current section: `scrollspy.html` in examples/ of the npm package
 - Sign-in form: `sign-in.html` in examples/ of the npm package
 - Status table: `status-table.html` in examples/ of the npm package
+- Steps: `steps.html` in examples/ of the npm package
 - Tabs and segmented control: `tabs.html` in examples/ of the npm package
 - Toasts: `toasts.html` in examples/ of the npm package
+- Tooltip and button group: `tooltip.html` in examples/ of the npm package
 - Application shell: `app-shell.html` in docs/screens of the repository
 - Component page: `component-page.html` in docs/screens of the repository
 - Dashboard: `dashboard.html` in docs/screens of the repository

@@ -16,8 +16,8 @@ stop();
 
 In CommonJS use `require('@disgmetidev/ristrel/behavior')`. The module has types.
 
-`init(root, options)` looks for elements inside `root`, not `root` itself, and runs the three parts below.
-You can call each one alone.
+`init(root, options)` looks for elements inside `root`, not `root` itself, and runs every part below except `toast`.
+You can call each one alone, or import it alone: `@disgmetidev/ristrel/behavior/carousel` loads that module and nothing else of the behavior but the helper that sends events.
 
 | Function | What it does |
 |---|---|
@@ -25,9 +25,35 @@ You can call each one alone.
 | `initValidation(root, options)` | Writes the message of a failed control into its `rl-error` element and sets `aria-invalid` and `aria-describedby` |
 | `initInvokers(root)` | Makes `command="show-modal"` and `command="close"` with `commandfor` work in browsers that lack them |
 | `initScroll(root)` | Makes the buttons with `data-rl-scroll="prev"` and `"next"` and `data-rl-scroll-for` move an `rl-scroll-row` by nearly one screen |
-| `toast(text, options)` | Shows a short message in a live region and removes it after `options.ms` (4000 by default); returns the element |
+| `initEvents(root)` | Sends `rl:open` and `rl:close` for each dialog, popover and `details` |
+| `initMenu(root)` | Moves in a popover menu with the arrow keys, Home and End, and closes it when an item is chosen |
+| `initTooltips(root)` | Ties an `rl-tooltip` to its control, closes it with Escape and keeps it inside the window |
+| `initCarousel(root)` | Connects the buttons of an `rl-carousel` and fills its dots |
+| `initSpy(root)` | Marks the link of the section in view in a `nav` with `data-rl-spy` |
+| `initCollapse(root)` | Makes a button with `data-rl-toggle` show and hide the region of its `aria-controls` |
+| `initDismiss(root)` | Makes a button with `data-rl-dismiss` remove the notice, card or surface it is in |
+| `toast(text, options)` | Shows a short message in a live region and removes it after `options.ms` (4000 by default); `options.tone` is `ok` or `warn`; returns the element |
 
 `stop()` restores the original markup.
+
+## Events
+
+The events start at the element that changed and bubble to the document. The values are in `event.detail`.
+
+| Event | From | Detail | `preventDefault()` |
+|---|---|---|---|
+| `rl:open` | A dialog, a popover, a `details` or the region of a `data-rl-toggle` | `kind`: `dialog`, `popover`, `details` or `collapse` | Only for `collapse` |
+| `rl:close` | The same, and a notice closed with `data-rl-dismiss` | `kind`, which can also be `dismiss`; `returnValue` for a dialog | For `collapse` and `dismiss` |
+| `rl:change` | A list of tabs, a carousel or a `nav` with `data-rl-spy` | `index` and `id` for tabs, `index` for a carousel, `id` for the section | No |
+
+```js
+document.addEventListener('rl:close', (event) => {
+  if (event.target.id === 'confirm' && event.detail.returnValue === 'delete') removeServer();
+});
+```
+
+There is no method to open or close: the elements have their own. `dialog.showModal()`, `element.showPopover()` and
+`details.open = true` send the same events.
 
 ## Messages
 
@@ -50,9 +76,9 @@ Without a document, every call does nothing. The module can be imported on a ser
 
 ## Limitations
 
-The components emit no custom events and expose no methods. A component that needs script is written to
-keep its links and panels usable without it.
+The parts of a page added after `init` are not seen by tabs, carousels, tooltips and scrollspy: call `init` again on the new part.
+Menus, notices, dialogs and the events work for elements added later.
 
 ## Related
 
-[Tabs](tabs.md), [form](form.md), [dialog](dialog.md).
+[Tabs](tabs.md), [form](form.md), [dialog](dialog.md), [carousel](carousel.md), [tooltip](tooltip.md), [scrollspy](scrollspy.md).

@@ -1,4 +1,6 @@
 // Turns a list of in-page links into a tab list (WAI-ARIA APG tabs, automatic activation).
+import { emit } from './emit.js';
+
 let count = 0;
 
 function enhance(list, signal) {
@@ -23,12 +25,16 @@ function enhance(list, signal) {
     panels[i].tabIndex = 0;
   });
 
-  function select(index) {
+  let selected = -1;
+  function select(index, byPerson) {
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-selected', String(i === index));
       tab.tabIndex = i === index ? 0 : -1;
       panels[i].hidden = i !== index;
     });
+    const changed = byPerson && index !== selected;
+    selected = index;
+    if (changed) emit(list, 'change', { index, id: panels[index].id });
   }
   const fromHash = tabs.findIndex((tab) => tab.hash === list.ownerDocument.location.hash);
   select(Math.max(fromHash, 0));
@@ -37,7 +43,7 @@ function enhance(list, signal) {
     const index = tabs.indexOf(event.target.closest('a'));
     if (index < 0) return;
     event.preventDefault();
-    select(index);
+    select(index, true);
   }, { signal });
 
   list.addEventListener('keydown', (event) => {
@@ -50,7 +56,7 @@ function enhance(list, signal) {
     if (current < 0 || !(event.key in targets)) return;
     event.preventDefault();
     const next = (targets[event.key] + tabs.length) % tabs.length;
-    select(next);
+    select(next, true);
     tabs[next].focus();
   }, { signal });
 

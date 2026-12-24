@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-rl-look="dark-dev">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ferry: releases</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#main">Skip to content</a>
+<div class="rl-docs-layout">
+  <nav class="rl-nav" aria-label="Sections">
+    <ul class="rl-stack">
+      <li><a href="#latest" aria-current="page">Latest release</a></li>
+      <li><a href="#figures">Last month</a></li>
+      <li><a href="#downloads">Downloads</a></li>
+      <li><a href="#earlier">Earlier releases</a></li>
+      <li><a href="#mirrors">Mirrors</a></li>
+      <li><a href="#problems">Known problems</a></li>
+    </ul>
+  </nav>
+
+  <main class="rl-stack" id="main" data-rl-sample>
+    <h1>ferry releases</h1>
+    <p class="rl-lead">Copy files to a server from the command line.</p>
+
+    <section class="rl-stack" id="latest" aria-labelledby="latest-title">
+      <h2 id="latest-title">Latest release</h2>
+      <div class="rl-stack">
+        <ul class="rl-segmented" data-rl-tabs aria-label="Release channel" data-rl-justify="start">
+          <li><a class="rl-button" href="#stable">Stable</a></li>
+          <li><a class="rl-button" href="#nightly">Nightly</a></li>
+        </ul>
+
+        <section class="rl-stack" id="stable">
+          <article class="rl-release">
+            <h3>3.2.0</h3>
+            <p>Released <time datetime="2026-12-15">15 December 2026</time></p>
+            <ul>
+              <li><span class="rl-chip" data-rl-tone="ok">Added</span><span>A <code>--resume</code> flag continues an interrupted copy.</span></li>
+              <li><span class="rl-chip" data-rl-tone="warn">Changed</span><span>Checksums are verified by default.</span></li>
+              <li><span class="rl-chip" data-rl-tone="accent">Fixed</span><span>File names with spaces are no longer split on the server.</span></li>
+            </ul>
+          </article>
+          <div class="rl-code">
+            <div class="rl-code-head">Install stable <button class="rl-button" data-rl-size="small" type="button" data-copy="install-stable">Copy</button></div>
+            <pre tabindex="0" role="region" aria-label="Stable install command"><code id="install-stable">curl -fsSL https://example.com/ferry/install.sh | sh</code></pre>
+          </div>
+        </section>
+
+        <section class="rl-stack" id="nightly">
+          <article class="rl-release">
+            <h3>3.3.0-nightly</h3>
+            <p>Built <time datetime="2026-12-22">22 December 2026</time>. Not for production.</p>
+            <ul>
+              <li><span class="rl-chip" data-rl-tone="ok">Added</span><span>Parallel copies with <code>--jobs</code>.</span></li>
+              <li><span class="rl-chip" data-rl-tone="warn">Changed</span><span>The progress bar shows the time left.</span></li>
+              <li><span class="rl-chip" data-rl-tone="accent">Fixed</span><span>Symbolic links keep their target.</span></li>
+            </ul>
+          </article>
+          <div class="rl-code">
+            <div class="rl-code-head">Install nightly <button class="rl-button" data-rl-size="small" type="button" data-copy="install-nightly">Copy</button></div>
+            <pre tabindex="0" role="region" aria-label="Nightly install command"><code id="install-nightly">curl -fsSL https://example.com/ferry/install.sh | sh -s -- --nightly</code></pre>
+          </div>
+        </section>
+      </div>
+      <p class="rl-muted" id="copy-status" role="status"></p>
+    </section>
+
+    <section class="rl-stack" id="figures" aria-labelledby="figures-title">
+      <h2 id="figures-title">Last month</h2>
+      <div class="rl-stat-band">
+        <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Downloads</span><span class="rl-metric-value">18,420 <span class="rl-delta" data-rl-tone="ok">+8%</span></span></div></div>
+        <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Open issues</span><span class="rl-metric-value">37 <span class="rl-delta" data-rl-tone="ok">-5</span></span></div></div>
+        <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median time to close</span><span class="rl-metric-value">3 days</span></div></div>
+        <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Contributors</span><span class="rl-metric-value">24</span></div></div>
+      </div>
+    </section>
+
+    <section class="rl-surface rl-stack" id="downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title">Downloads per week</h2>
+      <svg class="rl-chart-bar" viewBox="0 0 120 60" preserveAspectRatio="none" role="img" aria-label="Downloads in the last five weeks, rising from 3,100 to 4,400; values in the table below">
+        <rect x="4" y="22" width="14" height="38"/>
+        <rect x="28" y="19" width="14" height="41"/>
+        <rect x="52" y="17" width="14" height="43"/>
+        <rect x="76" y="12" width="14" height="48"/>
+        <rect x="100" y="6" width="14" height="54"/>
+      </svg>
+      <div role="region" tabindex="0" aria-label="Downloads by week">
+        <table class="rl-table">
+          <thead><tr><th scope="col">Week of</th><th scope="col" class="rl-align-end">Downloads</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">16 November</th><td class="rl-align-end">3,100</td></tr>
+            <tr><th scope="row">23 November</th><td class="rl-align-end">3,350</td></tr>
+            <tr><th scope="row">30 November</th><td class="rl-align-end">3,500</td></tr>
+            <tr><th scope="row">7 December</th><td class="rl-align-end">3,900</td></tr>
+            <tr><th scope="row">14 December</th><td class="rl-align-end">4,400</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rl-stack" id="earlier" aria-labelledby="earlier-title">
+      <h2 id="earlier-title">Earlier releases</h2>
+      <ol class="rl-timeline">
+        <li><strong>3.1.0</strong><p><time datetime="2026-10-06">6 October 2026</time>. Bandwidth limit option.</p></li>
+        <li><strong>3.0.0</strong><p><time datetime="2026-07-21">21 July 2026</time>. New configuration file format.</p></li>
+        <li><strong>2.8.0</strong><p><time datetime="2026-04-02">2 April 2026</time>. Support for jump hosts.</p></li>
+      </ol>
+    </section>
+
+    <section class="rl-stack" id="mirrors" aria-labelledby="mirrors-title">
+      <h2 id="mirrors-title">Mirrors</h2>
+      <div role="region" tabindex="0" aria-label="Mirror status">
+        <table class="rl-table">
+          <thead><tr><th scope="col">Mirror</th><th scope="col">State</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Europe</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td></tr>
+            <tr><th scope="row">North America</th><td><span class="rl-chip" data-rl-tone="ok">Online</span></td></tr>
+            <tr><th scope="row">South America</th><td><span class="rl-chip" data-rl-tone="warn">Syncing</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rl-stack" id="problems" aria-labelledby="problems-title">
+      <h2 id="problems-title">Known problems</h2>
+      <div class="rl-empty">
+        <h3>No known problems</h3>
+        <p>Nothing is open against the latest stable release.</p>
+        <a class="rl-button" href="https://example.com/ferry/issues">Report a problem</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
+  init(document);
+</script>
+<script>
+  // The library has no copy behavior.
+  const status = document.getElementById('copy-status');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+        status.textContent = 'Command copied.';
+      } catch {
+        status.textContent = 'Could not copy. Select the command and copy it by hand.';
+      }
+    });
+  });
+</script>
+</body>
+</html>

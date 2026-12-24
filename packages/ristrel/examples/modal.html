@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog with a form</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Team</h1>
+<div class="rl-notice" data-rl-tone="ok"><p>Ana joined the team.</p><button class="rl-close" type="button" data-rl-dismiss aria-label="Close this notice"></button></div>
+<div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button" command="show-modal" commandfor="invite">Invite someone</button></div>
+<dialog class="rl-dialog" id="invite" aria-labelledby="invite-title">
+  <form class="rl-stack" method="dialog">
+    <div class="rl-dialog-head"><h2 id="invite-title">Invite someone</h2><button class="rl-close" type="button" command="close" commandfor="invite" aria-label="Close"></button></div>
+    <div class="rl-field"><label class="rl-label" for="invite-email">Email</label><input class="rl-input" id="invite-email" type="email" autocomplete="off"><span class="rl-help">They get a link that lasts seven days.</span></div>
+    <div class="rl-dialog-foot"><button class="rl-button" value="cancel">Cancel</button><button class="rl-button" data-rl-emphasis="solid" value="send">Send the invitation</button></div>
+  </form>
+</dialog>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

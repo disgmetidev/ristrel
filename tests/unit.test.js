@@ -11,6 +11,7 @@ import { checkVariables, problemsIn, renderVariables } from '../scripts/variable
 import { utilities, utilityCss, usedClasses, scan, STATIC_UTILITIES } from '../packages/ristrel/cli/utilities.js';
 import { tokens, contrastFailures } from '../scripts/contrast.js';
 import { cdnProblems, fileRows } from '../scripts/files.js';
+import { MODULES } from '../scripts/build.js';
 
 const root = new URL('..', import.meta.url);
 const text = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -55,14 +56,14 @@ test('SURFACE.md lists exactly the public names in the sources', () => {
 
 test('size budget: CSS and behavior stay under their gzip limits', () => {
   const size = (path) => gzipSync(readFileSync(new URL(path, root)), { level: 9 }).length;
-  const behavior = ['index', 'tabs', 'validation', 'invokers', 'scroll', 'toast'].map((n) => text(`packages/ristrel/behavior/${n}.js`)).join('');
+  const behavior = ['index', ...MODULES].map((n) => text(`packages/ristrel/behavior/${n}.js`)).join('');
   assert.ok(size('packages/ristrel/dist/ristrel.min.css') <= 7100, 'core CSS');
   assert.ok(size('packages/ristrel/dist/ristrel-utilities.min.css') <= 1200, 'utilities CSS');
-  assert.ok(gzipSync(behavior).length <= 3072, 'behavior');
+  assert.ok(gzipSync(behavior).length <= 7168, `behavior ${gzipSync(behavior).length}`);
 });
 
 // One cap for each optional file, about 5% over the build. A cap is raised only with a reason written in DECISIONS.md.
-const OPTIONAL_CAPS = { primitives: 1200, labels: 1200, surfaces: 600, overlay: 1100, patterns: 2500, extras: 900, screens: 3072, motion: 900, themes: 3072 };
+const OPTIONAL_CAPS = { primitives: 1650, columns: 950, labels: 1200, surfaces: 600, overlay: 1100, patterns: 2560, extras: 900, screens: 3072, interactive: 2300, motion: 900, themes: 3072 };
 
 test('each optional file stays under its own gzip cap, and the core does not contain any of them', () => {
   for (const [name, cap] of Object.entries(OPTIONAL_CAPS)) {
@@ -194,9 +195,27 @@ describe('package', () => {
     assert.equal(pkg.publishConfig.access, 'public');
     assert.deepEqual(pkg.repository, { type: 'git', url: 'git+https://github.com/disgmetidev/ristrel.git', directory: 'packages/ristrel' });
     assert.equal(pkg.dependencies, undefined);
-    for (const file of [...targets(pkg.exports), ...Object.values(pkg.bin)]) assert.ok(existsSync(new URL(`packages/ristrel/${file}`, root)), file);
+    // emit.js is shared by the other modules and is not for a page, so it has no types.
+    const wild = (file) => (file.includes('*') ? MODULES.filter((name) => name !== 'emit').map((name) => file.replace('*', name)) : [file]);
+    for (const file of [...targets(pkg.exports).flatMap(wild), ...Object.values(pkg.bin), pkg.style, pkg.jsdelivr, pkg.unpkg]) assert.ok(existsSync(new URL(`packages/ristrel/${file}`, root)), file);
     for (const file of ['README.md', 'LICENSE', 'CHANGELOG.md']) assert.ok(existsSync(new URL(`packages/ristrel/${file}`, root)), file);
     assert.equal(text('LICENSE'), text('packages/ristrel/LICENSE'));
+  });
+
+  test('the README of the repository and the one of npm are the same file, with the blocks the build writes and no relative link', async () => {
+    const { fill, page } = await import('../scripts/readme.js');
+    const readme = text('README.md');
+    assert.equal(text('packages/ristrel/README.md'), readme);
+    assert.equal(fill(readme), readme, 'a generated block is out of date: run npm run build');
+    assert.ok(readme.includes(page()));
+    for (const [, address] of readme.matchAll(/(?:\]\(|src="|href=")([^)"]+)/g)) if (!/^(https:|#)/.test(address)) assert.ok(page().includes(`"${address}"`), address);
+  });
+
+  test('every class and attribute in the table of components exists', async () => {
+    const { loadVocabulary } = await import('../packages/ristrel/cli/check.js');
+    const known = JSON.stringify(loadVocabulary(), (key, value) => (value instanceof Map ? [...value] : value instanceof Set ? [...value] : value));
+    const table = text('README.md').match(/## Components\n([\s\S]*?)\n## /)[1];
+    for (const [name] of table.matchAll(/(?:data-)?rl-[a-z-]+/g)) assert.ok(known.includes(`"${name}"`), name);
   });
 
   test('the READMEs give the measured size and name no other library', () => {
@@ -366,7 +385,7 @@ describe('themes', async () => {
 });
 
 describe('blocks: the recipes use only what the library ships', () => {
-  const dist = ['ristrel.css', 'ristrel-primitives.css', 'ristrel-labels.css', 'ristrel-surfaces.css', 'ristrel-overlay.css', 'ristrel-patterns.css', 'ristrel-extras.css', 'ristrel-screens.css', 'ristrel-motion.css', 'ristrel-themes.css']
+  const dist = ['ristrel.css', 'ristrel-primitives.css', 'ristrel-labels.css', 'ristrel-surfaces.css', 'ristrel-overlay.css', 'ristrel-patterns.css', 'ristrel-extras.css', 'ristrel-screens.css', 'ristrel-columns.css', 'ristrel-interactive.css', 'ristrel-motion.css', 'ristrel-themes.css']
     .map((name) => readFileSync(new URL(`../packages/ristrel/dist/${name}`, import.meta.url), 'utf8')).join('\n');
   const example = readFileSync(new URL('../docs/examples/blocks.html', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../docs/site/blocks.md', import.meta.url), 'utf8');
@@ -422,15 +441,15 @@ describe('the addresses of the files of the package', () => {
     assert.deepEqual(cdnProblems('https://unpkg.com/@disgmetidev/other@1.0.0/a.css', known), ['@disgmetidev/other is not a package of this repository']);
   });
 
-  test('ristrel-all.min.css is the core and the eight optional files with one layer statement, and weighs less than the nine separately', () => {
+  test('ristrel-all.min.css is the core and every optional file with one layer statement, and weighs less than the files separately', () => {
     const file = (name) => readFileSync(new URL(`packages/ristrel/dist/${name}`, root), 'utf8');
     const statement = '@layer rl.reset,rl.tokens,rl.layout,rl.components,rl.utilities;';
-    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-patterns', 'ristrel-extras', 'ristrel-screens', 'ristrel-motion', 'ristrel-themes', 'ristrel-utilities'].map((name) => file(`${name}.min.css`));
+    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-columns', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-patterns', 'ristrel-extras', 'ristrel-screens', 'ristrel-interactive', 'ristrel-motion', 'ristrel-themes', 'ristrel-utilities'].map((name) => file(`${name}.min.css`));
     const all = file('ristrel-all.min.css');
     assert.equal(all, parts[0] + parts.slice(1).map((part) => part.slice(statement.length)).join(''));
     assert.equal(all.split(statement).length - 1, 1, 'the layer order is declared once');
     const gz = (css) => gzipSync(css, { level: 9 }).length;
-    assert.ok(gz(all) < parts.reduce((sum, part) => sum + gz(part), 0), 'one file must weigh less than the nine');
+    assert.ok(gz(all) < parts.reduce((sum, part) => sum + gz(part), 0), 'one file must weigh less than the parts');
     assert.equal(file('ristrel.min.css'), parts[0], 'the core is not changed by the all-in-one file');
   });
 

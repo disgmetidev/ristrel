@@ -1,21 +1,21 @@
 # Extras
 
-A toast, a spinner, pagination and a list group, in the optional file `ristrel-extras.min.css`. A dropdown menu and a carousel are covered by pieces that already exist.
+A toast, a spinner, pagination and a list group, in the optional file `ristrel-extras.min.css`. A dropdown menu is a [popover](popover.md) with a list.
 
 Example: [extras.html](../examples/extras.html).
 
 ## Anatomy
 
-- Toast: `p.rl-toast[popover="manual"][role="status"]`. `toast(text, { ms })` from the behavior module makes one, shows it and removes it after 4000 ms or when it is pressed. Only one is shown at a time.
+- Toast: `p.rl-toast[popover="manual"][role="status"]`. `toast(text, { ms, tone })` from the behavior module makes one, shows it and removes it after 4000 ms or when it is pressed. Only one is shown at a time.
 - Spinner: `span.rl-spinner[role="status"][aria-label]`. For a bar, use the native `progress`; without `value` it is indeterminate.
 - Pagination: `nav.rl-pagination[aria-label]` holding a `ul` of `li > a.rl-button`. `aria-current="page"` marks the current page.
 - List group: `ul.rl-list-group` of `li`. A row is text, or holds one `a` or `button` that fills the row. `aria-current` marks the chosen row.
-- Dropdown menu: a `button[popovertarget]` and a `div.rl-popover[popover]`, see [popover](popover.md). The browser closes it with Escape and on a click outside.
-- Carousel: `ul.rl-scroll-row` (see [overlay](overlay.md)) is the way to scroll items sideways. Buttons with `data-rl-scroll="prev"` or `"next"` and `data-rl-scroll-for="id"` move it by nearly one width; they need the behavior module.
+- Dropdown menu: a `button[popovertarget]` and a `div.rl-popover[popover]`, see [popover](popover.md). The browser closes it with Escape and on a click outside. The behavior module adds the arrow keys, Home and End, and closes it when an item is chosen.
+- Scroll row: `ul.rl-scroll-row` (see [overlay](overlay.md)) scrolls items sideways. For slides with dots see [carousel](carousel.md). Buttons with `data-rl-scroll="prev"` or `"next"` and `data-rl-scroll-for="id"` move it by nearly one width; they need the behavior module.
 
 ## Variants
 
-None. A toast takes its look from the active look through the same tokens as the other boxes.
+`data-rl-tone="ok"` or `"warn"` on a toast, or the `tone` option of `toast()`. A toast takes its look from the active look through the same tokens as the other boxes.
 
 ## States
 
@@ -36,10 +36,6 @@ A toast is a live region (`role="status"`) and the text is set after the element
 ## Keyboard
 
 Links and buttons take Tab. A dropdown opens with Enter or Space on its button and closes with Escape. A scroll row with `tabindex="0"` scrolls with the arrow keys. A toast is not focusable; it is pressed with the pointer.
-
-## Limitations
-
-There is no tooltip. A tooltip that appears on hover and focus has no accessible form that works in the four engines of the matrix without script; use `title` for a hint that is not essential, or a [popover](popover.md) for one that is.
 
 ## Related
 

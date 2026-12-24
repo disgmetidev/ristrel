@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navigation bar</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Harbor</a>
+  <nav class="rl-nav" id="site-nav" popover aria-label="Main">
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="page">Overview</a></li>
+      <li><a href="#routes">Routes</a></li>
+      <li><a href="#prices">Prices</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#prices">Book</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="site-nav">Menu</button>
+  </div>
+</header>
+<main id="top">
+  <section class="rl-band" id="routes"><h1>Ferries across the bay</h1><p>Eleven crossings a day, from six in the morning.</p></section>
+  <section class="rl-band" id="prices" data-rl-fill="plane"><h2>Prices</h2><p>A single ticket is $4. Children under six travel free.</p></section>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

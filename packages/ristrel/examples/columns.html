@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Columns by size</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page">
+<h1>Orders</h1>
+<div class="rl-grid" data-rl-cols="12">
+  <section class="rl-surface" data-rl-span="12 md:8"><h2>This week</h2><p>214 orders, 12 more than last week.</p></section>
+  <section class="rl-surface" data-rl-span="12 sm:6 md:4"><h2>Returns</h2><p>Three to review.</p></section>
+  <section class="rl-surface" data-rl-span="12 sm:6 md:4"><h2>Stock</h2><p>Two items run low.</p></section>
+  <section class="rl-surface" data-rl-span="12 md:5" data-rl-start="md:8"><h2>Notes</h2><p>The courier comes at four.</p></section>
+</div>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:4">
+  <p class="rl-surface">North</p>
+  <p class="rl-surface">South</p>
+  <p class="rl-surface">East</p>
+  <p class="rl-surface" data-rl-order="lg:first">West</p>
+</div>
+</main>
+<script type="module">
+  import { init } from '../behavior/index.js';
+  init(document);
+</script>
+</body>
+</html>

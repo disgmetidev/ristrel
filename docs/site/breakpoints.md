@@ -18,7 +18,7 @@ The values above are fixed in the stylesheet. To change a component at a width o
 
 ## Limitations
 
-- Grid columns are not set per window breakpoint. `rl-grid` makes as many equal columns as fit, and `data-rl-columns`, `data-rl-wide`, `data-rl-weights` and `data-rl-span` answer to the container; see [Columns](columns.md).
+- The sizes of `data-rl-cols` are widths of the container, not of the window; see [Columns](columns.md).
 - The two query widths cannot be changed with a custom property, because a custom property cannot be used inside a container query condition.
 
 ## Related

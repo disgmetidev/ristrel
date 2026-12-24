@@ -1,0 +1,8 @@
+<button class="rl-button" type="button" command="show-modal" commandfor="invite">Invite</button>
+<dialog class="rl-dialog" id="invite" aria-labelledby="invite-title">
+  <form class="rl-stack" method="dialog">
+    <div class="rl-dialog-head"><h2 id="invite-title">Invite someone</h2><button class="rl-close" type="button" command="close" commandfor="invite" aria-label="Close"></button></div>
+    <div class="rl-field"><label class="rl-label" for="email">Email</label><input class="rl-input" id="email" type="email"></div>
+    <div class="rl-dialog-foot"><button class="rl-button" value="cancel">Cancel</button><button class="rl-button" data-rl-emphasis="solid" value="send">Send</button></div>
+  </form>
+</dialog>

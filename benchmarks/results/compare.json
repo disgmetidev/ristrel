@@ -1,15 +1,15 @@
 {
-  "browser": "159.0.4402.72",
+  "browser": "159.0.4402.78",
   "ristrel": {
     "css": {
       "raw": 36778,
-      "gzip": 7079,
-      "brotli": 6275
+      "gzip": 7078,
+      "brotli": 6276
     },
     "js": {
-      "raw": 4892,
-      "gzip": 1940,
-      "brotli": 1671
+      "raw": 12065,
+      "gzip": 4167,
+      "brotli": 3705
     },
     "markup": {
       "screen": {
@@ -26,7 +26,7 @@
       }
     },
     "customPropertiesDeclared": 103,
-    "themeSwitchMs": 0.6,
+    "themeSwitchMs": 0.8,
     "axeViolations": {
       "light": {
         "initial": [],
@@ -57,7 +57,7 @@
       "billingContentReachable": true
     },
     "importsWithoutDom": true,
-    "customPropertiesSettable": 485
+    "customPropertiesSettable": 499
   },
   "bootstrap": {
     "css": {
@@ -85,7 +85,7 @@
       }
     },
     "customPropertiesDeclared": 449,
-    "themeSwitchMs": 0.4,
+    "themeSwitchMs": 0.3,
     "axeViolations": {
       "light": {
         "initial": [],
@@ -143,7 +143,7 @@
       }
     },
     "customPropertiesDeclared": 254,
-    "themeSwitchMs": 0.4,
+    "themeSwitchMs": 0.3,
     "axeViolations": {
       "light": {
         "initial": [],
@@ -202,7 +202,7 @@
       "columnsAt": {
         "320": 1,
         "768": 2,
-        "1280": 3
+        "1280": 4
       }
     },
     "bootstrap": {

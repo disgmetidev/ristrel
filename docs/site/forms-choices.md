@@ -12,6 +12,18 @@
 </form>
 ```
 
+## Switch
+
+`role="switch"` on the checkbox draws it as a switch. Use it for a setting that takes effect at once, and a checkbox for a choice that is sent with the form.
+
+```html
+<form class="rl-form" action="#">
+  <div class="rl-field">
+    <label class="rl-choice"><input type="checkbox" role="switch" name="summary" checked> Weekly summary by email</label>
+  </div>
+</form>
+```
+
 ## Group
 
 A group is a `fieldset` with a `legend`. The legend is its name.

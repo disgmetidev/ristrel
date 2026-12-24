@@ -30,23 +30,31 @@
   .rl-plan > .rl-button:last-child { margin-block-start: auto; }
   .rl-plan[data-rl-featured] { color-scheme: dark; color: var(--rl-ink); background: var(--rl-raised-2); border-color: var(--rl-line-strong); box-shadow: var(--rl-plan-shadow-featured, var(--rl-shadow-3)); }
   .rl-plan-price { font-family: var(--rl-font-heading); font-size: var(--rl-price-size, 3.25rem); font-weight: var(--rl-weight-heavy); letter-spacing: var(--rl-heading-tracking, -0.03em); line-height: 1; font-variant-numeric: tabular-nums; }
-  .rl-plan ul { margin: 0; padding-inline-start: 1.1em; color: var(--rl-ink-soft); }
+  /* What is included, each with a tick drawn in the accent. */
+  :is(.rl-plan ul, ul.rl-checks) { display: grid; gap: var(--rl-space-2); margin: 0; padding: 0; list-style: none; }
+  .rl-plan ul { color: var(--rl-ink-soft); }
+  :is(.rl-plan ul, ul.rl-checks) > li { position: relative; padding-inline-start: 1.75rem; }
+  :is(.rl-plan ul, ul.rl-checks) > li::before { content: ""; position: absolute; inset-block-start: 0.35em; inset-inline-start: 0.35rem; inline-size: 0.4rem; block-size: 0.75rem; border: solid var(--rl-checks-mark, var(--rl-accent)); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 
   /* An application frame: a side column and the work beside it. */
   /* Both layouts answer to their own width, not to the window: every child spans both tracks, and a container query
      places them side by side when there is room. */
-  .rl-shell { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, var(--rl-shell-side, 15rem)) minmax(0, 1fr); min-block-size: var(--rl-shell-height, 100vh); background: var(--rl-ground); }
+  .rl-shell { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, var(--rl-shell-side, 15rem)) minmax(0, 1fr); grid-template-rows: auto 1fr; min-block-size: var(--rl-shell-height, 100vh); background: var(--rl-ground); }
   .rl-shell > * { grid-column: 1 / -1; min-inline-size: 0; }
   .rl-shell > :first-child { padding: var(--rl-space-4); background: var(--rl-plane); }
   .rl-shell > :last-child { padding: var(--rl-space-6) var(--rl-space-4); }
-  @container (min-width: 48rem) { .rl-shell > :first-child { grid-column: 1; } .rl-shell > :last-child { grid-column: 2; padding: var(--rl-space-8); } }
+  @container (min-width: 48rem) { .rl-shell > :first-child { grid-area: 1 / 1 / -1; } .rl-shell > :last-child { grid-area: 1 / 2 / -1; padding: var(--rl-space-8); } }
   :is(.rl-shell, .rl-docs-layout) nav :is(.rl-stack, .rl-row) > li > a:not([class]) { justify-content: flex-start; }
+  /* Stacked above the content, the list of links runs in rows so the content stays near the top. */
+  @container (max-width: 47.99rem) { :is(.rl-shell, .rl-docs-layout) > :first-child:is(nav) > .rl-stack, :is(.rl-shell, .rl-docs-layout) > :first-child nav > .rl-stack { display: flex; flex-wrap: wrap; } }
+  :is(.rl-shell, .rl-docs-layout) > .rl-stack > * + section { margin-block-start: var(--rl-space-6); }
 
   /* A docs page: the sections, the text and the headings of this page. */
   .rl-docs-layout { container-type: inline-size; inline-size: 100%; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); grid-auto-columns: 13rem; align-items: start; gap: var(--rl-space-8); padding: var(--rl-space-6) var(--rl-space-4); }
   .rl-docs-layout > * { grid-column: 1 / -1; min-inline-size: 0; }
   .rl-docs-layout { max-inline-size: var(--rl-docs-width, 90rem); margin-inline: auto; }
   .rl-docs-layout article > :is(p, ul, ol, .rl-code, .rl-notice) { max-inline-size: var(--rl-measure-prose); }
+  .rl-docs-layout article > h2 { font-size: var(--rl-docs-title, 1.75rem); padding-block-start: var(--rl-space-4); }
   .rl-docs-layout article > :is(h2, h3) { margin-block-start: var(--rl-space-6); scroll-margin-block-start: var(--rl-toc-offset, 5rem); }
   @container (min-width: 48rem) {
     .rl-docs-layout > :first-child { grid-column: 1; }
@@ -55,7 +63,7 @@
     .rl-docs-layout > nav:first-child { position: sticky; inset-block-start: var(--rl-toc-offset, 5rem); max-block-size: calc(100vh - var(--rl-toc-offset, 5rem)); overflow-y: auto; padding-block-end: var(--rl-space-6); padding-inline: var(--rl-space-1); }
   }
   @container (min-width: 72rem) { .rl-docs-layout > .rl-toc { grid-column: 3; position: sticky; inset-block-start: var(--rl-toc-offset, 5rem); } }
-  .rl-toc { display: grid; gap: var(--rl-space-2); padding-inline-start: var(--rl-space-4); border-inline-start: var(--rl-edge-thin) solid var(--rl-line); font-size: var(--rl-text-sm); }
+  .rl-toc { display: grid; align-content: start; align-self: start; gap: var(--rl-space-2); padding-inline-start: var(--rl-space-4); border-inline-start: var(--rl-edge-thin) solid var(--rl-line); font-size: var(--rl-text-sm); }
   .rl-toc a { display: block; min-block-size: 1.5rem; color: var(--rl-ink-soft); text-decoration: none; }
   .rl-toc a:is(:hover, [aria-current]) { color: var(--rl-accent); }
   /* The current heading has a bar and a weight, so it does not depend on color. */
@@ -124,7 +132,10 @@
 
   /* An example: what it looks like, then its name and a link to its code. */
   .rl-example { display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; background: var(--rl-raised); border: var(--rl-edge-thin) solid var(--rl-line); border-radius: var(--rl-radius-card); box-shadow: var(--rl-card-shadow, var(--rl-shadow-2)); }
-  .rl-example > :first-child { --rl-scroll-cover: var(--rl-plane); display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-3); flex: 1; min-block-size: var(--rl-example-height, 14rem); padding: var(--rl-space-6); background: var(--rl-plane); }
+  /* The preview is a container, so what is in it answers to its width and not to the page. */
+  .rl-example > :first-child { container-type: inline-size; --rl-scroll-cover: var(--rl-plane); display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-3); flex: 1; min-block-size: var(--rl-example-height, 14rem); padding: var(--rl-space-6); background: var(--rl-plane); }
+  /* A picture alone fills the preview to its edges. */
+  .rl-example > :first-child:has(> img:only-child) { flex: none; min-block-size: 0; padding: 0; }
   .rl-example > :last-child > .rl-stack { flex: 1; }
   .rl-example > :last-child:not(:first-child) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--rl-space-3); padding: var(--rl-space-4) var(--rl-space-6); }
 }

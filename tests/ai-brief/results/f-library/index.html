@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-rl-look="editorial">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Millbrook Public Library</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
+</head>
+<body>
+  <a class="rl-skip" href="#main">Skip to content</a>
+
+  <header class="rl-header">
+    <a class="rl-brand" href="#main">Millbrook Public Library</a>
+    <nav class="rl-nav" aria-label="Main">
+      <ul class="rl-row">
+        <li><a href="#events">Events</a></li>
+        <li><a href="#hours">Hours</a></li>
+        <li><a href="#rooms">Study rooms</a></li>
+        <li><a href="#borrowing">Borrowing</a></li>
+      </ul>
+    </nav>
+    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  </header>
+
+  <dialog class="rl-dialog" id="menu" data-rl-side="start" aria-label="Menu">
+    <div class="rl-stack">
+      <button class="rl-button" type="button" command="close" commandfor="menu" data-rl-justify="end">Close</button>
+      <nav class="rl-nav" aria-label="Menu links">
+        <ul class="rl-stack">
+          <li><a href="#events">Events</a></li>
+          <li><a href="#hours">Hours</a></li>
+          <li><a href="#rooms">Study rooms</a></li>
+          <li><a href="#borrowing">Borrowing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main">
+    <div class="rl-split" data-rl-order="reverse">
+      <div class="rl-stack">
+        <h1 class="rl-display">A free library for all of Millbrook.</h1>
+        <p class="rl-lead">Books, films, study rooms and weekly events in the middle of town. Anyone who lives here can join at no cost.</p>
+        <div class="rl-row">
+          <a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#join">Join the library</a>
+          <a class="rl-button" data-rl-size="large" href="#catalog">Search the catalog</a>
+        </div>
+      </div>
+      <div class="rl-placeholder" role="img" aria-label="The reading room of the library"></div>
+    </div>
+
+    <section class="rl-band" id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Search the catalog</h2>
+      <form class="rl-group" role="search" method="get">
+        <input class="rl-input" type="search" name="q" aria-label="Title, author or subject">
+        <button class="rl-button" data-rl-emphasis="solid" type="submit">Search</button>
+      </form>
+      <h2 id="join">Join</h2>
+      <p>Bring a photo ID and proof of address to the front desk. Your card is ready the same day.</p>
+    </section>
+
+    <section class="rl-band" id="events" data-rl-fill="plane" aria-labelledby="events-title">
+      <h2 id="events-title">This week's events</h2>
+      <ul class="rl-schedule">
+        <li><time datetime="2027-01-04T10:00">Mon 10:00</time><div><strong>Story time</strong><p>Children's room. <span class="rl-chip" data-rl-tone="ok">Places left</span></p></div></li>
+        <li><time datetime="2027-01-05T17:30">Tue 17:30</time><div><strong>Phone and laptop help</strong><p>Room 1. <span class="rl-chip" data-rl-tone="warn">Full</span></p></div></li>
+        <li><time datetime="2027-01-07T18:00">Thu 18:00</time><div><strong>Reading group</strong><p>Room 2. <span class="rl-chip" data-rl-tone="ok">Places left</span></p></div></li>
+        <li><time datetime="2027-01-09T11:00">Sat 11:00</time><div><strong>Local history talk</strong><p>Main hall. <span class="rl-chip" data-rl-tone="ok">Places left</span></p></div></li>
+      </ul>
+    </section>
+
+    <section class="rl-band" id="hours" aria-labelledby="hours-title">
+      <h2 id="hours-title">Opening hours</h2>
+      <div role="region" tabindex="0" aria-label="Opening hours">
+        <table class="rl-table">
+          <thead><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>09:00 to 17:00</td></tr>
+            <tr><th scope="row">Tuesday</th><td>09:00 to 19:00</td></tr>
+            <tr><th scope="row">Wednesday</th><td>09:00 to 17:00</td></tr>
+            <tr><th scope="row">Thursday</th><td>09:00 to 19:00</td></tr>
+            <tr><th scope="row">Friday</th><td>09:00 to 17:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>10:00 to 14:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rl-band" id="rooms" data-rl-fill="plane" aria-labelledby="rooms-title">
+      <h2 id="rooms-title">Reserve a study room</h2>
+      <form class="rl-form" method="post" data-rl-validate>
+        <div class="rl-field">
+          <label class="rl-label" for="name">Name</label>
+          <input class="rl-input" id="name" name="name" type="text" autocomplete="name" required data-rl-message="Enter your name.">
+          <p class="rl-error" id="name-error"></p>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="email">Email</label>
+          <input class="rl-input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-help" data-rl-message="Enter an email address, such as name@example.com.">
+          <p class="rl-help" id="email-help">We send the confirmation here.</p>
+          <p class="rl-error" id="email-error"></p>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="date">Date</label>
+          <input class="rl-input" id="date" name="date" type="date" required aria-describedby="date-help" data-rl-message="Choose a date.">
+          <p class="rl-help" id="date-help">Rooms are closed on Sunday.</p>
+          <p class="rl-error" id="date-error"></p>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="people">Number of people</label>
+          <input class="rl-input" id="people" name="people" type="number" min="1" max="8" step="1" required aria-describedby="people-help" data-rl-message="Enter a number from 1 to 8.">
+          <p class="rl-help" id="people-help">From 1 to 8.</p>
+          <p class="rl-error" id="people-error"></p>
+        </div>
+        <div class="rl-field">
+          <label class="rl-label" for="note">Note</label>
+          <textarea class="rl-input" id="note" name="note" aria-describedby="note-help"></textarea>
+          <p class="rl-help" id="note-help">Optional. Tell us about access needs or equipment.</p>
+        </div>
+        <div class="rl-row">
+          <button class="rl-button" data-rl-emphasis="solid" type="submit">Request the room</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="rl-band" id="borrowing" aria-labelledby="borrowing-title">
+      <h2 id="borrowing-title">Questions about borrowing</h2>
+      <div>
+        <details class="rl-accordion" name="faq"><summary>How many items can I borrow?</summary><p>Up to ten at a time.</p></details>
+        <details class="rl-accordion" name="faq"><summary>How long is a loan?</summary><p>Three weeks for books and one week for films.</p></details>
+        <details class="rl-accordion" name="faq"><summary>Can I renew a loan?</summary><p>Yes, twice, unless someone else has reserved the item.</p></details>
+        <details class="rl-accordion" name="faq"><summary>What if I return something late?</summary><p>There is no fine. Borrowing pauses until the item is back.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rl-band" data-rl-fill="plane">
+    <div class="rl-footer">
+      <div>
+        <p><strong>Millbrook Public Library</strong></p>
+        <address>12 Market Street<br>Millbrook</address>
+      </div>
+      <nav aria-label="Visit">
+        <h2>Visit</h2>
+        <ul>
+          <li><a href="#hours">Opening hours</a></li>
+          <li><a href="#events">Events</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Library services">
+        <h2>Services</h2>
+        <ul>
+          <li><a href="#catalog">Catalog</a></li>
+          <li><a href="#rooms">Study rooms</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Membership">
+        <h2>Membership</h2>
+        <ul>
+          <li><a href="#join">Join</a></li>
+          <li><a href="#borrowing">Borrowing questions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
+    init(document);
+  </script>
+</body>
+</html>

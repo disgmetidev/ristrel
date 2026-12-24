@@ -1,13 +1,24 @@
 {
   "name": "@disgmetidev/ristrel",
-  "version": "0.7.0",
-  "description": "CSS components and a small behavior module built on native HTML.",
+  "version": "0.8.0",
+  "description": "Complete web pages from native HTML, with no CSS of your own: layout, components, themes and a small behavior module. No build step, no dependencies.",
   "keywords": [
     "css",
+    "css-framework",
+    "ui-library",
+    "design-system",
     "components",
+    "html-first",
+    "native-html",
+    "no-build",
+    "accessible",
     "accessibility",
+    "dark-mode",
+    "themes",
     "design-tokens",
-    "native-html"
+    "icons",
+    "landing-page",
+    "responsive"
   ],
   "author": "disgmetidev",
   "license": "MIT",
@@ -18,6 +29,9 @@
   },
   "homepage": "https://disgmetidev.github.io/ristrel/",
   "type": "module",
+  "style": "./dist/ristrel-all.min.css",
+  "jsdelivr": "./dist/ristrel-all.min.css",
+  "unpkg": "./dist/ristrel-all.min.css",
   "exports": {
     "./css": {
       "types": "./dist/css.d.ts",
@@ -42,9 +56,17 @@
         "default": "./dist/behavior.cjs"
       }
     },
+    "./behavior/*": {
+      "types": "./behavior/*.d.ts",
+      "default": "./behavior/*.js"
+    },
     "./primitives.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/ristrel-primitives.min.css"
+    },
+    "./columns.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-columns.min.css"
     },
     "./labels.css": {
       "types": "./dist/css.d.ts",
@@ -69,6 +91,10 @@
     "./screens.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/ristrel-screens.min.css"
+    },
+    "./interactive.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-interactive.min.css"
     },
     "./motion.css": {
       "types": "./dist/css.d.ts",

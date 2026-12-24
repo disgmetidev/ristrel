@@ -1,7 +1,8 @@
 // Writes llms.txt, llms-full.txt and AGENTS.md from what the package ships: the stylesheets, tokens/properties.json, tokens/themes.json,
 // the table of files and tokens/vocabulary.json. The names and the values come from the CSS; only the one-line purpose of each class and
 // attribute (vocabulary.json) and the rules below are written by hand, and a test fails when a name has no purpose or a purpose has no name.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { writeText } from './write.js';
 import { fileURLToPath } from 'node:url';
 import { loadVocabulary } from '../packages/ristrel/cli/check.js';
 import { fileRows, NAME } from './files.js';
@@ -47,7 +48,17 @@ export const RULES = [
 
 export const EQUIVALENTS = [
   ['A side panel for a cart or a filter', '`dialog.rl-dialog` with `data-rl-side="end"`, opened by `command="show-modal"` and `commandfor`'],
-  ['A mobile menu', '`rl-header` with `rl-menu-button` and a `dialog.rl-dialog` with `data-rl-side="start"`'],
+  ['A mobile menu', '`rl-header` with a `nav.rl-nav` that has `popover` and an `id`, and an `rl-menu-button` with `popovertarget`: the links are written once. `data-rl-side="end"` on the `nav` makes it a side panel'],
+  ['A set number of columns at each size', '`rl-grid` with `data-rl-cols="1 sm:2 lg:4"`; for twelve columns `data-rl-cols="12"` and `data-rl-span="12 md:8"` on each child'],
+  ['A centered block of text', '`rl-stack` with `data-rl-align="center"`'],
+  ['A title at one end and a link at the other', '`rl-row` with `data-rl-justify="between"`'],
+  ['A picture beside a short text, at any width', '`rl-item`, with the picture first'],
+  ['Slides', '`rl-carousel` with an `rl-carousel-track` and an `rl-carousel-bar`; needs `init`'],
+  ['A tooltip', '`rl-tip` around the control and a `span.rl-tooltip` with `role="tooltip"`'],
+  ['A dropdown menu', '`div.rl-popover` with `popover` and a list, opened by `popovertarget`'],
+  ['The steps of a process', '`ol.rl-steps` with `aria-current="step"`'],
+  ['A list of what is included', '`ul.rl-checks`; the list of an `rl-plan` has the ticks already'],
+  ['A message after an action', '`toast(text)` from the behavior module, or an `rl-notice` with `data-rl-tone="ok"`'],
   ['Filters', '`rl-pill` buttons with `aria-pressed` inside `rl-toolbar`'],
   ['A label such as New or Sold out', '`rl-badge`, with `data-rl-tone="accent"` or `"alert"`'],
   ['A star rating', '`rl-rating` with `data-rl-value` and an `aria-label`'],
@@ -84,6 +95,7 @@ export function examples() {
 }
 
 const exampleList = () => examples().map((e) => `- ${e.title}: \`${e.name}\` in ${e.where}`).join('\n');
+const anatomy = () => readdirSync(new URL('../docs/anatomy/', import.meta.url)).sort().map((file) => `### ${file.replace('.html', '')}\n\n\`\`\`html\n${readFileSync(new URL(`../docs/anatomy/${file}`, import.meta.url), 'utf8').trim()}\n\`\`\``).join('\n\n');
 const exampleMarkup = () => examples().map((e) => `### ${e.title} (${e.path})\n\n\`\`\`html\n${e.body}\n\`\`\``).join('\n\n');
 
 // ---- llms.txt: short, with links ----
@@ -169,6 +181,10 @@ Two things agents got wrong without a rule: a class that starts with \`rl-\` mus
 
 ${recipeLines()}
 
+## Events of the behavior module
+
+\`rl:open\`, \`rl:close\` (dialog, popover, details, a region of \`data-rl-toggle\`, a notice with \`data-rl-dismiss\`) and \`rl:change\` (tabs, carousel, \`data-rl-spy\`). They bubble; the values are in \`event.detail\`: \`kind\`, \`returnValue\`, \`index\`, \`id\`.
+
 ## Files
 
 Link only these. Each is a stylesheet except where it says otherwise. Load the core first, then the optional files, or load \`ristrel-all.min.css\` alone.
@@ -199,9 +215,22 @@ Set on any ancestor of the element to change it. Do not set them on \`:root\` un
 
 ${propertyLines}
 
+## Anatomy
+
+How the parts of the larger patterns nest.
+
+- \`rl-header\` hides its \`nav\` and shows the \`rl-menu-button\` below 48rem by itself; \`data-rl-collapse\` moves that point.
+- The menu of a header is its \`nav\` with \`popover\`. It closes with Escape and a click outside; with \`init\` also when a link to the same page is followed. A \`dialog\` does not close when a link in it is followed: give it an \`rl-close\`.
+- \`command\` and \`commandfor\` are native HTML: a current browser works without init, and \`init\` adds them in older ones.
+- \`rl-shell\` and \`rl-docs-layout\` stack their parts below 48rem of their own width, and the links of the first one run in rows. \`rl-toc\` is optional.
+- \`data-rl-validate\` needs \`init\`. It gives each message an id and sets \`aria-describedby\`: write an empty \`rl-error\` in the \`rl-field\`.
+- A split that is a direct child of \`main\` lines its text up with the column of the bands.
+
+${anatomy()}
+
 ## Examples
 
-The body of each page. The stylesheet is \`ristrel-all.min.css\`; a page with tabs or a validated form also calls \`init\` of the behavior module.
+The body of each page. The stylesheet is \`ristrel-all.min.css\`; a page with tabs, a carousel, a tooltip or a validated form also calls \`init\` of the behavior module.
 
 ${exampleMarkup()}
 
@@ -258,7 +287,7 @@ export const OUTPUTS = [
 ];
 
 export function writeLlms() {
-  for (const [path, render] of OUTPUTS) writeFileSync(new URL(`../${path}`, import.meta.url), render());
+  for (const [path, render] of OUTPUTS) writeText(new URL(`../${path}`, import.meta.url), render());
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) writeLlms();

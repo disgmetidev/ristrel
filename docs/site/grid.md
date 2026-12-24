@@ -7,7 +7,7 @@ Example: [grid.html](../examples/grid.html).
 ## Anatomy
 
 `rl-grid` makes as many columns of at least `--rl-grid-column-min` as fit, and shares the rest equally.
-There is no column count unless you set one, and no breakpoint. On a `ul` or `ol` it resets the list style.
+To say how many columns there are at each size use `data-rl-cols`. On a `ul` or `ol` it resets the list style.
 
 ```html
 <ul class="rl-grid">
@@ -19,6 +19,7 @@ There is no column count unless you set one, and no breakpoint. On a `ul` or `ol
 
 ## Variants
 
+- `data-rl-cols="1 sm:2 lg:4"` sets the number of columns at each size, and `data-rl-span`, `data-rl-start` and `data-rl-order` on a child set its width, its first column and its place; see [Columns](columns.md).
 - `data-rl-columns` (2 to 6) caps the number of columns; see [Columns](columns.md).
 - `data-rl-wide` (2 to 6) sets the cap when the container is at least 60rem wide.
 - `data-rl-weights` (`1-2`, `2-1`, `1-3`, `3-1`) makes two unequal columns from 40rem, and one column below.
@@ -41,11 +42,11 @@ Set on any ancestor: `--rl-grid-*`.
 
 ## Accessibility
 
-The order of the elements is the order of reading, whatever the number of columns.
+The order of the elements is the order of reading, whatever the number of columns. `data-rl-order` moves only what is seen: use it for pictures, not for text or controls.
 
 ## Limitations
 
-The grid does not offset or reorder columns, or set a different gap per breakpoint. A cap is a maximum: the grid does not balance the last row, so five items in three columns leave two on the second row. For content beside one side column use the
+The gap is the same at every size. A cap (`data-rl-columns`) is a maximum: the grid does not balance the last row, so five items in three columns leave two on the second row. For content beside one side column use the
 [sidebar](sidebar.md).
 
 ## Related

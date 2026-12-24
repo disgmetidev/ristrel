@@ -115,3 +115,53 @@ test('the scroll cover of a table is the color it sits on', async () => {
   await page.close();
   for (const [cover, under, where] of found) assert.equal(cover, under, `in ${where}`);
 });
+
+// Found by the blind test of 0.7.0: three things two agents built right and that did not look right.
+const inPage = async (width, body) => {
+  const page = await browser.newPage({ viewport: { width, height: 900 } });
+  const origin = `http://localhost:${server.address().port}`;
+  await page.goto(`${origin}/packages/ristrel/examples/menu.html`);
+  await page.setContent(`<!DOCTYPE html><link rel="stylesheet" href="${origin}/packages/ristrel/dist/ristrel-all.min.css">${body}`, { waitUntil: 'load' });
+  return page;
+};
+const split = (order) => `<main><div class="rl-split"${order}><div class="rl-stack"><h1 style="justify-self: stretch">A free library for all of the town.</h1></div><div class="rl-placeholder" role="img" aria-label="p"></div></div><section class="rl-band"><h2>Events</h2></section></main>`;
+
+for (const [order, side] of [['', 'left'], [' data-rl-order="reverse"', 'right']]) {
+  test(`the text of a full-width split lines up with the column of the page, on the ${side}`, async () => {
+    const page = await inPage(1440, split(order));
+    const [text, column] = await page.evaluate(() => ['h1', 'h2'].map((tag) => document.querySelector(tag).getBoundingClientRect().toJSON()));
+    await page.close();
+    assert.ok(Math.abs(text[side] - column[side]) <= 2, `${text[side]} against ${column[side]}`);
+  });
+}
+
+test('a split on a phone keeps the same space on both sides of its text', async () => {
+  const page = await inPage(390, split(''));
+  const gaps = await page.$eval('h1', (h) => { const r = h.getBoundingClientRect(); return [r.left, document.documentElement.clientWidth - r.right]; });
+  await page.close();
+  assert.ok(Math.abs(gaps[0] - gaps[1]) <= 1 && gaps[0] <= 48, `${gaps}`);
+});
+
+const links = ['Latest release', 'Last month', 'Downloads', 'Earlier releases', 'Mirrors', 'Known problems'].map((text) => `<li><a href="#a">${text}</a></li>`).join('');
+for (const layout of ['rl-docs-layout', 'rl-shell']) {
+  test(`the navigation of ${layout} wraps into rows on a phone and is a column when there is room`, async () => {
+    const body = `<div class="${layout}"><nav class="rl-nav" aria-label="s"><ul class="rl-stack">${links}</ul></nav><main><p>Text</p></main></div>`;
+    const measure = async (width) => {
+      const page = await inPage(width, body);
+      const out = await page.evaluate(() => ({ height: document.querySelector('nav').getBoundingClientRect().height, rows: new Set([...document.querySelectorAll('nav a')].map((a) => Math.round(a.getBoundingClientRect().top))).size }));
+      await page.close();
+      return out;
+    };
+    const phone = await measure(390);
+    assert.ok(phone.rows <= 3 && phone.height <= 180, `${phone.rows} rows, ${phone.height}px`);
+    assert.equal((await measure(1280)).rows, 6);
+  });
+}
+
+test('sections of a documentation layout do not sit on the block before them', async () => {
+  const section = (n) => `<section class="rl-stack"><h2>Part ${n}</h2><p>Text ${n}</p></section>`;
+  const page = await inPage(1280, `<div class="rl-docs-layout"><nav></nav><main class="rl-stack">${section(1)}${section(2)}</main></div>`);
+  const gap = await page.$$eval('section', ([a, b]) => b.getBoundingClientRect().top - a.getBoundingClientRect().bottom);
+  await page.close();
+  assert.ok(gap >= 32, `${gap}px`);
+});

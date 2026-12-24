@@ -1,6 +1,38 @@
 # Columns
 
-`rl-grid` makes as many columns as fit, each at least `--rl-grid-column-min` wide. `data-rl-columns` caps the number.
+`rl-grid` makes as many columns as fit, each at least `--rl-grid-column-min` wide. `data-rl-columns` caps the number. `data-rl-cols` sets it for each size, in `ristrel-columns.min.css`.
+
+## Columns by size
+
+The value is a list: `1 sm:2 lg:4` is one column, two from the size `sm` and four from `lg`. A size holds until the next one in the list. The counts are 1, 2, 3, 4, 5, 6 and 12.
+
+```html
+<ul class="rl-grid" data-rl-cols="1 sm:2 lg:4">
+  <li>North</li><li>South</li><li>East</li><li>West</li>
+</ul>
+```
+
+| Size | From this width of the container |
+|---|---|
+| `sm` | 28rem |
+| `md` | 40rem |
+| `lg` | 60rem |
+
+The width is the one of the nearest container, not of the window: an `rl-band` or an `rl-page` is one. The same grid in a side column gets fewer columns.
+
+## Twelve columns
+
+With `data-rl-cols="12"` each child says how many columns it takes. `data-rl-start` gives the column it starts at, which leaves the ones before it empty, and `data-rl-order` its place: `first`, `last` or `none`. A child without `data-rl-span` takes the whole row.
+
+```html
+<div class="rl-grid" data-rl-cols="12">
+  <section data-rl-span="12 md:8">Orders</section>
+  <section data-rl-span="12 md:4">Returns</section>
+  <section data-rl-span="12 md:5" data-rl-start="md:8">Notes</section>
+</div>
+```
+
+The order changes what is seen. The keyboard and a screen reader follow the HTML, so do not use it to put text or controls in another sequence.
 
 ## Equal columns
 
@@ -50,7 +82,7 @@ Set the minimum on the grid or on any ancestor.
 
 ## Four columns
 
-A cap is a maximum, not a promise. Four columns need four minimums and three gaps: at the default minimum of 16rem and gap of 1.5rem, that is 68.5rem. The content of `rl-page` is at most 62rem wide, so a page of four equal cards shows three columns and a fourth card alone on the next row. Lower the minimum so that four fit: with 12rem they need 52.5rem.
+A cap is a maximum, not a promise. Four columns need four minimums and three gaps: at the default minimum of 16rem and gap of 1.5rem, that is 68.5rem. The content of `rl-page` is at most 70rem wide on a wide window and less on a laptop. Lower the minimum so that four fit sooner: with 12rem they need 52.5rem.
 
 ```css
 .catalog { --rl-grid-column-min: 12rem; }
@@ -70,7 +102,7 @@ A cap is a maximum, not a promise. Four columns need four minimums and three gap
 
 ## Limits
 
-Every column has the same width. There is no class that makes one item wider than another and no offset. For a main column with a side column use [Sidebar](sidebar.md).
+The gap does not change with the size. For a main column with a side column use [Sidebar](sidebar.md).
 
 ## Related
 

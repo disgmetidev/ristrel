@@ -1,11 +1,14 @@
 // Turns tokens and CSS sources into the published files. No dependencies.
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { readFileSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
+import { writeText } from './write.js';
 import { writeTables } from './files.js';
 import { writeLlms } from './llms.js';
 import { writeUtilitiesDoc } from './utilities-doc.js';
+import { writeReadme } from './readme.js';
 import { writeStarter } from './starter.js';
 import { STATIC_UTILITIES, utilityCss } from '../packages/ristrel/cli/utilities.js';
 import { loadThemes, themeCss } from './themes.js';
+import { columnsCss } from './columns.js';
 
 const pkg = new URL('../packages/ristrel/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, pkg), 'utf8').replaceAll('\r\n', '\n');
@@ -13,7 +16,7 @@ export const sources = ['base', 'layout', 'components/button', 'components/form'
   .map((name) => `css/${name}.css`);
 
 // Files that ship next to the core stylesheet and are imported on their own. The core file does not contain them.
-export const optionalSources = ['css/primitives.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/screens.css', 'css/motion.css', 'css/themes.css'];
+export const optionalSources = ['css/primitives.css', 'css/columns.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/screens.css', 'css/interactive.css', 'css/motion.css', 'css/themes.css'];
 
 export function tokenCss(tokens) {
   const { palette, color, overlay, ...scales } = tokens;
@@ -43,29 +46,35 @@ const minify = (css) => css
   .replace(/;}/g, '}')
   .trim();
 
+// The modules of behavior/, the one the others import first.
+export const MODULES = ['emit', 'invokers', 'tabs', 'validation', 'scroll', 'toast', 'events', 'menu', 'tooltip', 'carousel', 'spy', 'collapse', 'dismiss'];
+
 // Node 18 cannot require() an ES module, so CommonJS gets one file made from the same sources.
 // Each module keeps its own scope, because two of them declare a counter with the same name.
 function commonJs() {
-  const modules = ['invokers', 'tabs', 'validation', 'scroll', 'toast'].map((name) => {
-    const source = read(`behavior/${name}.js`);
+  const modules = MODULES.map((name) => {
+    const source = read(`behavior/${name}.js`).replace(/^import .*\n/gm, '');
     const exported = [...source.matchAll(/^export function (\w+)/gm)].map((match) => match[1]).join(', ');
     return `const { ${exported} } = (() => {\n${source.replace(/^export function/gm, 'function')}\nreturn { ${exported} };\n})();\n`;
   });
-  const index = read('behavior/index.js').replace(/^(import|export \{).*\n/gm, '').replace(/^export function/gm, 'function');
-  return `'use strict';\n${modules.join('')}${index}\nmodule.exports = { init, initTabs, initValidation, initInvokers, initScroll, toast };\n`;
+  const source = read('behavior/index.js');
+  const names = source.match(/^export \{ (.*) \};$/m)[1];
+  const index = source.replace(/^(import|export \{).*\n/gm, '').replace(/^export function/gm, 'function');
+  return `'use strict';\n${modules.join('')}${index}\nmodule.exports = { init, ${names} };\n`;
 }
 
 export function build() {
   // css/themes.css is generated from tokens/themes.json before the optional files are read.
-  writeFileSync(new URL('css/themes.css', pkg), themeCss(loadThemes()));
+  writeText(new URL('css/themes.css', pkg), themeCss(loadThemes()));
+  writeText(new URL('css/columns.css', pkg), columnsCss());
   const tokens = JSON.parse(read('tokens/tokens.json'));
   const hidden = '@layer rl.utilities {\n  [hidden]:not([hidden="until-found"]) { display: none; }\n}\n';
   const core = ['@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;\n', tokenCss(tokens), ...sources.map(read), hidden].join('\n');
   const all = utilityCss(tokens, STATIC_UTILITIES);
-  // dist is rebuilt whole, so a file left by an older build never reaches the package.
-  rmSync(new URL('dist/', pkg), { recursive: true, force: true });
+  // Files are written over and not deleted first: Windows can still list a deleted file, and the build would take it for a current one.
+  const written = new Set();
   mkdirSync(new URL('dist/', pkg), { recursive: true });
-  const write = (name, css) => writeFileSync(new URL(`dist/${name}`, pkg), css);
+  const write = (name, css) => { written.add(name); writeText(new URL(`dist/${name}`, pkg), css); };
   const order = '@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;\n';
   write('ristrel.css', core);
   for (const source of optionalSources) {
@@ -84,9 +93,12 @@ export function build() {
   // TypeScript 7 rejects a side-effect import of a path without declarations.
   write('css.d.ts', 'export {};\n');
   write('ristrel-utilities.min.css', minify(`@layer rl.reset, rl.tokens, rl.layout, rl.components, rl.utilities;\n${all}`));
+  // A file left by an older build never reaches the package.
+  for (const name of readdirSync(new URL('dist/', pkg))) if (!written.has(name)) rmSync(new URL(`dist/${name}`, pkg), { recursive: true, force: true });
   writeTables();
   writeUtilitiesDoc();
   writeStarter();
+  writeReadme();
   writeLlms();
 }
 

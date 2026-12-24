@@ -20,20 +20,19 @@ Ristrel does not use.
 
 ## Grid
 
-`rl-grid` makes equal columns and reflows them by the width of its container. Compared with a
-column grid with per-breakpoint classes it does not:
-
-- set an explicit column count per breakpoint;
-- make columns of different widths, except content beside one side column with `rl-sidebar`;
-- offset or reorder columns;
-- set a different gutter per breakpoint.
+- The sizes of `data-rl-cols` are widths of the container, and they are fixed: a custom property cannot be used in a container query.
+- The gap of a grid is the same at every size.
+- `data-rl-order` changes what is seen and not the order of the keyboard.
 
 ## Components
 
 - Each `rl-form` sizes its own label column. Labels line up across groups only inside one form.
-- Two behaviors need the script: tabs and form error messages. Without it the tab links scroll to
-  sections and the browser reports errors in its own language.
-- Components emit no custom events and expose no methods.
+- These need the behavior module: tabs, form messages, the buttons and dots of a carousel, the arrow keys of a menu, Escape on a
+  tooltip, scrollspy, `data-rl-toggle`, `data-rl-dismiss` and toasts. Without it the tab links scroll to sections, the browser
+  reports errors in its own language, and dialogs, popovers, menus, accordions and the slides of a carousel work.
+- The module has events and no methods to open or close: the native elements have them.
+- A carousel does not play by itself or start again after the last slide.
+- There is no command palette, date picker, combobox or data grid.
 - The breadcrumb separator uses CSS alternative text so that it is not announced. Browsers older than
   Chrome 77, Firefox 128 or Safari 17.4 announce it.
 - `meter` is not styled. It keeps the colors of the browser.

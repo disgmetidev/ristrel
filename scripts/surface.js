@@ -1,7 +1,7 @@
 // Lists every public name from the sources, so SURFACE.md cannot fall behind.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { sources, optionalSources } from './build.js';
+import { sources, optionalSources, MODULES } from './build.js';
 import { properties } from './variables.js';
 import { tokens } from './contrast.js';
 import { utilities, STATIC_UTILITIES } from '../packages/ristrel/cli/utilities.js';
@@ -13,14 +13,14 @@ const unique = (text, pattern) => [...new Set([...text.matchAll(pattern)].map((m
 
 export function surfaceGroups() {
   const css = [...sources, ...optionalSources].map(read).join('\n');
-  const behavior = ['index', 'tabs', 'validation', 'invokers'].map((name) => read(`behavior/${name}.js`)).join('\n');
+  const behavior = ['index', ...MODULES].map((name) => read(`behavior/${name}.js`)).join('\n');
   const classes = unique(css.match(/[^{};]+(?=\{)/g).join(' '), /\.(rl-[a-z-]+)/g);
   return {
     'Component and layout classes': classes,
     'Utility classes': [...utilities(tokens()).keys()],
     'Data attributes': [...new Set([...unique(`${css}\n${behavior}`, /(data-rl-[a-z]+)/g), ...datasetNames(behavior)])].sort(),
     'Custom properties': properties().map(({ name }) => name).sort(),
-    'Exported functions': unique(behavior, /export (?:function |\{ )(\w+)/g),
+    'Exported functions': ['init', ...read('behavior/index.js').match(/^export \{ (.*) \};$/m)[1].split(', ')].sort(),
     'CLI commands': ['ristrel utilities'],
   };
 }
@@ -32,7 +32,6 @@ export function renderSurface() {
   return `# Public surface
 
 ${STATIC_UTILITIES.length} utility classes ship in ristrel-utilities.min.css and in ristrel-all.min.css; the others exist only when the CLI generates them.
-Three utility classes ship in ristrel-utilities.min.css; the others exist only when the CLI generates them.
 
 | Group | Names |
 |---|---:|

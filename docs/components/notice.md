@@ -6,19 +6,19 @@ Example: [notice.html](../examples/notice.html).
 
 ## Anatomy
 
-`rl-notice` on a `p` or `div`.
+`rl-notice` on a `p` or `div`. A `div` can hold its text and an `rl-close` with `data-rl-dismiss` and an `aria-label`: with the behavior module the button removes the notice. As a direct child of `body` it is a bar across the page.
 
 ## Variants
 
-`data-rl-tone="alert"` for errors.
+`data-rl-tone="alert"` for errors. `ok` and `warn` are in `ristrel-interactive.min.css`.
 
 ## States
 
-None. It does not close or expire.
+It does not expire. One with `data-rl-dismiss` emits `rl:close` before it goes; `preventDefault()` keeps it.
 
 ## Properties
 
-Set on any ancestor: `--rl-notice-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
+Set on any ancestor: `--rl-notice-*`, `--rl-close-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
 
 ## Tokens
 
@@ -30,7 +30,7 @@ The author sets `role="status"` or `role="alert"`. Say what happened in the text
 
 ## Keyboard
 
-None.
+None, or the close button. After it closes, the focus goes to the next control of the page.
 
 ## Related
 

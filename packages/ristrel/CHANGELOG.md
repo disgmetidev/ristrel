@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.8.0
+
+Whole pages with one link and no CSS of your own. No class or attribute was renamed or removed. Version 0.7.1 was not published; its fixes are here.
+
+### Visual changes
+
+- Change: the column of `rl-page` and `rl-band` is 72rem wide, not 64rem.
+- Change: the `h2` of a band is larger and grows with the window.
+- Change: links in headings, in the navigation of a footer and in a schedule have an underline only under the pointer or with focus.
+- Change: a field fills the width of an `rl-surface`, an `rl-dialog` or an `rl-grid`.
+- Change: a catalog of six or nine cards has three columns, not four.
+
+### Added
+
+- New optional file `columns.css`: columns, spans, starts and order by the size of the container, with `data-rl-cols="1 sm:2 lg:4"`, `data-rl-span`, `data-rl-start` and `data-rl-order`.
+- New optional file `interactive.css`: the navigation of a header as a menu or a side panel written once, dialog head and foot, close button, button group, tooltip, carousel, steps, and tones for a notice.
+- New: `rl-item`, a picture beside its text at any width, and `rl-checks`, a list with ticks.
+- New: `data-rl-rows="2"` on a child of `rl-grid` makes it two rows tall.
+- New: `role="switch"` on the checkbox of an `rl-choice` draws a switch.
+- New: a notice that is a child of `body` is a bar across the page.
+- New: seven examples in `examples/`: navigation bar, columns, carousel, steps, tooltip, dialog with a form, and current section.
+- `package.json` has `style`, `jsdelivr` and `unpkg`, which point to `ristrel-all.min.css`.
+
+### Behavior
+
+- New: carousel buttons and dots, arrow keys in a menu, Escape on a tooltip, current section (`data-rl-spy`), collapse (`data-rl-toggle`) and dismiss (`data-rl-dismiss`).
+- New: the events `rl:open`, `rl:close` and `rl:change`, which bubble.
+- New: each part can be imported alone, such as `@disgmetidev/ristrel/behavior/carousel`.
+
+### Fixed
+
+- Fix: a grid of twelve columns with a wide gap was wider than a phone.
+- Fix: in WebKit a field with a button beside it left its column in a grid.
+- Fix: the text of a `rl-split` that is a direct child of `main` or `body` lines up with the column of the bands.
+- Fix: below 48rem the links of the navigation of `rl-shell` and `rl-docs-layout` run in rows, not in one tall column.
+- Fix: sections of a documentation layout or a shell keep space between them.
+
+### Documentation
+
+- The README is the same file in the repository and on npm. It said there was no toast, which was wrong.
+- `llms-full.txt` has an Anatomy section: how the header with a menu, split, footer, release, code block, shell, segmented tabs and validated form nest.
+- The twelve recipes are new pages, and each one loads only the package from the CDN.
+
 ## 0.7.0
 
 A new visual direction. No class or attribute was renamed or removed.

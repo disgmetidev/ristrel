@@ -56,18 +56,18 @@ test('command and commandfor open and close a dialog: natively where the engine 
   const { page, context } = await open('store.html');
   const native = await page.evaluate(() => 'commandForElement' in HTMLButtonElement.prototype);
   console.log(`${engine}: command and commandfor are ${native ? 'native' : 'filled in by initInvokers'}`);
-  await page.click('[command="show-modal"][commandfor="cart"]');
-  assert.equal(await page.evaluate(() => document.getElementById('cart').open), true, 'the dialog opens');
+  await page.click('[command="show-modal"][commandfor="bag"]');
+  assert.equal(await page.evaluate(() => document.getElementById('bag').open), true, 'the dialog opens');
   await page.keyboard.press('Escape');
-  assert.equal(await page.evaluate(() => document.getElementById('cart').open), false, 'Escape closes it');
+  assert.equal(await page.evaluate(() => document.getElementById('bag').open), false, 'Escape closes it');
   // A page that does not load the behavior module must still work where the engine has the attributes.
   if (native) {
     const bare = await context.newPage();
     await bare.route('**/docs/recipes/simulation.js', (route) => route.abort());
     await bare.route('**/behavior/**', (route) => route.abort());
     await bare.goto(url('store.html'));
-    await bare.click('[command="show-modal"][commandfor="cart"]');
-    assert.equal(await bare.evaluate(() => document.getElementById('cart').open), true, 'native invoker without the module');
+    await bare.click('[command="show-modal"][commandfor="bag"]');
+    assert.equal(await bare.evaluate(() => document.getElementById('bag').open), true, 'native invoker without the module');
   }
   await context.close();
 });
@@ -86,9 +86,10 @@ for (const file of ['store.html', 'restaurant.html', 'dashboard.html']) {
     }
     await page.setViewportSize({ width: 1280, height: 900 });
     const sides = await page.evaluate(() => {
-      const brand = document.querySelector('.rl-header .rl-brand').getBoundingClientRect();
-      const nav = document.querySelector('.rl-header .rl-nav').getBoundingClientRect();
-      return brand.left > nav.left;
+      const brand = document.querySelector('header .rl-brand').getBoundingClientRect();
+      const nav = document.querySelector('header .rl-nav').getBoundingClientRect();
+      // In a side column the brand is over the navigation; in a bar it is beside it.
+      return brand.bottom <= nav.top ? Math.abs(brand.right - nav.right) < 24 : brand.left > nav.left;
     });
     assert.equal(sides, true, 'the brand is at the start side (the right) and the navigation after it');
     await context.close();
