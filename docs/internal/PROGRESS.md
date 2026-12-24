@@ -1,3 +1,32 @@
+# Progress: Ristrel 0.8.0 (whole pages without own CSS)
+
+To resume, say: "Lee docs/internal/PROGRESS.md y continua la Parte 12 desde la Fase 5".
+
+- Phase 0, audit: done. `docs/internal/AUDIT-0.8.md`, with the same landing measured before and after.
+- Phase 1, package: done. Columns by size, navigation written once, tooltip, carousel, steps, button group, close button, dialog parts, switch, seven new parts of the behavior with events.
+- Phase 2, recipes: done. Twelve pages rewritten, all from the CDN address of 0.8.0, checked by `scripts/recipes-check.mjs`.
+- Phase 3, site: done. Home with a real page, footer of four columns, margin and empty state of Icons, examples in boxes that are containers. The 231 icons were drawn and looked at one by one in a sheet: all inside the 24 by 24 grid. `star` and `star-filled` share a path and differ in the fill.
+- Phase 4, README, npm, repository and extension: done.
+- Phase 5, gate: results below.
+
+Decisions: D114 to D143 in `docs/internal/DECISIONS.md`.
+
+### Gate
+
+- `npm test`, with `test:package`: 981 tests, 980 pass, 1 skipped (a case for one engine only).
+- `npm run test:engines`: Firefox 162.0.1 and 132.0, WebKit 27.2 and 18.2, all pass.
+- `node scripts/recipes-check.mjs`: 12 recipes, 0 problems. `npm run links -w web`: no broken links.
+- `npm run vscode:test`: 87 pass. `npm run vscode:host`: 12 checks in a real Visual Studio Code, all pass.
+
+### Not verified
+
+- The CDN serves 0.8.0 only after the publication. Until then the recipes and the page of the README were tried with the local build in the place of the CDN. `node scripts/recipes-check.mjs --published` compares them.
+- Screen readers, physical phones, Safari on Apple hardware.
+- Forced colors outside Chromium.
+- How the README looks on npmjs.com and on the Marketplace, and the badges, which need the network.
+- The social image as the social networks show it.
+- That a reader finds the pages better than the same pages made with another library: only weight, markup and geometry were measured, on one landing.
+
 # Progress: Ristrel 0.7.0 (visual direction)
 
 To resume, say: "Lee docs/internal/PROGRESS.md y continua la Parte 11 desde la fase B".
@@ -171,3 +200,10 @@ Closed with evidence: 1 (one starter, version test), 2 (layout guide and grid op
 - D106 to D110 applied: form and layouts by container width, hero headline and stacking, version checked against package.json, touch targets under 48rem, logo fill in WebKit.
 - npm test (includes test:package): 871 tests, 870 pass, 1 skipped. npm run test:engines: Firefox and WebKit, current and older, all pass. Home and examples at 1440 and 390: CLS 0, no sideways overflow.
 - Not verified: visual quality against the missing home and recipes mockups; the blind test with two briefs was not run.
+
+### Blind test of 0.7.0 (briefs f-library and g-releases)
+
+- Two agents with no context, given only llms-full.txt, the examples and the screens. Pages in tests/ai-brief/results/f-library and g-releases.
+- Both: 0 unknown classes or attributes, `check` 0 errors and 0 warnings, 0 own CSS lines, axe 0 serious or critical at 1280 and 390, no overflow at 390 and 360.
+- Seen in the screenshots: the hero of f-library runs to the edge and does not line up with the column of the page; in g-releases the side navigation stacks above the content on a phone and the h2 headings sit close to the block before them.
+- Documentation gaps both agents reported, not fixed: no anatomy example for header with mobile menu, footer, split, hero, release and code block; how rl-shell and rl-docs-layout behave on a phone; rl-segmented with data-rl-tabs; ids that data-rl-validate expects; whether command/commandfor needs init. Candidates for 0.7.1.

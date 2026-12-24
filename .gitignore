@@ -27,3 +27,7 @@ diagnosis/extension-themes/
 .ovsx
 diagnosis/ai-store/captures/
 tmp-work/
+
+# Captures, comparisons and picture searches of the visual diagnosis; not published
+diagnosis/visual/
+diagnosis/landing/

@@ -715,3 +715,39 @@ attributes, 287 custom properties), a typo in one gives no error, and the docume
 - D108. The display size is `clamp(2.25rem, 1rem + 4vw, 4.25rem)` (before 2.5rem to 5rem) and `data-rl-weights="11-10"` makes the column of the text a little wider; the home headline takes 3 lines or fewer at 1440.
 - D109. Caps raised: labels 1,150 to 1,200 B (the mark of a chosen pill in forced colors), overlay 1,000 to 1,100 B (the side scrim of D99).
 - D110. The Copy button of a code block and the links of the footer are 44px high under 48rem as well as on a coarse pointer. The site tests no longer count `about:srcdoc`, which older WebKit reports for a preview frame, as a third-party request: it is not a network request. The bar of the site logo takes the fill of `.logo` and not a variable, which WebKit resolved to the light color in dark mode.
+- D111. A split that is a direct child of `main` or `body` lines its text up with the column of the bands; the picture keeps the full width.
+- D112. In a stacked shell or documentation layout the links of the first navigation run in rows. Sections in their main stack get extra space.
+- D113. The nesting of the larger patterns lives in docs/anatomy and is written into llms-full.txt; a test checks each block as a page.
+
+## D114 to D143: whole pages without own CSS (0.8.0)
+
+- D114. The version is 0.8.0 and not 0.7.1. 0.7.1 was never published; its fixes are in the 0.8.0 section of the changelog.
+- D115. Columns by size are lists of tokens, `data-rl-cols="1 sm:2 lg:4"`, read by the CSS with `~=`, and `data-rl-span`, `data-rl-start`, `data-rl-order` on the children. The sizes are container widths (28, 40, 60rem), as in the rest of the library. `css/columns.css` is written by `scripts/columns.js`.
+- D116. The page column is 72rem (64rem before): 1,120 px at 1440, where it was 992.
+- D117. The titles of the sections have their own scale: `h2` of a band is 40 px at 1440 and 28 px at 375 (24 px before).
+- D118. A header has one `nav[popover]`: the links are written once and are a bar, a menu or a side panel by width. The earlier form with two navigations still works.
+- D119. The tooltip is shipped (reverses the tooltip part of D72). It is CSS on hover and focus with `role="tooltip"`; Escape hides it with the behavior module. It is not for touch.
+- D120. No command palette, date picker, combobox or data grid. They are in the limitations.
+- D121. A carousel does not play by itself or loop. It is a scroll container, so it works without JavaScript.
+- D122. Events are `rl:open`, `rl:close` and `rl:change`. The module adds no open or close methods: the native elements have them.
+- D123. Each part of the behavior is a subpath (`/behavior/carousel`), as ES modules only. CommonJS has the whole module.
+- D124. Caps in `tests/unit.test.js`: primitives 1,650, columns 950, patterns 2,560, interactive 2,300 and the bundled behavior from 3,072 to 7,168 B gzip, for seven new parts.
+- D125. The recipes name the CDN with the version. The servers of the tests and of the site preview replace that address with the local build (`scripts/recipes-local.mjs`); `scripts/recipes-check.mjs` reads the files as they are.
+- D126. The photographs are chosen for each page and made by `scripts/photos.mjs`. Files that no recipe uses are deleted with their rows in ASSETS.md.
+- D127. No look is used by more than two recipes; the pages that share one differ in type and in composition.
+- D128. A field fills the width of a surface, a dialog or a grid. Outside them it keeps `--rl-field-width`.
+- D129. Links in headings, in the navigation of a footer and in a schedule have no underline until hover or focus. A list of links is not running text. Links in text keep the underline.
+- D130. `role="switch"` on a checkbox of `rl-choice` is drawn as a switch, with no class of its own.
+- D131. In a 12-column grid under 40rem the gap of the columns is at most 4% of the width: eleven wide gaps did not fit on a phone.
+- D132. A catalog whose count is a multiple of three and not of four stays in three columns.
+- D133. The home shows a real page with its link tag and the count of its lines, and no longer has the section "A calmer default" or the lists of the documentation in the footer.
+- D134. The preview of `rl-example` is a container, so an example answers to the width of its box. Before, columns by size in a narrow preview took the columns of the page.
+- D135. README.md is the one source. `scripts/readme.js` fills the badges, the page, the sizes and the engines, and copies the file to the package. A test compares both.
+- D136. The engines of the README come from `benchmarks/results/support.json`, which the matrix writes. Firefox 162.0.1 and WebKit 27.2 are the versions that ran, so they stay.
+- D137. The badges of the README are pictures of img.shields.io. The site and the recipes do not use them.
+- D138. The generated files are written only when they change, with new attempts (`scripts/write.js`): OneDrive held a file twice during a build.
+- D139. The extension reads every stylesheet of the installed package. It read only the core, so with the package installed `rl-band` was reported as missing.
+- D140. The film of the extension is still the one of 0.4.0. The still pictures were taken again in VS Code with this version.
+- D141. The build writes over `dist` and then removes what is left over. It deleted the folder first, and with D138 a file that Windows was still deleting was taken for a current one and was lost. `test:package` now requires every file of the exports in the tarball.
+- D142. An `rl-group` in a grid has no minimum width of its own. WebKit took the percentage from the whole grid, and the news and the store scrolled 32 and 28 px at 736.
+- D143. `scripts/test-engines.js` takes names of engines, so the four can run at the same time.
