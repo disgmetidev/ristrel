@@ -7,7 +7,7 @@ import { BASE } from '../config.js';
 import { escape, table } from '../lib/markdown.js';
 import { vocabulary } from '../../scripts/llms.js';
 import { path, read } from '../lib/sources.js';
-import { quiet } from './blocks.js';
+import { icon } from './blocks.js';
 import { home } from './home.js';
 import { changelogBody, examplesBody, examplesContents, recipesBody } from './gallery.js';
 import { contentPages, demoFiles, REPO } from './pages.js';
@@ -23,6 +23,9 @@ const FINER = ['Getting started', 'Customize', 'Layout', 'Content', 'Components'
 const GROUP_OF = { Content: 'Layout', Forms: 'Components', Helpers: 'Components', Utilities: 'Reference' };
 const groupOf = (page) => GROUP_OF[page.group] ?? page.group;
 const MAIN = [['Docs', PAGES.install, 'docs'], ['Examples', PAGES.examples, 'examples'], ['Components', PAGES.components, 'components'], ['Icons', PAGES.icons, 'icons'], ['Recipes', 'recipes/', 'recipes'], ['Changelog', PAGES.changelog, 'changelog']];
+
+// The drawing beside each area in the menu of a narrow window.
+const AREA_ICONS = { docs: 'file-text', examples: 'code', components: 'boxes', icons: 'grid', recipes: 'layout', changelog: 'history' };
 
 const brand = (name) => readFileSync(path(`docs/brand/${name}.svg`), 'utf8');
 // The logo is one cached file, drawn through <use>. The ink follows the text color and the bar follows the
@@ -46,10 +49,10 @@ const header = (area) => `<a class="rl-skip" href="#content">Skip to content</a>
 <a class="rl-brand" href="${BASE}">${logo}</a>
 <nav class="rl-nav" aria-label="Main"><ul class="rl-row">${links(MAIN, area)}</ul></nav>
 <div class="rl-row">
-<button type="button" class="rl-button" data-rl-size="small" id="open-search" aria-haspopup="dialog">Search <kbd class="rl-kbd rl-hide-md-down">Ctrl K</kbd></button>
+<button type="button" class="rl-button" id="open-search" aria-haspopup="dialog" aria-label="Search Ctrl K">${icon('search')}<span class="rl-hide-md-down">Search <kbd class="rl-kbd">Ctrl K</kbd></span></button>
 <span class="rl-chip rl-hide-md-down">VERSION</span>
-<button type="button" ${quiet} id="theme">Dark</button>
-<button type="button" class="rl-button rl-menu-button" data-rl-size="small" command="show-modal" commandfor="menu">Menu</button>
+<button type="button" class="rl-button rl-theme-button" id="theme" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button>
+<button type="button" class="rl-button rl-menu-button" command="show-modal" commandfor="menu">Menu</button>
 </div>
 </header>`;
 
@@ -68,24 +71,22 @@ ${FOOT(version).map(([name, list]) => `<nav aria-label="${name}" class="rl-stack
 <p class="rl-muted rl-text-sm">ristrel ${version}. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>`;
 
 const dialog = `<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
-<h2 id="find-title">Search</h2>
+<div class="rl-dialog-head"><h2 id="find-title">Search</h2><button class="rl-close" type="button" command="close" commandfor="find" aria-label="Close"></button></div>
 <label class="rl-label" for="query">Pages and headings</label>
 <input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
 <ul id="results" role="listbox" aria-label="Results"></ul>
 <p class="rl-visually-hidden" id="count" role="status"></p>
-<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
 </div></dialog>`;
 
-const navList = (entries, current) => `<ul class="rl-stack rl-gap-0">${entries.map(([label, href]) => `<li><a href="${href}"${href === BASE + current ? ' aria-current="page"' : ''}>${escape(label)}</a></li>`).join('')}</ul>`;
+const navList = (entries, current) => `<ul class="rl-stack rl-gap-0">${entries.map(([label, href, drawing]) => `<li><a href="${href}"${href === BASE + current ? ' aria-current="page"' : ''}>${drawing ? icon(drawing) : ''}${escape(label)}</a></li>`).join('')}</ul>`;
 const navGroups = (current, pages) => `<div class="rl-stack rl-gap-6">${GROUPS.map((name) => `<div class="rl-stack rl-gap-2"><h2 class="rl-text-sm rl-muted">${name}</h2>${navList(pages.filter((p) => groupOf(p) === name).map((p) => [p.label, BASE + p.file]), current)}</div>`).join('\n')}</div>`;
 // The menu of a narrow window: the areas of the site and, on a documentation page, its sections.
 const menu = (current, version, pages) => `<dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
-<h2 id="menu-title">ristrel ${version}</h2>
-<nav class="rl-nav" aria-label="Menu">${navList([...MAIN.map(([l, u]) => [l, BASE + u]), ['Repository', REPO]], current)}
+<div class="rl-dialog-head"><h2 id="menu-title">ristrel ${version}</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
+<nav class="rl-nav" aria-label="Menu">${navList([...MAIN.map(([l, u, id]) => [l, BASE + u, AREA_ICONS[id]]), ['Repository', REPO, 'branch']], current)}
 ${pages ? navGroups(current, pages) : ''}</nav>
-<form method="dialog"><button class="rl-button">Close</button></form>
 </div></dialog>`;
-const side = (current, pages) => `<nav id="side" class="rl-nav rl-hide-md-down" aria-label="Documentation">${navGroups(current, pages)}</nav>`;
+const side = (current, pages) => `<nav id="side" class="rl-nav" aria-label="Documentation">${navGroups(current, pages)}</nav>`;
 
 
 // A page of the documentation: title, text, the attributes it uses, a link to the neighbours and the contents.
@@ -105,7 +106,11 @@ function preview(body) {
     const source = code.replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
     // A whole document is not a piece to preview: it brings its own stylesheet.
     if (/<!doctype|<link\b/i.test(source)) return block;
-    const page = `<!doctype html><html lang="en"><head><title>Preview</title><link rel="stylesheet" href="${BASE}lib/dist/ristrel-all.min.css"></head><body class="rl-p-4">${source}</body></html>`;
+    // In a frame written with srcdoc, "#" and a form point at the page around it, which would load inside the frame. A link stays
+    // in the frame and a form does nothing. The code shown under the preview keeps what the example wrote.
+    const kept = source.replace(/(<a\b[^>]*?\shref=")([^"]*)"/g, (_, start, href) => `${start}about:srcdoc${href.startsWith('#') ? href : '#'}"`)
+      .replace(/<form\b[^>]*>/g, (tag) => tag.replace(/\s(?:method|action)="[^"]*"/g, '').replace('<form', '<form method="dialog"'));
+    const page = `<!doctype html><html lang="en"><head><title>Preview</title><link rel="stylesheet" href="${BASE}lib/dist/ristrel-all.min.css"></head><body class="rl-p-4">${kept}</body></html>`;
     return `<iframe class="demo" data-rl-preview title="Live preview" loading="lazy" srcdoc="${escape(page)}"></iframe>${block}`;
   });
 }
@@ -180,7 +185,7 @@ ${footer(version)}
   const icons = { count: set.data.icons.length, spriteBytes: spriteText.length, spriteGzip: gzipSync(spriteText, { level: 9 }).length, cssGzip: gzipSync(readFileSync(set.css), { level: 9 }).length };
   const gz = (file) => gzipSync(readFileSync(file), { level: 9 }).length;
   const themeCount = Object.keys(JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'))).length;
-  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['columns.css', 'Columns, spans, starts and order by size', '/columns.css'], ['labels.css', 'Badge, pill, rating', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['interactive.css', 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones', '/interactive.css'], ['motion.css', 'Entry of dialogs and popovers, reveal on scroll', '/motion.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
+  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['columns.css', 'Columns, spans, starts and order by size', '/columns.css'], ['labels.css', 'Badge, pill, rating, icon', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['interactive.css', 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones', '/interactive.css'], ['motion.css', 'Hover effects, transitions, entry of blocks and dialogs, reveal on scroll', '/motion.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
     .map(([name, adds, entry]) => ({ name, adds, gzip: gz(exported(entry)) }));
   const { docs, comp, reference, changelog, overview, examples, recipes } = contentPages({ tokens, icons, files: { version, list } });
   // The order of the side navigation is the order of Previous and Next.
@@ -204,10 +209,10 @@ ${footer(version)}
   const homeFacts = {
     looks: Object.entries(themeData).map(([slug, t]) => [slug, t.title]),
     icons: { count: icons.count, names: ['cart', 'truck', 'search', 'menu', 'filter', 'close', 'plus', 'minus', 'star', 'home', 'user', 'bell'].filter((name) => set.data.icons.some((i) => i.name === name)) },
-    figures: [[`${n(list[0].gzip)} B`, 'Core stylesheet, gzip'], [`${n(behaviorGzip)} B`, 'Behavior module, gzip'], [String(dependencies), 'Runtime dependencies'], [String(icons.count), 'Icons in the set']],
+    figures: [[`${n(list[0].gzip)} B`, 'Core stylesheet, gzip', 'file-code'], [`${n(behaviorGzip)} B`, 'Behavior module, gzip', 'bolt'], [String(dependencies), 'Runtime dependencies', 'package-check'], [String(icons.count), 'Icons in the set', 'grid']],
   };
   const files = {
-    'index.html': shell('', 'ristrel', main(home({ version, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html'),
+    'index.html': shell('', 'ristrel', main(home({ version, components: comp.length, icons: icons.count, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html'),
     [PAGES.notFound]: shell('', 'Page not found, ristrel', plain('<h1>Page not found</h1><p>This address has no page. Start from the <a href="' + BASE + '">home page</a>, or press Ctrl K to search.</p>')),
   };
   ordered.forEach((p, i) => { files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, reading(p, ordered[i - 1], ordered[i + 1], side(p.file, ordered)), p.file, drawerFor(p.file)); });
@@ -252,7 +257,7 @@ ${footer(version)}
   cpSync(path('web/assets/thumbs'), resolve(out, 'assets/thumbs'), { recursive: true });
   // The recipes load their pictures from ../photos and their demonstration script from their own folder.
   cpSync(path('docs/photos'), resolve(out, 'photos'), { recursive: true });
-  cpSync(path('docs/recipes/simulation.js'), resolve(out, 'recipes/simulation.js'));
+  for (const file of ['simulation.js', 'theme.js']) cpSync(path(`docs/recipes/${file}`), resolve(out, 'recipes', file));
   // The images of the extension are kept with it and served from here, so the site makes no request elsewhere.
   cpSync(path('vscode/images'), resolve(out, 'assets/editor'), { recursive: true });
 

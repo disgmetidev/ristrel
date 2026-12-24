@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { BASE } from '../config.js';
 import { escape } from '../lib/markdown.js';
-import { codeBlock } from './blocks.js';
+import { codeBlock, icon } from './blocks.js';
 
 export const iconFiles = (from) => ({
   data: JSON.parse(readFileSync(fileURLToPath(from('@disgmetidev/ristrel-icons/icons.json')), 'utf8')),
@@ -34,17 +34,17 @@ export function iconsPage({ version, icons, categories }) {
   const panel = `<aside class="icon-panel rl-surface rl-stack" data-rl-level="2" id="icon-panel" aria-label="Selected icon" hidden>
 <div class="icon-preview rl-center"><svg class="rl-icon" aria-hidden="true" focusable="false" id="icon-big"><use href=""/></svg></div>
 <div class="icon-detail rl-stack">
-<div class="rl-row rl-justify-between"><h2 class="rl-text-lg" id="icon-name"></h2><button type="button" class="rl-button" data-rl-emphasis="quiet" id="icon-close">Close</button></div>
+<div class="rl-row rl-justify-between"><h2 class="rl-text-lg" id="icon-name"></h2><button type="button" class="rl-close" id="icon-close" aria-label="Close"></button></div>
 <p class="rl-muted rl-text-sm" id="icon-meta"></p>
 <div class="rl-grid" data-rl-columns="2">
 <label class="rl-field"><span class="rl-label">Size <output id="icon-size-out" for="icon-size">48 px</output></span><input class="rl-input" id="icon-size" type="range" min="16" max="96" step="8" value="48"></label>
 <label class="rl-field"><span class="rl-label">Stroke <output id="icon-stroke-out" for="icon-stroke">2</output></span><input class="rl-input" id="icon-stroke" type="range" min="1" max="2.5" step="0.5" value="2"></label>
 </div>
 <div class="rl-row icon-actions">
-<button type="button" class="rl-button" data-rl-emphasis="solid" data-act="name">Copy name</button>
-<button type="button" class="rl-button" data-act="markup">Copy HTML</button>
-<button type="button" class="rl-button" data-act="svg">Copy SVG</button>
-<button type="button" class="rl-button" data-act="download">Download</button>
+<button type="button" class="rl-button" data-rl-emphasis="solid" data-act="name">${icon('copy')}Copy name</button>
+<button type="button" class="rl-button" data-act="markup">${icon('code')}Copy HTML</button>
+<button type="button" class="rl-button" data-act="svg">${icon('image')}Copy SVG</button>
+<button type="button" class="rl-button" data-act="download">${icon('download')}Download</button>
 </div>
 <div class="rl-code" data-wrap><div class="rl-code-head"><span>HTML</span></div><pre tabindex="0" role="region" aria-label="Markup of the icon"><code id="icon-markup"></code></pre></div>
 </div>

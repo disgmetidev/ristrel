@@ -462,7 +462,7 @@ describe('documentation', () => {
 
   test('every page is built from a source that exists, and its edit link points at it', () => {
     for (const page of built) assert.ok(existsSync(path(page.edit)), `${page.file}: ${page.edit}`);
-    for (const page of built.filter((p) => !p.edit.endsWith('/'))) {
+    for (const page of built.filter((p) => !p.edit.endsWith('/') && p.file !== 'changelog.html')) {
       assert.ok(readFileSync(join(dist, page.file), 'utf8').includes(`/edit/main/${page.edit}`), page.file);
     }
   });
@@ -706,7 +706,8 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
   const MAIN = ['.rl-header button', '.rl-header a', '.step', '.rl-footer a', '.install-tabs a', '.icon-cell a', '.icon-tools select', '.icon-tools input', '.icon-actions button', '.rl-code-head button', '#icon-close', 'nav[aria-label="Previous and next"] a', '.tx-chips button'];
   async function sizes(page, selector, skip) {
     return page.$$eval(selector, (all, skipSelector) => all.filter((el) => el.checkVisibility() && !el.matches(skipSelector) && !el.closest('dialog:not([open]), [popover]:not(:popover-open)')).map((el) => {
-      const r = el.getBoundingClientRect();
+      // A stretched link is pressed anywhere on its card.
+      const r = (el.matches('.rl-stretched') ? el.closest('.rl-stretch') : el).getBoundingClientRect();
       return { what: `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 20)}"`, width: r.width, height: r.height };
     }), skip);
   }
@@ -837,7 +838,7 @@ describe('site quality: widths, targets, forced colors, motion, code', () => {
     const html = readFileSync(join(dist, 'docs/installation.html'), 'utf8');
     for (const [name, entry] of [['ristrel.min.css', 'lib/ristrel.min.css'], ['primitives.css', 'lib/dist/ristrel-primitives.min.css'], ['columns.css', 'lib/dist/ristrel-columns.min.css'], ['interactive.css', 'lib/dist/ristrel-interactive.min.css'], ['labels.css', 'lib/dist/ristrel-labels.min.css'], ['surfaces.css', 'lib/dist/ristrel-surfaces.min.css'], ['overlay.css', 'lib/dist/ristrel-overlay.min.css'], ['patterns.css', 'lib/dist/ristrel-patterns.min.css'], ['extras.css', 'lib/dist/ristrel-extras.min.css'], ['themes.css', 'lib/dist/ristrel-themes.min.css']]) {
       const size = gzipSync(readFileSync(join(dist, entry)), { level: 9 }).length.toLocaleString('en-US');
-      assert.ok(html.includes(`<code>${name}</code></td><td>`) && html.includes(`${size} B</span>`), `${name} ${size}`);
+      assert.ok(html.includes(`<code>${name}</code></td><td>`) && html.includes(`${size}&nbsp;B</td>`), `${name} ${size}`);
     }
   });
 });

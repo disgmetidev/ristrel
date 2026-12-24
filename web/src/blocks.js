@@ -1,9 +1,12 @@
 // Pieces shared by the pages: the code block with its strip and the quiet Copy button.
+import { BASE } from '../config.js';
 import { escape } from '../lib/markdown.js';
 import { highlight } from './highlight.js';
 
+// An icon of @disgmetidev/ristrel-icons, from the sprite of the site. The name of the control is its text or its aria-label.
+export const icon = (name, size = 20) => `<svg class="rl-icon" data-rl-size="${size}" aria-hidden="true" focusable="false"><use href="${BASE}assets/icons.svg#${name}"/></svg>`;
 export const quiet = 'class="rl-button" data-rl-emphasis="quiet" data-rl-size="small"';
-export const copy = (label) => `<button type="button" ${quiet} data-copy aria-label="Copy ${escape(label)}">Copy</button>`;
+export const copy = (label) => `<button type="button" ${quiet} data-copy aria-label="Copy ${escape(label)}">${icon('copy', 16)}<span>Copy</span></button>`;
 
 const LANGUAGES = { js: 'JavaScript', html: 'HTML', css: 'CSS', sh: 'Shell' };
 

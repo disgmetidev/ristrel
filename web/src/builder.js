@@ -1,6 +1,6 @@
 // The Theme builder page. The markup of the tool and the eight themes of the build, as plain CSS that needs no script.
 import { escape } from '../lib/markdown.js';
-import { codeBlock } from './blocks.js';
+import { codeBlock, icon } from './blocks.js';
 import { loadThemes, themeBlock } from '../../scripts/themes.js';
 import { RADII, FONTS, ROLES } from '../../scripts/theme-core.js';
 import { BASE } from '../config.js';
@@ -48,9 +48,9 @@ export function builderPage({ version }) {
 <p class="rl-muted rl-text-sm">Text pairs are held to 4.5:1. The borders of controls and the focus ring are drawn with the soft text color and the accent, so they reach 3:1 when these pairs do. The divider line is not held to a ratio.</p>
 <h2 id="export">Export</h2>
 <p id="export-msg" aria-live="polite" class="rl-muted rl-text-sm"></p>
-<div class="rl-code" data-language="css" data-wrap><div class="rl-code-head"><span>CSS</span><button type="button" ${'class="rl-button" data-rl-emphasis="quiet" data-rl-size="small"'} data-copy aria-label="Copy CSS of the theme" id="copy-css">Copy</button></div><pre tabindex="0" role="region" aria-label="CSS of the theme"><code id="out-css"></code></pre></div>
+<div class="rl-code" data-language="css" data-wrap><div class="rl-code-head"><span>CSS</span><button type="button" ${'class="rl-button" data-rl-emphasis="quiet" data-rl-size="small"'} data-copy aria-label="Copy CSS of the theme" id="copy-css">${icon('copy', 16)}<span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="CSS of the theme"><code id="out-css"></code></pre></div>
 <p>Put the rules in your own stylesheet, after the library, and set <code>data-rl-look</code> on <code>html</code> or on any element. Light and dark are both inside <code>light-dark()</code>.</p>
-<div class="rl-code" data-language="json"><div class="rl-code-head"><span>JSON</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy JSON of the theme" id="copy-json">Copy</button></div><pre tabindex="0" role="region" aria-label="JSON of the theme"><code id="out-json"></code></pre></div>
+<div class="rl-code" data-language="json"><div class="rl-code-head"><span>JSON</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy JSON of the theme" id="copy-json">${icon('copy', 16)}<span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="JSON of the theme"><code id="out-json"></code></pre></div>
 </div>
 </div>
 <h2 id="eight">The themes of this build</h2>

@@ -34,10 +34,10 @@ export const examplesContents = () => names(FOLDER).map((name) => ({ id: name, t
 
 export function recipesBody() {
   const group = (r) => r.kind.match(/store|catalog/i) ? 'Commerce' : r.kind.match(/dashboard|sign-in|hosting|software/i) ? 'Product' : 'Content';
-  const cards = recipeList().map((r) => thumbnail(r).replace('<article class="rl-example">', `<article class="rl-example" data-kind="${group(r)}">`).replace('</strong>', `</strong><span class="rl-muted rl-text-sm">${escape(r.kind)}. Look <code>${r.look}</code>.</span>`));
+  const cards = recipeList().map((r) => thumbnail(r, `<span class="rl-muted rl-text-sm">${escape(r.kind)}. Look <code>${r.look}</code>${r.light ? `, <code>${r.light}</code> in the light` : ''}.</span>`).replace('<article ', `<article data-kind="${group(r)}" `));
   return `<div class="rl-stack"><h1 class="rl-display">Recipes</h1>
 <p class="rl-lead">${recipeList().length} complete pages made only with <code>ristrel-all.min.css</code>: no CSS of their own.</p>
-<p class="rl-notice">These pages are a simulation. Their buttons, links and forms do not work, and nothing is sent or saved.</p>
+<p class="rl-notice">These pages are a simulation. Their buttons and forms answer, and nothing is sent, saved or bought.</p>
 ${filters(recipeList().map(group).sort(), 'Kind')}
 <div class="rl-grid" data-rl-cols="1 sm:2 lg:3">${cards.join('\n')}</div>
 <p>Check a page of your own with <code>npx @disgmetidev/ristrel check page.html</code>. The vocabulary they use is on the <a href="${BASE}components/patterns.html">patterns</a> page.</p></div>`;
@@ -72,7 +72,7 @@ export function changelogBody(weights) {
   const versions = sets.map(([label, key, file]) => `<h2 class="rl-text-sm rl-muted">${escape(label)}</h2><ul class="rl-version-list">${releases(file).map((r) => `<li><a href="#${id(key, r.version)}">${escape(r.version)}</a></li>`).join('')}</ul>`);
   return {
     toc,
-    body: `<div class="rl-stack"><h1 class="rl-display">Changelog</h1><p class="rl-lead">Every release, newest first. Sizes are gzip level 9, read from the build. <a href="https://github.com/disgmetidev/ristrel/edit/main/packages/ristrel/CHANGELOG.md">Edit the changelog of the package</a>.</p>
+    body: `<div class="rl-stack"><h1 class="rl-display">Changelog</h1>
 <div class="rl-grid rl-gap-8" data-rl-cols="12"><nav class="rl-stack rl-gap-2" data-rl-span="12 md:3" aria-label="Versions">${versions.join('')}</nav><div class="rl-stack rl-gap-6" data-rl-span="12 md:9">${sections.join('\n')}</div></div></div>`,
   };
 }

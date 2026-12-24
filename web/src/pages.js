@@ -236,15 +236,6 @@ const engineRows = () => {
   return [['Chromium (Edge)', 'Current stable at the time of the run'], ['Firefox', pinned('firefox')], ['WebKit', `${pinned('webkit')}, Playwright builds for Windows`]];
 };
 
-function accessibilityPage(file, group, area) {
-  const base = prose(file, group, area, 'Accessibility', 'docs/accessibility.md');
-  const scripts = list('docs/a11y/', '.md').map((name) => {
-    const component = read(`docs/components/${name}`);
-    return render(`### ${title(component)}\n${read(`docs/a11y/${name}`).replace(/^# .+\n/, '')}`).html;
-  });
-  return { ...base, body: `${base.body}\n<h2 id="manual-scripts">Manual scripts</h2>\n${scripts.join('\n')}`, toc: [...base.toc, { id: 'manual-scripts', text: 'Manual scripts' }] };
-}
-
 // Captures taken by web/scripts/screenshots.js; the manifest says what drew each one.
 const manifest = () => (existsSync(new URL('web/assets/screenshots/manifest.json', root)) ? JSON.parse(read('web/assets/screenshots/manifest.json')) : []);
 export const CAPTURE_WIDTHS = [320, 1280];
@@ -300,7 +291,7 @@ export function contentPages({ tokens, icons, files }) {
     editorPage('docs/editor.html', 'Getting started', 'docs', 'Editor extension', 'docs/site/editor.md'),
     usingIconsPage('docs/icons.html', 'Utilities', 'docs', 'docs/site/icons.md', icons, tokens),
     prose('docs/browsers.html', 'Getting started', 'docs', 'Browser support', 'docs/site/browsers.md', { replace: { engines: enginesList(), support: supportTable() } }),
-    accessibilityPage('docs/accessibility.html', 'Getting started', 'docs'),
+    prose('docs/accessibility.html', 'Getting started', 'docs', 'Accessibility', 'docs/accessibility.md'),
     site('docs/customize.html', 'Customize', 'Overview', 'docs/site/customize.md'),
     prose('docs/theming.html', 'Customize', 'docs', 'Theming', 'docs/site/theming.md', { replace: { ledger: LEDGER } }),
     prose('docs/color-modes.html', 'Customize', 'docs', 'Color modes', 'docs/site/color-modes.md', { replace: { theme: read('web/src/theme.js').trim() } }),
@@ -347,7 +338,7 @@ export function contentPages({ tokens, icons, files }) {
     `# Changelog\n\nThe changes of each package, newest first. Each package has its own version.\n\n## @disgmetidev/ristrel\n\n${versions('packages/ristrel/CHANGELOG.md')}\n## @disgmetidev/ristrel-icons\n\n${versions('packages/ristrel-icons/CHANGELOG.md')}\n## Visual Studio Code extension\n\n${versions('vscode/CHANGELOG.md')}`);
   const overview = overviewPage('components/index.html', null, 'components', comp);
   const examples = page('examples/index.html', null, 'examples', 'Examples', 'packages/ristrel/examples/', { html: '<h1>Examples</h1>', headings: [{ level: 1, text: 'Examples' }] });
-  const recipes = generated('recipes/index.html', null, 'examples', 'Recipes', 'docs/recipes/', `# Recipes
+  const recipes = generated('recipes/index.html', null, 'recipes', 'Recipes', 'docs/recipes/', `# Recipes
 
 ${recipesOf().length} complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. The eight looks are all used, none more than twice, and each page is the starting point for an agent or a person: copy one and change the content.
 
