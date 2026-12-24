@@ -7,22 +7,23 @@
   <meta name="description" content="A personal magazine: a masthead, one long story with its picture, a list of posts by subject and a letter by email.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#posts">Skip to the posts</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header" data-rl-collapse="small">
   <a class="rl-brand" href="#top">Field Notes</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Latest</a></li>
+      <li><a href="#top" aria-current="true">Latest</a></li>
       <li><a href="#posts">Posts</a></li>
       <li><a href="#about">About</a></li>
     </ul>
   </nav>
   <div class="rl-row">
-    <a class="rl-button rl-hide-sm-down" href="#letter">Get the letter</a>
+    <a class="rl-button rl-hide-sm-down" href="#letter"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H21V19H3Z M3 5L12 14L21 5"/></svg>Get the letter</a>
     <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
@@ -52,7 +53,7 @@
       </div>
       <aside class="rl-stack rl-gap-8" data-rl-span="12 md:4" aria-label="About and letter">
         <div class="rl-stack" id="about"><h3>About these notes</h3><p>I look after two fields, a wall and too many tools. I write down what works. There are no ads and no tracking, and I answer every letter.</p></div>
-        <form class="rl-surface rl-stack" id="letter" action="#"><h3>The Sunday letter</h3><p>One post and one photo, twice a month.</p><label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label><button class="rl-button" data-rl-emphasis="solid" type="submit">Send it to me</button></form>
+        <form class="rl-surface rl-stack" id="letter" action="#"><h3>The Sunday letter</h3><p>One post and one photo, twice a month.</p><label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label><button class="rl-button" data-rl-emphasis="solid" type="submit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19L19 5 M9 5H19V15"/></svg>Send it to me</button></form>
         <div class="rl-stack"><h3>Read the most</h3><ol class="rl-stack rl-gap-2"><li><a href="#">How deep is a fence post</a></li><li><a href="#">A year with one knife</a></li><li><a href="#">Notes on rain</a></li></ol></div>
       </aside>
     </div>
@@ -65,7 +66,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

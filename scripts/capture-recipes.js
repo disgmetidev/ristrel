@@ -30,19 +30,24 @@ async function webp(shot, width, height, limit) {
   }
   return data;
 }
-for (const { name } of recipeList()) {
+// Each page is taken in the light and in the dark: the site shows the one of its own mode, which is the one the recipe opens in.
+for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) for (const { name } of recipeList()) {
+  await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
   await page.goto(`http://localhost:${server.address().port}/docs/recipes/${name}`, { waitUntil: 'networkidle' });
   const shot = `data:image/png;base64,${(await page.screenshot()).toString('base64')}`;
   const data = await webp(shot, 640, 400, LIMIT);
-  writeFileSync(new URL(name.replace('.html', '.webp'), out), data);
-  console.log(`${name} ${data.length} B`);
+  writeFileSync(new URL(name.replace('.html', `${end}.webp`), out), data);
+  console.log(`${name}${end} ${data.length} B`);
 }
 // The page of the home and of the README: the top of the store, taller than a window.
 await page.setViewportSize({ width: 1280, height: 1120 });
+for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) {
+await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 await page.goto(`http://localhost:${server.address().port}/docs/recipes/store.html`, { waitUntil: 'networkidle' });
 await page.$$eval('img', (all) => Promise.all(all.map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })));
 const top = await page.screenshot();
-writeFileSync(new URL('page.webp', out), await webp(`data:image/png;base64,${top.toString('base64')}`, 960, 840, 90 * 1024));
+writeFileSync(new URL(`page${end}.webp`, out), await webp(`data:image/png;base64,${top.toString('base64')}`, 960, 840, 90 * 1024));
+}
 await browser.close();
 server.close();
 console.log(fileURLToPath(out));

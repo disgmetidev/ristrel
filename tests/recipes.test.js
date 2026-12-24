@@ -51,10 +51,50 @@ test('recipes-check finds a style element, a style attribute, a local sheet, a s
 
 const assets = readFileSync(new URL('../ASSETS.md', import.meta.url), 'utf8');
 
+test('the drawings in the recipes are those of the icon set, hidden from the names of the controls', () => {
+  const folder = new URL('../packages/ristrel-icons/dist/svg/', import.meta.url);
+  const drawings = new Set(readdirSync(folder).map((f) => readFileSync(new URL(f, folder), 'utf8').match(/ d="([^"]+)"/)[1]));
+  let count = 0;
+  for (const file of recipes) {
+    for (const [svg, d] of read(file).matchAll(/<svg class="rl-icon"[^>]*><path d="([^"]+)"\/><\/svg>/g)) {
+      assert.ok(drawings.has(d), `${file}: ${d}`);
+      assert.match(svg, /aria-hidden="true"/, file);
+      count += 1;
+    }
+  }
+  assert.ok(count >= 40, `${count} icons`);
+});
+
+test('in every recipe the navigation marks the section that is read, by scroll and by click', async () => {
+  for (const file of recipes) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
+    const links = await page.$$eval('header nav a[href^="#"]', (all) => all.map((a) => a.getAttribute('href')).filter((h) => h.length > 1));
+    const marked = () => page.$$eval('header nav [aria-current]', (all) => all.map((a) => a.getAttribute('href')));
+    for (const href of links) {
+      await page.click(`header nav a[href="${href}"]`);
+      await page.waitForFunction((h) => [...document.querySelectorAll('header nav [aria-current]')].map((a) => a.getAttribute('href')).join() === h, href, { timeout: 5000 }).catch(() => {});
+      assert.deepEqual(await marked(), [href], `${file}: after a click on ${href}`);
+    }
+    await page.mouse.move(640, 400);
+    // Firefox 132 moves one window for each event of the wheel, whatever its distance.
+    for (let turn = 0; turn < 20 && await page.evaluate(() => scrollY > 0); turn++) {
+      await page.mouse.wheel(0, -20000);
+      await page.waitForTimeout(100);
+    }
+    assert.equal(await page.evaluate(() => scrollY), 0, `${file}: the wheel goes back to the top`);
+    await page.waitForTimeout(150);
+    assert.ok((await marked()).length <= 1 && !(await marked()).includes(links.at(-1)), `${file}: back at the top ${await marked()}`);
+    await context.close();
+  }
+});
+
 test('every recipe says at the top that it is a simulation, and loads the demonstration script', () => {
   for (const file of recipes) {
     const html = read(file);
-    assert.match(html, /<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page\.<\/strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought\./, file);
+    assert.match(html, /<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page\.<\/strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought\.<\/span> <a href="\.\/">All recipes<\/a><\/p><button [^>]*data-rl-theme-toggle><\/button><\/aside>/, file);
+    assert.match(html.split('</head>')[0], /<script src="theme\.js"><\/script>/, `${file}: the mode is set before the first paint`);
     assert.ok(html.indexOf('aria-label="Simulation"') < html.indexOf('<header'), `${file}: the notice comes before the header`);
     assert.match(html, /<script type="module" src="simulation\.js"><\/script>/, file);
     assert.match(html, /<meta name="description" content="[^"]{20,}">/, file);

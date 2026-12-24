@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-rl-look="dark-security" data-rl-theme="dark">
+<html lang="en" data-rl-look="dark-security" data-rl-theme="dark" data-sim-light="clean-saas">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,22 +7,23 @@
   <meta name="description" content="A monitoring dashboard: a side menu, figures that update, charts, alerts to filter, servers to search and a menu for each thing you can add.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#overview-title">Skip to the overview</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <div class="rl-shell">
 <header class="rl-stack rl-gap-6">
   <a class="rl-brand" href="#top">Beacon</a>
-  <nav class="rl-nav" aria-label="Main"><ul class="rl-stack"><li><a href="#top" aria-current="page">Overview</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#servers">Servers</a></li><li><a href="#">Reports</a></li><li><a href="#">Settings</a></li></ul></nav>
+  <nav class="rl-nav" data-rl-spy aria-label="Main"><ul class="rl-stack"><li><a href="#top" aria-current="true"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3V21H21 M8 17V13 M12 17V8 M17 17V11"/></svg>Overview</a></li><li><a href="#alerts"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18V10L9 7H15L18 10V18 M3 18H21 M12 3V7 M10 21H14"/></svg>Alerts</a></li><li><a href="#servers"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4H20V10H4Z M4 14H20V20H4Z M7 7H9 M7 17H9"/></svg>Servers</a></li><li><a href="#"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3H14L19 8V21H5Z M14 3V8H19 M8 12H16 M8 16H16"/></svg>Reports</a></li><li><a href="#"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H15V5L19 9H21V15H19L15 19V21H9V19L5 15H3V9H5L9 5Z M11 9H13L15 11V13L13 15H11L9 13V11Z"/></svg>Settings</a></li></ul></nav>
 </header>
 <main class="rl-stack rl-gap-8" id="top">
   <section class="rl-stack rl-gap-6" aria-labelledby="overview-title" data-rl-sample>
     <div class="rl-row" data-rl-justify="between">
       <h1 id="overview-title">Overview</h1>
       <div class="rl-row"><div class="rl-segmented" role="group" aria-label="Period"><button class="rl-button" type="button" aria-pressed="true">24 hours</button><button class="rl-button" type="button" aria-pressed="false">7 days</button><button class="rl-button" type="button" aria-pressed="false">30 days</button></div>
-      <button class="rl-button" data-rl-emphasis="solid" type="button" popovertarget="add">Add</button><div class="rl-popover" id="add" popover><ul class="rl-stack rl-gap-1"><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A server</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">An alert rule</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A teammate</button></li></ul></div></div>
+      <button class="rl-button" data-rl-emphasis="solid" type="button" popovertarget="add"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V20 M4 12H20"/></svg>Add</button><div class="rl-popover" id="add" popover><ul class="rl-stack rl-gap-1"><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A server</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">An alert rule</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A teammate</button></li></ul></div></div>
     </div>
     <p class="rl-notice" data-rl-tone="warn" role="status">db-1 has been over 80% of its memory for 40 minutes. <a href="#servers">Look at the server</a></p>
     <div class="rl-stat-band">
@@ -73,7 +74,7 @@
 </div>
 
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

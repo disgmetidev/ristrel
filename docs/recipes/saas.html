@@ -7,16 +7,17 @@
   <meta name="description" content="A software product: a centered opening with the product under it, a feature grid, prices with a yearly switch, and questions.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#features">Skip to the features</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">Tallyhouse</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Product</a></li>
+      <li><a href="#top" aria-current="true">Product</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#pricing">Pricing</a></li>
       <li><a href="#questions">Questions</a></li>
@@ -57,25 +58,25 @@
   <section class="rl-band" id="features" data-rl-fill="plane" aria-labelledby="features-title" data-rl-sample>
     <div class="rl-stack"><h2 id="features-title">What changes on Monday</h2><p class="rl-lead">The dull part is gone before you open the laptop.</p></div>
     <div class="rl-grid" data-rl-cols="12">
-      <article class="rl-surface rl-stack" data-rl-span="12 md:7"><h3>Matching that explains itself</h3><p>Each match says why: same amount, same week, same supplier. One key accepts it, another opens both papers side by side.</p><p><kbd class="rl-kbd">A</kbd> accept <kbd class="rl-kbd">O</kbd> open both</p></article>
-      <article class="rl-surface rl-stack" data-rl-span="12 md:5"><h3>One inbox for receipts</h3><p>Forward a photo or an email. It lands on the right line within a minute.</p></article>
-      <article class="rl-surface rl-stack" data-rl-span="12 md:5"><h3>A checklist with owners</h3><p>Every step has a name and a date, so nobody asks where things stand.</p><progress value="17" max="21" aria-label="Steps done, 17 of 21">17 of 21</progress></article>
-      <article class="rl-surface rl-stack" data-rl-span="12 md:7"><h3>Your accountant is already in</h3><p>They get their own sign-in, see every change with its author, and export to the format they use. It does not count as a seat.</p><ul class="rl-avatars" aria-label="People on this close"><li class="rl-avatar">AR</li><li class="rl-avatar">JB</li><li class="rl-avatar">MO</li></ul></article>
+      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:7"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12L7 16L15 8 M11 14L13 16L21 8"/></svg><h3>Matching that explains itself</h3><p>Each match says why: same amount, same week, same supplier. One key accepts it, another opens both papers side by side.</p><p><kbd class="rl-kbd">A</kbd> accept <kbd class="rl-kbd">O</kbd> open both</p></article>
+      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:5"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13H8L11 16H13L16 13H21V20H3Z M6 13V4H18V13"/></svg><h3>One inbox for receipts</h3><p>Forward a photo or an email. It lands on the right line within a minute.</p></article>
+      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:5"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4V20 M9 6H21 M9 12H21 M9 18H21"/></svg><h3>A checklist with owners</h3><p>Every step has a name and a date, so nobody asks where things stand.</p><progress value="17" max="21" aria-label="Steps done, 17 of 21">17 of 21</progress></article>
+      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:7"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6L6 3H10L13 6V9L10 12H6L3 9Z M3 21V20L6 17H10L13 20V21 M15 3H17L20 6V8L17 11 M16 17H18L21 20V21"/></svg><h3>Your accountant is already in</h3><p>They get their own sign-in, see every change with its author, and export to the format they use. It does not count as a seat.</p><ul class="rl-avatars" aria-label="People on this close"><li class="rl-avatar">AR</li><li class="rl-avatar">JB</li><li class="rl-avatar">MO</li></ul></article>
     </div>
   </section>
 
   <section class="rl-band" id="pricing" aria-labelledby="pricing-title" data-rl-sample>
     <div class="rl-stack" data-rl-align="center"><h2 id="pricing-title">Priced per company, not per person</h2><div class="rl-row" role="group" aria-label="Billing" data-sim="billing"><button class="rl-pill" type="button" aria-pressed="true" data-value="monthly">Monthly</button><button class="rl-pill" type="button" aria-pressed="false" data-value="yearly">Yearly, two months free</button></div></div>
     <ul class="rl-grid" data-rl-cols="1 md:3">
-      <li class="rl-plan"><h3>Starter</h3><p><span class="rl-plan-price">$0</span></p><ul><li>One company</li><li>100 lines a month</li><li>Receipt inbox</li></ul><a class="rl-button" href="#">Start free</a></li>
-      <li class="rl-plan" data-rl-featured><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><span class="rl-plan-price" data-monthly="$49" data-yearly="$41">$49</span> a month</p><ul><li>Five companies</li><li>Unlimited lines</li><li>Month end checklist</li><li>Accountant access</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Start the trial</a></li>
-      <li class="rl-plan"><h3>Firm</h3><p><span class="rl-plan-price" data-monthly="$199" data-yearly="$166">$199</span> a month</p><ul><li>Unlimited companies</li><li>Roles and audit trail</li><li>A person to call</li></ul><a class="rl-button" href="#">Talk to us</a></li>
+      <li class="rl-plan" data-rl-hover="lift"><h3>Starter</h3><p><span class="rl-plan-price">$0</span></p><ul><li>One company</li><li>100 lines a month</li><li>Receipt inbox</li></ul><a class="rl-button" href="#">Start free</a></li>
+      <li class="rl-plan" data-rl-featured data-rl-hover="lift"><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><span class="rl-plan-price" data-monthly="$49" data-yearly="$41">$49</span> a month</p><ul><li>Five companies</li><li>Unlimited lines</li><li>Month end checklist</li><li>Accountant access</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Start the trial</a></li>
+      <li class="rl-plan" data-rl-hover="lift"><h3>Firm</h3><p><span class="rl-plan-price" data-monthly="$199" data-yearly="$166">$199</span> a month</p><ul><li>Unlimited companies</li><li>Roles and audit trail</li><li>A person to call</li></ul><a class="rl-button" href="#">Talk to us</a></li>
     </ul>
   </section>
 
   <section class="rl-band" id="questions" data-rl-size="small" aria-labelledby="questions-title" data-rl-sample>
     <div class="rl-grid" data-rl-cols="12">
-      <div class="rl-stack" data-rl-span="12 md:4"><h2 id="questions-title">Questions</h2><p>Something else? <a href="mailto:help@example.com">help@example.com</a></p></div>
+      <div class="rl-stack" data-rl-span="12 md:4"><h2 id="questions-title">Questions</h2><p>Something else? <a class="rl-icon-link" href="mailto:help@example.com"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H21V19H3Z M3 5L12 14L21 5"/></svg>help@example.com</a></p></div>
       <div data-rl-span="12 md:8">
         <details class="rl-accordion" name="faq"><summary>Which banks do you connect to?</summary><p>Most banks in the EU and the US, read only. For the others you upload the statement.</p></details>
         <details class="rl-accordion" name="faq"><summary>Can I export everything?</summary><p>Yes, at any time and on every plan: lines, papers and the history of changes.</p></details>
@@ -99,7 +100,7 @@
   <p class="rl-muted rl-text-sm">2026 Tallyhouse</p>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

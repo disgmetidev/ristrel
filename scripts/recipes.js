@@ -29,6 +29,8 @@ export function recipeList() {
       name,
       kind: KINDS[name],
       look: html.match(/data-rl-look="([^"]+)"/)?.[1],
+      // The look of a page whose own look is dark by design, when the reader has chosen the light.
+      light: html.match(/data-sim-light="([^"]+)"/)?.[1],
       title: html.match(/<title>([^<]+)/)?.[1] ?? name,
       about: html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '',
       url: `${SITE}recipes/${name}`,

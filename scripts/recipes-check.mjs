@@ -25,7 +25,7 @@ export function problems(html) {
   for (const sheet of sheets) add(sheet !== SHEET, `loads ${sheet}, not ${SHEET}`);
   for (const [address] of text.matchAll(HOST)) add(!address.startsWith(CDN), `uses ${address}, which is not ${CDN}`);
   add(/@import|adoptedStyleSheets|insertRule/.test(text), 'adds styles with a script or an import');
-  for (const [, src] of text.matchAll(/<script\b[^>]*src="([^"]+)"/g)) add(src !== 'simulation.js', `runs ${src}`);
+  for (const [, src] of text.matchAll(/<script\b[^>]*src="([^"]+)"/g)) add(!['simulation.js', 'theme.js'].includes(src), `runs ${src}`);
   return found;
 }
 
