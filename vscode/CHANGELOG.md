@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0
+
+Names are those of Ristrel 0.8.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0. Version 0.7.1 was not published.
+
+- New: 23 snippets: header, band, hero, split, columns, span, card, plan, footer, modal, side panel, menu, tooltip, carousel, steps, button group, spy, toggle, pagination, progress, toast, empty state and switch.
+- New: a value that is a list by size, such as `data-rl-cols="1 sm:2 lg:4"`, is completed and checked one part at a time.
+- Fix: the classes of the optional files, such as `rl-band`, were reported as missing from the installed package. Only the core file was read.
+- Fix: `rl:button` and `rl:grid` inserted the text of a placeholder, because a choice cannot have an empty option.
+- The pictures of the README are new. The film is the one of 0.4.0.
+
 ## 0.7.0
 
 Names are those of Ristrel 0.7.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.

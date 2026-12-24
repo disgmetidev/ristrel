@@ -39,6 +39,16 @@ test('reads the version, the classes and the custom properties from the css', ()
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
+test('reads the classes of the optional files too, so they are not reported as missing from the package', () => {
+  const { root, dir } = project('1.2.3', '.rl-button { }');
+  try {
+    writeFileSync(path.join(dir, 'dist', 'ristrel-primitives.min.css'), '.rl-band{color:var(--rl-band-bg)}');
+    const found = createLocator()(root);
+    assert.deepEqual([...found.classes].sort(), ['rl-band', 'rl-button']);
+    assert.ok(found.properties.has('--rl-band-bg'));
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
 test('reads the package again when its package.json changes', () => {
   const { root, dir } = project('1.0.0', '.rl-a { }');
   try {

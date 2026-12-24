@@ -2,7 +2,7 @@
   "name": "ristrel",
   "displayName": "Ristrel",
   "description": "Completion, hover documentation, snippets, diagnostics and an icon picker for the Ristrel CSS library.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "publisher": "disgmetidev",
   "license": "MIT",
   "author": "disgmetidev",

@@ -17,7 +17,8 @@ const run = spawnSync(code, [
 ], { env: { ...process.env, RISTREL_HOST_RESULT: result }, shell: true, stdio: 'inherit', timeout: 180000 });
 
 const results = existsSync(result) ? JSON.parse(readFileSync(result, 'utf8')) : null;
-rmSync(temp, { recursive: true, force: true });
+// Windows can hold a file of the profile for a moment after the window closes; the folder is temporary, so it can stay.
+try { rmSync(temp, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch { console.log(`left in place: ${temp}`); }
 if (!results) {
   console.error(`No result file. VS Code exited with ${run.status ?? run.signal}.`);
   process.exit(1);

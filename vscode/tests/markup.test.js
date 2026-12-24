@@ -110,3 +110,8 @@ test('symbolAt reads a name under the cursor', () => {
   assert.equal(symbolAt(line, 1), null);
   assert.equal(symbolAt('rl-', 1), null);
 });
+
+test('completion in a list by size replaces the part at the cursor and not the whole value', () => {
+  const text = '<div data-rl-cols="1 sm:';
+  assert.deepEqual(completionContext(text, text.length, { attributes: ['class'], cssLike: false }), { kind: 'value', attribute: 'data-rl-cols', prefix: 'sm:', start: text.length - 3 });
+});

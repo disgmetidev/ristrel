@@ -16,7 +16,7 @@ const code = launch({ temp, workspace, driver: join(here, 'demo', 'driver.js'), 
 
 const taken = readdirSync(frames).filter((name) => name.endsWith('.png') && !name.startsWith('00-')).sort();
 console.log(`VS Code exited with ${code.status}; ${taken.length} pictures in ${frames}`);
-if (readdirSync(frames).includes('error.txt') || taken.length < 16) {
+if (readdirSync(frames).includes('error.txt') || taken.length < 18) {
   console.error(`The demo stopped early. See ${join(frames, 'error.txt')} if it exists.`);
   process.exit(1);
 }
@@ -27,6 +27,7 @@ const STILLS = {
   'completion': '02-class-filtered', 'attribute-values': '05-attribute-values', 'hover': '06-hover-class',
   'diagnostic': '07-diagnostic', 'quick-fix': '08-quick-fix', 'snippet': '10-snippet-inserted', 'properties': '11-property-list',
   'icon-completion': '13-icon-list', 'icon-hover': '14-icon-hover', 'icon-picker': '15-icon-picker', 'icon-gallery': '16-gallery',
+  'columns': '17-columns', 'snippet-carousel': '18-carousel',
 };
 const ffmpeg = (...args) => {
   const run = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', ...args], { stdio: 'inherit' });

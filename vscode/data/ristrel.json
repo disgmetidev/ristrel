@@ -1,5 +1,5 @@
 {
- "ristrel": "0.7.0",
+ "ristrel": "0.8.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -59,11 +59,46 @@
    "page": "components/button.html"
   },
   {
+   "name": "rl-button-group",
+   "kind": "component",
+   "text": "`div.rl-button-group[role=\"group\"]` with an `aria-label` and two or more `rl-button`.",
+   "title": "Button group",
+   "page": "components/button-group.html"
+  },
+  {
    "name": "rl-card",
    "kind": "component",
    "text": "`rl-card`: a `li` or `article` with an `rl-ratio` that holds the picture (a badge may sit in it), then an `rl-stack` with the text.",
    "title": "Patterns",
    "page": "components/patterns.html"
+  },
+  {
+   "name": "rl-carousel",
+   "kind": "component",
+   "text": "`section.rl-carousel` with an `aria-label` holds a `ul.rl-carousel-track` and an `rl-carousel-bar`.",
+   "title": "Carousel",
+   "page": "components/carousel.html"
+  },
+  {
+   "name": "rl-carousel-bar",
+   "kind": "component",
+   "text": "`section.rl-carousel` with an `aria-label` holds a `ul.rl-carousel-track` and an `rl-carousel-bar`.",
+   "title": "Carousel",
+   "page": "components/carousel.html"
+  },
+  {
+   "name": "rl-carousel-dots",
+   "kind": "component",
+   "text": "The bar holds a button with `data-rl-scroll=\"prev\"`, an empty `rl-carousel-dots` and a button with `data-rl-scroll=\"next\"`.",
+   "title": "Carousel",
+   "page": "components/carousel.html"
+  },
+  {
+   "name": "rl-carousel-track",
+   "kind": "component",
+   "text": "`section.rl-carousel` with an `aria-label` holds a `ul.rl-carousel-track` and an `rl-carousel-bar`.",
+   "title": "Carousel",
+   "page": "components/carousel.html"
   },
   {
    "name": "rl-catalog",
@@ -101,6 +136,13 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-checks",
+   "kind": "component",
+   "text": "`ul.rl-checks` is the same list outside a plan.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-chip",
    "kind": "component",
    "text": "`rl-chip` is the same label as `rl-badge`, the name used beside figures and tables.",
@@ -120,6 +162,13 @@
    "text": "`rl-clearfix` on a box that contains floated children.",
    "title": "Helper classes",
    "page": "components/helper-classes.html"
+  },
+  {
+   "name": "rl-close",
+   "kind": "component",
+   "text": "Two parts are in `ristrel-interactive.min.css`: `rl-dialog-head` holds the title and an `rl-close`, a square button with a cross that needs an `aria-label` and `command=\"close\"`;",
+   "title": "Dialog and drawer",
+   "page": "components/dialog.html"
   },
   {
    "name": "rl-code",
@@ -146,6 +195,20 @@
    "name": "rl-dialog",
    "kind": "component",
    "text": "`dialog.rl-dialog` with `aria-labelledby`, usually holding `form method=\"dialog\"`.",
+   "title": "Dialog and drawer",
+   "page": "components/dialog.html"
+  },
+  {
+   "name": "rl-dialog-foot",
+   "kind": "component",
+   "text": "`rl-dialog-foot` puts the actions at the end of the line.",
+   "title": "Dialog and drawer",
+   "page": "components/dialog.html"
+  },
+  {
+   "name": "rl-dialog-head",
+   "kind": "component",
+   "text": "Two parts are in `ristrel-interactive.min.css`: `rl-dialog-head` holds the title and an `rl-close`, a square button with a cross that needs an `aria-label` and `command=\"close\"`;",
    "title": "Dialog and drawer",
    "page": "components/dialog.html"
   },
@@ -236,9 +299,9 @@
   {
    "name": "rl-header",
    "kind": "component",
-   "text": "`rl-header`: the top bar.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "In `ristrel-interactive.min.css`, over the `rl-header` of `ristrel-patterns.min.css`.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
   },
   {
    "name": "rl-help",
@@ -290,6 +353,13 @@
    "page": "components/form.html"
   },
   {
+   "name": "rl-item",
+   "kind": "component",
+   "text": "`rl-item`: a picture beside its text at any width, for a story, a dish or a person.",
+   "title": "Patterns",
+   "page": "components/patterns.html"
+  },
+  {
    "name": "rl-kbd",
    "kind": "component",
    "text": "A key is `kbd.rl-kbd`.",
@@ -334,9 +404,9 @@
   {
    "name": "rl-menu-button",
    "kind": "component",
-   "text": "Under 48rem the navigation is hidden and the `rl-menu-button` inside the actions shows; that button opens an `rl-dialog` with `data-rl-side=\"start\"` that holds the same links, through `command=\"show-modal\"` and `commandfor`.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "The `rl-menu-button` opens the navigation with `popovertarget`; it shows only when the links do not.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
   },
   {
    "name": "rl-metric",
@@ -362,9 +432,9 @@
   {
    "name": "rl-nav",
    "kind": "component",
-   "text": "`rl-nav` styles a list of places without underlines.",
-   "title": "Navigation and pagination",
-   "page": "components/navigation.html"
+   "text": "`header.rl-header` holds the brand, a `nav.rl-nav` with `popover` and an `id`, and an `rl-row` with the actions.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
   },
   {
    "name": "rl-notice",
@@ -488,7 +558,7 @@
   {
    "name": "rl-scroll-row",
    "kind": "component",
-   "text": "Carousel: `ul.rl-scroll-row` (see overlay) is the way to scroll items sideways.",
+   "text": "Scroll row: `ul.rl-scroll-row` (see overlay) scrolls items sideways.",
    "title": "Extras",
    "page": "components/extras.html"
   },
@@ -502,9 +572,9 @@
   {
    "name": "rl-segmented",
    "kind": "component",
-   "text": "Segmented control: `div.rl-segmented[role=\"group\"]` of buttons with `aria-pressed`.",
-   "title": "Screens",
-   "page": "components/screens.html"
+   "text": "For one choice among a few use radio buttons or the `rl-segmented` control of Screens.",
+   "title": "Button group",
+   "page": "components/button-group.html"
   },
   {
    "name": "rl-shell",
@@ -563,6 +633,13 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-steps",
+   "kind": "component",
+   "text": "`ol.rl-steps` with one `li` for each step.",
+   "title": "Steps",
+   "page": "components/steps.html"
+  },
+  {
    "name": "rl-stretch",
    "kind": "component",
    "text": "`rl-stretch` holds a link with `rl-stretched`; the link covers the whole box.",
@@ -612,6 +689,13 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-tip",
+   "kind": "component",
+   "text": "A control and a `span.rl-tooltip[role=\"tooltip\"]` inside a `span.rl-tip`.",
+   "title": "Tooltip",
+   "page": "components/tooltip.html"
+  },
+  {
    "name": "rl-toast",
    "kind": "component",
    "text": "Toast: `p.rl-toast[popover=\"manual\"][role=\"status\"]`.",
@@ -631,6 +715,13 @@
    "text": "`rl-toolbar`: the search field takes the room, the pills follow, the last child goes to the end.",
    "title": "Patterns",
    "page": "components/patterns.html"
+  },
+  {
+   "name": "rl-tooltip",
+   "kind": "component",
+   "text": "A control and a `span.rl-tooltip[role=\"tooltip\"]` inside a `span.rl-tip`.",
+   "title": "Tooltip",
+   "page": "components/tooltip.html"
   },
   {
    "name": "rl-trail",
@@ -1985,8 +2076,10 @@
   {
    "name": "data-rl-align",
    "values": [
+    "center",
     "end",
-    "start"
+    "start",
+    "stretch"
    ],
    "text": "`data-rl-align=\"start\"` or `\"end\"` on `rl-row` or `rl-grid`: items align to the start or the end of the cross axis, so a button lines up with the bottom of a field.",
    "title": "Primitives",
@@ -2007,9 +2100,45 @@
     "large",
     "small"
    ],
-   "text": "`data-rl-collapse` on `rl-header`: `small` (under 36rem) or `large` (under 64rem).",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "`data-rl-collapse=\"small\"` or `\"large\"` on the header: the links collapse under 36rem or 64rem.",
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
+  },
+  {
+   "name": "data-rl-cols",
+   "values": [
+    "1",
+    "12",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "lg:1",
+    "lg:12",
+    "lg:2",
+    "lg:3",
+    "lg:4",
+    "lg:5",
+    "lg:6",
+    "md:1",
+    "md:12",
+    "md:2",
+    "md:3",
+    "md:4",
+    "md:5",
+    "md:6",
+    "sm:1",
+    "sm:12",
+    "sm:2",
+    "sm:3",
+    "sm:4",
+    "sm:5",
+    "sm:6"
+   ],
+   "text": "`rl-grid` with `data-rl-cols=\"1 sm:2 lg:4\"` takes that number of columns at each size, and `data-rl-span`, `data-rl-start` and `data-rl-order` on a child set its width, its first column and its place.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
   },
   {
    "name": "data-rl-columns",
@@ -2023,6 +2152,13 @@
    "text": "`rl-grid` with `data-rl-columns=\"2\"`, `\"3\"`, `\"4\"`, `\"5\"` or `\"6\"` makes at most that many columns.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "data-rl-dismiss",
+   "values": [],
+   "text": "A `div` can hold its text and an `rl-close` with `data-rl-dismiss` and an `aria-label`: with the behavior module the button removes the notice.",
+   "title": "Notice",
+   "page": "components/notice.html"
   },
   {
    "name": "data-rl-elevation",
@@ -2056,6 +2192,7 @@
   {
    "name": "data-rl-fill",
    "values": [
+    "accent",
     "plane"
    ],
    "text": "`data-rl-fill=\"plane\"` on `rl-band`: the band takes the plane color, a quiet tone against the ground.",
@@ -2084,6 +2221,7 @@
   {
    "name": "data-rl-justify",
    "values": [
+    "between",
     "center",
     "end",
     "start"
@@ -2129,11 +2267,23 @@
   {
    "name": "data-rl-order",
    "values": [
-    "reverse"
+    "first",
+    "last",
+    "lg:first",
+    "lg:last",
+    "lg:none",
+    "md:first",
+    "md:last",
+    "md:none",
+    "none",
+    "reverse",
+    "sm:first",
+    "sm:last",
+    "sm:none"
    ],
-   "text": "`data-rl-order=\"reverse\"` on `rl-split`: the picture goes last.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "`rl-grid` with `data-rl-cols=\"1 sm:2 lg:4\"` takes that number of columns at each size, and `data-rl-span`, `data-rl-start` and `data-rl-order` on a child set its width, its first column and its place.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
   },
   {
    "name": "data-rl-orphan",
@@ -2169,6 +2319,15 @@
    "page": "components/motion.html"
   },
   {
+   "name": "data-rl-rows",
+   "values": [
+    "2"
+   ],
+   "text": "`data-rl-rows=\"2\"` on a child makes it two rows tall from 40rem.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
    "name": "data-rl-scrim",
    "values": [
     "bottom",
@@ -2179,6 +2338,20 @@
    "text": "`data-rl-scrim=\"dark\"`: a dark veil over the whole picture, with light text.",
    "title": "Overlay",
    "page": "components/overlay.html"
+  },
+  {
+   "name": "data-rl-scroll",
+   "values": [],
+   "text": "The bar holds a button with `data-rl-scroll=\"prev\"`, an empty `rl-carousel-dots` and a button with `data-rl-scroll=\"next\"`.",
+   "title": "Carousel",
+   "page": "components/carousel.html"
+  },
+  {
+   "name": "data-rl-scroll-for",
+   "values": [],
+   "text": "Buttons with `data-rl-scroll=\"prev\"` or `\"next\"` and `data-rl-scroll-for=\"id\"` move it by nearly one width; they need the behavior module.",
+   "title": "Extras",
+   "page": "components/extras.html"
   },
   {
    "name": "data-rl-shape",
@@ -2193,6 +2366,7 @@
   {
    "name": "data-rl-side",
    "values": [
+    "bottom",
     "end",
     "start"
    ],
@@ -2203,8 +2377,10 @@
   {
    "name": "data-rl-size",
    "values": [
+    "full",
     "large",
-    "small"
+    "small",
+    "tight"
    ],
    "text": "`data-rl-size=\"small\"` or `\"large\"`.",
    "title": "Button",
@@ -2213,10 +2389,120 @@
   {
    "name": "data-rl-span",
    "values": [
+    "1",
+    "10",
+    "11",
+    "12",
     "2",
-    "full"
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "full",
+    "lg:1",
+    "lg:10",
+    "lg:11",
+    "lg:12",
+    "lg:2",
+    "lg:3",
+    "lg:4",
+    "lg:5",
+    "lg:6",
+    "lg:7",
+    "lg:8",
+    "lg:9",
+    "md:1",
+    "md:10",
+    "md:11",
+    "md:12",
+    "md:2",
+    "md:3",
+    "md:4",
+    "md:5",
+    "md:6",
+    "md:7",
+    "md:8",
+    "md:9",
+    "sm:1",
+    "sm:10",
+    "sm:11",
+    "sm:12",
+    "sm:2",
+    "sm:3",
+    "sm:4",
+    "sm:5",
+    "sm:6",
+    "sm:7",
+    "sm:8",
+    "sm:9"
    ],
-   "text": "`data-rl-wide` sets the number for a container of 60rem or more, `data-rl-weights` makes two unequal columns and `data-rl-span` makes an item wider.",
+   "text": "`rl-grid` with `data-rl-cols=\"1 sm:2 lg:4\"` takes that number of columns at each size, and `data-rl-span`, `data-rl-start` and `data-rl-order` on a child set its width, its first column and its place.",
+   "title": "Layout",
+   "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "data-rl-spy",
+   "values": [],
+   "text": "Two attributes read by the behavior module: `data-rl-spy` marks the link of the section in view, `data-rl-toggle` shows and hides a region.",
+   "title": "Scrollspy and collapse",
+   "page": "components/scrollspy.html"
+  },
+  {
+   "name": "data-rl-start",
+   "values": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "lg:1",
+    "lg:10",
+    "lg:11",
+    "lg:12",
+    "lg:2",
+    "lg:3",
+    "lg:4",
+    "lg:5",
+    "lg:6",
+    "lg:7",
+    "lg:8",
+    "lg:9",
+    "md:1",
+    "md:10",
+    "md:11",
+    "md:12",
+    "md:2",
+    "md:3",
+    "md:4",
+    "md:5",
+    "md:6",
+    "md:7",
+    "md:8",
+    "md:9",
+    "sm:1",
+    "sm:10",
+    "sm:11",
+    "sm:12",
+    "sm:2",
+    "sm:3",
+    "sm:4",
+    "sm:5",
+    "sm:6",
+    "sm:7",
+    "sm:8",
+    "sm:9"
+   ],
+   "text": "`rl-grid` with `data-rl-cols=\"1 sm:2 lg:4\"` takes that number of columns at each size, and `data-rl-span`, `data-rl-start` and `data-rl-order` on a child set its width, its first column and its place.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
   },
@@ -2245,6 +2531,13 @@
    "text": "For a dark band, put `data-rl-theme=\"dark\"` on the band.",
    "title": "Primitives",
    "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-toggle",
+   "values": [],
+   "text": "Two attributes read by the behavior module: `data-rl-spy` marks the link of the section in view, `data-rl-toggle` shows and hides a region.",
+   "title": "Scrollspy and collapse",
+   "page": "components/scrollspy.html"
   },
   {
    "name": "data-rl-tone",
@@ -2542,7 +2835,7 @@
    "name": "--rl-measure-page",
    "level": "primitive",
    "effect": "Widest page",
-   "value": "64rem"
+   "value": "72rem"
   },
   {
    "name": "--rl-measure-label",
@@ -2632,13 +2925,13 @@
    "name": "--rl-link-color",
    "level": "semantic",
    "effect": "Links",
-   "value": "var(--rl-accent)"
+   "value": "var(--rl-on-accent)"
   },
   {
    "name": "--rl-focus-color",
    "level": "semantic",
    "effect": "Focus ring everywhere",
-   "value": "var(--rl-ink)"
+   "value": "var(--rl-on-accent)"
   },
   {
    "name": "--rl-hover-bg",
@@ -3040,7 +3333,7 @@
    "name": "--rl-button-bg-hover",
    "level": "component",
    "effect": "Outline button under the pointer",
-   "value": "var(--rl-hover-bg, var(--rl-plane))"
+   "value": "color-mix(in srgb, var(--rl-on-accent) 14%, transparent)"
   },
   {
    "name": "--rl-button-bg-active",
@@ -3052,19 +3345,19 @@
    "name": "--rl-button-fg-selected",
    "level": "component",
    "effect": "Text of solid, pressed and current buttons",
-   "value": "var(--_on)"
+   "value": "var(--rl-accent)"
   },
   {
    "name": "--rl-button-bg-selected",
    "level": "component",
    "effect": "Fill and outline of solid, pressed and current buttons",
-   "value": "var(--rl-accent)"
+   "value": "var(--rl-on-accent)"
   },
   {
    "name": "--rl-button-bg-solid-hover",
    "level": "component",
    "effect": "Solid button under the pointer",
-   "value": "color-mix(in srgb, var(--_line) 88%, var(--rl-ink))"
+   "value": "color-mix(in srgb, var(--rl-on-accent) 90%, var(--rl-accent))"
   },
   {
    "name": "--rl-button-bg-solid-active",
@@ -3118,7 +3411,7 @@
    "name": "--rl-field-width",
    "level": "component",
    "effect": "Widest field",
-   "value": "var(--rl-measure-field)"
+   "value": "100%"
   },
   {
    "name": "--rl-label-fg",
@@ -3292,7 +3585,7 @@
    "name": "--rl-dialog-width",
    "level": "component",
    "effect": "Widest dialog",
-   "value": "28rem"
+   "value": "22rem"
   },
   {
    "name": "--rl-dialog-padding",
@@ -4615,6 +4908,12 @@
    "value": "var(--rl-space-4)"
   },
   {
+   "name": "--rl-tile-height",
+   "level": "component",
+   "effect": "Smallest height of a tile that is the child of a spanned column",
+   "value": "clamp(18rem, 36cqi, 28rem)"
+  },
+  {
    "name": "--rl-tiles-item",
    "level": "component",
    "effect": "Width of a tile while the row scrolls",
@@ -4942,7 +5241,7 @@
    "name": "--rl-button-glow",
    "level": "component",
    "effect": "Glow of a solid button or focused field of button",
-   "value": "0 10px 24px -10px color-mix(in srgb, var(--_line) 60%, transparent)"
+   "value": "none"
   },
   {
    "name": "--rl-input-ring-width",
@@ -5179,6 +5478,12 @@
    "value": "15rem"
   },
   {
+   "name": "--rl-docs-title",
+   "level": "component",
+   "effect": "Size of the section titles of a documentation page",
+   "value": "1.75rem"
+  },
+  {
    "name": "--rl-toc-offset",
    "level": "component",
    "effect": "Offset of toc",
@@ -5231,6 +5536,90 @@
    "level": "component",
    "effect": "Narrowest a form field is squeezed to",
    "value": "12rem"
+  },
+  {
+   "name": "--rl-text-section",
+   "level": "primitive",
+   "effect": "Size of the title of a band or a split",
+   "value": "clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem)"
+  },
+  {
+   "name": "--rl-section-title",
+   "level": "component",
+   "effect": "Size of the title of a band or a split",
+   "value": "var(--rl-text-section)"
+  },
+  {
+   "name": "--rl-item-media",
+   "level": "component",
+   "effect": "Width of the picture of an rl-item",
+   "value": "clamp(7rem, 30%, 14rem)"
+  },
+  {
+   "name": "--rl-checks-mark",
+   "level": "component",
+   "effect": "Color of the tick of a list of what is included",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-close-size",
+   "level": "component",
+   "effect": "Width and height of the close button",
+   "value": "var(--rl-control-small)"
+  },
+  {
+   "name": "--rl-close-bg-hover",
+   "level": "component",
+   "effect": "Fill of the close button under the pointer",
+   "value": "color-mix(in srgb, currentColor 12%, transparent)"
+  },
+  {
+   "name": "--rl-button-group-padding",
+   "level": "component",
+   "effect": "Padding at the sides of a button in a group",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-tooltip-layer",
+   "level": "component",
+   "effect": "z-index of a tooltip",
+   "value": "20"
+  },
+  {
+   "name": "--rl-tooltip-width",
+   "level": "component",
+   "effect": "Largest width of a tooltip",
+   "value": "16rem"
+  },
+  {
+   "name": "--rl-tooltip-fg",
+   "level": "component",
+   "effect": "Text color of a tooltip",
+   "value": "var(--rl-ground)"
+  },
+  {
+   "name": "--rl-tooltip-bg",
+   "level": "component",
+   "effect": "Fill of a tooltip",
+   "value": "var(--rl-ink)"
+  },
+  {
+   "name": "--rl-tooltip-radius",
+   "level": "component",
+   "effect": "Corner radius of a tooltip",
+   "value": "8px"
+  },
+  {
+   "name": "--rl-carousel-gap",
+   "level": "component",
+   "effect": "Space between the slides of a carousel",
+   "value": "var(--rl-space-4)"
+  },
+  {
+   "name": "--rl-carousel-radius",
+   "level": "component",
+   "effect": "Corner radius of the slides of a carousel",
+   "value": "var(--rl-radius-card)"
   }
  ],
  "pages": [
@@ -5265,6 +5654,14 @@
   {
    "title": "Button",
    "page": "components/button.html"
+  },
+  {
+   "title": "Button group",
+   "page": "components/button-group.html"
+  },
+  {
+   "title": "Carousel",
+   "page": "components/carousel.html"
   },
   {
    "title": "Checks and radios",
@@ -5395,6 +5792,10 @@
    "page": "components/navigation.html"
   },
   {
+   "title": "Navigation bar",
+   "page": "components/navbar.html"
+  },
+  {
    "title": "Notice",
    "page": "components/notice.html"
   },
@@ -5439,6 +5840,10 @@
    "page": "components/screens.html"
   },
   {
+   "title": "Scrollspy and collapse",
+   "page": "components/scrollspy.html"
+  },
+  {
    "title": "Select",
    "page": "forms/select.html"
   },
@@ -5449,6 +5854,10 @@
   {
    "title": "Skip link",
    "page": "components/skip-link.html"
+  },
+  {
+   "title": "Steps",
+   "page": "components/steps.html"
   },
   {
    "title": "Stretched link",
@@ -5483,6 +5892,10 @@
    "page": "docs/theming.html"
   },
   {
+   "title": "Tooltip",
+   "page": "components/tooltip.html"
+  },
+  {
    "title": "Typography",
    "page": "docs/typography.html"
   },
@@ -5515,7 +5928,9 @@
   "accordion",
   "blocks",
   "button",
+  "carousel",
   "code",
+  "columns",
   "dialog",
   "drawer",
   "extras",
@@ -5526,9 +5941,11 @@
   "labels",
   "layout",
   "media",
+  "modal",
   "motion",
   "native",
   "nav",
+  "navbar",
   "navigation",
   "notice",
   "overlay",
@@ -5537,23 +5954,33 @@
   "primitives",
   "screen",
   "screens",
+  "scrollspy",
   "select",
   "sidebar",
   "skip",
+  "steps",
   "surfaces",
   "table",
   "tabs",
-  "themes"
+  "themes",
+  "tooltip"
  ],
  "packageExamples": [
   "accordion",
+  "carousel",
+  "columns",
   "confirm-dialog",
   "empty-state",
   "menu",
+  "modal",
+  "navbar",
   "pagination",
+  "scrollspy",
   "sign-in",
   "status-table",
+  "steps",
   "tabs",
-  "toasts"
+  "toasts",
+  "tooltip"
  ]
 }

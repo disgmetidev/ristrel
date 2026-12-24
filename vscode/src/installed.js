@@ -18,8 +18,10 @@ function findPackage(start, files = fs) {
 
 function readPackage(dir, files = fs) {
   const version = JSON.parse(files.readFileSync(path.join(dir, 'package.json'), 'utf8')).version;
-  const cssPath = path.join(dir, 'dist', 'ristrel.css');
-  const css = files.existsSync(cssPath) ? files.readFileSync(cssPath, 'utf8') : '';
+  // The core and the optional files: a class of any of them is in the package.
+  const dist = path.join(dir, 'dist');
+  const sheets = files.existsSync(dist) ? files.readdirSync(dist).filter((name) => name.endsWith('.css')) : [];
+  const css = sheets.map((name) => files.readFileSync(path.join(dist, name), 'utf8')).join('\n');
   const match = (pattern) => new Set([...css.matchAll(pattern)].map((m) => m[1]));
   return { dir, version, classes: match(/\.(rl-[a-z0-9-]+)/g), properties: match(/(--rl-[a-z0-9-]+)/g) };
 }

@@ -20,7 +20,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -34,7 +34,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -51,7 +51,10 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
 
 - Classes inside `class`, `className`, `:class`, `class:list` and `ngClass`, in the quoted strings of the value. Components first, then utilities.
 - Data attributes inside an opening tag, with the values of each one as a choice: `data-rl-emphasis` offers `solid` and `quiet`.
-- Values of a data attribute.
+- Values of a data attribute. In a list by size, such as `data-rl-cols="1 sm:2 lg:4"`, each part is completed and checked alone.
+
+![The values of data-rl-cols while typing the part for a large container](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/columns.png)
+
 - Custom properties in stylesheets, in `var()` and in `style` attributes, with the effect and default of each.
 
 ![The list of --rl-space properties inside var() in a stylesheet](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/properties.png)
@@ -68,7 +71,21 @@ Hover a class, a data attribute or a custom property. A component shows the sent
 
 ![The rl:form snippet expanded into a form with a field and a submit button](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/snippet.png)
 
-Type `rl:` in an HTML-like file (the languages of the `ristrel.languages` setting): `rl:page`, `rl:form`, `rl:field`, `rl:button`, `rl:dialog`, `rl:tabs`, `rl:table`, `rl:grid` and the rest of the components. They come first in the list, ahead of Emmet abbreviations. Each snippet is checked against the package by the tests of this extension, so it uses only names that exist.
+![The rl:carousel snippet expanded into a carousel with its buttons and dots](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/snippet-carousel.png)
+
+Type `rl:` in an HTML-like file (the languages of the `ristrel.languages` setting).
+
+| For | Snippets |
+|---|---|
+| A page | `rl-starter`, `rl:page`, `rl:header`, `rl:hero`, `rl:band`, `rl:split`, `rl:footer`, `rl:skip` |
+| Layout | `rl:columns`, `rl:span`, `rl:grid`, `rl:sidebar`, `rl:ratio` |
+| Forms | `rl:form`, `rl:field`, `rl:choice`, `rl:switch`, `rl:group`, `rl:float` |
+| Over the page | `rl:modal`, `rl:side-panel`, `rl:dialog`, `rl:menu`, `rl:popover`, `rl:tooltip`, `rl:toast` |
+| Content | `rl:card`, `rl:plan`, `rl:table`, `rl:carousel`, `rl:accordion`, `rl:tabs`, `rl:code`, `rl:empty`, `rl:notice` |
+| Places and progress | `rl:trail`, `rl:pagination`, `rl:steps`, `rl:progress`, `rl:spy`, `rl:toggle` |
+| Controls | `rl:button`, `rl:button-group`, `rl:icon`, `rl:icon-button`, `rl:stretch`, `rl:behavior` |
+
+They come first in the list, ahead of Emmet abbreviations. Each snippet is checked against the package by the tests of this extension, so it uses only names that exist.
 
 **Diagnostics**
 

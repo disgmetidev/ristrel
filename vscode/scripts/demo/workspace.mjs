@@ -17,7 +17,7 @@ export function prepare(theme = 'Default Dark Modern') {
   const installed = join(workspace, 'node_modules', '@disgmetidev', 'ristrel');
   mkdirSync(join(installed, 'dist'), { recursive: true });
   cpSync(join(pkg, 'package.json'), join(installed, 'package.json'));
-  cpSync(join(pkg, 'dist', 'ristrel.css'), join(installed, 'dist', 'ristrel.css'));
+  cpSync(join(pkg, 'dist'), join(installed, 'dist'), { recursive: true });
   writeFileSync(join(workspace, 'page.html'), '');
   writeFileSync(join(workspace, 'style.css'), '');
   mkdirSync(frames, { recursive: true });

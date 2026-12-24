@@ -46,8 +46,16 @@ test('no snippet prefix equals a class name', () => {
 
 test('there is a snippet for each class that has an example page of its own', () => {
   const covered = new Set(Object.values(snippets).flatMap((s) => [...s.body.join('\n').matchAll(/rl-[a-z-]+/g)].map((m) => m[0])));
-  for (const name of ['rl:page', 'rl:form', 'rl:field', 'rl:button', 'rl:dialog', 'rl:popover', 'rl:tabs', 'rl:accordion', 'rl:notice', 'rl:table', 'rl:trail', 'rl:skip', 'rl:grid', 'rl:sidebar', 'rl:code', 'rl:float']) {
+  const all = ['header', 'band', 'hero', 'split', 'columns', 'span', 'card', 'plan', 'footer', 'modal', 'side-panel', 'menu', 'tooltip', 'carousel', 'steps', 'button-group', 'spy', 'toggle', 'pagination', 'progress', 'toast', 'empty', 'switch'].map((name) => `rl:${name}`);
+  for (const name of [...all, 'rl:page', 'rl:form', 'rl:field', 'rl:button', 'rl:dialog', 'rl:popover', 'rl:tabs', 'rl:accordion', 'rl:notice', 'rl:table', 'rl:trail', 'rl:skip', 'rl:grid', 'rl:sidebar', 'rl:code', 'rl:float']) {
     assert.ok(Object.values(snippets).some((s) => s.prefix === name), name);
   }
   assert.ok(existsSync(path.join(__dirname, '..', 'snippets', 'ristrel.json')));
+});
+
+// VS Code does not read a choice with an empty option: it inserts the text of the placeholder as it is written.
+test('no choice of a snippet has an empty option', () => {
+  for (const [name, snippet] of Object.entries(snippets)) {
+    for (const [, options] of snippet.body.join('\n').matchAll(/\$\{\d+\|([^|]*)\|\}/g)) assert.ok(options.split(',').every((option) => option.trim()), `${name}: ${options}`);
+  }
 });

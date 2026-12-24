@@ -56,7 +56,7 @@ function describe(docs, symbol) {
 // Values each data attribute takes, read from the selectors that style it.
 function attributeValues(name) {
   const css = [...sources, ...optionalSources].map((path) => read(`packages/ristrel/${path}`)).join('\n');
-  return [...new Set([...css.matchAll(new RegExp(`\\[${name}="([^"]+)"\\]`, 'g'))].map((m) => m[1]))].sort();
+  return [...new Set([...css.matchAll(new RegExp(`\\[${name}~?="([^"]+)"\\]`, 'g'))].map((m) => m[1]))].sort();
 }
 
 export function build() {

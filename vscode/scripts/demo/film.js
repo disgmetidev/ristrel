@@ -36,7 +36,7 @@ const PAGE = (body) => `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <title>Order 2041</title>
-  <link rel="stylesheet" href="node_modules/@disgmetidev/ristrel/dist/ristrel.min.css">
+  <link rel="stylesheet" href="node_modules/@disgmetidev/ristrel/dist/ristrel-all.min.css">
 </head>
 <body>
   <main class="rl-page">

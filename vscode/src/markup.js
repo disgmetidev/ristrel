@@ -83,7 +83,8 @@ function attributeOccurrences(text) {
     const value = m[3];
     if (value && !/[{}$<>@]/.test(value)) {
       const start = m.index + m[0].length - 1 - value.length;
-      found.push({ kind: 'value', name: value, attribute: m[1], start, end: start + value.length });
+      // Some values are lists by size, such as "1 sm:2 lg:4": each part is one name.
+      for (const part of value.matchAll(/\S+/g)) found.push({ kind: 'value', name: part[0], attribute: m[1], start: start + part.index, end: start + part.index + part[0].length });
     }
   }
   return found;
@@ -100,7 +101,10 @@ function completionContext(text, offset, { attributes, cssLike }) {
   if (classes) return { kind: 'class', ...classes };
 
   const value = line.match(/(?<![\w-])(data-rl-[a-z0-9-]+)\s*=\s*(["'])([^"']*)$/);
-  if (value) return { kind: 'value', attribute: value[1], prefix: value[3], start: offset - value[3].length };
+  if (value) {
+    const prefix = value[3].match(/\S*$/)[0];
+    return { kind: 'value', attribute: value[1], prefix, start: offset - prefix.length };
+  }
 
   const property = line.match(/(?<![\w-])(-{1,2}[\w-]*)$/);
   if (property && property[1].startsWith('--') && '--rl-'.startsWith(property[1].slice(0, 5)) && (property[1].length > 2 || cssLike || /var\(\s*-*$/.test(line))) {

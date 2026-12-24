@@ -42,7 +42,7 @@ const PAGE = (body) => `<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <title>Order 2041</title>
-  <link rel="stylesheet" href="node_modules/@disgmetidev/ristrel/dist/ristrel.min.css">
+  <link rel="stylesheet" href="node_modules/@disgmetidev/ristrel/dist/ristrel-all.min.css">
 </head>
 <body>
   <main class="rl-page">
@@ -134,6 +134,28 @@ async function run_() {
   await run('editor.action.showHover');
   await shot('12-hover-property', 1200);
   await run('editor.action.hideHover').catch(() => {});
+  }
+
+  // Scene 6: a list by size, completed one part at a time, and the snippet of a component.
+  if (!ONLY) {
+    editor = await open('page.html');
+    await setText(editor, PAGE('    <div class="rl-grid" data-rl-cols="1 sm:2 lg:">'));
+    await wait(800);
+    place(editor, 10, 4 + '<div class="rl-grid" data-rl-cols="1 sm:2 lg:'.length);
+    await focusEditor();
+    await run('editor.action.triggerSuggest');
+    await shot('17-columns', 1200);
+    await run('hideSuggestWidget').catch(() => {});
+    await setText(editor, PAGE('    '));
+    place(editor, 10, 4);
+    await typeText('rl:carousel');
+    await focusEditor();
+    await run('editor.action.triggerSuggest');
+    await wait(1000);
+    await run('acceptSelectedSuggestion');
+    await run('hideSuggestWidget').catch(() => {});
+    await shot('18-carousel', 900);
+    await run('leaveSnippet').catch(() => {});
   }
 
   // Scene 5: icons. A sprite reference with the list of names and a drawing of each, then hover, the picker and the gallery.

@@ -16,7 +16,7 @@
     "prefix": "rl:button",
     "description": "Button with an emphasis",
     "body": [
-      "<button class=\"rl-button\" type=\"${1|button,submit,reset|}\"${2| data-rl-emphasis=\"solid\", data-rl-emphasis=\"quiet\", data-rl-tone=\"alert\",|}>${3:Label}</button>"
+      "<button class=\"rl-button\" type=\"${1|button,submit,reset|}\"${2: data-rl-emphasis=\"solid\"}>${3:Label}</button>"
     ]
   },
   "Ristrel form": {
@@ -178,7 +178,7 @@
     "prefix": "rl:grid",
     "description": "Equal columns, capped at a number",
     "body": [
-      "<ul class=\"rl-grid\"${1| data-rl-columns=\"2\", data-rl-columns=\"3\", data-rl-columns=\"4\", data-rl-columns=\"6\",|}>",
+      "<ul class=\"rl-grid\"${1: data-rl-columns=\"2\"}>",
       "  <li>${2:Item}</li>",
       "  <li>${3:Item}</li>",
       "</ul>"
@@ -250,9 +250,295 @@
       "</button>$0"
     ]
   },
+  "Ristrel header": {
+    "prefix": "rl:header",
+    "description": "Header with a brand, a navigation that is a menu on a phone, and an action",
+    "body": [
+      "<header class=\"rl-header\">",
+      "  <a class=\"rl-brand\" href=\"${1:/}\">${2:Brand}</a>",
+      "  <nav class=\"rl-nav\" id=\"${3:site-nav}\" popover aria-label=\"Main\">",
+      "    <ul class=\"rl-row\">",
+      "      <li><a href=\"${4:#}\" aria-current=\"page\">${5:Home}</a></li>",
+      "      <li><a href=\"${6:#}\">${7:Shop}</a></li>",
+      "    </ul>",
+      "  </nav>",
+      "  <div class=\"rl-row\">",
+      "    <a class=\"rl-button\" data-rl-emphasis=\"solid\" href=\"${8:#}\">${9:Start}</a>",
+      "    <button class=\"rl-button rl-menu-button\" type=\"button\" popovertarget=\"${3:site-nav}\">Menu</button>",
+      "  </div>",
+      "</header>"
+    ]
+  },
+  "Ristrel band": {
+    "prefix": "rl:band",
+    "description": "Full-width section with a centered column",
+    "body": [
+      "<section class=\"rl-band\"${1: data-rl-fill=\"plane\"}>",
+      "  <h2>${2:Heading}</h2>",
+      "  $0",
+      "</section>"
+    ]
+  },
+  "Ristrel hero": {
+    "prefix": "rl:hero",
+    "description": "Hero with a picture and text over it",
+    "body": [
+      "<section class=\"rl-media rl-hero\" data-rl-scrim=\"${1|dark,side|}\">",
+      "  <div class=\"rl-placeholder\" role=\"img\" aria-label=\"${2:What the picture shows}\"></div>",
+      "  <div class=\"rl-overlay\">",
+      "    <div class=\"rl-stack\">",
+      "      <h1 class=\"rl-display\">${3:Title}</h1>",
+      "      <p class=\"rl-lead\">${4:One sentence.}</p>",
+      "      <div class=\"rl-row\"><a class=\"rl-button\" data-rl-emphasis=\"solid\" data-rl-size=\"large\" href=\"${5:#}\">${6:Start}</a></div>",
+      "    </div>",
+      "  </div>",
+      "</section>"
+    ]
+  },
+  "Ristrel split": {
+    "prefix": "rl:split",
+    "description": "Text beside a picture",
+    "body": [
+      "<section class=\"rl-split\">",
+      "  <div class=\"rl-stack\">",
+      "    <h2>${2:Heading}</h2>",
+      "    <p>${3:Text.}</p>",
+      "    $0",
+      "  </div>",
+      "  <div class=\"rl-placeholder\" role=\"img\" aria-label=\"${4:What the picture shows}\"></div>",
+      "</section>"
+    ]
+  },
+  "Ristrel columns": {
+    "prefix": "rl:columns",
+    "description": "Columns that change with the width of the container",
+    "body": [
+      "<div class=\"rl-grid\" data-rl-cols=\"${1:1 sm:2 lg:4}\">",
+      "  $0",
+      "</div>"
+    ]
+  },
+  "Ristrel span": {
+    "prefix": "rl:span",
+    "description": "Twelve columns with a main part and a side part",
+    "body": [
+      "<div class=\"rl-grid\" data-rl-cols=\"12\">",
+      "  <div data-rl-span=\"12 md:8\">",
+      "    $0",
+      "  </div>",
+      "  <div data-rl-span=\"12 md:4\">",
+      "  </div>",
+      "</div>"
+    ]
+  },
+  "Ristrel card": {
+    "prefix": "rl:card",
+    "description": "Card with a picture, a text and an action",
+    "body": [
+      "<article class=\"rl-card\">",
+      "  <div class=\"rl-ratio\"><div class=\"rl-placeholder\" role=\"img\" aria-label=\"${1:What the picture shows}\"></div></div>",
+      "  <div class=\"rl-stack\">",
+      "    <h3>${2:Title}</h3>",
+      "    <p>${3:Text.}</p>",
+      "    <div class=\"rl-stack\" data-rl-anchor=\"end\"><a class=\"rl-button\" href=\"${4:#}\">${5:Open}</a></div>",
+      "  </div>",
+      "</article>"
+    ]
+  },
+  "Ristrel plan": {
+    "prefix": "rl:plan",
+    "description": "Price plan",
+    "body": [
+      "<div class=\"rl-plan\">",
+      "  <h3>${2:Team}</h3>",
+      "  <p class=\"rl-plan-price\">${3:\\$49}</p>",
+      "  <ul>",
+      "    <li>${4:What is included}</li>",
+      "  </ul>",
+      "  <a class=\"rl-button\" data-rl-emphasis=\"solid\" href=\"${5:#}\">${6:Start}</a>",
+      "</div>"
+    ]
+  },
+  "Ristrel footer": {
+    "prefix": "rl:footer",
+    "description": "Footer with a brand and columns of links",
+    "body": [
+      "<footer class=\"rl-band\" data-rl-fill=\"plane\">",
+      "  <div class=\"rl-footer\">",
+      "    <div class=\"rl-stack\">",
+      "      <a class=\"rl-brand\" href=\"${1:/}\">${2:Brand}</a>",
+      "      <p>${3:One short sentence.}</p>",
+      "    </div>",
+      "    <nav aria-label=\"${4:Shop}\">",
+      "      <h2>${4:Shop}</h2>",
+      "      <ul>",
+      "        <li><a href=\"${5:#}\">${6:New}</a></li>",
+      "      </ul>",
+      "    </nav>",
+      "  </div>",
+      "</footer>"
+    ]
+  },
+  "Ristrel modal": {
+    "prefix": "rl:modal",
+    "description": "Button and dialog with a head, a form and a foot",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" command=\"show-modal\" commandfor=\"${1:edit}\">${2:Edit}</button>",
+      "<dialog class=\"rl-dialog\" id=\"${1:edit}\" aria-labelledby=\"${1:edit}-title\">",
+      "  <form class=\"rl-stack\" method=\"dialog\">",
+      "    <div class=\"rl-dialog-head\">",
+      "      <h2 id=\"${1:edit}-title\">${3:Edit the name}</h2>",
+      "      <button class=\"rl-close\" type=\"button\" command=\"close\" commandfor=\"${1:edit}\" aria-label=\"Close\"></button>",
+      "    </div>",
+      "    $0",
+      "    <div class=\"rl-dialog-foot\">",
+      "      <button class=\"rl-button\" value=\"cancel\">Cancel</button>",
+      "      <button class=\"rl-button\" data-rl-emphasis=\"solid\" value=\"save\">${4:Save}</button>",
+      "    </div>",
+      "  </form>",
+      "</dialog>"
+    ]
+  },
+  "Ristrel side panel": {
+    "prefix": "rl:side-panel",
+    "description": "Dialog at the side of the window, for a cart or a filter",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" command=\"show-modal\" commandfor=\"${1:bag}\">${2:Bag}</button>",
+      "<dialog class=\"rl-dialog\" id=\"${1:bag}\" data-rl-side=\"${3|end,start|}\" aria-labelledby=\"${1:bag}-title\">",
+      "  <div class=\"rl-dialog-head\">",
+      "    <h2 id=\"${1:bag}-title\">${2:Bag}</h2>",
+      "    <button class=\"rl-close\" type=\"button\" command=\"close\" commandfor=\"${1:bag}\" aria-label=\"Close\"></button>",
+      "  </div>",
+      "  $0",
+      "</dialog>"
+    ]
+  },
+  "Ristrel menu": {
+    "prefix": "rl:menu",
+    "description": "Dropdown menu",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" popovertarget=\"${1:actions}\">${2:Actions}</button>",
+      "<div class=\"rl-popover\" id=\"${1:actions}\" popover>",
+      "  <ul>",
+      "    <li><a href=\"${3:#}\">${4:Rename}</a></li>",
+      "    <li><a href=\"${5:#}\">${6:Archive}</a></li>",
+      "  </ul>",
+      "</div>"
+    ]
+  },
+  "Ristrel tooltip": {
+    "prefix": "rl:tooltip",
+    "description": "Control with a tooltip",
+    "body": [
+      "<span class=\"rl-tip\"><button class=\"rl-button\" type=\"button\">${1:Publish}</button><span class=\"rl-tooltip\" role=\"tooltip\">${2:Visible to everyone at once}</span></span>"
+    ]
+  },
+  "Ristrel carousel": {
+    "prefix": "rl:carousel",
+    "description": "Carousel with buttons and dots (needs the behavior module)",
+    "body": [
+      "<section class=\"rl-carousel\" aria-label=\"${1:Rooms}\" aria-roledescription=\"carousel\">",
+      "  <ul class=\"rl-carousel-track\"${2: data-rl-columns=\"2\"} tabindex=\"0\" aria-label=\"Slides\">",
+      "    <li>$0</li>",
+      "  </ul>",
+      "  <div class=\"rl-carousel-bar\">",
+      "    <button class=\"rl-button\" data-rl-size=\"small\" type=\"button\" data-rl-scroll=\"prev\">Previous</button>",
+      "    <div class=\"rl-carousel-dots\" role=\"group\" aria-label=\"Choose a slide\"></div>",
+      "    <button class=\"rl-button\" data-rl-size=\"small\" type=\"button\" data-rl-scroll=\"next\">Next</button>",
+      "  </div>",
+      "</section>"
+    ]
+  },
+  "Ristrel steps": {
+    "prefix": "rl:steps",
+    "description": "Steps of a process",
+    "body": [
+      "<ol class=\"rl-steps\" aria-label=\"${1:Checkout}\">",
+      "  <li><span>${2:Bag}</span></li>",
+      "  <li aria-current=\"step\"><span>${3:Payment}</span></li>",
+      "  <li><span>${4:Review}</span></li>",
+      "</ol>"
+    ]
+  },
+  "Ristrel button group": {
+    "prefix": "rl:button-group",
+    "description": "Buttons joined in one group",
+    "body": [
+      "<div class=\"rl-button-group\" role=\"group\" aria-label=\"${1:Alignment}\">",
+      "  <button class=\"rl-button\" type=\"button\" aria-pressed=\"true\">${2:Left}</button>",
+      "  <button class=\"rl-button\" type=\"button\" aria-pressed=\"false\">${3:Right}</button>",
+      "</div>"
+    ]
+  },
+  "Ristrel spy": {
+    "prefix": "rl:spy",
+    "description": "Links to the sections of a page, with the current one marked (needs the behavior module)",
+    "body": [
+      "<nav class=\"rl-toc\" data-rl-spy aria-label=\"On this page\">",
+      "  <a href=\"#${1:arrival}\">${2:Arrival}</a>",
+      "  <a href=\"#${3:leaving}\">${4:Leaving}</a>",
+      "</nav>"
+    ]
+  },
+  "Ristrel toggle": {
+    "prefix": "rl:toggle",
+    "description": "Button that shows and hides a part (needs the behavior module)",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" data-rl-toggle aria-controls=\"${1:more}\">${2:Details}</button>",
+      "<div id=\"${1:more}\" hidden>",
+      "  $0",
+      "</div>"
+    ]
+  },
+  "Ristrel pagination": {
+    "prefix": "rl:pagination",
+    "description": "Pages of a list",
+    "body": [
+      "<nav class=\"rl-pagination\" aria-label=\"Pages\">",
+      "  <ul>",
+      "    <li><a class=\"rl-button\" href=\"${1:#}\" aria-current=\"page\">1</a></li>",
+      "    <li><a class=\"rl-button\" href=\"${2:#}\">2</a></li>",
+      "  </ul>",
+      "</nav>"
+    ]
+  },
+  "Ristrel progress": {
+    "prefix": "rl:progress",
+    "description": "Progress with its label",
+    "body": [
+      "<label class=\"rl-label\" for=\"${1:upload}\">${2:Uploading}, ${3:64}%</label>",
+      "<progress id=\"${1:upload}\" max=\"100\" value=\"${3:64}\">${3:64}%</progress>"
+    ]
+  },
+  "Ristrel toast": {
+    "prefix": "rl:toast",
+    "description": "Message that a button shows",
+    "body": [
+      "<button class=\"rl-button\" type=\"button\" popovertarget=\"${1:saved}\" popovertargetaction=\"show\">${2:Save}</button>",
+      "<p class=\"rl-toast\" id=\"${1:saved}\" popover=\"manual\" role=\"status\">${3:Changes saved.} <button class=\"rl-button\" data-rl-size=\"small\" data-rl-emphasis=\"quiet\" type=\"button\" popovertarget=\"${1:saved}\" popovertargetaction=\"hide\">Close</button></p>"
+    ]
+  },
+  "Ristrel empty": {
+    "prefix": "rl:empty",
+    "description": "Empty state with an action",
+    "body": [
+      "<div class=\"rl-empty\">",
+      "  <h2>${1:No invoices yet}</h2>",
+      "  <p>${2:Create the first one to see it here.}</p>",
+      "  <button class=\"rl-button\" data-rl-emphasis=\"solid\" type=\"button\">${3:New invoice}</button>",
+      "</div>"
+    ]
+  },
+  "Ristrel switch": {
+    "prefix": "rl:switch",
+    "description": "Switch with its label",
+    "body": [
+      "<label class=\"rl-choice\"><input type=\"checkbox\" role=\"switch\" name=\"${1:name}\"> ${2:Label}</label>"
+    ]
+  },
   "Ristrel starter page": {
     "prefix": "rl-starter",
-    "description": "A complete page that loads Ristrel 0.7.0 from a CDN",
+    "description": "A complete page that loads Ristrel 0.8.0 from a CDN",
     "body": [
       "<!DOCTYPE html>",
       "<html lang=\"en\" data-rl-look=\"clean-saas\">",
@@ -260,7 +546,7 @@
       "  <meta charset=\"utf-8\">",
       "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
       "  <title>My page</title>",
-      "  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/dist/ristrel-all.min.css\">",
+      "  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css\">",
       "</head>",
       "<body>",
       "  <main>",
@@ -274,7 +560,7 @@
       "  </main>",
       "  <!-- Optional: tabs, form messages and the command attribute in older browsers.",
       "  <script type=\"module\">",
-      "    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.7.0/behavior/index.js';",
+      "    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';",
       "    init(document);",
       "  </script>",
       "  -->",

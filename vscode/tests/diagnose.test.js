@@ -75,3 +75,11 @@ test('a name that begins a known name is marked partial', () => {
   assert.equal(run('<div class="rl-bu">')[0].partial, true);
   assert.equal(run('<div class="rl-buton">')[0].partial, false);
 });
+
+test('a value that is a list by size is read one part at a time', () => {
+  assert.deepEqual(run('<div data-rl-cols="1 sm:2 lg:4"><p data-rl-span="12 md:8" data-rl-order="lg:first">'), []);
+  const [problem, ...others] = run('<div data-rl-cols="1 sm:9">');
+  assert.equal(others.length, 0);
+  assert.match(problem.message, /"sm:9" is not a value of data-rl-cols/);
+  assert.equal(problem.end - problem.start, 4, 'only the part that is wrong is marked');
+});
