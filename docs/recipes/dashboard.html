@@ -1,134 +1,79 @@
 <!doctype html>
-<html lang="en" data-rl-look="dark-security">
+<html lang="en" data-rl-look="dark-security" data-rl-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beacon: dashboard recipe</title>
-  <meta name="description" content="An operations dashboard: live figures, a chart, alerts you can filter and a list of servers. No pictures.">
+  <meta name="description" content="A monitoring dashboard: a side menu, figures that update, charts, alerts to filter, servers to search and a menu for each thing you can add.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the names and numbers. A dashboard needs no pictures: the charts are a native meter and an inline SVG that takes the accent of the look. -->
-  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
-<a class="rl-skip" href="#overview">Skip to the overview</a>
-<div class="rl-sticky-top">
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. The figures move on their own. <a href="./">All recipes</a></aside>
-<header class="rl-header">
-  <a class="rl-brand" href="#top">BEACON</a>
-  <nav class="rl-nav" aria-label="Main">
-    <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Overview</a></li>
-      <li><a href="#alerts">Alerts</a></li>
-      <li><a href="#servers">Servers</a></li>
-    </ul>
-  </nav>
-  <div class="rl-row">
-    <span class="rl-avatar" role="img" aria-label="Signed in as Ana Ruiz">AR</span>
-    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
-  </div>
-</header>
-</div>
-<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
-  <form method="dialog" class="rl-stack">
-    <h2 id="menu-title">Menu</h2>
-    <nav class="rl-nav" aria-label="Menu">
-      <ul class="rl-stack">
-        <li><a href="#top">Overview</a></li>
-        <li><a href="#alerts">Alerts</a></li>
-        <li><a href="#servers">Servers</a></li>
-      </ul>
-    </nav>
-    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
-  </form>
-</dialog>
-
+<a class="rl-skip" href="#overview-title">Skip to the overview</a>
+<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <div class="rl-shell">
-<nav class="rl-nav rl-hide-md-down" aria-label="Sections">
-  <ul class="rl-stack">
-    <li><a href="#top" aria-current="page">Overview</a></li>
-    <li><a href="#alerts">Alerts</a></li>
-    <li><a href="#servers">Servers</a></li>
-  </ul>
-</nav>
+<header class="rl-stack rl-gap-6">
+  <a class="rl-brand" href="#top">Beacon</a>
+  <nav class="rl-nav" aria-label="Main"><ul class="rl-stack"><li><a href="#top" aria-current="page">Overview</a></li><li><a href="#alerts">Alerts</a></li><li><a href="#servers">Servers</a></li><li><a href="#">Reports</a></li><li><a href="#">Settings</a></li></ul></nav>
+</header>
 <main class="rl-stack rl-gap-8" id="top">
-  <section class="rl-stack" id="overview" aria-labelledby="overview-title" data-rl-sample>
-    <div class="rl-row rl-justify-between">
+  <section class="rl-stack rl-gap-6" aria-labelledby="overview-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between">
       <h1 id="overview-title">Overview</h1>
-      <div class="rl-row" role="group" aria-label="Period">
-        <button class="rl-pill" type="button" aria-pressed="true">24 hours</button>
-        <button class="rl-pill" type="button" aria-pressed="false">7 days</button>
-        <button class="rl-pill" type="button" aria-pressed="false">30 days</button>
-      </div>
+      <div class="rl-row"><div class="rl-segmented" role="group" aria-label="Period"><button class="rl-button" type="button" aria-pressed="true">24 hours</button><button class="rl-button" type="button" aria-pressed="false">7 days</button><button class="rl-button" type="button" aria-pressed="false">30 days</button></div>
+      <button class="rl-button" data-rl-emphasis="solid" type="button" popovertarget="add">Add</button><div class="rl-popover" id="add" popover><ul class="rl-stack rl-gap-1"><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A server</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">An alert rule</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A teammate</button></li></ul></div></div>
     </div>
+    <p class="rl-notice" data-rl-tone="warn" role="status">db-1 has been over 80% of its memory for 40 minutes. <a href="#servers">Look at the server</a></p>
     <div class="rl-stat-band">
       <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Requests</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="1284" data-sim-min="1180" data-sim-max="1390" data-sim-unit="k">1284k</span> <span class="rl-delta" data-rl-tone="ok">+4.2%</span></span></div></div>
       <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Error rate</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="0.42" data-sim-min="0.3" data-sim-max="0.6" data-sim-decimals="2" data-sim-unit="%">0.42%</span> <span class="rl-delta" data-rl-tone="ok">-0.1%</span></span></div></div>
-      <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median latency</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="86" data-sim-min="70" data-sim-max="110" data-sim-unit=" ms">86 ms</span> <span class="rl-delta" data-rl-tone="alert">+9 ms</span></span></div></div>
+      <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Median latency</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="86" data-sim-min="70" data-sim-max="110" data-sim-unit=" ms">86 ms</span> <span class="rl-delta" data-rl-tone="warn">+9 ms</span></span></div></div>
+      <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Uptime, 30 days</span><span class="rl-metric-value">99.98%</span></div></div>
     </div>
-    <div class="rl-grid" data-rl-weights="2-1">
-      <section class="rl-surface rl-stack" aria-labelledby="traffic-title">
-        <h2 id="traffic-title">Requests per hour</h2>
+    <div class="rl-grid" data-rl-cols="12">
+      <section class="rl-surface rl-stack" data-rl-span="12 md:8" aria-labelledby="traffic-title">
+        <div class="rl-row" data-rl-justify="between"><h2 id="traffic-title">Requests per hour</h2><span class="rl-muted rl-text-sm">Peak 150k at 18:00</span></div>
         <svg class="rl-chart-area" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Requests per hour over the last 24 hours: quiet at night, rising from 07:00 to a peak at 18:00, falling after 21:00"><path d="M0 66 L27 70 L53 69 L80 48 L107 28 L133 20 L160 19 L187 12 L213 6 L240 22 L267 48 L293 64 L320 70 L320 90 L0 90 Z"/></svg>
-        <p class="rl-muted rl-text-sm">Peak at 18:00 with 150 thousand requests. The quietest hour is 04:00.</p>
       </section>
-      <section class="rl-surface rl-stack" aria-labelledby="regions-title">
-        <h2 id="regions-title">Load by region</h2>
-        <p>Frankfurt <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="46">46 percent</meter></p>
-        <p>Virginia <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="72">72 percent</meter></p>
-        <p>Singapore <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="88">88 percent</meter></p>
-        <p class="rl-muted rl-text-sm">Uptime over 30 days: 99.98%, within target.</p>
+      <section class="rl-surface rl-stack" data-rl-span="12 md:4" aria-labelledby="deploys-title">
+        <h2 id="deploys-title">Today</h2>
+        <ol class="rl-timeline"><li><strong>Deployment 4821</strong><br><span class="rl-muted">14:20, by Ines</span></li><li><strong>Certificate renewed</strong><br><span class="rl-muted">11:02, automatic</span></li><li><strong>web-2 restarted</strong><br><span class="rl-muted">08:47, by Tom</span></li></ol>
       </section>
     </div>
   </section>
 
   <section class="rl-stack" id="alerts" aria-labelledby="alerts-title" data-rl-sample>
-    <h2 id="alerts-title">Open alerts</h2>
-    <div class="rl-row" role="group" aria-label="Severity">
-      <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
-      <button class="rl-pill" type="button" aria-pressed="false">Critical</button>
-      <button class="rl-pill" type="button" aria-pressed="false">Warning</button>
-      <button class="rl-pill" type="button" aria-pressed="false">Info</button>
-    </div>
+    <div class="rl-row" data-rl-justify="between"><h2 id="alerts-title">Open alerts</h2><div class="rl-row" role="group" aria-label="Severity"><button class="rl-pill" type="button" aria-pressed="true" data-all>All</button><button class="rl-pill" type="button" aria-pressed="false">Critical</button><button class="rl-pill" type="button" aria-pressed="false">Warning</button><button class="rl-pill" type="button" aria-pressed="false">Info</button><button class="rl-pill" type="button" aria-pressed="false">Muted</button></div></div>
     <div role="region" aria-label="Open alerts table" tabindex="0">
       <table class="rl-table">
         <caption>Alerts that nobody has closed</caption>
         <thead><tr><th scope="col">Alert</th><th scope="col">Severity</th><th scope="col">Since</th><th scope="col">Action</th></tr></thead>
         <tbody>
-          <tr data-group="Critical"><th scope="row">Database replica is 40 seconds behind</th><td><span class="rl-badge" data-rl-tone="alert">Critical</span></td><td>12 minutes</td><td><button class="rl-button" type="button">Acknowledge</button></td></tr>
-          <tr data-group="Warning"><th scope="row">Disk of web-3 is 82 percent full</th><td><span class="rl-badge">Warning</span></td><td>3 hours</td><td><button class="rl-button" type="button">Acknowledge</button></td></tr>
-          <tr data-group="Warning"><th scope="row">Certificate for api.example.com expires in 9 days</th><td><span class="rl-badge">Warning</span></td><td>1 day</td><td><button class="rl-button" type="button">Acknowledge</button></td></tr>
-          <tr data-group="Info"><th scope="row">Deployment 4821 finished</th><td><span class="rl-badge">Info</span></td><td>2 days</td><td><button class="rl-button" type="button">Acknowledge</button></td></tr>
+          <tr data-group="Critical"><th scope="row">Database replica is 40 seconds behind</th><td><span class="rl-chip" data-rl-tone="alert">Critical</span></td><td>12 minutes</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
+          <tr data-group="Warning"><th scope="row">Disk of web-3 is 82 percent full</th><td><span class="rl-chip" data-rl-tone="warn">Warning</span></td><td>3 hours</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
+          <tr data-group="Warning"><th scope="row">Certificate for api.example.com expires in 9 days</th><td><span class="rl-chip" data-rl-tone="warn">Warning</span></td><td>1 day</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
+          <tr data-group="Info"><th scope="row">Deployment 4821 finished</th><td><span class="rl-chip" data-rl-tone="accent">Info</span></td><td>2 days</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
         </tbody>
       </table>
     </div>
+    <div class="rl-empty" data-sim="empty" hidden><h3>Nothing here</h3><p>No open alert has this severity.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
   </section>
 
   <section class="rl-stack" id="servers" aria-labelledby="servers-title" data-rl-sample>
-    <h2 id="servers-title">Servers</h2>
-    <div class="rl-toolbar">
-      <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Search a server"></div>
-      <button class="rl-button" data-rl-emphasis="solid" type="button">Add a server</button>
-    </div>
-    <ul class="rl-grid" data-rl-orphan="fill">
-      <li class="rl-surface rl-stack" data-group="web"><h3>web-1</h3><p>Frankfurt, 8 cores</p><p>Memory <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="54">54 percent</meter></p></li>
-      <li class="rl-surface rl-stack" data-group="web"><h3>web-2</h3><p>Frankfurt, 8 cores</p><p>Memory <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="61">61 percent</meter></p></li>
-      <li class="rl-surface rl-stack" data-group="database"><h3>db-1</h3><p>Virginia, 16 cores</p><p>Memory <meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="83">83 percent</meter></p></li>
+    <div class="rl-toolbar"><h2 id="servers-title">Servers</h2><div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="web, db"></div></div>
+    <ul class="rl-grid" data-rl-cols="1 sm:2 lg:3">
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server"><div class="rl-row" data-rl-justify="between"><h3>web-1</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Frankfurt, 8 cores</p><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="54" aria-label="Memory of web-1">54 percent</meter></li>
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server"><div class="rl-row" data-rl-justify="between"><h3>web-2</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Frankfurt, 8 cores</p><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="61" aria-label="Memory of web-2">61 percent</meter></li>
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server"><div class="rl-row" data-rl-justify="between"><h3>db-1</h3><span class="rl-chip" data-rl-tone="warn">High memory</span></div><p class="rl-muted">Virginia, 16 cores</p><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="83" aria-label="Memory of db-1">83 percent</meter></li>
     </ul>
+    <div class="rl-empty" data-sim="empty" hidden><h3>No server has that name</h3><p>Names start with web or db.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
   </section>
 </main>
 </div>
 
-<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
-  <div class="rl-footer">
-    <div class="rl-stack"><strong class="rl-brand">BEACON</strong><p>Know before your users do.</p></div>
-    <nav class="rl-stack" aria-labelledby="f-app"><h2 id="f-app">App</h2><ul class="rl-stack"><li><a href="#alerts">Alerts</a></li><li><a href="#servers">Servers</a></li></ul></nav>
-    <div class="rl-stack"><h2>Support</h2><p>help@example.com</p></div>
-  </div>
-  <hr class="rl-rule">
-  <p>2026 Beacon.</p>
-</footer>
 <script type="module">
-  import { init } from '../../packages/ristrel/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

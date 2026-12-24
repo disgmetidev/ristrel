@@ -3,99 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Frontier Summit: conference</title>
-  <meta name="description" content="A conference: a schedule in tabs, speakers, a ticket table and a registration form.">
+  <title>Plain Text 26: conference recipe</title>
+  <meta name="description" content="A two day conference: an opening made of type, speakers, the program in tabs, the venue in pictures and tickets.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the names, figures and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
-<a class="rl-skip" href="#schedule">Skip to the schedule</a>
-<div class="rl-sticky-top">
+<a class="rl-skip" href="#program">Skip to the program</a>
 <aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <header class="rl-header">
-  <a class="rl-brand" href="#top">Frontier Summit</a>
-  <nav class="rl-nav" aria-label="Main">
+  <a class="rl-brand" href="#top">Plain Text 26</a>
+  <nav class="rl-nav" id="menu" popover data-rl-side="end" aria-label="Main">
+    <button class="rl-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu"></button>
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Home</a></li>
-      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#speakers" aria-current="page">Speakers</a></li>
+      <li><a href="#program">Program</a></li>
       <li><a href="#venue">Venue</a></li>
       <li><a href="#tickets">Tickets</a></li>
     </ul>
   </nav>
   <div class="rl-row">
-    <a class="rl-button" data-rl-emphasis="solid" href="#tickets">Get tickets</a>
-    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+    <a class="rl-button" data-rl-emphasis="solid" href="#tickets">Get a ticket</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
-</div>
-<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
-  <form method="dialog" class="rl-stack">
-    <h2 id="menu-title">Menu</h2>
-    <nav class="rl-nav" aria-label="Menu">
-      <ul class="rl-stack">
-        <li><a href="#top">Home</a></li>
-        <li><a href="#schedule">Schedule</a></li>
-        <li><a href="#venue">Venue</a></li>
-        <li><a href="#tickets">Tickets</a></li>
-      </ul>
-    </nav>
-    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
-  </form>
-</dialog>
 
 <main id="top">
-  <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="hero-title" data-rl-sample>
-    <img src="../photos/agency-hero.webp" srcset="../photos/agency-hero-640.webp 640w, ../photos/agency-hero.webp 960w" sizes="100vw" width="960" height="640" alt="Orange neon tubes on a dark teal wall">
-    <div class="rl-overlay"><h1 class="rl-display" id="hero-title">Frontier Summit</h1><p class="rl-lead">Two days of talks on building for the open web. 12 and 13 June.</p><a class="rl-button" data-rl-emphasis="solid" href="#tickets">Get tickets</a></div>
+  <section class="rl-band" data-rl-fill="accent" aria-labelledby="hero-title" data-rl-sample>
+    <h1 class="rl-display" id="hero-title">Two days about the web that still works in ten years.</h1>
+    <div class="rl-row rl-gap-8" data-rl-justify="between">
+      <p><strong>12 and 13 June 2026</strong><br>Thursday and Friday</p>
+      <p><strong>The Old Exchange</strong><br>Lisbon, 640 seats</p>
+      <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#tickets">Get a ticket</a><a class="rl-button" data-rl-size="large" href="#program">See the program</a></div>
+    </div>
   </section>
 
-  <section class="rl-band" id="schedule" aria-labelledby="sched-title" data-rl-sample>
-    <h2 id="sched-title">Schedule</h2>
-    <ul class="rl-row" id="days" data-rl-tabs aria-label="Days">
-      <li><a class="rl-button" id="tab-day1" href="#day1">Thursday</a></li>
-      <li><a class="rl-button" id="tab-day2" href="#day2">Friday</a></li>
+  <section class="rl-split" aria-labelledby="about-title" data-rl-sample>
+    <img src="../photos/conf-mic.webp" srcset="../photos/conf-mic-640.webp 640w, ../photos/conf-mic.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="A microphone on its stand in front of an empty room" fetchpriority="high">
+    <div class="rl-stack"><h2 id="about-title">One stage. Nobody sells you anything.</h2><p class="rl-lead">Fourteen talks, all of them about something the speaker built, broke or had to keep alive.</p><ul class="rl-checks"><li>No sponsor talks</li><li>Breaks of forty minutes</li><li>Live captions in English</li></ul></div>
+  </section>
+
+  <section class="rl-band" id="speakers" aria-labelledby="speakers-title" data-rl-sample>
+    <h2 id="speakers-title">Who is on stage</h2>
+    <ul class="rl-grid rl-gap-8" data-rl-cols="1 sm:2 lg:3">
+      <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">LM</span><div class="rl-stack rl-gap-1"><strong>Lena Moreau</strong><span class="rl-muted">Kept one form running for 19 years</span></div></li>
+      <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">KA</span><div class="rl-stack rl-gap-1"><strong>Kofi Adu</strong><span class="rl-muted">Writes printers in the browser</span></div></li>
+      <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">SB</span><div class="rl-stack rl-gap-1"><strong>Sanna Berg</strong><span class="rl-muted">Removed 2 MB from a tax office</span></div></li>
+      <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">DI</span><div class="rl-stack rl-gap-1"><strong>Diego Ibarra</strong><span class="rl-muted">Maps that work without a signal</span></div></li>
+      <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">YT</span><div class="rl-stack rl-gap-1"><strong>Yuki Tanabe</strong><span class="rl-muted">Type for very small screens</span></div></li>
+      <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">RO</span><div class="rl-stack rl-gap-1"><strong>Ruth Okafor</strong><span class="rl-muted">Archives pages nobody owns</span></div></li>
     </ul>
-    <section id="day1"><ul class="rl-list-group"><li><strong>09:30</strong> Opening keynote</li><li><strong>11:00</strong> Layout without breakpoints</li><li><strong>14:00</strong> Forms that explain themselves</li></ul></section>
-    <section id="day2"><ul class="rl-list-group"><li><strong>10:00</strong> Dark mode, properly</li><li><strong>12:00</strong> Performance on a budget</li><li><strong>15:30</strong> Closing panel</li></ul></section>
   </section>
 
-  <section class="rl-band" id="venue" data-rl-fill="plane" aria-labelledby="venue-title" data-rl-sample>
-    <h2 id="venue-title">Venue</h2>
-    <ul class="rl-tiles" tabindex="0" aria-label="The venue">
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#venue"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 33vw, 80vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"><span class="rl-overlay">Main hall</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#venue"><img src="../photos/agency-northline.webp" srcset="../photos/agency-northline-640.webp 640w, ../photos/agency-northline.webp 900w" sizes="(min-width: 48rem) 33vw, 80vw" width="900" height="614" alt="A ferry pier sign against a sunset sky" loading="lazy"><span class="rl-overlay">The pier</span></a></li>
-      <li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#venue"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 33vw, 80vw" width="900" height="600" alt="A pink neon sign that reads Thank you" loading="lazy"><span class="rl-overlay">Lounge</span></a></li>
+  <section class="rl-band" id="program" data-rl-fill="plane" aria-labelledby="program-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between"><h2 id="program-title">Program</h2><ul class="rl-segmented" data-rl-tabs aria-label="Days"><li><a class="rl-button" href="#thursday">Thursday</a></li><li><a class="rl-button" href="#friday">Friday</a></li></ul></div>
+    <section id="thursday" aria-label="Thursday"><ul class="rl-schedule">
+        <li><time datetime="09:30">09:30</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>The form that outlived four governments</strong><span class="rl-muted">Lena Moreau</span></div><span class="rl-badge">Talk</span></div></li>
+        <li><time datetime="10:30">10:30</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Coffee in the courtyard</strong><span class="rl-muted">Forty minutes, on purpose</span></div></div></li>
+        <li><time datetime="11:10">11:10</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Paper is a screen</strong><span class="rl-muted">Kofi Adu</span></div><span class="rl-badge">Talk</span></div></li>
+        <li><time datetime="14:00">14:00</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Where did two megabytes go</strong><span class="rl-muted">Sanna Berg</span></div><span class="rl-badge">Talk</span></div></li>
+        <li><time datetime="16:00">16:00</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Fix it live</strong><span class="rl-muted">Bring a slow page. We make it quick.</span></div><span class="rl-badge">Workshop</span></div></li>
+    </ul></section>
+    <section id="friday" aria-label="Friday"><ul class="rl-schedule">
+        <li><time datetime="10:00">10:00</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>A map for a valley with no signal</strong><span class="rl-muted">Diego Ibarra</span></div><span class="rl-badge">Talk</span></div></li>
+        <li><time datetime="11:10">11:10</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Eleven pixels are enough</strong><span class="rl-muted">Yuki Tanabe</span></div><span class="rl-badge">Talk</span></div></li>
+        <li><time datetime="14:00">14:00</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Pages nobody owns</strong><span class="rl-muted">Ruth Okafor</span></div><span class="rl-badge">Talk</span></div></li>
+        <li><time datetime="15:30">15:30</time><div class="rl-row" data-rl-justify="between"><div class="rl-stack rl-gap-1"><strong>Questions, until we run out</strong><span class="rl-muted">Everybody</span></div><span class="rl-badge">Panel</span></div></li>
+    </ul></section>
+  </section>
+
+  <section class="rl-band" id="venue" aria-labelledby="venue-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between"><h2 id="venue-title">The Old Exchange</h2><p>Six minutes on foot from the river station</p></div>
+    <ul class="rl-grid" data-rl-cols="12">
+      <li data-rl-span="12 md:12"><div class="rl-ratio" data-rl-ratio="21x9"><img src="../photos/conf-hall.webp" srcset="../photos/conf-hall-640.webp 640w, ../photos/conf-hall.webp 960w" sizes="(min-width: 72rem) 70rem, 100vw" width="960" height="568" alt="People in the red seats of a hall lit in blue before a talk" loading="lazy"></div></li>
+      <li data-rl-span="12 md:6"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/conf-seats.webp" srcset="../photos/conf-seats-640.webp 640w, ../photos/conf-seats.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="Rows of red seats beside the lit steps of an auditorium" loading="lazy"></div></li>
+      <li data-rl-span="12 md:6"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/conf-door.webp" srcset="../photos/conf-door-640.webp 640w, ../photos/conf-door.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="The wooden doors of a brick building with arched windows" loading="lazy"></div></li>
     </ul>
   </section>
 
-  <section class="rl-band" id="tickets" aria-labelledby="tickets-title" data-rl-sample>
+  <section class="rl-band" id="tickets" data-rl-fill="plane" aria-labelledby="tickets-title" data-rl-sample>
     <h2 id="tickets-title">Tickets</h2>
-    <div role="region" aria-label="Ticket types table" tabindex="0"><table class="rl-table"><caption>Ticket types</caption>
-      <thead><tr><th scope="col">Ticket</th><th scope="col">Includes</th><th scope="col">Price</th></tr></thead>
-      <tbody><tr><th scope="row">Early</th><td>Both days</td><td>$ 190</td></tr><tr><th scope="row">Regular</th><td>Both days, recordings</td><td>$ 290</td></tr><tr><th scope="row">Student</th><td>Both days</td><td>$ 70</td></tr></tbody>
-    </table></div>
-    <form class="rl-form" action="#">
-      <label class="rl-field"><span class="rl-label">Name</span><input class="rl-input" name="name" autocomplete="name" required></label>
-      <label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label>
-      <label class="rl-field"><span class="rl-label">Ticket</span><select class="rl-input" name="ticket"><option>Early</option><option>Regular</option><option>Student</option></select></label>
-      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Register</button></div>
-    </form>
+    <ul class="rl-grid" data-rl-cols="1 md:3">
+      <li class="rl-plan"><h3>Student</h3><p><span class="rl-plan-price">$70</span></p><ul><li>Both days</li><li>Lunch</li></ul><a class="rl-button" href="#">Take a student seat</a></li>
+      <li class="rl-plan" data-rl-featured><h3>Regular</h3><p><span class="rl-plan-price">$290</span></p><ul><li>Both days</li><li>Lunch and the Thursday dinner</li><li>Recordings the week after</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Take a seat</a></li>
+      <li class="rl-plan"><h3>Early <span class="rl-badge">Sold out</span></h3><p><span class="rl-plan-price">$190</span></p><ul><li>Both days</li><li>Lunch and the Thursday dinner</li></ul><button class="rl-button" type="button" disabled>Sold out</button></li>
+    </ul>
+    <p class="rl-muted">Cannot pay for a ticket? Write to <a href="mailto:seats@example.com">seats@example.com</a>. We keep thirty free ones.</p>
   </section>
 </main>
-
-<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
-  <div class="rl-footer">
-    <div class="rl-stack"><strong class="rl-brand">Frontier Summit</strong><p>Two days, one stage.</p></div>
-    <nav class="rl-stack" aria-label="Footer"><h2>Explore</h2><ul class="rl-stack"><li><a href="#top">Home</a></li><li><a href="#schedule">Schedule</a></li><li><a href="#venue">Venue</a></li></ul></nav>
-    <div class="rl-stack"><h2>Contact</h2><p>press@example.com</p></div>
-    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">Instagram</a></p></div>
+<footer class="rl-band" data-rl-size="tight" data-rl-sample>
+  <div class="rl-row" data-rl-justify="between">
+    <p><strong class="rl-brand">Plain Text 26</strong> <span class="rl-muted">Lisbon, June 2026</span></p>
+    <nav aria-label="Footer"><ul class="rl-row rl-gap-6"><li><a href="#">Code of conduct</a></li><li><a href="#venue">Access</a></li><li><a href="#">Press</a></li></ul></nav>
   </div>
-  <hr class="rl-rule">
-  <p>2026 Frontier Summit.</p>
 </footer>
 <script type="module">
-  import { init } from '../../packages/ristrel/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

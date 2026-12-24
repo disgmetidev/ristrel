@@ -4,96 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Field Notes: blog recipe</title>
-  <meta name="description" content="A personal blog: a featured post, posts you can filter by topic, and a letter to subscribe.">
+  <meta name="description" content="A personal magazine: a masthead, one long story with its picture, a list of posts by subject and a letter by email.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the posts and the text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#posts">Skip to the posts</a>
-<div class="rl-sticky-top">
 <aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
-<header class="rl-header">
+<header class="rl-header" data-rl-collapse="small">
   <a class="rl-brand" href="#top">Field Notes</a>
-  <nav class="rl-nav" aria-label="Main">
+  <nav class="rl-nav" id="menu" popover aria-label="Main">
     <ul class="rl-row">
       <li><a href="#top" aria-current="page">Latest</a></li>
-      <li><a href="#posts">Archive</a></li>
+      <li><a href="#posts">Posts</a></li>
       <li><a href="#about">About</a></li>
     </ul>
   </nav>
-  <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+  <div class="rl-row">
+    <a class="rl-button rl-hide-sm-down" href="#letter">Get the letter</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
+  </div>
 </header>
-</div>
-<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
-  <form method="dialog" class="rl-stack">
-    <h2 id="menu-title">Menu</h2>
-    <nav class="rl-nav" aria-label="Menu">
-      <ul class="rl-stack">
-        <li><a href="#top">Latest</a></li>
-        <li><a href="#posts">Archive</a></li>
-        <li><a href="#about">About</a></li>
-      </ul>
-    </nav>
-    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
-  </form>
-</dialog>
 
 <main id="top">
-  <section class="rl-split" aria-labelledby="featured-title" data-rl-sample>
-    <img src="../photos/blog-featured.webp" srcset="../photos/blog-featured-640.webp 640w, ../photos/blog-featured.webp 820w" sizes="(min-width: 48rem) 50vw, 100vw" width="820" height="513" alt="A dry stone wall in warm light">
-    <div class="rl-stack">
-      <p><span class="rl-badge">Featured</span> 12 March</p>
-      <h1 id="featured-title">The slow art of mending a stone wall</h1>
-      <p class="rl-lead">Three weekends, one collapsed corner and everything the old waller left unsaid.</p>
-      <a class="rl-button" href="#">Read the story</a>
+  <article class="rl-band" data-rl-size="small" aria-labelledby="lead-title" data-rl-sample>
+    <div class="rl-ratio" data-rl-ratio="21x9"><img src="../photos/blog-featured.webp" srcset="../photos/blog-featured-640.webp 640w, ../photos/blog-featured.webp 820w" sizes="(min-width: 72rem) 70rem, 100vw" width="820" height="513" alt="A dry stone wall in warm light" fetchpriority="high"></div>
+    <div class="rl-grid" data-rl-cols="12">
+      <h1 class="rl-display" id="lead-title" data-rl-span="12 md:7">The slow art of mending a stone wall</h1>
+      <div class="rl-stack" data-rl-span="12 md:5"><p class="rl-lead">Three weekends, one collapsed corner, and everything the old waller left unsaid.</p><p class="rl-muted rl-text-sm">Tom Ashby, 6 March, a 12 minute read</p><div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="#">Read the story</a></div></div>
     </div>
-  </section>
+  </article>
 
-  <section class="rl-band" id="posts" aria-labelledby="posts-title" data-rl-sample>
-    <h2 id="posts-title">Recent posts</h2>
-    <div class="rl-row" role="group" aria-label="Topic">
-      <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
-      <button class="rl-pill" type="button" aria-pressed="false">Craft</button>
-      <button class="rl-pill" type="button" aria-pressed="false">Land</button>
-      <button class="rl-pill" type="button" aria-pressed="false">Tools</button>
-    </div>
-    <ul class="rl-catalog">
-      <li class="rl-card" data-group="Land" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/blog-hedge.webp" srcset="../photos/blog-hedge-640.webp 640w, ../photos/blog-hedge.webp 800w" sizes="(min-width: 48rem) 33vw, 50vw" width="800" height="600" alt="A narrow brick path between two tall green hedges" loading="lazy"></div><div class="rl-stack"><p>Land, 2 March</p><h3>A hedge is a long conversation</h3><p>What a hundred metres of hawthorn taught me about patience.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-      <li class="rl-card" data-group="Tools" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/blog-chisel.webp" srcset="../photos/blog-chisel-640.webp 640w, ../photos/blog-chisel.webp 800w" sizes="(min-width: 48rem) 33vw, 50vw" width="800" height="600" alt="Six wood carving gouges with pale wooden handles" loading="lazy"></div><div class="rl-stack"><p>Tools, 20 February</p><h3>Sharpening without a jig</h3><p>Three stones, one strop and a steady wrist.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-      <li class="rl-card" data-group="Craft" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/blog-bench.webp" srcset="../photos/blog-bench-640.webp 640w, ../photos/blog-bench.webp 800w" sizes="(min-width: 48rem) 33vw, 50vw" width="800" height="600" alt="A cluttered wooden workbench with tools on the wall behind it" loading="lazy"></div><div class="rl-stack"><p>Craft, 9 February</p><h3>The bench I built twice</h3><p>On mistakes that are cheaper than they feel.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-      <li class="rl-card" data-group="Land" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/blog-orchard.webp" srcset="../photos/blog-orchard-640.webp 640w, ../photos/blog-orchard.webp 800w" sizes="(min-width: 48rem) 33vw, 50vw" width="800" height="600" alt="Rows of apple trees in blossom on green grass" loading="lazy"></div><div class="rl-stack"><p>Land, 30 January</p><h3>Pruning in the cold</h3><p>Why winter is the kindest time to cut.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-    </ul>
-  </section>
-
-  <section class="rl-band" id="about" data-rl-fill="plane" aria-labelledby="about-title" data-rl-sample>
-    <div class="rl-sidebar">
-      <div class="rl-stack">
-        <h2 id="about-title">About these notes</h2>
-        <p>Field Notes is one person writing about land, tools and the slow trades, twice a month. No ads, no tracking, and a reply to every letter.</p>
+  <section class="rl-band" id="posts" data-rl-size="small" aria-labelledby="posts-title" data-rl-sample>
+    <hr class="rl-rule">
+    <div class="rl-row" data-rl-justify="between"><h2 id="posts-title">Recent posts</h2><div class="rl-row" role="group" aria-label="Subject"><button class="rl-pill" type="button" aria-pressed="true" data-all>All</button><button class="rl-pill" type="button" aria-pressed="false">Land</button><button class="rl-pill" type="button" aria-pressed="false">Craft</button><button class="rl-pill" type="button" aria-pressed="false">Tools</button></div></div>
+    <div class="rl-grid" data-rl-cols="12">
+      <div data-rl-span="12 md:8">
+        <ul class="rl-stack rl-gap-8">
+          <li class="rl-item" data-rl-size="large" data-group="Land"><img src="../photos/blog-hedge.webp" srcset="../photos/blog-hedge-640.webp 640w, ../photos/blog-hedge.webp 800w" sizes="(min-width: 48rem) 14rem, 30vw" width="800" height="600" alt="A narrow brick path between two tall green hedges" loading="lazy"><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">Land, 2 March</p><h3><a href="#">A hedge is a long conversation</a></h3><p>What a hundred meters of hornbeam taught me about patience, and about my neighbor.</p></div></li>
+          <li class="rl-item" data-rl-size="large" data-group="Tools"><img src="../photos/blog-chisel.webp" srcset="../photos/blog-chisel-640.webp 640w, ../photos/blog-chisel.webp 800w" sizes="(min-width: 48rem) 14rem, 30vw" width="800" height="600" alt="Six wood carving gouges with pale wooden handles" loading="lazy"><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">Tools, 21 February</p><h3><a href="#">Sharpening without a jig</a></h3><p>Three stones, one strop, and a way to feel the edge before you see it.</p></div></li>
+          <li class="rl-item" data-rl-size="large" data-group="Craft"><img src="../photos/blog-bench.webp" srcset="../photos/blog-bench-640.webp 640w, ../photos/blog-bench.webp 800w" sizes="(min-width: 48rem) 14rem, 30vw" width="800" height="600" alt="A cluttered wooden workbench with tools on the wall behind it" loading="lazy"><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">Craft, 9 February</p><h3><a href="#">The bench I built twice</a></h3><p>The first one was beautiful. The second one does not move.</p></div></li>
+          <li class="rl-item" data-rl-size="large" data-group="Land"><img src="../photos/blog-orchard.webp" srcset="../photos/blog-orchard-640.webp 640w, ../photos/blog-orchard.webp 800w" sizes="(min-width: 48rem) 14rem, 30vw" width="800" height="600" alt="Rows of apple trees in blossom on green grass" loading="lazy"><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">Land, 30 January</p><h3><a href="#">Pruning in the cold</a></h3><p>Why winter is the kindest time to cut, and the three branches to leave alone.</p></div></li>
+        </ul>
+        <div class="rl-empty" data-sim="empty" hidden><h3>No posts here yet</h3><p>The next one comes on a Sunday.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
+        <nav class="rl-pagination rl-mbs-8" aria-label="Pages"><ul><li><a class="rl-button" href="#" aria-current="page">1</a></li><li><a class="rl-button" href="#">2</a></li><li><a class="rl-button" href="#">3</a></li><li><a class="rl-button" href="#">Older posts</a></li></ul></nav>
       </div>
-      <aside class="rl-stack" aria-labelledby="letter">
-        <h2 id="letter">The letter</h2>
-        <form class="rl-stack" action="#">
-          <div class="rl-group"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="name@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Join</button></div>
-        </form>
+      <aside class="rl-stack rl-gap-8" data-rl-span="12 md:4" aria-label="About and letter">
+        <div class="rl-stack" id="about"><h3>About these notes</h3><p>I look after two fields, a wall and too many tools. I write down what works. There are no ads and no tracking, and I answer every letter.</p></div>
+        <form class="rl-surface rl-stack" id="letter" action="#"><h3>The Sunday letter</h3><p>One post and one photo, twice a month.</p><label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label><button class="rl-button" data-rl-emphasis="solid" type="submit">Send it to me</button></form>
+        <div class="rl-stack"><h3>Read the most</h3><ol class="rl-stack rl-gap-2"><li><a href="#">How deep is a fence post</a></li><li><a href="#">A year with one knife</a></li><li><a href="#">Notes on rain</a></li></ol></div>
       </aside>
     </div>
   </section>
 </main>
-
-<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
-  <div class="rl-footer">
-    <div class="rl-stack"><strong class="rl-brand">Field Notes</strong><p>Slow trades, written down.</p></div>
-    <nav class="rl-stack" aria-labelledby="f-read"><h2 id="f-read">Read</h2><ul class="rl-stack"><li><a href="#top">Latest</a></li><li><a href="#posts">Archive</a></li></ul></nav>
-    <div class="rl-stack"><h2>Write</h2><p>letters@example.com</p></div>
-    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">RSS</a></p></div>
+<footer class="rl-band" data-rl-size="tight" data-rl-fill="plane" data-rl-sample>
+  <div class="rl-row" data-rl-justify="between">
+    <p><strong class="rl-brand">Field Notes</strong> <span class="rl-muted">Written by hand since 2019</span></p>
+    <nav aria-label="Footer"><ul class="rl-row rl-gap-6"><li><a href="#">RSS</a></li><li><a href="#">Archive</a></li><li><a href="#">Write to me</a></li></ul></nav>
   </div>
-  <hr class="rl-rule">
-  <p>2026 Field Notes.</p>
 </footer>
 <script type="module">
-  import { init } from '../../packages/ristrel/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

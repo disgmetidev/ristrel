@@ -4,118 +4,95 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Meridian Post: news recipe</title>
-  <meta name="description" content="A news site: a lead story, latest stories you can filter by section and search, most read and a briefing signup.">
+  <meta name="description" content="The front page of a newspaper: a dated masthead, a lead story beside a column of short news, sections with filters and an opinion page.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the headlines and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#latest">Skip to the latest news</a>
-<div class="rl-sticky-top">
 <aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">The Meridian Post</a>
-  <nav class="rl-nav" aria-label="Sections">
+  <nav class="rl-nav" id="menu" popover aria-label="Main">
     <ul class="rl-row">
       <li><a href="#top" aria-current="page">Front page</a></li>
       <li><a href="#latest">Latest</a></li>
-      <li><a href="#read">Most read</a></li>
-      <li><a href="#letters">Letters</a></li>
+      <li><a href="#opinion">Opinion</a></li>
+      <li><a href="#briefing">Briefing</a></li>
     </ul>
   </nav>
   <div class="rl-row">
-    <a class="rl-button" data-rl-emphasis="solid" href="#letters">Subscribe</a>
-    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+    <a class="rl-button rl-hide-sm-down" data-rl-emphasis="solid" href="#briefing">Subscribe</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
-</div>
-<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
-  <form method="dialog" class="rl-stack">
-    <h2 id="menu-title">Sections</h2>
-    <nav class="rl-nav" aria-label="Menu">
-      <ul class="rl-stack">
-        <li><a href="#top">Front page</a></li>
-        <li><a href="#latest">Latest</a></li>
-        <li><a href="#read">Most read</a></li>
-        <li><a href="#letters">Letters</a></li>
-      </ul>
-    </nav>
-    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
-  </form>
-</dialog>
 
 <main id="top">
-  <section class="rl-split" aria-labelledby="lead-title" data-rl-sample>
-    <img src="../photos/news-lead.webp" srcset="../photos/news-lead-640.webp 640w, ../photos/news-lead.webp 1023w" sizes="(min-width: 48rem) 50vw, 100vw" width="1023" height="576" alt="A city skyline at dusk, seen across the water">
-    <div class="rl-stack">
-      <p><span class="rl-badge" data-rl-tone="accent">World</span> Tuesday 22 December, 18:00</p>
-      <h1 id="lead-title">The harbor city that is rebuilding its waterfront for a warmer century</h1>
-      <p class="rl-lead">After two floods in three winters, the council is moving the port, raising the promenade and asking residents to pay for it.</p>
-      <a class="rl-button" data-rl-emphasis="solid" href="#" data-rl-justify="start">Read the report</a>
+  <section class="rl-band" data-rl-size="tight" aria-labelledby="lead-title" data-rl-sample>
+    <p class="rl-muted rl-text-sm">Tuesday 22 December. Evening edition, updated at 18:00.</p>
+    <div class="rl-grid rl-gap-8" data-rl-cols="12">
+      <article class="rl-stack" data-rl-span="12 md:8">
+        <div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/news-lead.webp" srcset="../photos/news-lead-640.webp 640w, ../photos/news-lead.webp 1023w" sizes="(min-width: 48rem) 66vw, 100vw" width="1023" height="576" alt="A city skyline at dusk, seen across the water" fetchpriority="high"></div>
+        <h1 class="rl-display" id="lead-title">The harbor city that moves its port to keep its streets</h1>
+        <p class="rl-lead">After two floods in three winters, the council raises the promenade, sends the cranes four kilometers out and asks residents to pay for it.</p>
+        <p class="rl-muted rl-text-sm">By Ida Marlow, a 9 minute read</p>
+      </article>
+      <section class="rl-stack" data-rl-span="12 md:4" aria-labelledby="hour-title">
+        <h2 id="hour-title">This hour</h2>
+        <ul class="rl-schedule">
+          <li><time datetime="17:52">17:52</time><a href="#">Rail union accepts the winter timetable</a></li>
+          <li><time datetime="17:31">17:31</time><a href="#">Central bank leaves the rate where it is</a></li>
+          <li><time datetime="17:04">17:04</time><a href="#">Bridge reopens in one direction</a></li>
+          <li><time datetime="16:40">16:40</time><a href="#">First snow closes two mountain roads</a></li>
+          <li><time datetime="16:15">16:15</time><a href="#">Court publishes the fishing rights ruling</a></li>
+          <li><time datetime="15:58">15:58</time><a href="#">Museum returns eleven bronzes</a></li>
+        </ul>
+        <a href="#">Everything from today</a>
+      </section>
     </div>
   </section>
 
-  <section class="rl-band" id="latest" data-rl-fill="plane" aria-labelledby="latest-title" data-rl-sample>
-    <h2 id="latest-title">Latest</h2>
-    <div class="rl-toolbar">
-      <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Search the news"></div>
-      <div class="rl-row" role="group" aria-label="Section">
-        <button class="rl-pill" type="button" aria-pressed="true" data-all>All</button>
-        <button class="rl-pill" type="button" aria-pressed="false">World</button>
-        <button class="rl-pill" type="button" aria-pressed="false">Business</button>
-        <button class="rl-pill" type="button" aria-pressed="false">Sport</button>
-      </div>
-    </div>
+  <section class="rl-band" id="latest" data-rl-size="small" aria-labelledby="latest-title" data-rl-sample>
+    <hr class="rl-rule">
+    <div class="rl-row" data-rl-justify="between"><h2 id="latest-title">Latest</h2><div class="rl-row" role="group" aria-label="Section"><button class="rl-pill" type="button" aria-pressed="true" data-all>All</button><button class="rl-pill" type="button" aria-pressed="false">World</button><button class="rl-pill" type="button" aria-pressed="false">Business</button><button class="rl-pill" type="button" aria-pressed="false">Sport</button><button class="rl-pill" type="button" aria-pressed="false">Culture</button></div></div>
     <ul class="rl-catalog">
-      <li class="rl-card" data-group="Business" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/news-ships.webp" srcset="../photos/news-ships-640.webp 640w, ../photos/news-ships.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="538" alt="A container ship at a harbor with a tug beside it" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">Business</span> 2 hours ago</p><h3>Freight rates fall for a fourth month</h3><p>Fewer boats are waiting outside the big ports, and shippers are renegotiating.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-      <li class="rl-card" data-group="World" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/news-traffic.webp" srcset="../photos/news-traffic-640.webp 640w, ../photos/news-traffic.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="Light trails of cars on a motorway at night between towers" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">World</span> 3 hours ago</p><h3>The motorway that three cities could not agree to build</h3><p>A decade of plans ends with a vote that nobody expected to be close.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-      <li class="rl-card" data-group="Sport" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/news-stadium.webp" srcset="../photos/news-stadium-640.webp 640w, ../photos/news-stadium.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="600" alt="A stadium and the city around it at dusk" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">Sport</span> 5 hours ago</p><h3>A stadium for the neighborhood, not only for match day</h3><p>The new plans add a market, a library and a running track that stays open.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
-      <li class="rl-card" data-group="World" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/news-ferry.webp" srcset="../photos/news-ferry-640.webp 640w, ../photos/news-ferry.webp 900w" sizes="(min-width: 48rem) 33vw, 50vw" width="900" height="603" alt="A green and yellow ferry crossing a bay under a bridge" loading="lazy"></div><div class="rl-stack"><p><span class="rl-badge">World</span> Yesterday</p><h3>The ferry that outlived three timetables</h3><p>Commuters on the oldest crossing in the bay say they would not change a minute.</p><a class="rl-button" href="#" data-rl-anchor="end">Read</a></div></li>
+      <li class="rl-card" data-group="Business" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/news-ships.webp" srcset="../photos/news-ships-640.webp 640w, ../photos/news-ships.webp 900w" sizes="(min-width: 48rem) 50vw, 50vw" width="900" height="538" alt="A container ship at a harbor with a tug beside it" loading="lazy"></div><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">Business, 2 hours ago</p><h3><a href="#">Freight rates fall for a fourth month</a></h3><p>Fewer boxes, more ships, and a spring nobody wants to forecast.</p></div></li>
+      <li class="rl-card" data-group="World" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/news-traffic.webp" srcset="../photos/news-traffic-640.webp 640w, ../photos/news-traffic.webp 900w" sizes="(min-width: 48rem) 50vw, 50vw" width="900" height="600" alt="Light trails of cars on a motorway at night between towers" loading="lazy"></div><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">World, 3 hours ago</p><h3><a href="#">The motorway three cities cannot agree on</a></h3><p>Two want it buried, one wants it gone, all of them drive on it.</p></div></li>
+      <li class="rl-card" data-group="Sport" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/news-stadium.webp" srcset="../photos/news-stadium-640.webp 640w, ../photos/news-stadium.webp 900w" sizes="(min-width: 48rem) 50vw, 50vw" width="900" height="600" alt="A stadium and the city around it at dusk" loading="lazy"></div><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">Sport, 5 hours ago</p><h3><a href="#">A stadium that opens on days without a match</a></h3><p>A library, a clinic and a market move in under the stands.</p></div></li>
+      <li class="rl-card" data-group="World" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/news-ferry.webp" srcset="../photos/news-ferry-640.webp 640w, ../photos/news-ferry.webp 900w" sizes="(min-width: 48rem) 50vw, 50vw" width="900" height="603" alt="A green and yellow ferry crossing a bay under a bridge" loading="lazy"></div><div class="rl-stack rl-gap-2"><p class="rl-muted rl-text-sm">World, yesterday</p><h3><a href="#">The ferry that outlived three timetables</a></h3><p>Commuters saved the 7:10. Now they want the 7:40 back.</p></div></li>
     </ul>
+    <div class="rl-empty" data-sim="empty" hidden><h3>Nothing in this section today</h3><p>Culture comes out on Thursdays.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
   </section>
 
-  <section class="rl-band" id="read" aria-labelledby="read-title" data-rl-sample>
-    <div class="rl-sidebar">
-      <div class="rl-stack">
-        <h2 id="read-title">Most read today</h2>
-        <ol class="rl-stack">
-          <li><a href="#">What the new freight rules mean for small importers</a></li>
-          <li><a href="#">Why the winter timetable changed on a Tuesday</a></li>
-          <li><a href="#">Five harbors that rebuilt before the water arrived</a></li>
-          <li><a href="#">The stadium vote, explained in one page</a></li>
-        </ol>
-      </div>
-      <aside class="rl-stack" aria-labelledby="desk">
-        <h2 id="desk">From the editor</h2>
-        <figure class="rl-stack">
-          <blockquote class="rl-quote"><p>We would rather be right on Thursday than first on Tuesday.</p></blockquote>
-          <figcaption>Marta Ilves, editor</figcaption>
-        </figure>
-      </aside>
+  <section class="rl-band" id="opinion" data-rl-fill="plane" data-rl-size="small" aria-labelledby="opinion-title" data-rl-sample>
+    <h2 id="opinion-title">Opinion</h2>
+    <div class="rl-grid rl-gap-8" data-rl-cols="1 md:3">
+      <article class="rl-stack"><h3><a href="#">A promenade is not a wall</a></h3><p>Raising the street buys thirty years. We should say out loud what we do with them.</p><div class="rl-row"><span class="rl-avatar" data-rl-size="small" aria-hidden="true">JO</span><span class="rl-muted">Jonas Orr</span></div></article>
+      <article class="rl-stack"><h3><a href="#">The cheapest train is the one that runs</a></h3><p>Lower fares are popular. A train every ten minutes is what empties a road.</p><div class="rl-row"><span class="rl-avatar" data-rl-size="small" aria-hidden="true">PV</span><span class="rl-muted">Petra Vidal</span></div></article>
+      <article class="rl-stack"><h3><a href="#">Letters: the 7:40, again</a></h3><p>Eleven readers, one ferry and a petition with more names than the island has houses.</p><div class="rl-row"><span class="rl-avatar" data-rl-size="small" aria-hidden="true">YO</span><span class="rl-muted">Our readers</span></div></article>
     </div>
   </section>
 
-  <section class="rl-band" id="letters" data-rl-fill="plane" aria-labelledby="letters-title" data-rl-sample>
-    <form class="rl-stack" action="#">
-      <h2 id="letters-title" data-rl-justify="center">The evening briefing</h2>
-      <p data-rl-justify="center">Six stories and one long read, at six in the evening, free.</p>
-      <div class="rl-group" data-rl-justify="center"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Send me the briefing</button></div>
+  <section class="rl-band" id="briefing" data-rl-size="small" aria-labelledby="briefing-title" data-rl-sample>
+    <form class="rl-grid rl-gap-8" data-rl-cols="1 md:2" data-rl-align="center" action="#">
+      <div class="rl-stack rl-gap-2"><h2 id="briefing-title">The evening briefing</h2><p>Six stories and one long read, at six, free.</p></div>
+      <div class="rl-group"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Send it to me</button></div>
     </form>
   </section>
 </main>
-
-<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+<footer class="rl-band" data-rl-size="small" data-rl-theme="dark" data-rl-sample>
   <div class="rl-footer">
-    <div class="rl-stack"><strong class="rl-brand">The Meridian Post</strong><p>Independent news since 1921.</p></div>
-    <nav class="rl-stack" aria-labelledby="f-read"><h2 id="f-read">Read</h2><ul class="rl-stack"><li><a href="#latest">Latest</a></li><li><a href="#read">Most read</a></li></ul></nav>
-    <div class="rl-stack"><h2>Newsroom</h2><p>desk@example.com</p></div>
-    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">RSS</a></p></div>
+    <div class="rl-stack"><strong class="rl-brand">The Meridian Post</strong><p class="rl-muted">Independent since 1921.</p></div>
+    <nav class="rl-stack" aria-label="Sections"><h2>Sections</h2><ul class="rl-stack"><li><a href="#latest">World</a></li><li><a href="#latest">Business</a></li><li><a href="#latest">Sport</a></li><li><a href="#opinion">Opinion</a></li></ul></nav>
+    <nav class="rl-stack" aria-label="Newsroom"><h2>Newsroom</h2><ul class="rl-stack"><li><a href="#">Corrections</a></li><li><a href="#">Send a tip</a></li><li><a href="#">Contact</a></li></ul></nav>
+    <nav class="rl-stack" aria-label="Readers"><h2>Readers</h2><ul class="rl-stack"><li><a href="#briefing">Subscribe</a></li><li><a href="#">Your account</a></li><li><a href="#">RSS</a></li></ul></nav>
   </div>
   <hr class="rl-rule">
-  <p>2026 The Meridian Post.</p>
+  <p class="rl-muted rl-text-sm">2026 The Meridian Post</p>
 </footer>
 <script type="module">
-  import { init } from '../../packages/ristrel/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>
