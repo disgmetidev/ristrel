@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Examples, ristrel</title>
+<meta name="description" content="Complete web pages from native HTML, with no CSS of your own: layout, components, looks and a small behavior module.">
+<meta property="og:title" content="Examples, ristrel">
+<meta property="og:description" content="Complete web pages from native HTML, with no CSS of your own: layout, components, looks and a small behavior module.">
+<meta property="og:image" content="https://disgmetidev.github.io/ristrel/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.js = '';</script>
 <script>// Runs in the head before the first paint, so a stored theme never flashes.
@@ -29,15 +34,15 @@ try {
 <nav class="rl-nav" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/" aria-current="page">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <div class="rl-row">
 <button type="button" class="rl-button" data-rl-size="small" id="open-search" aria-haspopup="dialog">Search <kbd class="rl-kbd rl-hide-md-down">Ctrl K</kbd></button>
-<span class="rl-chip rl-hide-md-down">0.7.0</span>
+<span class="rl-chip rl-hide-md-down">0.8.0</span>
 <button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
 <button type="button" class="rl-button rl-menu-button" data-rl-size="small" command="show-modal" commandfor="menu">Menu</button>
 </div>
 </header>
 <main id="content" tabindex="-1"><div class="rl-page"><div class="rl-stack"><h1 class="rl-display">Examples</h1>
 <p class="rl-lead">Small, focused pieces from the package. Copy the markup and change the content. For complete pages, see the <a href="/ristrel/recipes/">recipes</a>.</p>
-<div class="rl-row" role="group" aria-label="Kind" data-filters><button type="button" class="rl-pill" data-filter="All" aria-pressed="true">All</button><button type="button" class="rl-pill" data-filter="Feedback" aria-pressed="false">Feedback</button><button type="button" class="rl-pill" data-filter="Forms" aria-pressed="false">Forms</button><button type="button" class="rl-pill" data-filter="Navigation" aria-pressed="false">Navigation</button><button type="button" class="rl-pill" data-filter="Overlays" aria-pressed="false">Overlays</button><button type="button" class="rl-pill" data-filter="Tables" aria-pressed="false">Tables</button></div>
-<div class="rl-grid" data-rl-orphan="fill"><article class="rl-example" id="accordion" data-kind="Feedback">
+<div class="rl-row" role="group" aria-label="Kind" data-filters><button type="button" class="rl-pill" data-filter="All" aria-pressed="true">All</button><button type="button" class="rl-pill" data-filter="Content" aria-pressed="false">Content</button><button type="button" class="rl-pill" data-filter="Feedback" aria-pressed="false">Feedback</button><button type="button" class="rl-pill" data-filter="Forms" aria-pressed="false">Forms</button><button type="button" class="rl-pill" data-filter="Layout" aria-pressed="false">Layout</button><button type="button" class="rl-pill" data-filter="Navigation" aria-pressed="false">Navigation</button><button type="button" class="rl-pill" data-filter="Overlays" aria-pressed="false">Overlays</button><button type="button" class="rl-pill" data-filter="Tables" aria-pressed="false">Tables</button></div>
+<div class="rl-grid" data-rl-cols="1 md:2"><article class="rl-example" id="accordion" data-kind="Feedback">
 <div><div><div>
 <details class="rl-accordion" name="accordion-faq"><summary>Shipping</summary><p>Orders leave within two working days.</p></details>
 <details class="rl-accordion" name="accordion-faq" open><summary>Returns</summary><p>Free for 30 days on unworn items.</p></details>
@@ -50,6 +55,66 @@ try {
 &lt;<span class="t-t">details</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-accordion&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;faq&quot;</span>&gt;&lt;<span class="t-t">summary</span>&gt;Shipping&lt;/<span class="t-t">summary</span>&gt;&lt;<span class="t-t">p</span>&gt;Orders leave within two working days.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">details</span>&gt;
 &lt;<span class="t-t">details</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-accordion&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;faq&quot;</span> <span class="t-a">open</span>&gt;&lt;<span class="t-t">summary</span>&gt;Returns&lt;/<span class="t-t">summary</span>&gt;&lt;<span class="t-t">p</span>&gt;Free for 30 days on unworn items.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">details</span>&gt;
 &lt;<span class="t-t">details</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-accordion&quot;</span> <span class="t-a">name</span>=<span class="t-s">&quot;faq&quot;</span>&gt;&lt;<span class="t-t">summary</span>&gt;Invoices&lt;/<span class="t-t">summary</span>&gt;&lt;<span class="t-t">p</span>&gt;Sent by email when the order ships.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">details</span>&gt;
+&lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
+<article class="rl-example" id="carousel" data-kind="Content">
+<div><div><section class="rl-carousel" aria-label="Rooms" aria-roledescription="carousel">
+  <ul class="rl-carousel-track" data-rl-columns="2" tabindex="0" aria-label="Slides">
+    <li class="rl-card"><div class="rl-ratio"><div class="rl-placeholder" role="img" aria-label="A room with a view of the garden"></div></div><div class="rl-stack"><h2>Garden room</h2><p>Two beds and a door to the lawn.</p></div></li>
+    <li class="rl-card"><div class="rl-ratio"><div class="rl-placeholder" role="img" aria-label="A room under the roof"></div></div><div class="rl-stack"><h2>Attic</h2><p>One wide bed under the beams.</p></div></li>
+    <li class="rl-card"><div class="rl-ratio"><div class="rl-placeholder" role="img" aria-label="A room with a stove"></div></div><div class="rl-stack"><h2>Stove room</h2><p>The warmest one in January.</p></div></li>
+  </ul>
+  <div class="rl-carousel-bar">
+    <button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="prev">Previous</button>
+    <div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div>
+    <button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="next">Next</button>
+  </div>
+</section>
+</div></div>
+<div><h2 class="rl-text-lg">Carousel</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Carousel example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Carousel example"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+&lt;<span class="t-t">h1</span>&gt;Rooms&lt;/<span class="t-t">h1</span>&gt;
+&lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-carousel&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Rooms&quot;</span> <span class="t-a">aria-roledescription</span>=<span class="t-s">&quot;carousel&quot;</span>&gt;
+  &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-carousel-track&quot;</span> <span class="t-a">data-rl-columns</span>=<span class="t-s">&quot;2&quot;</span> <span class="t-a">tabindex</span>=<span class="t-s">&quot;0&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Slides&quot;</span>&gt;
+    &lt;<span class="t-t">li</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-card&quot;</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-placeholder&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;img&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;A room with a view of the garden&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Garden room&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Two beds and a door to the lawn.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-card&quot;</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-placeholder&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;img&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;A room under the roof&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Attic&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;One wide bed under the beams.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;<span class="t-t">li</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-card&quot;</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-ratio&quot;</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-placeholder&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;img&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;A room with a stove&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Stove room&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;The warmest one in January.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">div</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;/<span class="t-t">ul</span>&gt;
+  &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-carousel-bar&quot;</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-size</span>=<span class="t-s">&quot;small&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">data-rl-scroll</span>=<span class="t-s">&quot;prev&quot;</span>&gt;Previous&lt;/<span class="t-t">button</span>&gt;
+    &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-carousel-dots&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;group&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Choose a slide&quot;</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-size</span>=<span class="t-s">&quot;small&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">data-rl-scroll</span>=<span class="t-s">&quot;next&quot;</span>&gt;Next&lt;/<span class="t-t">button</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">section</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
+<article class="rl-example" id="columns" data-kind="Layout">
+<div><div><div class="rl-grid" data-rl-cols="12">
+  <section class="rl-surface" data-rl-span="12 md:8"><h2>This week</h2><p>214 orders, 12 more than last week.</p></section>
+  <section class="rl-surface" data-rl-span="12 sm:6 md:4"><h2>Returns</h2><p>Three to review.</p></section>
+  <section class="rl-surface" data-rl-span="12 sm:6 md:4"><h2>Stock</h2><p>Two items run low.</p></section>
+  <section class="rl-surface" data-rl-span="12 md:5" data-rl-start="md:8"><h2>Notes</h2><p>The courier comes at four.</p></section>
+</div>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:4">
+  <p class="rl-surface">North</p>
+  <p class="rl-surface">South</p>
+  <p class="rl-surface">East</p>
+  <p class="rl-surface" data-rl-order="lg:first">West</p>
+</div>
+</div></div>
+<div><h2 class="rl-text-lg">Columns by size</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Columns by size example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Columns by size example"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+&lt;<span class="t-t">h1</span>&gt;Orders&lt;/<span class="t-t">h1</span>&gt;
+&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-grid&quot;</span> <span class="t-a">data-rl-cols</span>=<span class="t-s">&quot;12&quot;</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">data-rl-span</span>=<span class="t-s">&quot;12 md:8&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;This week&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;214 orders, 12 more than last week.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">data-rl-span</span>=<span class="t-s">&quot;12 sm:6 md:4&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Returns&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Three to review.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">data-rl-span</span>=<span class="t-s">&quot;12 sm:6 md:4&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Stock&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Two items run low.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">data-rl-span</span>=<span class="t-s">&quot;12 md:5&quot;</span> <span class="t-a">data-rl-start</span>=<span class="t-s">&quot;md:8&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Notes&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;The courier comes at four.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+&lt;/<span class="t-t">div</span>&gt;
+&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-grid&quot;</span> <span class="t-a">data-rl-cols</span>=<span class="t-s">&quot;1 sm:2 lg:4&quot;</span>&gt;
+  &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span>&gt;North&lt;/<span class="t-t">p</span>&gt;
+  &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span>&gt;South&lt;/<span class="t-t">p</span>&gt;
+  &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span>&gt;East&lt;/<span class="t-t">p</span>&gt;
+  &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">data-rl-order</span>=<span class="t-s">&quot;lg:first&quot;</span>&gt;West&lt;/<span class="t-t">p</span>&gt;
 &lt;/<span class="t-t">div</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
 </article>
@@ -119,6 +184,67 @@ try {
 &lt;/<span class="t-t">div</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
 </article>
+<article class="rl-example" id="modal" data-kind="Overlays">
+<div><div><div class="rl-notice" data-rl-tone="ok"><p>Ana joined the team.</p><button class="rl-close" type="button" data-rl-dismiss aria-label="Close this notice"></button></div>
+<div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button" command="show-modal" commandfor="modal-invite">Invite someone</button></div>
+<dialog class="rl-dialog" id="modal-invite" aria-labelledby="modal-invite-title">
+  <form class="rl-stack" method="dialog">
+    <div class="rl-dialog-head"><h2 id="modal-invite-title">Invite someone</h2><button class="rl-close" type="button" command="close" commandfor="modal-invite" aria-label="Close"></button></div>
+    <div class="rl-field"><label class="rl-label" for="modal-invite-email">Email</label><input class="rl-input" id="modal-invite-email" type="email" autocomplete="off"><span class="rl-help">They get a link that lasts seven days.</span></div>
+    <div class="rl-dialog-foot"><button class="rl-button" value="cancel">Cancel</button><button class="rl-button" data-rl-emphasis="solid" value="send">Send the invitation</button></div>
+  </form>
+</dialog>
+</div></div>
+<div><h2 class="rl-text-lg">Dialog with a form</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Dialog with a form example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Dialog with a form example"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+&lt;<span class="t-t">h1</span>&gt;Team&lt;/<span class="t-t">h1</span>&gt;
+&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-notice&quot;</span> <span class="t-a">data-rl-tone</span>=<span class="t-s">&quot;ok&quot;</span>&gt;&lt;<span class="t-t">p</span>&gt;Ana joined the team.&lt;/<span class="t-t">p</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-close&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">data-rl-dismiss</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Close this notice&quot;</span>&gt;&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;solid&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">command</span>=<span class="t-s">&quot;show-modal&quot;</span> <span class="t-a">commandfor</span>=<span class="t-s">&quot;invite&quot;</span>&gt;Invite someone&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+&lt;<span class="t-t">dialog</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-dialog&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;invite&quot;</span> <span class="t-a">aria-labelledby</span>=<span class="t-s">&quot;invite-title&quot;</span>&gt;
+  &lt;<span class="t-t">form</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">method</span>=<span class="t-s">&quot;dialog&quot;</span>&gt;
+    &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-dialog-head&quot;</span>&gt;&lt;<span class="t-t">h2</span> <span class="t-a">id</span>=<span class="t-s">&quot;invite-title&quot;</span>&gt;Invite someone&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-close&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">command</span>=<span class="t-s">&quot;close&quot;</span> <span class="t-a">commandfor</span>=<span class="t-s">&quot;invite&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Close&quot;</span>&gt;&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+    &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-field&quot;</span>&gt;&lt;<span class="t-t">label</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-label&quot;</span> <span class="t-a">for</span>=<span class="t-s">&quot;invite-email&quot;</span>&gt;Email&lt;/<span class="t-t">label</span>&gt;&lt;<span class="t-t">input</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-input&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;invite-email&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;email&quot;</span> <span class="t-a">autocomplete</span>=<span class="t-s">&quot;off&quot;</span>&gt;&lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-help&quot;</span>&gt;They get a link that lasts seven days.&lt;/<span class="t-t">span</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+    &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-dialog-foot&quot;</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;cancel&quot;</span>&gt;Cancel&lt;/<span class="t-t">button</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;solid&quot;</span> <span class="t-a">value</span>=<span class="t-s">&quot;send&quot;</span>&gt;Send the invitation&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+  &lt;/<span class="t-t">form</span>&gt;
+&lt;/<span class="t-t">dialog</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
+<article class="rl-example" id="navbar" data-kind="Navigation">
+<div><header class="rl-header">
+  <a class="rl-brand" href="#navbar-top">Harbor</a>
+  <nav class="rl-nav" id="navbar-site-nav" popover aria-label="Main, in the example">
+    <ul class="rl-row">
+      <li><a href="#navbar-top" aria-current="page">Overview</a></li>
+      <li><a href="#navbar-routes">Routes</a></li>
+      <li><a href="#navbar-prices">Prices</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#navbar-prices">Book</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="navbar-site-nav">Menu</button>
+  </div>
+</header>
+<div id="navbar-top">  <section class="rl-band" id="navbar-routes"><p>Eleven crossings a day, from six in the morning.</p></section>
+  <section class="rl-band" id="navbar-prices" data-rl-fill="plane"><h2>Prices</h2><p>A single ticket is $4. Children under six travel free.</p></section>
+</div></div>
+<div><h2 class="rl-text-lg">Navigation bar</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Navigation bar example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Navigation bar example"><code>&lt;<span class="t-t">header</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-header&quot;</span>&gt;
+  &lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-brand&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#top&quot;</span>&gt;Harbor&lt;/<span class="t-t">a</span>&gt;
+  &lt;<span class="t-t">nav</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-nav&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;site-nav&quot;</span> <span class="t-a">popover</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Main&quot;</span>&gt;
+    &lt;<span class="t-t">ul</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#top&quot;</span> <span class="t-a">aria-current</span>=<span class="t-s">&quot;page&quot;</span>&gt;Overview&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#routes&quot;</span>&gt;Routes&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+      &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#prices&quot;</span>&gt;Prices&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+    &lt;/<span class="t-t">ul</span>&gt;
+  &lt;/<span class="t-t">nav</span>&gt;
+  &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+    &lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;solid&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#prices&quot;</span>&gt;Book&lt;/<span class="t-t">a</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button rl-menu-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">popovertarget</span>=<span class="t-s">&quot;site-nav&quot;</span>&gt;Menu&lt;/<span class="t-t">button</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">header</span>&gt;
+&lt;<span class="t-t">main</span> <span class="t-a">id</span>=<span class="t-s">&quot;top&quot;</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-band&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;routes&quot;</span>&gt;&lt;<span class="t-t">h1</span>&gt;Ferries across the bay&lt;/<span class="t-t">h1</span>&gt;&lt;<span class="t-t">p</span>&gt;Eleven crossings a day, from six in the morning.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-band&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;prices&quot;</span> <span class="t-a">data-rl-fill</span>=<span class="t-s">&quot;plane&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Prices&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;A single ticket is $4. Children under six travel free.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
 <article class="rl-example" id="pagination" data-kind="Navigation">
 <div><div><div class="rl-stack"><label class="rl-label" for="pagination-upload">Uploading report.pdf, 64%</label><progress id="pagination-upload" max="100" value="64">64%</progress></div>
 <nav class="rl-pagination" aria-label="Pages">
@@ -141,6 +267,32 @@ try {
     &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;#upload&quot;</span>&gt;4&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">li</span>&gt;
   &lt;/<span class="t-t">ul</span>&gt;
 &lt;/<span class="t-t">nav</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
+<article class="rl-example" id="scrollspy" data-kind="Navigation">
+<div><div><div class="rl-sidebar">
+  <nav class="rl-toc" data-rl-spy aria-label="On this page"><a href="#scrollspy-arrival">Arrival</a><a href="#scrollspy-noise">Noise</a><a href="#scrollspy-leaving">Leaving</a></nav>
+  <div class="rl-stack">
+    <section class="rl-stack" id="scrollspy-arrival"><h2>Arrival</h2><p>The door opens at three. The key is in the box beside it.</p></section>
+    <section class="rl-stack" id="scrollspy-noise"><h2>Noise</h2><p>Quiet after eleven. The neighbors work early.</p>
+      <div><button class="rl-button" type="button" data-rl-toggle aria-controls="scrollspy-exceptions">Exceptions</button></div>
+      <p class="rl-surface" id="scrollspy-exceptions" hidden>New Year and the town festival.</p></section>
+    <section class="rl-stack" id="scrollspy-leaving"><h2>Leaving</h2><p>Leave by noon and put the key back in the box.</p></section>
+  </div>
+</div>
+</div></div>
+<div><h2 class="rl-text-lg">Page with a current section</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Page with a current section example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Page with a current section example"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+&lt;<span class="t-t">h1</span>&gt;House rules&lt;/<span class="t-t">h1</span>&gt;
+&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-sidebar&quot;</span>&gt;
+  &lt;<span class="t-t">nav</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-toc&quot;</span> <span class="t-a">data-rl-spy</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;On this page&quot;</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#arrival&quot;</span>&gt;Arrival&lt;/<span class="t-t">a</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#noise&quot;</span>&gt;Noise&lt;/<span class="t-t">a</span>&gt;&lt;<span class="t-t">a</span> <span class="t-a">href</span>=<span class="t-s">&quot;#leaving&quot;</span>&gt;Leaving&lt;/<span class="t-t">a</span>&gt;&lt;/<span class="t-t">nav</span>&gt;
+  &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span>&gt;
+    &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;arrival&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Arrival&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;The door opens at three. The key is in the box beside it.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+    &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;noise&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Noise&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Quiet after eleven. The neighbors work early.&lt;/<span class="t-t">p</span>&gt;
+      &lt;<span class="t-t">div</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">data-rl-toggle</span> <span class="t-a">aria-controls</span>=<span class="t-s">&quot;exceptions&quot;</span>&gt;Exceptions&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">div</span>&gt;
+      &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-surface&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;exceptions&quot;</span> <span class="t-a">hidden</span>&gt;New Year and the town festival.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+    &lt;<span class="t-t">section</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-stack&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;leaving&quot;</span>&gt;&lt;<span class="t-t">h2</span>&gt;Leaving&lt;/<span class="t-t">h2</span>&gt;&lt;<span class="t-t">p</span>&gt;Leave by noon and put the key back in the box.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">section</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">div</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
 </article>
 <article class="rl-example" id="sign-in" data-kind="Forms">
@@ -191,6 +343,24 @@ try {
 &lt;/<span class="t-t">div</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
 </article>
+<article class="rl-example" id="steps" data-kind="Navigation">
+<div><div><ol class="rl-steps" aria-label="Checkout">
+  <li><span>Bag</span></li>
+  <li><span>Address</span></li>
+  <li aria-current="step"><span>Payment</span></li>
+  <li><span>Review</span></li>
+</ol>
+</div></div>
+<div><h2 class="rl-text-lg">Steps</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Steps example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Steps example"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+&lt;<span class="t-t">h1</span>&gt;Checkout&lt;/<span class="t-t">h1</span>&gt;
+&lt;<span class="t-t">ol</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-steps&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Checkout&quot;</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">span</span>&gt;Bag&lt;/<span class="t-t">span</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">span</span>&gt;Address&lt;/<span class="t-t">span</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span> <span class="t-a">aria-current</span>=<span class="t-s">&quot;step&quot;</span>&gt;&lt;<span class="t-t">span</span>&gt;Payment&lt;/<span class="t-t">span</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+  &lt;<span class="t-t">li</span>&gt;&lt;<span class="t-t">span</span>&gt;Review&lt;/<span class="t-t">span</span>&gt;&lt;/<span class="t-t">li</span>&gt;
+&lt;/<span class="t-t">ol</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
 <article class="rl-example" id="tabs" data-kind="Navigation">
 <div><div><div class="rl-segmented" role="group" aria-label="Range">
   <button type="button" class="rl-button" aria-pressed="true">Day</button>
@@ -238,9 +408,31 @@ try {
 &lt;<span class="t-t">p</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-toast&quot;</span> <span class="t-a">id</span>=<span class="t-s">&quot;saved&quot;</span> <span class="t-a">popover</span>=<span class="t-s">&quot;manual&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;status&quot;</span>&gt;Changes saved. &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">data-rl-size</span>=<span class="t-s">&quot;small&quot;</span> <span class="t-a">data-rl-emphasis</span>=<span class="t-s">&quot;quiet&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">popovertarget</span>=<span class="t-s">&quot;saved&quot;</span> <span class="t-a">popovertargetaction</span>=<span class="t-s">&quot;hide&quot;</span>&gt;Close&lt;/<span class="t-t">button</span>&gt;&lt;/<span class="t-t">p</span>&gt;
 &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-notice&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;status&quot;</span>&gt;&lt;<span class="t-t">p</span>&gt;The connection is slow. Uploads can take longer.&lt;/<span class="t-t">p</span>&gt;&lt;/<span class="t-t">div</span>&gt;
 &lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
+</article>
+<article class="rl-example" id="tooltip" data-kind="Overlays">
+<div><div><div class="rl-row">
+  <div class="rl-button-group" role="group" aria-label="Alignment">
+    <button class="rl-button" type="button" aria-pressed="true">Left</button>
+    <button class="rl-button" type="button" aria-pressed="false">Center</button>
+    <button class="rl-button" type="button" aria-pressed="false">Right</button>
+  </div>
+  <span class="rl-tip"><button class="rl-button" type="button">Publish</button><span class="rl-tooltip" role="tooltip">Visible to everyone at once</span></span>
+</div>
+</div></div>
+<div><h2 class="rl-text-lg">Tooltip and button group</h2><details class="rl-accordion"><summary>View code</summary><div class="rl-code" data-language="html"><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, Tooltip and button group example">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, Tooltip and button group example"><code>&lt;<span class="t-t">main</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-page&quot;</span>&gt;
+&lt;<span class="t-t">h1</span>&gt;Editor&lt;/<span class="t-t">h1</span>&gt;
+&lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-row&quot;</span>&gt;
+  &lt;<span class="t-t">div</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button-group&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;group&quot;</span> <span class="t-a">aria-label</span>=<span class="t-s">&quot;Alignment&quot;</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">aria-pressed</span>=<span class="t-s">&quot;true&quot;</span>&gt;Left&lt;/<span class="t-t">button</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">aria-pressed</span>=<span class="t-s">&quot;false&quot;</span>&gt;Center&lt;/<span class="t-t">button</span>&gt;
+    &lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span> <span class="t-a">aria-pressed</span>=<span class="t-s">&quot;false&quot;</span>&gt;Right&lt;/<span class="t-t">button</span>&gt;
+  &lt;/<span class="t-t">div</span>&gt;
+  &lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-tip&quot;</span>&gt;&lt;<span class="t-t">button</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-button&quot;</span> <span class="t-a">type</span>=<span class="t-s">&quot;button&quot;</span>&gt;Publish&lt;/<span class="t-t">button</span>&gt;&lt;<span class="t-t">span</span> <span class="t-a">class</span>=<span class="t-s">&quot;rl-tooltip&quot;</span> <span class="t-a">role</span>=<span class="t-s">&quot;tooltip&quot;</span>&gt;Visible to everyone at once&lt;/<span class="t-t">span</span>&gt;&lt;/<span class="t-t">span</span>&gt;
+&lt;/<span class="t-t">div</span>&gt;
+&lt;/<span class="t-t">main</span>&gt;</code></pre></div></details></div>
 </article></div></div></div></main>
 <dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
-<h2 id="menu-title">ristrel 0.7.0</h2>
+<h2 id="menu-title">ristrel 0.8.0</h2>
 <nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul>
 </nav>
 <form method="dialog"><button class="rl-button">Close</button></form>
@@ -255,11 +447,13 @@ try {
 </div></dialog>
 <p class="rl-visually-hidden" id="said" role="status"></p>
 <footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
-<div class="rl-stack"><a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p><p class="rl-muted rl-text-sm">ristrel 0.7.0. Sizes and versions on this site are read from the build.</p></div>
+<div class="rl-stack"><a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>Whole pages on native HTML, with no CSS of your own.</p></div>
 <nav aria-label="Docs" class="rl-stack"><h2>Docs</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browser support</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
 <nav aria-label="Library" class="rl-stack"><h2>Library</h2><ul class="rl-stack"><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
 <nav aria-label="Tools" class="rl-stack"><h2>Tools</h2><ul class="rl-stack"><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
-</div></footer>
+</div>
+<hr class="rl-rule">
+<p class="rl-muted rl-text-sm">ristrel 0.8.0. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>
 </body>
 </html>

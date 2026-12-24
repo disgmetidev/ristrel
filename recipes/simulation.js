@@ -1,8 +1,7 @@
 // Scaffolding of the demonstration, not part of Ristrel: it makes the recipes feel alive and says that nothing is real.
 // A page of your own does not need this file, the data-sim-* attributes or the notice at the top of the recipes.
 // The motion is in motion.js. This file is what answers a click, a key or a form.
-import { toast } from '../../packages/ristrel/behavior/index.js';
-
+import { toast } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/toast.js';
 import { move } from './motion.js';
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -18,7 +17,17 @@ document.addEventListener('click', (event) => {
   if (link) { event.preventDefault(); simulated(); return; }
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
-  const own = button.hasAttribute('command') || button.hasAttribute('popovertarget') || button.hasAttribute('aria-pressed') || button.dataset.sim || button.type === 'submit' || button.closest('form[method="dialog"]') || button.closest('[data-rl-validate]');
+  // Clear the filters: what the button of an empty list does.
+  if (button.dataset.sim === 'clear') {
+    const section = button.closest('section, main');
+    const search = section.querySelector('input[type="search"]');
+    if (search) search.value = '';
+    section.querySelector('.rl-pill[data-all]')?.click();
+    refilter(section);
+    search?.focus();
+    return;
+  }
+  const own = button.matches('[data-rl-scroll], [data-rl-dismiss], [data-rl-toggle], .rl-carousel-dots > button') || button.hasAttribute('command') || button.hasAttribute('popovertarget') || button.hasAttribute('aria-pressed') || button.dataset.sim || button.type === 'submit' || button.closest('form[method="dialog"]') || button.closest('[data-rl-validate]');
   if (!own) simulated();
 });
 document.addEventListener('submit', (event) => {
@@ -38,6 +47,8 @@ function refilter(section) {
     item.hidden = !show;
     if (show) move(item, [{ opacity: 0, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 260 });
   }
+  const empty = section.querySelector('[data-sim="empty"]');
+  if (empty) empty.hidden = all('[data-group]', section).some((item) => !item.hidden);
 }
 document.addEventListener('click', (event) => {
   const pill = event.target.closest('.rl-pill[aria-pressed]');

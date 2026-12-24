@@ -32,7 +32,9 @@
 <url><loc>https://disgmetidev.github.io/ristrel/docs/figures.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/accordion.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/breadcrumb.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/button-group.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/button.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/carousel.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/code.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/dialog.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/extras.html</loc></url>
@@ -41,6 +43,7 @@
 <url><loc>https://disgmetidev.github.io/ristrel/components/labels.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/media.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/motion.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/navbar.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/navigation.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/notice.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/overlay.html</loc></url>
@@ -49,11 +52,14 @@
 <url><loc>https://disgmetidev.github.io/ristrel/components/primitives.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/progress.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/screens.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/scrollspy.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/skip-link.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/steps.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/surfaces.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/table.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/tabs.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/components/themes.html</loc></url>
+<url><loc>https://disgmetidev.github.io/ristrel/components/tooltip.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/forms/overview.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/forms/text-fields.html</loc></url>
 <url><loc>https://disgmetidev.github.io/ristrel/forms/select.html</loc></url>

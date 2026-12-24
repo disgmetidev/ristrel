@@ -14,5 +14,26 @@ export function initTabs(root?: Root): () => void;
 export function initValidation(root?: Root, options?: InitOptions): () => void;
 export function initInvokers(root?: Root): () => void;
 export function initScroll(root?: Root): () => void;
+/** Fires `rl:open` and `rl:close` on every dialog, popover and details, bubbling. `detail.kind` says which. */
+export function initEvents(root?: Root): () => void;
+/** Arrow keys in the list of an `rl-popover`, which closes when an item is chosen. */
+export function initMenu(root?: Root): () => void;
+/** Escape for an `rl-tooltip`, and a place inside the window. */
+export function initTooltips(root?: Root): () => void;
+/** Buttons and dots of an `rl-carousel`. `rl:change` with `detail.index`. */
+export function initCarousel(root?: Root): () => void;
+/** Marks the current section in a nav with `data-rl-spy`. `rl:change` with `detail.id`. */
+export function initSpy(root?: Root): () => void;
+/** Buttons with `data-rl-toggle` and `aria-controls`. `rl:open` and `rl:close` can be cancelled. */
+export function initCollapse(root?: Root): () => void;
+/** Buttons with `data-rl-dismiss`. `rl:close` can be cancelled. */
+export function initDismiss(root?: Root): () => void;
 /** Shows a short message that closes by itself after `ms` (4000 by default) or when it is pressed. */
-export function toast(text: string, options?: { ms?: number; root?: Document }): HTMLElement;
+export function toast(text: string, options?: { ms?: number; tone?: 'ok' | 'warn'; root?: Document }): HTMLElement;
+
+/** What the events of the library carry. */
+export interface RistrelEventMap {
+  'rl:open': CustomEvent<{ kind: 'dialog' | 'popover' | 'details' | 'collapse' }>;
+  'rl:close': CustomEvent<{ kind: 'dialog' | 'popover' | 'details' | 'collapse' | 'dismiss'; returnValue?: string }>;
+  'rl:change': CustomEvent<{ index?: number; id?: string }>;
+}

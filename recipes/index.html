@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recipes, ristrel</title>
+<meta name="description" content="Complete web pages from native HTML, with no CSS of your own: layout, components, looks and a small behavior module.">
+<meta property="og:title" content="Recipes, ristrel">
+<meta property="og:description" content="Complete web pages from native HTML, with no CSS of your own: layout, components, looks and a small behavior module.">
+<meta property="og:image" content="https://disgmetidev.github.io/ristrel/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/ristrel/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.js = '';</script>
 <script>// Runs in the head before the first paint, so a stored theme never flashes.
@@ -29,7 +34,7 @@ try {
 <nav class="rl-nav" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/" aria-current="page">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <div class="rl-row">
 <button type="button" class="rl-button" data-rl-size="small" id="open-search" aria-haspopup="dialog">Search <kbd class="rl-kbd rl-hide-md-down">Ctrl K</kbd></button>
-<span class="rl-chip rl-hide-md-down">0.7.0</span>
+<span class="rl-chip rl-hide-md-down">0.8.0</span>
 <button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
 <button type="button" class="rl-button rl-menu-button" data-rl-size="small" command="show-modal" commandfor="menu">Menu</button>
 </div>
@@ -38,57 +43,57 @@ try {
 <p class="rl-lead">12 complete pages made only with <code>ristrel-all.min.css</code>: no CSS of their own.</p>
 <p class="rl-notice">These pages are a simulation. Their buttons, links and forms do not work, and nothing is sent or saved.</p>
 <div class="rl-row" role="group" aria-label="Kind" data-filters><button type="button" class="rl-pill" data-filter="All" aria-pressed="true">All</button><button type="button" class="rl-pill" data-filter="Commerce" aria-pressed="false">Commerce</button><button type="button" class="rl-pill" data-filter="Content" aria-pressed="false">Content</button><button type="button" class="rl-pill" data-filter="Product" aria-pressed="false">Product</button></div>
-<div class="rl-grid" data-rl-orphan="fill"><article class="rl-example" data-kind="Content">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/agency.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"></div>
-<div><strong>Halftone</strong><span class="rl-muted rl-text-sm">A studio or agency: a hero over a picture, projects, a contact form. Look <code>bold-agency</code>.</span><a href="/ristrel/recipes/agency.html">Open</a></div>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:3"><article class="rl-example" data-kind="Content">
+<div><img src="/ristrel/assets/thumbs/agency.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"></div>
+<div><strong>Halftone</strong><span class="rl-muted rl-text-sm">A studio or agency: a hero beside a picture, projects of different sizes, a contact form. Look <code>bold-agency</code>.</span><a href="/ristrel/recipes/agency.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Content">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/blog.webp" width="640" height="400" loading="lazy" alt="The Field Notes recipe"></div>
+<div><img src="/ristrel/assets/thumbs/blog.webp" width="640" height="400" loading="lazy" alt="The Field Notes recipe"></div>
 <div><strong>Field Notes</strong><span class="rl-muted rl-text-sm">A blog or magazine: a featured article, a list, a reading column. Look <code>editorial</code>.</span><a href="/ristrel/recipes/blog.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Content">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/conference.webp" width="640" height="400" loading="lazy" alt="The Frontier Summit recipe"></div>
-<div><strong>Frontier Summit</strong><span class="rl-muted rl-text-sm">A conference or event: a schedule in tabs, a venue, tickets and registration. Look <code>bold-agency</code>.</span><a href="/ristrel/recipes/conference.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/conference.webp" width="640" height="400" loading="lazy" alt="The Plain Text 26 recipe"></div>
+<div><strong>Plain Text 26</strong><span class="rl-muted rl-text-sm">A conference or event: a schedule in tabs, a venue, tickets and registration. Look <code>bold-agency</code>.</span><a href="/ristrel/recipes/conference.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Content">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/cooking.webp" width="640" height="400" loading="lazy" alt="The Saltbox recipe"></div>
-<div><strong>Saltbox</strong><span class="rl-muted rl-text-sm">A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look <code>playful</code>.</span><a href="/ristrel/recipes/cooking.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/cooking.webp" width="640" height="400" loading="lazy" alt="The Tuesday Table recipe"></div>
+<div><strong>Tuesday Table</strong><span class="rl-muted rl-text-sm">A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look <code>playful</code>.</span><a href="/ristrel/recipes/cooking.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Commerce">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/courses.webp" width="640" height="400" loading="lazy" alt="The Nightclass recipe"></div>
-<div><strong>Nightclass</strong><span class="rl-muted rl-text-sm">Online courses: a catalog, lessons with a progress bar, plans. Look <code>playful</code>.</span><a href="/ristrel/recipes/courses.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/courses.webp" width="640" height="400" loading="lazy" alt="The Handmade School recipe"></div>
+<div><strong>Handmade School</strong><span class="rl-muted rl-text-sm">Online courses: a catalog, lessons with a progress bar, plans. Look <code>warm-craft</code>.</span><a href="/ristrel/recipes/courses.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Product">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/dashboard.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"></div>
+<div><img src="/ristrel/assets/thumbs/dashboard.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"></div>
 <div><strong>Beacon</strong><span class="rl-muted rl-text-sm">A dashboard: figures that update, a table, side navigation. Look <code>dark-security</code>.</span><a href="/ristrel/recipes/dashboard.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Product">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/hosting.webp" width="640" height="400" loading="lazy" alt="The Pixelpit recipe"></div>
-<div><strong>Pixelpit</strong><span class="rl-muted rl-text-sm">Game server hosting: plans with a billing switch, a live status table. Look <code>dark-dev</code>.</span><a href="/ristrel/recipes/hosting.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/hosting.webp" width="640" height="400" loading="lazy" alt="The Pixelpit recipe"></div>
+<div><strong>Pixelpit</strong><span class="rl-muted rl-text-sm">Game server hosting: games in a carousel, a price that follows a slider, a status table. Look <code>dark-dev</code>.</span><a href="/ristrel/recipes/hosting.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Content">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/news.webp" width="640" height="400" loading="lazy" alt="The The Meridian Post recipe"></div>
-<div><strong>The Meridian Post</strong><span class="rl-muted rl-text-sm">A news site: a front page with a lead story, sections, a ticker. Look <code>sober-consulting</code>.</span><a href="/ristrel/recipes/news.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/news.webp" width="640" height="400" loading="lazy" alt="The The Meridian Post recipe"></div>
+<div><strong>The Meridian Post</strong><span class="rl-muted rl-text-sm">A news site: a front page with a lead story, the last hour, sections, a letter to sign up for. Look <code>sober-consulting</code>.</span><a href="/ristrel/recipes/news.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Content">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/restaurant.webp" width="640" height="400" loading="lazy" alt="The Ember and Oak recipe"></div>
-<div><strong>Ember and Oak</strong><span class="rl-muted rl-text-sm">A restaurant: a menu in tabs, opening hours, a booking dialog, questions. Look <code>warm-craft</code>.</span><a href="/ristrel/recipes/restaurant.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/restaurant.webp" width="640" height="400" loading="lazy" alt="The Ember recipe"></div>
+<div><strong>Ember</strong><span class="rl-muted rl-text-sm">A restaurant: a menu in tabs, opening hours, a booking dialog. Look <code>warm-craft</code>.</span><a href="/ristrel/recipes/restaurant.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Product">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/saas.webp" width="640" height="400" loading="lazy" alt="The Tallyhouse recipe"></div>
+<div><img src="/ristrel/assets/thumbs/saas.webp" width="640" height="400" loading="lazy" alt="The Tallyhouse recipe"></div>
 <div><strong>Tallyhouse</strong><span class="rl-muted rl-text-sm">A software product: a landing page with features, pricing and questions. Look <code>clean-saas</code>.</span><a href="/ristrel/recipes/saas.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Product">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/settings.webp" width="640" height="400" loading="lazy" alt="The Ledgerline recipe"></div>
+<div><img src="/ristrel/assets/thumbs/settings.webp" width="640" height="400" loading="lazy" alt="The Ledgerline recipe"></div>
 <div><strong>Ledgerline</strong><span class="rl-muted rl-text-sm">Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look <code>clean-saas</code>.</span><a href="/ristrel/recipes/settings.html">Open</a></div>
 </article>
 <article class="rl-example" data-kind="Commerce">
-<div class="rl-p-1"><img src="/ristrel/assets/thumbs/store.webp" width="640" height="400" loading="lazy" alt="The Nova Wear recipe"></div>
-<div><strong>Nova Wear</strong><span class="rl-muted rl-text-sm">An online store: a catalog with filters, a bag in a side panel, a product page. Look <code>warm-craft</code>.</span><a href="/ristrel/recipes/store.html">Open</a></div>
+<div><img src="/ristrel/assets/thumbs/store.webp" width="640" height="400" loading="lazy" alt="The Northfold recipe"></div>
+<div><strong>Northfold</strong><span class="rl-muted rl-text-sm">An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes. Look <code>sober-consulting</code>.</span><a href="/ristrel/recipes/store.html">Open</a></div>
 </article></div>
 <p>Check a page of your own with <code>npx @disgmetidev/ristrel check page.html</code>. The vocabulary they use is on the <a href="/ristrel/components/patterns.html">patterns</a> page.</p></div></div></main>
 <dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
-<h2 id="menu-title">ristrel 0.7.0</h2>
+<h2 id="menu-title">ristrel 0.8.0</h2>
 <nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul>
 </nav>
 <form method="dialog"><button class="rl-button">Close</button></form>
@@ -103,11 +108,13 @@ try {
 </div></dialog>
 <p class="rl-visually-hidden" id="said" role="status"></p>
 <footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
-<div class="rl-stack"><a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>CSS components, layout primitives and themes on native HTML. MIT license. No analytics, no third party requests.</p><p class="rl-muted rl-text-sm">ristrel 0.7.0. Sizes and versions on this site are read from the build.</p></div>
+<div class="rl-stack"><a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>Whole pages on native HTML, with no CSS of your own.</p></div>
 <nav aria-label="Docs" class="rl-stack"><h2>Docs</h2><ul class="rl-stack"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browser support</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
 <nav aria-label="Library" class="rl-stack"><h2>Library</h2><ul class="rl-stack"><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
 <nav aria-label="Tools" class="rl-stack"><h2>Tools</h2><ul class="rl-stack"><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
-</div></footer>
+</div>
+<hr class="rl-rule">
+<p class="rl-muted rl-text-sm">ristrel 0.8.0. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>
 </body>
 </html>

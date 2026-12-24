@@ -4,111 +4,102 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tallyhouse: SaaS landing recipe</title>
-  <meta name="description" content="A SaaS landing page: hero with signup, features, pricing with a monthly and yearly switch, and questions.">
+  <meta name="description" content="A software product: a centered opening with the product under it, a feature grid, prices with a yearly switch, and questions.">
   <link rel="icon" href="data:,">
-  <!-- Everything on this page is sample content (data-rl-sample): replace the product, the prices and the text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
 </head>
 <body>
-<a class="rl-skip" href="#pricing">Skip to pricing</a>
-<div class="rl-sticky-top">
+<a class="rl-skip" href="#features">Skip to the features</a>
 <aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">Tallyhouse</a>
-  <nav class="rl-nav" aria-label="Main">
+  <nav class="rl-nav" id="menu" popover aria-label="Main">
     <ul class="rl-row">
       <li><a href="#top" aria-current="page">Product</a></li>
       <li><a href="#features">Features</a></li>
       <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#questions">Questions</a></li>
     </ul>
   </nav>
   <div class="rl-row">
     <a class="rl-button" data-rl-emphasis="solid" href="#pricing">Start free</a>
-    <button class="rl-button rl-menu-button" type="button" command="show-modal" commandfor="menu">Menu</button>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
-</div>
-<dialog class="rl-dialog" id="menu" data-rl-side="start" aria-labelledby="menu-title">
-  <form method="dialog" class="rl-stack">
-    <h2 id="menu-title">Menu</h2>
-    <nav class="rl-nav" aria-label="Menu">
-      <ul class="rl-stack">
-        <li><a href="#top">Product</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </nav>
-    <button class="rl-button" value="close" data-rl-justify="start">Close</button>
-  </form>
-</dialog>
 
 <main id="top">
   <section class="rl-band" aria-labelledby="hero-title" data-rl-sample>
-    <div class="rl-stack">
-      <h1 class="rl-display" id="hero-title" data-rl-justify="center">Close the books in a day, not a week.</h1>
-      <p class="rl-lead" data-rl-justify="center">Tallyhouse matches invoices, bank lines and receipts while you sleep, and shows only what needs a person.</p>
-      <form class="rl-stack" action="#">
-        <div class="rl-group" data-rl-justify="center"><input class="rl-input" type="email" name="email" aria-label="Work email" placeholder="you@company.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Start free</button></div>
-        <p data-rl-justify="center">14 days, no card.</p>
-      </form>
+    <div class="rl-stack" data-rl-align="center">
+      <h1 class="rl-display" id="hero-title">Close the books in a day, not a week.</h1>
+      <p class="rl-lead">Tallyhouse matches invoices, bank lines and receipts while you sleep, and shows only what needs a person.</p>
+      <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#pricing">Start free</a><a class="rl-button" data-rl-size="large" href="#features">See how it works</a></div>
+      <p class="rl-muted rl-text-sm">Fourteen days, no card.</p>
     </div>
+    <div class="rl-surface rl-stack" data-rl-elevation="3" role="group" aria-label="The month end screen of Tallyhouse">
+      <div class="rl-row" data-rl-justify="between"><strong>March, month end</strong><span class="rl-chip" data-rl-tone="ok">On track for Friday</span></div>
+      <div class="rl-grid" data-rl-cols="12">
+        <div class="rl-stack" data-rl-span="12 md:7">
+          <div class="rl-stat-band"><div class="rl-metric"><span class="rl-metric-label">Matched</span><span class="rl-metric-value">1,204 <span class="rl-delta" data-rl-tone="ok">96%</span></span></div><div class="rl-metric"><span class="rl-metric-label">Need you</span><span class="rl-metric-value">11</span></div></div>
+          <svg class="rl-chart-area" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Open items this month: 540 on the first, falling to 11 today"><path d="M0 8 L40 16 L80 14 L120 34 L160 42 L200 60 L240 66 L280 80 L320 86 L320 90 L0 90 Z"/></svg>
+        </div>
+        <ul class="rl-list-group" data-rl-span="12 md:5">
+          <li><div class="rl-row" data-rl-justify="between"><span>Rail tickets, $84.20</span><span class="rl-chip" data-rl-tone="warn">No receipt</span></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Invoice 2207, $1,950</span><span class="rl-chip" data-rl-tone="ok">Matched</span></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Card fee, $12.40</span><span class="rl-chip" data-rl-tone="ok">Matched</span></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Transfer, $6,000</span><span class="rl-chip" data-rl-tone="warn">Two options</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <ul class="rl-logos" aria-label="Customers"><li>Oakfield Vets</li><li>Lumen Studio</li><li>Port Bakery</li><li>Hale &amp; Sons</li></ul>
   </section>
 
   <section class="rl-band" id="features" data-rl-fill="plane" aria-labelledby="features-title" data-rl-sample>
-    <h2 id="features-title">What changes on Monday</h2>
-    <ul class="rl-grid" data-rl-columns="3">
-      <li class="rl-surface rl-stack"><h3>Automatic matching</h3><p>Nine in ten lines match on their own. The rest come with a suggestion.</p></li>
-      <li class="rl-surface rl-stack"><h3>One inbox for receipts</h3><p>Forward a photo or an email; it lands on the right line.</p></li>
-      <li class="rl-surface rl-stack"><h3>Month-end checklist</h3><p>Every step has an owner and a date, and nobody asks where things stand.</p></li>
-    </ul>
-  </section>
-
-  <section class="rl-split" data-rl-order="reverse" aria-labelledby="desk-title" data-rl-sample>
-    <img src="../photos/saas-desk.webp" srcset="../photos/saas-desk-640.webp 640w, ../photos/saas-desk.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="A laptop, a notebook and a ruler on a white desk" loading="lazy">
-    <div class="rl-stack">
-      <h2 id="desk-title">Made for the person who owns the close</h2>
-      <p>One screen shows what is matched, what is waiting and who is holding it up. When the month ends, nobody has to ask.</p>
-      <a class="rl-button" href="#pricing">See the pricing</a>
+    <div class="rl-stack"><h2 id="features-title">What changes on Monday</h2><p class="rl-lead">The dull part is gone before you open the laptop.</p></div>
+    <div class="rl-grid" data-rl-cols="12">
+      <article class="rl-surface rl-stack" data-rl-span="12 md:7"><h3>Matching that explains itself</h3><p>Each match says why: same amount, same week, same supplier. One key accepts it, another opens both papers side by side.</p><p><kbd class="rl-kbd">A</kbd> accept <kbd class="rl-kbd">O</kbd> open both</p></article>
+      <article class="rl-surface rl-stack" data-rl-span="12 md:5"><h3>One inbox for receipts</h3><p>Forward a photo or an email. It lands on the right line within a minute.</p></article>
+      <article class="rl-surface rl-stack" data-rl-span="12 md:5"><h3>A checklist with owners</h3><p>Every step has a name and a date, so nobody asks where things stand.</p><progress value="17" max="21" aria-label="Steps done, 17 of 21">17 of 21</progress></article>
+      <article class="rl-surface rl-stack" data-rl-span="12 md:7"><h3>Your accountant is already in</h3><p>They get their own sign-in, see every change with its author, and export to the format they use. It does not count as a seat.</p><ul class="rl-avatars" aria-label="People on this close"><li class="rl-avatar">AR</li><li class="rl-avatar">JB</li><li class="rl-avatar">MO</li></ul></article>
     </div>
   </section>
 
   <section class="rl-band" id="pricing" aria-labelledby="pricing-title" data-rl-sample>
-    <h2 id="pricing-title">Pricing</h2>
-    <div class="rl-row" role="group" aria-label="Billing" data-sim="billing">
-      <button class="rl-pill" type="button" aria-pressed="true" data-value="monthly">Monthly</button>
-      <button class="rl-pill" type="button" aria-pressed="false" data-value="yearly">Yearly, two months free</button>
-    </div>
-    <ul class="rl-grid" data-rl-columns="3">
-      <li class="rl-surface rl-stack"><h3>Starter</h3><p><strong class="rl-display">$0</strong></p><p>One company, 100 lines a month.</p><a class="rl-button" href="#" data-rl-anchor="end">Start free</a></li>
-      <li class="rl-surface rl-stack" data-rl-elevation="2"><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><strong class="rl-display" data-monthly="$49" data-yearly="$41">$49</strong> a month</p><p>Five companies, unlimited lines, the checklist.</p><a class="rl-button" data-rl-emphasis="solid" href="#" data-rl-anchor="end">Start the trial</a></li>
-      <li class="rl-surface rl-stack"><h3>Firm</h3><p><strong class="rl-display" data-monthly="$199" data-yearly="$166">$199</strong> a month</p><p>Unlimited companies, roles and an audit trail.</p><a class="rl-button" href="#" data-rl-anchor="end">Talk to us</a></li>
+    <div class="rl-stack" data-rl-align="center"><h2 id="pricing-title">Priced per company, not per person</h2><div class="rl-row" role="group" aria-label="Billing" data-sim="billing"><button class="rl-pill" type="button" aria-pressed="true" data-value="monthly">Monthly</button><button class="rl-pill" type="button" aria-pressed="false" data-value="yearly">Yearly, two months free</button></div></div>
+    <ul class="rl-grid" data-rl-cols="1 md:3">
+      <li class="rl-plan"><h3>Starter</h3><p><span class="rl-plan-price">$0</span></p><ul><li>One company</li><li>100 lines a month</li><li>Receipt inbox</li></ul><a class="rl-button" href="#">Start free</a></li>
+      <li class="rl-plan" data-rl-featured><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><span class="rl-plan-price" data-monthly="$49" data-yearly="$41">$49</span> a month</p><ul><li>Five companies</li><li>Unlimited lines</li><li>Month end checklist</li><li>Accountant access</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Start the trial</a></li>
+      <li class="rl-plan"><h3>Firm</h3><p><span class="rl-plan-price" data-monthly="$199" data-yearly="$166">$199</span> a month</p><ul><li>Unlimited companies</li><li>Roles and audit trail</li><li>A person to call</li></ul><a class="rl-button" href="#">Talk to us</a></li>
     </ul>
   </section>
 
-  <section class="rl-band" id="faq" data-rl-fill="plane" aria-labelledby="faq-title" data-rl-sample>
-    <h2 id="faq-title">Questions</h2>
-    <div class="rl-center">
-      <details class="rl-accordion" name="faq" open><summary>Which banks do you connect to?</summary><p>Most banks in the US and the EU, through read-only connections.</p></details>
-      <details class="rl-accordion" name="faq"><summary>Can I export everything?</summary><p>Yes. Every table exports to a spreadsheet, at any time.</p></details>
-      <details class="rl-accordion" name="faq"><summary>What happens when the trial ends?</summary><p>You move to Starter. Nothing is deleted.</p></details>
+  <section class="rl-band" id="questions" data-rl-size="small" aria-labelledby="questions-title" data-rl-sample>
+    <div class="rl-grid" data-rl-cols="12">
+      <div class="rl-stack" data-rl-span="12 md:4"><h2 id="questions-title">Questions</h2><p>Something else? <a href="mailto:help@example.com">help@example.com</a></p></div>
+      <div data-rl-span="12 md:8">
+        <details class="rl-accordion" name="faq"><summary>Which banks do you connect to?</summary><p>Most banks in the EU and the US, read only. For the others you upload the statement.</p></details>
+        <details class="rl-accordion" name="faq"><summary>Can I export everything?</summary><p>Yes, at any time and on every plan: lines, papers and the history of changes.</p></details>
+        <details class="rl-accordion" name="faq"><summary>What happens when the trial ends?</summary><p>You move to Starter. Nothing is deleted and nothing is charged.</p></details>
+      </div>
     </div>
   </section>
-</main>
 
-<footer class="rl-band" data-rl-theme="dark" data-rl-sample>
+  <section class="rl-band" data-rl-fill="accent" data-rl-size="small" aria-labelledby="end-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between"><h2 id="end-title">March closes on Friday.</h2><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#pricing">Start free</a></div>
+  </section>
+</main>
+<footer class="rl-band" data-rl-size="small" data-rl-theme="dark" data-rl-sample>
   <div class="rl-footer">
-    <div class="rl-stack"><strong class="rl-brand">Tallyhouse</strong><p>Bookkeeping that keeps up.</p></div>
-    <nav class="rl-stack" aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul class="rl-stack"><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li></ul></nav>
-    <div class="rl-stack"><h2>Contact</h2><p>help@example.com</p></div>
-    <div class="rl-stack"><h2>Follow</h2><p><a class="rl-icon-link" href="#">LinkedIn</a></p></div>
+    <div class="rl-stack"><strong class="rl-brand">Tallyhouse</strong><p class="rl-muted">Bookkeeping that keeps up.</p></div>
+    <nav class="rl-stack" aria-label="Product"><h2>Product</h2><ul class="rl-stack"><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#">Status</a></li></ul></nav>
+    <nav class="rl-stack" aria-label="Learn"><h2>Learn</h2><ul class="rl-stack"><li><a href="#">Guides</a></li><li><a href="#">Month end template</a></li><li><a href="#questions">Questions</a></li></ul></nav>
+    <nav class="rl-stack" aria-label="Company"><h2>Company</h2><ul class="rl-stack"><li><a href="#">About</a></li><li><a href="#">Security</a></li><li><a href="#">Contact</a></li></ul></nav>
   </div>
   <hr class="rl-rule">
-  <p>2026 Tallyhouse.</p>
+  <p class="rl-muted rl-text-sm">2026 Tallyhouse</p>
 </footer>
 <script type="module">
-  import { init } from '../lib/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

@@ -69,6 +69,7 @@ function setCategory(id) {
 }
 for (const chip of chips) chip.addEventListener('click', () => setCategory(chip.dataset.category));
 select.addEventListener('change', () => setCategory(select.value));
+one('icon-reset').addEventListener('click', () => { one('icon-query').value = ''; setCategory(''); one('icon-query').focus(); });
 rove(links[0]);
 filter();
 // The slash key moves to the search, unless the person is already typing somewhere.

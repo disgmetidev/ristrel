@@ -7,10 +7,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-hover-and-focus-320-light.png",
@@ -20,10 +20,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-default-320-dark.png",
@@ -33,10 +33,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-hover-and-focus-320-dark.png",
@@ -46,10 +46,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-default-768-light.png",
@@ -59,10 +59,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-hover-and-focus-768-light.png",
@@ -72,10 +72,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-default-768-dark.png",
@@ -85,10 +85,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-hover-and-focus-768-dark.png",
@@ -98,10 +98,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-default-1280-light.png",
@@ -111,10 +111,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-hover-and-focus-1280-light.png",
@@ -124,10 +124,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-default-1280-dark.png",
@@ -137,10 +137,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "accordion-hover-and-focus-1280-dark.png",
@@ -150,10 +150,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "d5f7d89c6877e005",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "426e4fc09d142843",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blocks-default-320-light.png",
@@ -161,12 +161,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 9679,
+  "height": 9743,
   "theme": "light",
-  "hash": "99ab639a226d12ae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cdc15c0b4be52d13",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blocks-default-320-dark.png",
@@ -174,12 +174,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 9679,
+  "height": 9743,
   "theme": "dark",
-  "hash": "99ab639a226d12ae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cdc15c0b4be52d13",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blocks-default-768-light.png",
@@ -187,12 +187,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 7079,
+  "height": 7177,
   "theme": "light",
-  "hash": "99ab639a226d12ae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cdc15c0b4be52d13",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blocks-default-768-dark.png",
@@ -200,12 +200,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 7079,
+  "height": 7177,
   "theme": "dark",
-  "hash": "99ab639a226d12ae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cdc15c0b4be52d13",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blocks-default-1280-light.png",
@@ -213,12 +213,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 6827,
+  "height": 7080,
   "theme": "light",
-  "hash": "99ab639a226d12ae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cdc15c0b4be52d13",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blocks-default-1280-dark.png",
@@ -226,12 +226,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 6827,
+  "height": 7080,
   "theme": "dark",
-  "hash": "99ab639a226d12ae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cdc15c0b4be52d13",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-default-320-light.png",
@@ -241,10 +241,10 @@
   "width": 320,
   "height": 671,
   "theme": "light",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-hover-and-focus-320-light.png",
@@ -254,10 +254,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-default-320-dark.png",
@@ -267,10 +267,10 @@
   "width": 320,
   "height": 671,
   "theme": "dark",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-hover-and-focus-320-dark.png",
@@ -280,10 +280,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-default-768-light.png",
@@ -293,10 +293,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-hover-and-focus-768-light.png",
@@ -306,10 +306,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-default-768-dark.png",
@@ -319,10 +319,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-hover-and-focus-768-dark.png",
@@ -332,10 +332,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-default-1280-light.png",
@@ -345,10 +345,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-hover-and-focus-1280-light.png",
@@ -358,10 +358,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-default-1280-dark.png",
@@ -371,10 +371,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "button-hover-and-focus-1280-dark.png",
@@ -384,10 +384,88 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "564e14f58147954f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c33e654f06016554",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "carousel-default-320-light.png",
+  "example": "carousel.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "light",
+  "hash": "3fda287329175238",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "carousel-default-320-dark.png",
+  "example": "carousel.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "dark",
+  "hash": "3fda287329175238",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "carousel-default-768-light.png",
+  "example": "carousel.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "light",
+  "hash": "3fda287329175238",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "carousel-default-768-dark.png",
+  "example": "carousel.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "dark",
+  "hash": "3fda287329175238",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "carousel-default-1280-light.png",
+  "example": "carousel.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 597,
+  "theme": "light",
+  "hash": "3fda287329175238",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "carousel-default-1280-dark.png",
+  "example": "carousel.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 597,
+  "theme": "dark",
+  "hash": "3fda287329175238",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "code-default-320-light.png",
@@ -397,10 +475,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "d24d185ee97d90f2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "74e8301b3d1c0be0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "code-default-320-dark.png",
@@ -410,10 +488,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "d24d185ee97d90f2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "74e8301b3d1c0be0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "code-default-768-light.png",
@@ -423,10 +501,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "d24d185ee97d90f2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "74e8301b3d1c0be0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "code-default-768-dark.png",
@@ -436,10 +514,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "d24d185ee97d90f2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "74e8301b3d1c0be0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "code-default-1280-light.png",
@@ -449,10 +527,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "d24d185ee97d90f2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "74e8301b3d1c0be0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "code-default-1280-dark.png",
@@ -462,10 +540,88 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "d24d185ee97d90f2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "74e8301b3d1c0be0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "columns-default-320-light.png",
+  "example": "columns.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 1022,
+  "theme": "light",
+  "hash": "327643fbe6890279",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "columns-default-320-dark.png",
+  "example": "columns.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 1022,
+  "theme": "dark",
+  "hash": "327643fbe6890279",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "columns-default-768-light.png",
+  "example": "columns.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 550,
+  "theme": "light",
+  "hash": "327643fbe6890279",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "columns-default-768-dark.png",
+  "example": "columns.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 550,
+  "theme": "dark",
+  "hash": "327643fbe6890279",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "columns-default-1280-light.png",
+  "example": "columns.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "light",
+  "hash": "327643fbe6890279",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "columns-default-1280-dark.png",
+  "example": "columns.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "dark",
+  "hash": "327643fbe6890279",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-default-320-light.png",
@@ -475,10 +631,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-open-320-light.png",
@@ -488,10 +644,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-default-320-dark.png",
@@ -501,10 +657,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-open-320-dark.png",
@@ -514,10 +670,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-default-768-light.png",
@@ -527,10 +683,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-open-768-light.png",
@@ -540,10 +696,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-default-768-dark.png",
@@ -553,10 +709,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-open-768-dark.png",
@@ -566,10 +722,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-default-1280-light.png",
@@ -579,10 +735,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-open-1280-light.png",
@@ -592,10 +748,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-default-1280-dark.png",
@@ -605,10 +761,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dialog-open-1280-dark.png",
@@ -618,10 +774,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "c1495929fc30db6f",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f6db465041049993",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-default-320-light.png",
@@ -631,10 +787,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-open-320-light.png",
@@ -644,10 +800,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-default-320-dark.png",
@@ -657,10 +813,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-open-320-dark.png",
@@ -670,10 +826,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-default-768-light.png",
@@ -683,10 +839,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-open-768-light.png",
@@ -696,10 +852,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-default-768-dark.png",
@@ -709,10 +865,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-open-768-dark.png",
@@ -722,10 +878,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-default-1280-light.png",
@@ -735,10 +891,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-open-1280-light.png",
@@ -748,10 +904,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-default-1280-dark.png",
@@ -761,10 +917,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "drawer-open-1280-dark.png",
@@ -774,10 +930,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "7faa402e4fde4c6a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "53bad177e33ca57e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "extras-default-320-light.png",
@@ -787,10 +943,10 @@
   "width": 320,
   "height": 1387,
   "theme": "light",
-  "hash": "06b8f4577e553df2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7099fdf6dd703698",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "extras-default-320-dark.png",
@@ -800,10 +956,10 @@
   "width": 320,
   "height": 1387,
   "theme": "dark",
-  "hash": "06b8f4577e553df2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7099fdf6dd703698",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "extras-default-768-light.png",
@@ -813,10 +969,10 @@
   "width": 768,
   "height": 1272,
   "theme": "light",
-  "hash": "06b8f4577e553df2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7099fdf6dd703698",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "extras-default-768-dark.png",
@@ -826,10 +982,10 @@
   "width": 768,
   "height": 1272,
   "theme": "dark",
-  "hash": "06b8f4577e553df2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7099fdf6dd703698",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "extras-default-1280-light.png",
@@ -839,10 +995,10 @@
   "width": 1280,
   "height": 1272,
   "theme": "light",
-  "hash": "06b8f4577e553df2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7099fdf6dd703698",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "extras-default-1280-dark.png",
@@ -852,10 +1008,10 @@
   "width": 1280,
   "height": 1272,
   "theme": "dark",
-  "hash": "06b8f4577e553df2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7099fdf6dd703698",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "fields-default-320-light.png",
@@ -865,10 +1021,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "232821c3425a052a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f490819c91102596",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "fields-default-320-dark.png",
@@ -878,10 +1034,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "232821c3425a052a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f490819c91102596",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "fields-default-768-light.png",
@@ -891,10 +1047,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "232821c3425a052a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f490819c91102596",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "fields-default-768-dark.png",
@@ -904,10 +1060,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "232821c3425a052a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f490819c91102596",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "fields-default-1280-light.png",
@@ -917,10 +1073,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "232821c3425a052a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f490819c91102596",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "fields-default-1280-dark.png",
@@ -930,10 +1086,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "232821c3425a052a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f490819c91102596",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-default-320-light.png",
@@ -943,10 +1099,10 @@
   "width": 320,
   "height": 753,
   "theme": "light",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-invalid-320-light.png",
@@ -956,10 +1112,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-default-320-dark.png",
@@ -969,10 +1125,10 @@
   "width": 320,
   "height": 753,
   "theme": "dark",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-invalid-320-dark.png",
@@ -982,10 +1138,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-default-768-light.png",
@@ -995,10 +1151,10 @@
   "width": 768,
   "height": 715,
   "theme": "light",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-invalid-768-light.png",
@@ -1008,10 +1164,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-default-768-dark.png",
@@ -1021,10 +1177,10 @@
   "width": 768,
   "height": 715,
   "theme": "dark",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-invalid-768-dark.png",
@@ -1034,10 +1190,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-default-1280-light.png",
@@ -1047,10 +1203,10 @@
   "width": 1280,
   "height": 575,
   "theme": "light",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-invalid-1280-light.png",
@@ -1060,10 +1216,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-default-1280-dark.png",
@@ -1073,10 +1229,10 @@
   "width": 1280,
   "height": 575,
   "theme": "dark",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "form-invalid-1280-dark.png",
@@ -1086,10 +1242,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "c3ca123565ea6fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d4b0e0b06dddf3d5",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "grid-default-320-light.png",
@@ -1099,10 +1255,10 @@
   "width": 320,
   "height": 1032,
   "theme": "light",
-  "hash": "211d1eb6cd892580",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d2ee27fbb5a0a2c0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "grid-default-320-dark.png",
@@ -1112,10 +1268,10 @@
   "width": 320,
   "height": 1032,
   "theme": "dark",
-  "hash": "211d1eb6cd892580",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d2ee27fbb5a0a2c0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "grid-default-768-light.png",
@@ -1125,10 +1281,10 @@
   "width": 768,
   "height": 563,
   "theme": "light",
-  "hash": "211d1eb6cd892580",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d2ee27fbb5a0a2c0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "grid-default-768-dark.png",
@@ -1138,10 +1294,10 @@
   "width": 768,
   "height": 563,
   "theme": "dark",
-  "hash": "211d1eb6cd892580",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d2ee27fbb5a0a2c0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "grid-default-1280-light.png",
@@ -1151,10 +1307,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "211d1eb6cd892580",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d2ee27fbb5a0a2c0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "grid-default-1280-dark.png",
@@ -1164,10 +1320,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "211d1eb6cd892580",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d2ee27fbb5a0a2c0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "helpers-default-320-light.png",
@@ -1177,10 +1333,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "e50a8f711cefcefe",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e121c12012610fc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "helpers-default-320-dark.png",
@@ -1190,10 +1346,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "e50a8f711cefcefe",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e121c12012610fc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "helpers-default-768-light.png",
@@ -1203,10 +1359,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "e50a8f711cefcefe",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e121c12012610fc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "helpers-default-768-dark.png",
@@ -1216,10 +1372,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "e50a8f711cefcefe",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e121c12012610fc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "helpers-default-1280-light.png",
@@ -1229,10 +1385,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "e50a8f711cefcefe",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e121c12012610fc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "helpers-default-1280-dark.png",
@@ -1242,10 +1398,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "e50a8f711cefcefe",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e121c12012610fc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "labels-default-320-light.png",
@@ -1255,10 +1411,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "6312a17d78064ae7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e56f36e8943fa10",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "labels-default-320-dark.png",
@@ -1268,10 +1424,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "6312a17d78064ae7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e56f36e8943fa10",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "labels-default-768-light.png",
@@ -1281,10 +1437,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "6312a17d78064ae7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e56f36e8943fa10",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "labels-default-768-dark.png",
@@ -1294,10 +1450,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "6312a17d78064ae7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e56f36e8943fa10",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "labels-default-1280-light.png",
@@ -1307,10 +1463,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "6312a17d78064ae7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e56f36e8943fa10",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "labels-default-1280-dark.png",
@@ -1320,10 +1476,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "6312a17d78064ae7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5e56f36e8943fa10",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "layout-default-320-light.png",
@@ -1333,10 +1489,10 @@
   "width": 320,
   "height": 1422,
   "theme": "light",
-  "hash": "be6346b10532212c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c8b85e08d79c6e00",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "layout-default-320-dark.png",
@@ -1346,10 +1502,10 @@
   "width": 320,
   "height": 1422,
   "theme": "dark",
-  "hash": "be6346b10532212c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c8b85e08d79c6e00",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "layout-default-768-light.png",
@@ -1359,10 +1515,10 @@
   "width": 768,
   "height": 976,
   "theme": "light",
-  "hash": "be6346b10532212c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c8b85e08d79c6e00",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "layout-default-768-dark.png",
@@ -1372,10 +1528,10 @@
   "width": 768,
   "height": 976,
   "theme": "dark",
-  "hash": "be6346b10532212c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c8b85e08d79c6e00",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "layout-default-1280-light.png",
@@ -1383,12 +1539,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 877,
+  "height": 779,
   "theme": "light",
-  "hash": "be6346b10532212c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c8b85e08d79c6e00",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "layout-default-1280-dark.png",
@@ -1396,12 +1552,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 877,
+  "height": 779,
   "theme": "dark",
-  "hash": "be6346b10532212c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c8b85e08d79c6e00",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "media-default-320-light.png",
@@ -1411,10 +1567,10 @@
   "width": 320,
   "height": 1087,
   "theme": "light",
-  "hash": "8b51a55df9873ec8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3d8763ee9d03dd12",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "media-default-320-dark.png",
@@ -1424,10 +1580,10 @@
   "width": 320,
   "height": 1087,
   "theme": "dark",
-  "hash": "8b51a55df9873ec8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3d8763ee9d03dd12",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "media-default-768-light.png",
@@ -1437,10 +1593,10 @@
   "width": 768,
   "height": 1251,
   "theme": "light",
-  "hash": "8b51a55df9873ec8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3d8763ee9d03dd12",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "media-default-768-dark.png",
@@ -1450,10 +1606,10 @@
   "width": 768,
   "height": 1251,
   "theme": "dark",
-  "hash": "8b51a55df9873ec8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3d8763ee9d03dd12",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "media-default-1280-light.png",
@@ -1461,12 +1617,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1135,
+  "height": 1178,
   "theme": "light",
-  "hash": "8b51a55df9873ec8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3d8763ee9d03dd12",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "media-default-1280-dark.png",
@@ -1474,12 +1630,90 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1135,
+  "height": 1178,
   "theme": "dark",
-  "hash": "8b51a55df9873ec8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3d8763ee9d03dd12",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "modal-default-320-light.png",
+  "example": "modal.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "light",
+  "hash": "9b4521ad59f95f34",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "modal-default-320-dark.png",
+  "example": "modal.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "dark",
+  "hash": "9b4521ad59f95f34",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "modal-default-768-light.png",
+  "example": "modal.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "light",
+  "hash": "9b4521ad59f95f34",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "modal-default-768-dark.png",
+  "example": "modal.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "dark",
+  "hash": "9b4521ad59f95f34",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "modal-default-1280-light.png",
+  "example": "modal.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "light",
+  "hash": "9b4521ad59f95f34",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "modal-default-1280-dark.png",
+  "example": "modal.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "dark",
+  "hash": "9b4521ad59f95f34",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "motion-default-320-light.png",
@@ -1489,10 +1723,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "156b03a02ea199f8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "a3951bcbad8bfbcf",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "motion-default-320-dark.png",
@@ -1502,10 +1736,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "156b03a02ea199f8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "a3951bcbad8bfbcf",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "motion-default-768-light.png",
@@ -1515,10 +1749,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "156b03a02ea199f8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "a3951bcbad8bfbcf",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "motion-default-768-dark.png",
@@ -1528,10 +1762,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "156b03a02ea199f8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "a3951bcbad8bfbcf",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "motion-default-1280-light.png",
@@ -1541,10 +1775,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "156b03a02ea199f8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "a3951bcbad8bfbcf",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "motion-default-1280-dark.png",
@@ -1554,10 +1788,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "156b03a02ea199f8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "a3951bcbad8bfbcf",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "native-default-320-light.png",
@@ -1567,10 +1801,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "e4f0aa55856f81f6",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d75a07d72e5f5283",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "native-default-320-dark.png",
@@ -1580,10 +1814,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "e4f0aa55856f81f6",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d75a07d72e5f5283",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "native-default-768-light.png",
@@ -1593,10 +1827,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "e4f0aa55856f81f6",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d75a07d72e5f5283",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "native-default-768-dark.png",
@@ -1606,10 +1840,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "e4f0aa55856f81f6",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d75a07d72e5f5283",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "native-default-1280-light.png",
@@ -1619,10 +1853,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "e4f0aa55856f81f6",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d75a07d72e5f5283",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "native-default-1280-dark.png",
@@ -1632,10 +1866,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "e4f0aa55856f81f6",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "d75a07d72e5f5283",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "nav-default-320-light.png",
@@ -1645,10 +1879,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "48c97c774f69d9f7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "2d4234df06dcbad0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "nav-default-320-dark.png",
@@ -1658,10 +1892,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "48c97c774f69d9f7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "2d4234df06dcbad0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "nav-default-768-light.png",
@@ -1671,10 +1905,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "48c97c774f69d9f7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "2d4234df06dcbad0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "nav-default-768-dark.png",
@@ -1684,10 +1918,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "48c97c774f69d9f7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "2d4234df06dcbad0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "nav-default-1280-light.png",
@@ -1697,10 +1931,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "48c97c774f69d9f7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "2d4234df06dcbad0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "nav-default-1280-dark.png",
@@ -1710,10 +1944,88 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "48c97c774f69d9f7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "2d4234df06dcbad0",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "navbar-default-320-light.png",
+  "example": "navbar.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "light",
+  "hash": "d96c2200945af8c7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "navbar-default-320-dark.png",
+  "example": "navbar.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "dark",
+  "hash": "d96c2200945af8c7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "navbar-default-768-light.png",
+  "example": "navbar.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 564,
+  "theme": "light",
+  "hash": "d96c2200945af8c7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "navbar-default-768-dark.png",
+  "example": "navbar.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 564,
+  "theme": "dark",
+  "hash": "d96c2200945af8c7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "navbar-default-1280-light.png",
+  "example": "navbar.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 644,
+  "theme": "light",
+  "hash": "d96c2200945af8c7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "navbar-default-1280-dark.png",
+  "example": "navbar.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 644,
+  "theme": "dark",
+  "hash": "d96c2200945af8c7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "navigation-default-320-light.png",
@@ -1723,10 +2035,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "7194a5f9e8303fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "589a4a63b48c3b3e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "navigation-default-320-dark.png",
@@ -1736,10 +2048,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "7194a5f9e8303fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "589a4a63b48c3b3e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "navigation-default-768-light.png",
@@ -1749,10 +2061,10 @@
   "width": 768,
   "height": 533,
   "theme": "light",
-  "hash": "7194a5f9e8303fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "589a4a63b48c3b3e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "navigation-default-768-dark.png",
@@ -1762,10 +2074,10 @@
   "width": 768,
   "height": 533,
   "theme": "dark",
-  "hash": "7194a5f9e8303fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "589a4a63b48c3b3e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "navigation-default-1280-light.png",
@@ -1775,10 +2087,10 @@
   "width": 1280,
   "height": 533,
   "theme": "light",
-  "hash": "7194a5f9e8303fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "589a4a63b48c3b3e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "navigation-default-1280-dark.png",
@@ -1788,10 +2100,10 @@
   "width": 1280,
   "height": 533,
   "theme": "dark",
-  "hash": "7194a5f9e8303fa2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "589a4a63b48c3b3e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "notice-default-320-light.png",
@@ -1801,10 +2113,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "16581d05f25f2b38",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7d34efb43d3b9555",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "notice-default-320-dark.png",
@@ -1814,10 +2126,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "16581d05f25f2b38",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7d34efb43d3b9555",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "notice-default-768-light.png",
@@ -1827,10 +2139,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "16581d05f25f2b38",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7d34efb43d3b9555",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "notice-default-768-dark.png",
@@ -1840,10 +2152,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "16581d05f25f2b38",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7d34efb43d3b9555",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "notice-default-1280-light.png",
@@ -1853,10 +2165,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "16581d05f25f2b38",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7d34efb43d3b9555",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "notice-default-1280-dark.png",
@@ -1866,10 +2178,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "16581d05f25f2b38",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7d34efb43d3b9555",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "overlay-default-320-light.png",
@@ -1879,10 +2191,10 @@
   "width": 320,
   "height": 2153,
   "theme": "light",
-  "hash": "4262aba327696f48",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "41322da5e0108ff3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "overlay-default-320-dark.png",
@@ -1892,10 +2204,10 @@
   "width": 320,
   "height": 2153,
   "theme": "dark",
-  "hash": "4262aba327696f48",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "41322da5e0108ff3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "overlay-default-768-light.png",
@@ -1905,10 +2217,10 @@
   "width": 768,
   "height": 2623,
   "theme": "light",
-  "hash": "4262aba327696f48",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "41322da5e0108ff3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "overlay-default-768-dark.png",
@@ -1918,10 +2230,10 @@
   "width": 768,
   "height": 2623,
   "theme": "dark",
-  "hash": "4262aba327696f48",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "41322da5e0108ff3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "overlay-default-1280-light.png",
@@ -1929,12 +2241,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 3343,
+  "height": 3703,
   "theme": "light",
-  "hash": "4262aba327696f48",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "41322da5e0108ff3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "overlay-default-1280-dark.png",
@@ -1942,12 +2254,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 3343,
+  "height": 3703,
   "theme": "dark",
-  "hash": "4262aba327696f48",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "41322da5e0108ff3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "patterns-default-320-light.png",
@@ -1955,12 +2267,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 4582,
+  "height": 4633,
   "theme": "light",
-  "hash": "70a291dc6395de85",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "187d1319857e9440",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "patterns-default-320-dark.png",
@@ -1968,12 +2280,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 4582,
+  "height": 4633,
   "theme": "dark",
-  "hash": "70a291dc6395de85",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "187d1319857e9440",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "patterns-default-768-light.png",
@@ -1981,12 +2293,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 3731,
+  "height": 3758,
   "theme": "light",
-  "hash": "70a291dc6395de85",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "187d1319857e9440",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "patterns-default-768-dark.png",
@@ -1994,12 +2306,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 3731,
+  "height": 3758,
   "theme": "dark",
-  "hash": "70a291dc6395de85",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "187d1319857e9440",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "patterns-default-1280-light.png",
@@ -2007,12 +2319,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 4023,
+  "height": 4243,
   "theme": "light",
-  "hash": "70a291dc6395de85",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "187d1319857e9440",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "patterns-default-1280-dark.png",
@@ -2020,12 +2332,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 4023,
+  "height": 4243,
   "theme": "dark",
-  "hash": "70a291dc6395de85",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "187d1319857e9440",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-default-320-light.png",
@@ -2035,10 +2347,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-open-320-light.png",
@@ -2048,10 +2360,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-hover-320-light.png",
@@ -2061,10 +2373,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-keyboard-focus-320-light.png",
@@ -2074,10 +2386,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-default-320-dark.png",
@@ -2087,10 +2399,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-open-320-dark.png",
@@ -2100,10 +2412,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-hover-320-dark.png",
@@ -2113,10 +2425,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-keyboard-focus-320-dark.png",
@@ -2126,10 +2438,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-default-768-light.png",
@@ -2139,10 +2451,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-open-768-light.png",
@@ -2152,10 +2464,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-hover-768-light.png",
@@ -2165,10 +2477,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-keyboard-focus-768-light.png",
@@ -2178,10 +2490,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-default-768-dark.png",
@@ -2191,10 +2503,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-open-768-dark.png",
@@ -2204,10 +2516,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-hover-768-dark.png",
@@ -2217,10 +2529,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-keyboard-focus-768-dark.png",
@@ -2230,10 +2542,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-default-1280-light.png",
@@ -2243,10 +2555,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-open-1280-light.png",
@@ -2256,10 +2568,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-hover-1280-light.png",
@@ -2269,10 +2581,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-keyboard-focus-1280-light.png",
@@ -2282,10 +2594,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-default-1280-dark.png",
@@ -2295,10 +2607,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-open-1280-dark.png",
@@ -2308,10 +2620,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-hover-1280-dark.png",
@@ -2321,10 +2633,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "popover-keyboard-focus-1280-dark.png",
@@ -2334,10 +2646,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "f3f61d1a44467cb0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "0b607c56f06e127a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "primitives-default-320-light.png",
@@ -2345,12 +2657,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 3456,
+  "height": 3485,
   "theme": "light",
-  "hash": "6cfb3d71bba8e576",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "48b6a770447b7fa4",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "primitives-default-320-dark.png",
@@ -2358,12 +2670,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 3456,
+  "height": 3485,
   "theme": "dark",
-  "hash": "6cfb3d71bba8e576",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "48b6a770447b7fa4",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "primitives-default-768-light.png",
@@ -2371,12 +2683,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 2967,
+  "height": 3011,
   "theme": "light",
-  "hash": "6cfb3d71bba8e576",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "48b6a770447b7fa4",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "primitives-default-768-dark.png",
@@ -2384,12 +2696,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 2967,
+  "height": 3011,
   "theme": "dark",
-  "hash": "6cfb3d71bba8e576",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "48b6a770447b7fa4",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "primitives-default-1280-light.png",
@@ -2397,12 +2709,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 2361,
+  "height": 2477,
   "theme": "light",
-  "hash": "6cfb3d71bba8e576",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "48b6a770447b7fa4",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "primitives-default-1280-dark.png",
@@ -2410,12 +2722,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 2361,
+  "height": 2477,
   "theme": "dark",
-  "hash": "6cfb3d71bba8e576",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "48b6a770447b7fa4",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screen-default-320-light.png",
@@ -2425,10 +2737,10 @@
   "width": 320,
   "height": 1436,
   "theme": "light",
-  "hash": "fafc2f39472dfeea",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5171748dad55891f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screen-default-320-dark.png",
@@ -2438,10 +2750,10 @@
   "width": 320,
   "height": 1436,
   "theme": "dark",
-  "hash": "fafc2f39472dfeea",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5171748dad55891f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screen-default-768-light.png",
@@ -2451,10 +2763,10 @@
   "width": 768,
   "height": 1170,
   "theme": "light",
-  "hash": "fafc2f39472dfeea",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5171748dad55891f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screen-default-768-dark.png",
@@ -2464,10 +2776,10 @@
   "width": 768,
   "height": 1170,
   "theme": "dark",
-  "hash": "fafc2f39472dfeea",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5171748dad55891f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screen-default-1280-light.png",
@@ -2477,10 +2789,10 @@
   "width": 1280,
   "height": 1030,
   "theme": "light",
-  "hash": "fafc2f39472dfeea",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5171748dad55891f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screen-default-1280-dark.png",
@@ -2490,10 +2802,10 @@
   "width": 1280,
   "height": 1030,
   "theme": "dark",
-  "hash": "fafc2f39472dfeea",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "5171748dad55891f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screens-default-320-light.png",
@@ -2501,12 +2813,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 2794,
+  "height": 2842,
   "theme": "light",
-  "hash": "705f677749293055",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "63d94830d0477208",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screens-default-320-dark.png",
@@ -2514,12 +2826,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 2794,
+  "height": 2842,
   "theme": "dark",
-  "hash": "705f677749293055",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "63d94830d0477208",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screens-default-768-light.png",
@@ -2527,12 +2839,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 2214,
+  "height": 2246,
   "theme": "light",
-  "hash": "705f677749293055",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "63d94830d0477208",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screens-default-768-dark.png",
@@ -2540,12 +2852,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 2214,
+  "height": 2246,
   "theme": "dark",
-  "hash": "705f677749293055",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "63d94830d0477208",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screens-default-1280-light.png",
@@ -2553,12 +2865,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1862,
+  "height": 1878,
   "theme": "light",
-  "hash": "705f677749293055",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "63d94830d0477208",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "screens-default-1280-dark.png",
@@ -2566,12 +2878,90 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1862,
+  "height": 1878,
   "theme": "dark",
-  "hash": "705f677749293055",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "63d94830d0477208",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "scrollspy-default-320-light.png",
+  "example": "scrollspy.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 599,
+  "theme": "light",
+  "hash": "1d87e50e0f43e638",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "scrollspy-default-320-dark.png",
+  "example": "scrollspy.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 599,
+  "theme": "dark",
+  "hash": "1d87e50e0f43e638",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "scrollspy-default-768-light.png",
+  "example": "scrollspy.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "light",
+  "hash": "1d87e50e0f43e638",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "scrollspy-default-768-dark.png",
+  "example": "scrollspy.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "dark",
+  "hash": "1d87e50e0f43e638",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "scrollspy-default-1280-light.png",
+  "example": "scrollspy.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "light",
+  "hash": "1d87e50e0f43e638",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "scrollspy-default-1280-dark.png",
+  "example": "scrollspy.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "dark",
+  "hash": "1d87e50e0f43e638",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "select-default-320-light.png",
@@ -2581,10 +2971,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "0f6505360238b1d2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "17d7c6979dd6957b",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "select-default-320-dark.png",
@@ -2594,10 +2984,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "0f6505360238b1d2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "17d7c6979dd6957b",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "select-default-768-light.png",
@@ -2607,10 +2997,10 @@
   "width": 768,
   "height": 509,
   "theme": "light",
-  "hash": "0f6505360238b1d2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "17d7c6979dd6957b",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "select-default-768-dark.png",
@@ -2620,10 +3010,10 @@
   "width": 768,
   "height": 509,
   "theme": "dark",
-  "hash": "0f6505360238b1d2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "17d7c6979dd6957b",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "select-default-1280-light.png",
@@ -2633,10 +3023,10 @@
   "width": 1280,
   "height": 509,
   "theme": "light",
-  "hash": "0f6505360238b1d2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "17d7c6979dd6957b",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "select-default-1280-dark.png",
@@ -2646,10 +3036,10 @@
   "width": 1280,
   "height": 509,
   "theme": "dark",
-  "hash": "0f6505360238b1d2",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "17d7c6979dd6957b",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "sidebar-default-320-light.png",
@@ -2659,10 +3049,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "f55ffec62f6bdd4e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b9c815bf2efc24",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "sidebar-default-320-dark.png",
@@ -2672,10 +3062,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "f55ffec62f6bdd4e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b9c815bf2efc24",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "sidebar-default-768-light.png",
@@ -2685,10 +3075,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "f55ffec62f6bdd4e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b9c815bf2efc24",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "sidebar-default-768-dark.png",
@@ -2698,10 +3088,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "f55ffec62f6bdd4e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b9c815bf2efc24",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "sidebar-default-1280-light.png",
@@ -2711,10 +3101,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "f55ffec62f6bdd4e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b9c815bf2efc24",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "sidebar-default-1280-dark.png",
@@ -2724,10 +3114,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "f55ffec62f6bdd4e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b9c815bf2efc24",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-default-320-light.png",
@@ -2737,10 +3127,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-focused-320-light.png",
@@ -2750,10 +3140,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-default-320-dark.png",
@@ -2763,10 +3153,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-focused-320-dark.png",
@@ -2776,10 +3166,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-default-768-light.png",
@@ -2789,10 +3179,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-focused-768-light.png",
@@ -2802,10 +3192,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-default-768-dark.png",
@@ -2815,10 +3205,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-focused-768-dark.png",
@@ -2828,10 +3218,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-default-1280-light.png",
@@ -2841,10 +3231,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-focused-1280-light.png",
@@ -2854,10 +3244,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-default-1280-dark.png",
@@ -2867,10 +3257,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "skip-focused-1280-dark.png",
@@ -2880,10 +3270,88 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "369ec13732c509a0",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "96957893b5b9b567",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "steps-default-320-light.png",
+  "example": "steps.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "light",
+  "hash": "521ec87dc25c4d85",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "steps-default-320-dark.png",
+  "example": "steps.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "dark",
+  "hash": "521ec87dc25c4d85",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "steps-default-768-light.png",
+  "example": "steps.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "light",
+  "hash": "521ec87dc25c4d85",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "steps-default-768-dark.png",
+  "example": "steps.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "dark",
+  "hash": "521ec87dc25c4d85",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "steps-default-1280-light.png",
+  "example": "steps.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "light",
+  "hash": "521ec87dc25c4d85",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "steps-default-1280-dark.png",
+  "example": "steps.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "dark",
+  "hash": "521ec87dc25c4d85",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "surfaces-default-320-light.png",
@@ -2891,12 +3359,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 823,
+  "height": 827,
   "theme": "light",
-  "hash": "75ab9a001281bd2c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b3c52b6e07362c",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "surfaces-default-320-dark.png",
@@ -2904,12 +3372,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 320,
-  "height": 823,
+  "height": 827,
   "theme": "dark",
-  "hash": "75ab9a001281bd2c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b3c52b6e07362c",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "surfaces-default-768-light.png",
@@ -2917,12 +3385,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 711,
+  "height": 720,
   "theme": "light",
-  "hash": "75ab9a001281bd2c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b3c52b6e07362c",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "surfaces-default-768-dark.png",
@@ -2930,12 +3398,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 768,
-  "height": 711,
+  "height": 720,
   "theme": "dark",
-  "hash": "75ab9a001281bd2c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b3c52b6e07362c",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "surfaces-default-1280-light.png",
@@ -2943,12 +3411,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 606,
+  "height": 624,
   "theme": "light",
-  "hash": "75ab9a001281bd2c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b3c52b6e07362c",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "surfaces-default-1280-dark.png",
@@ -2956,12 +3424,12 @@
   "folder": "docs/examples/",
   "state": "default",
   "width": 1280,
-  "height": 606,
+  "height": 624,
   "theme": "dark",
-  "hash": "75ab9a001281bd2c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b2b3c52b6e07362c",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "table-default-320-light.png",
@@ -2971,10 +3439,10 @@
   "width": 320,
   "height": 639,
   "theme": "light",
-  "hash": "adefab40f11243e3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "85142a8c922639a7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "table-default-320-dark.png",
@@ -2984,10 +3452,10 @@
   "width": 320,
   "height": 639,
   "theme": "dark",
-  "hash": "adefab40f11243e3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "85142a8c922639a7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "table-default-768-light.png",
@@ -2997,10 +3465,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "adefab40f11243e3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "85142a8c922639a7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "table-default-768-dark.png",
@@ -3010,10 +3478,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "adefab40f11243e3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "85142a8c922639a7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "table-default-1280-light.png",
@@ -3023,10 +3491,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "adefab40f11243e3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "85142a8c922639a7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "table-default-1280-dark.png",
@@ -3036,10 +3504,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "adefab40f11243e3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "85142a8c922639a7",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "tabs-default-320-light.png",
@@ -3049,10 +3517,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "d1ef7ccd9a61bb2b",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "6e4bcb43e0886705",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "tabs-default-320-dark.png",
@@ -3062,10 +3530,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "d1ef7ccd9a61bb2b",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "6e4bcb43e0886705",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "tabs-default-768-light.png",
@@ -3075,10 +3543,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "d1ef7ccd9a61bb2b",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "6e4bcb43e0886705",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "tabs-default-768-dark.png",
@@ -3088,10 +3556,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "d1ef7ccd9a61bb2b",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "6e4bcb43e0886705",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "tabs-default-1280-light.png",
@@ -3101,10 +3569,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "d1ef7ccd9a61bb2b",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "6e4bcb43e0886705",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "tabs-default-1280-dark.png",
@@ -3114,10 +3582,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "d1ef7ccd9a61bb2b",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "6e4bcb43e0886705",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "themes-default-320-light.png",
@@ -3127,10 +3595,10 @@
   "width": 320,
   "height": 4247,
   "theme": "light",
-  "hash": "3d0be5821f6be65a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "137a2139e005c3e3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "themes-default-320-dark.png",
@@ -3140,10 +3608,10 @@
   "width": 320,
   "height": 4247,
   "theme": "dark",
-  "hash": "3d0be5821f6be65a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "137a2139e005c3e3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "themes-default-768-light.png",
@@ -3153,10 +3621,10 @@
   "width": 768,
   "height": 3065,
   "theme": "light",
-  "hash": "3d0be5821f6be65a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "137a2139e005c3e3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "themes-default-768-dark.png",
@@ -3166,10 +3634,10 @@
   "width": 768,
   "height": 3065,
   "theme": "dark",
-  "hash": "3d0be5821f6be65a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "137a2139e005c3e3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "themes-default-1280-light.png",
@@ -3179,10 +3647,10 @@
   "width": 1280,
   "height": 3065,
   "theme": "light",
-  "hash": "3d0be5821f6be65a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "137a2139e005c3e3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "themes-default-1280-dark.png",
@@ -3192,10 +3660,88 @@
   "width": 1280,
   "height": 3065,
   "theme": "dark",
-  "hash": "3d0be5821f6be65a",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "137a2139e005c3e3",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "tooltip-default-320-light.png",
+  "example": "tooltip.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "light",
+  "hash": "bffa81c5369cb479",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "tooltip-default-320-dark.png",
+  "example": "tooltip.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 320,
+  "height": 568,
+  "theme": "dark",
+  "hash": "bffa81c5369cb479",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "tooltip-default-768-light.png",
+  "example": "tooltip.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "light",
+  "hash": "bffa81c5369cb479",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "tooltip-default-768-dark.png",
+  "example": "tooltip.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 768,
+  "height": 500,
+  "theme": "dark",
+  "hash": "bffa81c5369cb479",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "tooltip-default-1280-light.png",
+  "example": "tooltip.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "light",
+  "hash": "bffa81c5369cb479",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
+ },
+ {
+  "file": "tooltip-default-1280-dark.png",
+  "example": "tooltip.html",
+  "folder": "docs/examples/",
+  "state": "default",
+  "width": 1280,
+  "height": 500,
+  "theme": "dark",
+  "hash": "bffa81c5369cb479",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "agency-default-320-light.png",
@@ -3203,12 +3749,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3404,
+  "height": 4424,
   "theme": "light",
-  "hash": "f188fed22b8eed10",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "774cae2c353ec05f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "agency-default-320-dark.png",
@@ -3216,12 +3762,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3404,
+  "height": 4424,
   "theme": "dark",
-  "hash": "f188fed22b8eed10",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "774cae2c353ec05f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "agency-default-768-light.png",
@@ -3229,12 +3775,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2839,
+  "height": 3124,
   "theme": "light",
-  "hash": "f188fed22b8eed10",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "774cae2c353ec05f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "agency-default-768-dark.png",
@@ -3242,12 +3788,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2839,
+  "height": 3124,
   "theme": "dark",
-  "hash": "f188fed22b8eed10",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "774cae2c353ec05f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "agency-default-1280-light.png",
@@ -3255,12 +3801,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2832,
+  "height": 3916,
   "theme": "light",
-  "hash": "f188fed22b8eed10",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "774cae2c353ec05f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "agency-default-1280-dark.png",
@@ -3268,12 +3814,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2832,
+  "height": 3916,
   "theme": "dark",
-  "hash": "f188fed22b8eed10",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "774cae2c353ec05f",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blog-default-320-light.png",
@@ -3281,12 +3827,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3332,
+  "height": 2976,
   "theme": "light",
-  "hash": "98742f0db4d10aae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "327c4d1af045247e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blog-default-320-dark.png",
@@ -3294,12 +3840,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3332,
+  "height": 2976,
   "theme": "dark",
-  "hash": "98742f0db4d10aae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "327c4d1af045247e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blog-default-768-light.png",
@@ -3307,12 +3853,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2762,
+  "height": 1823,
   "theme": "light",
-  "hash": "98742f0db4d10aae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "327c4d1af045247e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blog-default-768-dark.png",
@@ -3320,12 +3866,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2762,
+  "height": 1823,
   "theme": "dark",
-  "hash": "98742f0db4d10aae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "327c4d1af045247e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blog-default-1280-light.png",
@@ -3333,12 +3879,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2071,
+  "height": 2126,
   "theme": "light",
-  "hash": "98742f0db4d10aae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "327c4d1af045247e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "blog-default-1280-dark.png",
@@ -3346,12 +3892,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2071,
+  "height": 2126,
   "theme": "dark",
-  "hash": "98742f0db4d10aae",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "327c4d1af045247e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "conference-default-320-light.png",
@@ -3359,12 +3905,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 2932,
+  "height": 5347,
   "theme": "light",
-  "hash": "0272a9b726af3d63",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c1635beb5b46ef36",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "conference-default-320-dark.png",
@@ -3372,12 +3918,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 2932,
+  "height": 5347,
   "theme": "dark",
-  "hash": "0272a9b726af3d63",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c1635beb5b46ef36",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "conference-default-768-light.png",
@@ -3385,12 +3931,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2901,
+  "height": 3538,
   "theme": "light",
-  "hash": "0272a9b726af3d63",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c1635beb5b46ef36",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "conference-default-768-dark.png",
@@ -3398,12 +3944,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2901,
+  "height": 3538,
   "theme": "dark",
-  "hash": "0272a9b726af3d63",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c1635beb5b46ef36",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "conference-default-1280-light.png",
@@ -3411,12 +3957,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 3330,
+  "height": 3989,
   "theme": "light",
-  "hash": "0272a9b726af3d63",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c1635beb5b46ef36",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "conference-default-1280-dark.png",
@@ -3424,12 +3970,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 3330,
+  "height": 3989,
   "theme": "dark",
-  "hash": "0272a9b726af3d63",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c1635beb5b46ef36",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "cooking-default-320-light.png",
@@ -3437,12 +3983,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3830,
+  "height": 3053,
   "theme": "light",
-  "hash": "f0523e9a7708f6b8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "ce336bc3a4c5da33",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "cooking-default-320-dark.png",
@@ -3450,12 +3996,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3830,
+  "height": 3053,
   "theme": "dark",
-  "hash": "f0523e9a7708f6b8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "ce336bc3a4c5da33",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "cooking-default-768-light.png",
@@ -3463,12 +4009,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3320,
+  "height": 2729,
   "theme": "light",
-  "hash": "f0523e9a7708f6b8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "ce336bc3a4c5da33",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "cooking-default-768-dark.png",
@@ -3476,12 +4022,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3320,
+  "height": 2729,
   "theme": "dark",
-  "hash": "f0523e9a7708f6b8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "ce336bc3a4c5da33",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "cooking-default-1280-light.png",
@@ -3489,12 +4035,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2766,
+  "height": 2386,
   "theme": "light",
-  "hash": "f0523e9a7708f6b8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "ce336bc3a4c5da33",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "cooking-default-1280-dark.png",
@@ -3502,12 +4048,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2766,
+  "height": 2386,
   "theme": "dark",
-  "hash": "f0523e9a7708f6b8",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "ce336bc3a4c5da33",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "courses-default-320-light.png",
@@ -3515,12 +4061,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3871,
+  "height": 4743,
   "theme": "light",
-  "hash": "26e2922063d1bfdb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b8c7356a71dd8a68",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "courses-default-320-dark.png",
@@ -3528,12 +4074,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3871,
+  "height": 4743,
   "theme": "dark",
-  "hash": "26e2922063d1bfdb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b8c7356a71dd8a68",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "courses-default-768-light.png",
@@ -3541,12 +4087,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3619,
+  "height": 2953,
   "theme": "light",
-  "hash": "26e2922063d1bfdb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b8c7356a71dd8a68",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "courses-default-768-dark.png",
@@ -3554,12 +4100,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3619,
+  "height": 2953,
   "theme": "dark",
-  "hash": "26e2922063d1bfdb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b8c7356a71dd8a68",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "courses-default-1280-light.png",
@@ -3567,12 +4113,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2892,
+  "height": 2912,
   "theme": "light",
-  "hash": "26e2922063d1bfdb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b8c7356a71dd8a68",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "courses-default-1280-dark.png",
@@ -3580,12 +4126,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2892,
+  "height": 2912,
   "theme": "dark",
-  "hash": "26e2922063d1bfdb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "b8c7356a71dd8a68",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dashboard-default-320-light.png",
@@ -3593,12 +4139,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3120,
+  "height": 2790,
   "theme": "light",
-  "hash": "101ef61ee7d612a7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e7cebc4004022b9e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dashboard-default-320-dark.png",
@@ -3606,12 +4152,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3120,
+  "height": 2790,
   "theme": "dark",
-  "hash": "101ef61ee7d612a7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e7cebc4004022b9e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dashboard-default-768-light.png",
@@ -3619,12 +4165,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2565,
+  "height": 1996,
   "theme": "light",
-  "hash": "101ef61ee7d612a7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e7cebc4004022b9e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dashboard-default-768-dark.png",
@@ -3632,12 +4178,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2565,
+  "height": 1996,
   "theme": "dark",
-  "hash": "101ef61ee7d612a7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e7cebc4004022b9e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dashboard-default-1280-light.png",
@@ -3645,12 +4191,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 1820,
+  "height": 1272,
   "theme": "light",
-  "hash": "101ef61ee7d612a7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e7cebc4004022b9e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "dashboard-default-1280-dark.png",
@@ -3658,12 +4204,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 1820,
+  "height": 1272,
   "theme": "dark",
-  "hash": "101ef61ee7d612a7",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e7cebc4004022b9e",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "hosting-default-320-light.png",
@@ -3671,12 +4217,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 5271,
+  "height": 3414,
   "theme": "light",
-  "hash": "acabd5f052622595",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7fb7a632f692609a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "hosting-default-320-dark.png",
@@ -3684,12 +4230,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 5271,
+  "height": 3414,
   "theme": "dark",
-  "hash": "acabd5f052622595",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7fb7a632f692609a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "hosting-default-768-light.png",
@@ -3697,12 +4243,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 4334,
+  "height": 2444,
   "theme": "light",
-  "hash": "acabd5f052622595",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7fb7a632f692609a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "hosting-default-768-dark.png",
@@ -3710,12 +4256,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 4334,
+  "height": 2444,
   "theme": "dark",
-  "hash": "acabd5f052622595",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7fb7a632f692609a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "hosting-default-1280-light.png",
@@ -3723,12 +4269,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 4737,
+  "height": 2397,
   "theme": "light",
-  "hash": "acabd5f052622595",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7fb7a632f692609a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "hosting-default-1280-dark.png",
@@ -3736,12 +4282,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 4737,
+  "height": 2397,
   "theme": "dark",
-  "hash": "acabd5f052622595",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7fb7a632f692609a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "news-default-320-light.png",
@@ -3749,12 +4295,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3872,
+  "height": 4437,
   "theme": "light",
-  "hash": "780bdbe34d9261c3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7667a919c77fad70",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "news-default-320-dark.png",
@@ -3762,12 +4308,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3872,
+  "height": 4437,
   "theme": "dark",
-  "hash": "780bdbe34d9261c3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7667a919c77fad70",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "news-default-768-light.png",
@@ -3775,12 +4321,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3137,
+  "height": 2862,
   "theme": "light",
-  "hash": "780bdbe34d9261c3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7667a919c77fad70",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "news-default-768-dark.png",
@@ -3788,12 +4334,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3137,
+  "height": 2862,
   "theme": "dark",
-  "hash": "780bdbe34d9261c3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7667a919c77fad70",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "news-default-1280-light.png",
@@ -3801,12 +4347,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2494,
+  "height": 2458,
   "theme": "light",
-  "hash": "780bdbe34d9261c3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7667a919c77fad70",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "news-default-1280-dark.png",
@@ -3814,12 +4360,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2494,
+  "height": 2458,
   "theme": "dark",
-  "hash": "780bdbe34d9261c3",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "7667a919c77fad70",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "restaurant-default-320-light.png",
@@ -3827,12 +4373,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3196,
+  "height": 2948,
   "theme": "light",
-  "hash": "e783d92d8c7d4b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "00e64b3bbacbdaea",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "restaurant-default-320-dark.png",
@@ -3840,12 +4386,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3196,
+  "height": 2948,
   "theme": "dark",
-  "hash": "e783d92d8c7d4b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "00e64b3bbacbdaea",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "restaurant-default-768-light.png",
@@ -3853,12 +4399,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2764,
+  "height": 2140,
   "theme": "light",
-  "hash": "e783d92d8c7d4b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "00e64b3bbacbdaea",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "restaurant-default-768-dark.png",
@@ -3866,12 +4412,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2764,
+  "height": 2140,
   "theme": "dark",
-  "hash": "e783d92d8c7d4b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "00e64b3bbacbdaea",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "restaurant-default-1280-light.png",
@@ -3879,12 +4425,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2724,
+  "height": 2727,
   "theme": "light",
-  "hash": "e783d92d8c7d4b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "00e64b3bbacbdaea",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "restaurant-default-1280-dark.png",
@@ -3892,12 +4438,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2724,
+  "height": 2727,
   "theme": "dark",
-  "hash": "e783d92d8c7d4b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "00e64b3bbacbdaea",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "saas-default-320-light.png",
@@ -3905,12 +4451,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3993,
+  "height": 5678,
   "theme": "light",
-  "hash": "b072553d428a8caa",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f4761e7191c662a2",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "saas-default-320-dark.png",
@@ -3918,12 +4464,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 3993,
+  "height": 5678,
   "theme": "dark",
-  "hash": "b072553d428a8caa",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f4761e7191c662a2",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "saas-default-768-light.png",
@@ -3931,12 +4477,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3159,
+  "height": 3279,
   "theme": "light",
-  "hash": "b072553d428a8caa",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f4761e7191c662a2",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "saas-default-768-dark.png",
@@ -3944,12 +4490,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 3159,
+  "height": 3279,
   "theme": "dark",
-  "hash": "b072553d428a8caa",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f4761e7191c662a2",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "saas-default-1280-light.png",
@@ -3957,12 +4503,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2957,
+  "height": 3120,
   "theme": "light",
-  "hash": "b072553d428a8caa",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f4761e7191c662a2",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "saas-default-1280-dark.png",
@@ -3970,12 +4516,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2957,
+  "height": 3120,
   "theme": "dark",
-  "hash": "b072553d428a8caa",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f4761e7191c662a2",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "settings-default-320-light.png",
@@ -3983,12 +4529,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 2722,
+  "height": 2885,
   "theme": "light",
-  "hash": "d33fa3009ac8be00",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3da6de17722ef32a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "settings-default-320-dark.png",
@@ -3996,12 +4542,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 2722,
+  "height": 2885,
   "theme": "dark",
-  "hash": "d33fa3009ac8be00",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3da6de17722ef32a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "settings-default-768-light.png",
@@ -4009,12 +4555,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2022,
+  "height": 2502,
   "theme": "light",
-  "hash": "d33fa3009ac8be00",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3da6de17722ef32a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "settings-default-768-dark.png",
@@ -4022,12 +4568,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 2022,
+  "height": 2502,
   "theme": "dark",
-  "hash": "d33fa3009ac8be00",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3da6de17722ef32a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "settings-default-1280-light.png",
@@ -4035,12 +4581,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2039,
+  "height": 2487,
   "theme": "light",
-  "hash": "d33fa3009ac8be00",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3da6de17722ef32a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "settings-default-1280-dark.png",
@@ -4048,12 +4594,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 2039,
+  "height": 2487,
   "theme": "dark",
-  "hash": "d33fa3009ac8be00",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "3da6de17722ef32a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "store-default-320-light.png",
@@ -4061,12 +4607,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 4386,
+  "height": 4773,
   "theme": "light",
-  "hash": "6efc77a927ec0d0d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "08750e2cc46f23bc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "store-default-320-dark.png",
@@ -4074,12 +4620,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 320,
-  "height": 4386,
+  "height": 4773,
   "theme": "dark",
-  "hash": "6efc77a927ec0d0d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "08750e2cc46f23bc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "store-default-768-light.png",
@@ -4087,12 +4633,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 4414,
+  "height": 3341,
   "theme": "light",
-  "hash": "6efc77a927ec0d0d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "08750e2cc46f23bc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "store-default-768-dark.png",
@@ -4100,12 +4646,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 768,
-  "height": 4414,
+  "height": 3341,
   "theme": "dark",
-  "hash": "6efc77a927ec0d0d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "08750e2cc46f23bc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "store-default-1280-light.png",
@@ -4113,12 +4659,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 3994,
+  "height": 4278,
   "theme": "light",
-  "hash": "6efc77a927ec0d0d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "08750e2cc46f23bc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "store-default-1280-dark.png",
@@ -4126,12 +4672,12 @@
   "folder": "docs/recipes/",
   "state": "default",
   "width": 1280,
-  "height": 3994,
+  "height": 4278,
   "theme": "dark",
-  "hash": "6efc77a927ec0d0d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "08750e2cc46f23bc",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "checkout-default-320-light.png",
@@ -4141,10 +4687,10 @@
   "width": 320,
   "height": 576,
   "theme": "light",
-  "hash": "09acc194630c07ab",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e1fbd626da7c53d9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "checkout-default-320-dark.png",
@@ -4154,10 +4700,10 @@
   "width": 320,
   "height": 576,
   "theme": "dark",
-  "hash": "09acc194630c07ab",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e1fbd626da7c53d9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "checkout-default-768-light.png",
@@ -4167,10 +4713,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "09acc194630c07ab",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e1fbd626da7c53d9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "checkout-default-768-dark.png",
@@ -4180,10 +4726,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "09acc194630c07ab",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e1fbd626da7c53d9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "checkout-default-1280-light.png",
@@ -4193,10 +4739,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "09acc194630c07ab",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e1fbd626da7c53d9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "checkout-default-1280-dark.png",
@@ -4206,10 +4752,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "09acc194630c07ab",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e1fbd626da7c53d9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "delivery-request-default-320-light.png",
@@ -4219,10 +4765,10 @@
   "width": 320,
   "height": 1493,
   "theme": "light",
-  "hash": "7b65071b21ec2d8e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dca4d4d6e2cdadc9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "delivery-request-default-320-dark.png",
@@ -4232,10 +4778,10 @@
   "width": 320,
   "height": 1493,
   "theme": "dark",
-  "hash": "7b65071b21ec2d8e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dca4d4d6e2cdadc9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "delivery-request-default-768-light.png",
@@ -4245,10 +4791,10 @@
   "width": 768,
   "height": 1146,
   "theme": "light",
-  "hash": "7b65071b21ec2d8e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dca4d4d6e2cdadc9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "delivery-request-default-768-dark.png",
@@ -4258,10 +4804,10 @@
   "width": 768,
   "height": 1146,
   "theme": "dark",
-  "hash": "7b65071b21ec2d8e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dca4d4d6e2cdadc9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "delivery-request-default-1280-light.png",
@@ -4271,10 +4817,10 @@
   "width": 1280,
   "height": 1146,
   "theme": "light",
-  "hash": "7b65071b21ec2d8e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dca4d4d6e2cdadc9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "delivery-request-default-1280-dark.png",
@@ -4284,10 +4830,10 @@
   "width": 1280,
   "height": 1146,
   "theme": "dark",
-  "hash": "7b65071b21ec2d8e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dca4d4d6e2cdadc9",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-1-default-320-light.png",
@@ -4297,10 +4843,10 @@
   "width": 320,
   "height": 568,
   "theme": "light",
-  "hash": "1d3d7d5daa14c91d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "4075bb1ced47f337",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-1-default-320-dark.png",
@@ -4310,10 +4856,10 @@
   "width": 320,
   "height": 568,
   "theme": "dark",
-  "hash": "1d3d7d5daa14c91d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "4075bb1ced47f337",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-1-default-768-light.png",
@@ -4323,10 +4869,10 @@
   "width": 768,
   "height": 500,
   "theme": "light",
-  "hash": "1d3d7d5daa14c91d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "4075bb1ced47f337",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-1-default-768-dark.png",
@@ -4336,10 +4882,10 @@
   "width": 768,
   "height": 500,
   "theme": "dark",
-  "hash": "1d3d7d5daa14c91d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "4075bb1ced47f337",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-1-default-1280-light.png",
@@ -4349,10 +4895,10 @@
   "width": 1280,
   "height": 500,
   "theme": "light",
-  "hash": "1d3d7d5daa14c91d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "4075bb1ced47f337",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-1-default-1280-dark.png",
@@ -4362,10 +4908,10 @@
   "width": 1280,
   "height": 500,
   "theme": "dark",
-  "hash": "1d3d7d5daa14c91d",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "4075bb1ced47f337",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-2-default-320-light.png",
@@ -4373,12 +4919,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 785,
+  "height": 790,
   "theme": "light",
-  "hash": "93c2715c537cae07",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e03c5c736511599d",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-2-default-320-dark.png",
@@ -4386,12 +4932,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 785,
+  "height": 790,
   "theme": "dark",
-  "hash": "93c2715c537cae07",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e03c5c736511599d",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-2-default-768-light.png",
@@ -4399,12 +4945,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 784,
+  "height": 793,
   "theme": "light",
-  "hash": "93c2715c537cae07",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e03c5c736511599d",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-2-default-768-dark.png",
@@ -4412,12 +4958,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 784,
+  "height": 793,
   "theme": "dark",
-  "hash": "93c2715c537cae07",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e03c5c736511599d",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-2-default-1280-light.png",
@@ -4425,12 +4971,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 724,
+  "height": 741,
   "theme": "light",
-  "hash": "93c2715c537cae07",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e03c5c736511599d",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-2-default-1280-dark.png",
@@ -4438,12 +4984,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 724,
+  "height": 741,
   "theme": "dark",
-  "hash": "93c2715c537cae07",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "e03c5c736511599d",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-3-default-320-light.png",
@@ -4451,12 +4997,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1161,
+  "height": 1170,
   "theme": "light",
-  "hash": "b873598cf9bf7b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dde433c96b735677",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-3-default-320-dark.png",
@@ -4464,12 +5010,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1161,
+  "height": 1170,
   "theme": "dark",
-  "hash": "b873598cf9bf7b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dde433c96b735677",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-3-default-768-light.png",
@@ -4477,12 +5023,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1156,
+  "height": 1174,
   "theme": "light",
-  "hash": "b873598cf9bf7b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dde433c96b735677",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-3-default-768-dark.png",
@@ -4490,12 +5036,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1156,
+  "height": 1174,
   "theme": "dark",
-  "hash": "b873598cf9bf7b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dde433c96b735677",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-3-default-1280-light.png",
@@ -4503,12 +5049,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1132,
+  "height": 1166,
   "theme": "light",
-  "hash": "b873598cf9bf7b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dde433c96b735677",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-3-default-1280-dark.png",
@@ -4516,12 +5062,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1132,
+  "height": 1166,
   "theme": "dark",
-  "hash": "b873598cf9bf7b3e",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "dde433c96b735677",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-4-default-320-light.png",
@@ -4529,12 +5075,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1225,
+  "height": 1234,
   "theme": "light",
-  "hash": "4ed85c97acd05c93",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f77291c797c94947",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-4-default-320-dark.png",
@@ -4542,12 +5088,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1225,
+  "height": 1234,
   "theme": "dark",
-  "hash": "4ed85c97acd05c93",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f77291c797c94947",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-4-default-768-light.png",
@@ -4555,12 +5101,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1220,
+  "height": 1238,
   "theme": "light",
-  "hash": "4ed85c97acd05c93",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f77291c797c94947",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-4-default-768-dark.png",
@@ -4568,12 +5114,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1220,
+  "height": 1238,
   "theme": "dark",
-  "hash": "4ed85c97acd05c93",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f77291c797c94947",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-4-default-1280-light.png",
@@ -4581,12 +5127,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1196,
+  "height": 1230,
   "theme": "light",
-  "hash": "4ed85c97acd05c93",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f77291c797c94947",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-4-default-1280-dark.png",
@@ -4594,12 +5140,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1196,
+  "height": 1230,
   "theme": "dark",
-  "hash": "4ed85c97acd05c93",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "f77291c797c94947",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-5-default-320-light.png",
@@ -4607,12 +5153,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1293,
+  "height": 1302,
   "theme": "light",
-  "hash": "21fe135fabb2b4cf",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "112290d2f3851cb1",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-5-default-320-dark.png",
@@ -4620,12 +5166,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1293,
+  "height": 1302,
   "theme": "dark",
-  "hash": "21fe135fabb2b4cf",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "112290d2f3851cb1",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-5-default-768-light.png",
@@ -4633,12 +5179,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1280,
+  "height": 1299,
   "theme": "light",
-  "hash": "21fe135fabb2b4cf",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "112290d2f3851cb1",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-5-default-768-dark.png",
@@ -4646,12 +5192,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1280,
+  "height": 1299,
   "theme": "dark",
-  "hash": "21fe135fabb2b4cf",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "112290d2f3851cb1",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-5-default-1280-light.png",
@@ -4659,12 +5205,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1240,
+  "height": 1278,
   "theme": "light",
-  "hash": "21fe135fabb2b4cf",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "112290d2f3851cb1",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-5-default-1280-dark.png",
@@ -4672,12 +5218,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1240,
+  "height": 1278,
   "theme": "dark",
-  "hash": "21fe135fabb2b4cf",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "112290d2f3851cb1",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-6-default-320-light.png",
@@ -4685,12 +5231,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1293,
+  "height": 1302,
   "theme": "light",
-  "hash": "c6a4e207ee252872",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c278d344ead8651a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-6-default-320-dark.png",
@@ -4698,12 +5244,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 320,
-  "height": 1293,
+  "height": 1302,
   "theme": "dark",
-  "hash": "c6a4e207ee252872",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c278d344ead8651a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-6-default-768-light.png",
@@ -4711,12 +5257,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1280,
+  "height": 1299,
   "theme": "light",
-  "hash": "c6a4e207ee252872",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c278d344ead8651a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-6-default-768-dark.png",
@@ -4724,12 +5270,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 768,
-  "height": 1280,
+  "height": 1299,
   "theme": "dark",
-  "hash": "c6a4e207ee252872",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c278d344ead8651a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-6-default-1280-light.png",
@@ -4737,12 +5283,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1240,
+  "height": 1278,
   "theme": "light",
-  "hash": "c6a4e207ee252872",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c278d344ead8651a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "first-page-6-default-1280-dark.png",
@@ -4750,12 +5296,12 @@
   "folder": "web/examples/",
   "state": "default",
   "width": 1280,
-  "height": 1240,
+  "height": 1278,
   "theme": "dark",
-  "hash": "c6a4e207ee252872",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c278d344ead8651a",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "handbook-default-320-light.png",
@@ -4765,10 +5311,10 @@
   "width": 320,
   "height": 1279,
   "theme": "light",
-  "hash": "fe7dcfa9a2c110cb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cec366fd563a70cd",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "handbook-default-320-dark.png",
@@ -4778,10 +5324,10 @@
   "width": 320,
   "height": 1279,
   "theme": "dark",
-  "hash": "fe7dcfa9a2c110cb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cec366fd563a70cd",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "handbook-default-768-light.png",
@@ -4791,10 +5337,10 @@
   "width": 768,
   "height": 885,
   "theme": "light",
-  "hash": "fe7dcfa9a2c110cb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cec366fd563a70cd",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "handbook-default-768-dark.png",
@@ -4804,10 +5350,10 @@
   "width": 768,
   "height": 885,
   "theme": "dark",
-  "hash": "fe7dcfa9a2c110cb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cec366fd563a70cd",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "handbook-default-1280-light.png",
@@ -4817,10 +5363,10 @@
   "width": 1280,
   "height": 831,
   "theme": "light",
-  "hash": "fe7dcfa9a2c110cb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cec366fd563a70cd",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "handbook-default-1280-dark.png",
@@ -4830,10 +5376,10 @@
   "width": 1280,
   "height": 831,
   "theme": "dark",
-  "hash": "fe7dcfa9a2c110cb",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "cec366fd563a70cd",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "orders-default-320-light.png",
@@ -4843,10 +5389,10 @@
   "width": 320,
   "height": 587,
   "theme": "light",
-  "hash": "e3ce0f80debec14c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c5b3f42992a53f54",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "orders-default-320-dark.png",
@@ -4856,10 +5402,10 @@
   "width": 320,
   "height": 587,
   "theme": "dark",
-  "hash": "e3ce0f80debec14c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c5b3f42992a53f54",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "orders-default-768-light.png",
@@ -4869,10 +5415,10 @@
   "width": 768,
   "height": 587,
   "theme": "light",
-  "hash": "e3ce0f80debec14c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c5b3f42992a53f54",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "orders-default-768-dark.png",
@@ -4882,10 +5428,10 @@
   "width": 768,
   "height": 587,
   "theme": "dark",
-  "hash": "e3ce0f80debec14c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c5b3f42992a53f54",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "orders-default-1280-light.png",
@@ -4895,10 +5441,10 @@
   "width": 1280,
   "height": 587,
   "theme": "light",
-  "hash": "e3ce0f80debec14c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c5b3f42992a53f54",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  },
  {
   "file": "orders-default-1280-dark.png",
@@ -4908,9 +5454,9 @@
   "width": 1280,
   "height": 587,
   "theme": "dark",
-  "hash": "e3ce0f80debec14c",
-  "library": "0.7.0",
-  "engine": "chromium 159.0.4402.72",
-  "date": "2026-12-23"
+  "hash": "c5b3f42992a53f54",
+  "library": "0.8.0",
+  "engine": "chromium 159.0.4402.78",
+  "date": "2026-12-24"
  }
 ]

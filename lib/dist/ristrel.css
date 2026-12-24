@@ -89,7 +89,7 @@
     --rl-duration-state: 150ms;
     --rl-ease-state: cubic-bezier(0.2, 0.7, 0.2, 1);
     --rl-layer-skip: 1;
-    --rl-measure-page: 64rem;
+    --rl-measure-page: 72rem;
     --rl-measure-label: 12rem;
     --rl-measure-field: 32rem;
     --rl-measure-grid-min: 16rem;
