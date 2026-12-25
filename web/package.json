@@ -10,8 +10,8 @@
     "check": "node scripts/check-screenshots.js"
   },
   "dependencies": {
-    "@disgmetidev/ristrel": "0.9.0",
-    "@disgmetidev/ristrel-icons": "0.2.0"
+    "@disgmetidev/ristrel": "0.10.0",
+    "@disgmetidev/ristrel-icons": "0.3.0"
   },
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "5.3.2",

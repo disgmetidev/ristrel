@@ -19,7 +19,7 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (
 const pages = walk(dist).filter((f) => f.endsWith('.html')).map((f) => [relative(dist, f).replaceAll('\\', '/'), readFileSync(f, 'utf8')]);
 const own = pages.filter(([file]) => !file.startsWith('demo/') && !(file.startsWith('recipes/') && file !== 'recipes/index.html'));
 const at = (file) => readFileSync(join(dist, file), 'utf8');
-const set = JSON.parse(readFileSync(path('packages/ristrel-icons/dist/icons.json'), 'utf8')).icons.map((i) => i.name);
+const set = JSON.parse(readFileSync(path('packages/ristrel-icons/dist/icons.json'), 'utf8')).icons.flatMap((i) => (i.solid ? [i.name, `${i.name}-solid`] : [i.name]));
 
 let server;
 let browser;

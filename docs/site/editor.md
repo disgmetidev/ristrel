@@ -12,7 +12,7 @@ Ristrel for Visual Studio Code. It knows every class, data attribute and custom 
 - **You stop guessing.** Hover a class, a data attribute or a custom property to read its description, its declaration or its default, with a link to its page.
 - **Typos show up while you write.** An unknown name is underlined with the closest known one, and the quick fix replaces it.
 - **Whole components in one word.** `rl:form`, `rl:dialog`, `rl:tabs` and 18 more, 21 snippets in all, insert markup that the tests of the extension check against the package.
-- **Icons without leaving the editor.** The 231 icons of the icon package are built in. Their names are completed after the `#` of a sprite reference, hover shows the drawing, `Ristrel: Insert icon` opens a picker with drawings and `Ristrel: Show icon gallery` opens a searchable panel that works offline. See [Using icons](icons.md).
+- **Icons without leaving the editor.** The icons of the icon package are built in, with their solid variants. Their names are completed after the `#` of a sprite reference, hover shows the drawing, `Ristrel: Insert icon` opens a picker with drawings and asks for the form to write, and `Ristrel: Show icon gallery` opens a searchable panel that works offline. See [Using icons](icons.md).
 - **It matches your project.** The status bar shows the version of Ristrel installed in your project. When the versions differ, the message says both.
 - **It stays out of the way.** No dependencies, no network, and no code of your project is run: the installed package is read as text.
 

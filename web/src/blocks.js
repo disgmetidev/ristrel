@@ -8,7 +8,7 @@ export const icon = (name, size = 20) => `<svg class="rl-icon" data-rl-size="${s
 export const quiet = 'class="rl-button" data-rl-emphasis="quiet" data-rl-size="small"';
 export const copy = (label) => `<button type="button" ${quiet} data-copy aria-label="Copy ${escape(label)}">${icon('copy', 16)}<span>Copy</span></button>`;
 
-const LANGUAGES = { js: 'JavaScript', html: 'HTML', css: 'CSS', sh: 'Shell' };
+const LANGUAGES = { js: 'JavaScript', html: 'HTML', css: 'CSS', sh: 'Shell', jsx: 'JSX', vue: 'Vue', svelte: 'Svelte' };
 
 // `info` is what follows the fence: a language and, for HTML that is not a whole piece of markup, "fragment".
 // Every other HTML block is rendered and tested as it is written (web/tests/blocks.test.js).

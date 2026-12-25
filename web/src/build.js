@@ -182,8 +182,9 @@ ${footer(version)}
 
   const set = iconFiles(from);
   const spriteText = readFileSync(set.sprite);
-  const icons = { count: set.data.icons.length, spriteBytes: spriteText.length, spriteGzip: gzipSync(spriteText, { level: 9 }).length, cssGzip: gzipSync(readFileSync(set.css), { level: 9 }).length };
+  const icons = { count: set.data.icons.length, solids: set.data.icons.filter((i) => i.solid).length, spriteBytes: spriteText.length, spriteGzip: gzipSync(spriteText, { level: 9 }).length, cssGzip: gzipSync(readFileSync(set.css), { level: 9 }).length };
   const gz = (file) => gzipSync(readFileSync(file), { level: 9 }).length;
+  const iconSizes = { sprite: icons.spriteGzip.toLocaleString('en-US'), one: gz(set.one), render: gz(set.render) };
   const themeCount = Object.keys(JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'))).length;
   const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['columns.css', 'Columns, spans, starts and order by size', '/columns.css'], ['labels.css', 'Badge, pill, rating, icon', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['interactive.css', 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones', '/interactive.css'], ['motion.css', 'Hover effects, transitions, entry of blocks and dialogs, reveal on scroll', '/motion.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
     .map(([name, adds, entry]) => ({ name, adds, gzip: gz(exported(entry)) }));
@@ -216,7 +217,7 @@ ${footer(version)}
     [PAGES.notFound]: shell('', 'Page not found, ristrel', plain('<h1>Page not found</h1><p>This address has no page. Start from the <a href="' + BASE + '">home page</a>, or press Ctrl K to search.</p>')),
   };
   ordered.forEach((p, i) => { files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, reading(p, ordered[i - 1], ordered[i + 1], side(p.file, ordered)), p.file, drawerFor(p.file)); });
-  files[gallery.file] = shell('icons', 'Icons, ristrel', plain(iconsPage({ version: set.data.version, ...set.data })), gallery.file);
+  files[gallery.file] = shell('icons', 'Icons, ristrel', plain(iconsPage({ ...set.data, sizes: iconSizes })), gallery.file);
   const builderFile = PAGES.builder + 'index.html';
   files[builderFile] = shell('builder', 'Theme builder, ristrel', plain(builderPage({ version })), builderFile);
   for (const p of [examples, recipes]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, plain(p.body), p.file);

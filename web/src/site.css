@@ -28,19 +28,15 @@ html { scroll-padding-block-start: 5rem; }
   :root:not([data-rl-theme="light"]) .shot-dark { display: block; }
 }
 .icons-body { --rl-sidebar-width: 20rem; align-items: start; }
-.icon-panel { position: sticky; inset-block-start: 5rem; max-block-size: calc(100vh - 17rem); overflow-y: auto; }
-.icon-cell[hidden], .icon-panel[hidden] { display: none; }
-.icon-preview { display: grid; place-items: center; min-block-size: 9rem; }
+.icon-cell[hidden], #icon-panel[hidden] { display: none; }
+/* With the sheet open, the icon that takes the focus stays above it. */
+@media (max-width: 63.99rem) { .icon-open .rl-icon-tile { scroll-margin-block-end: 65vh; } }
 .icon-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--rl-space-6); }
 .rl-icon-sample { display: inline-flex; align-items: center; gap: var(--rl-space-2); }
-@media (max-width: 47.99rem) { .icon-panel { position: fixed; inset-inline: 0; inset-block-end: 0; inset-block-start: auto; max-block-size: 65vh; overflow-y: auto; z-index: 20; } }
 /* Under two columns the list of pages is in the menu: the text comes first. */
 @container (max-width: 55.99rem) { #side { display: none; } }
 /* The last column of the table of files is a sentence: it keeps the room to be one. */
 [aria-label="Files of the package"] td:last-child { min-inline-size: 18rem; }
 /* Controls that only work with the script. */
 :root:not([data-js]) :is(.live-chips, [data-filters], #icon-tools) { display: none; }
-.stroke:nth-child(1) { --rl-icon-stroke: 1; }
-.stroke:nth-child(2) { --rl-icon-stroke: 1.5; }
-.stroke:nth-child(4) { --rl-icon-stroke: 2.5; }
 :root[data-js] .builder-nojs, :root:not([data-js]) .builder-live { display: none; }

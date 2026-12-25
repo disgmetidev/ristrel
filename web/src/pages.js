@@ -130,17 +130,18 @@ function editorPage(file, group, area, label, edit) {
 }
 
 // Using icons: the facts are the sizes of the built files and the control tokens; the samples are live icons.
-function usingIconsPage(file, group, area, edit, { count, spriteBytes, spriteGzip, cssGzip }, tokens) {
+function usingIconsPage(file, group, area, edit, { count, solids, spriteBytes, spriteGzip, cssGzip }, tokens) {
   const rem = (value) => parseFloat(value) * 16;
   const row = (items) => `<div class="icon-row">${items.join('')}</div>`;
   const figure = (icon, label, attributes = '') => `<figure>${iconUse(icon, 'rl-icon').replace('class="rl-icon"', `class="rl-icon" ${attributes}`)}<figcaption>${label}</figcaption></figure>`;
   const samples = {
-    sizes: row([16, 20, 24, 32].map((s) => figure('truck', `${s}`, `data-rl-size="${s}"`))),
-    strokes: row([1, 1.5, 2, 2.5].map((s) => figure('truck', `${s}`).replace('<figure>', '<figure class="stroke">'))),
+    sizes: row([['sm', 16], ['md', 20], ['lg', 24], ['xl', 32]].map(([s, px]) => figure('truck', `${s}, ${px}`, `data-rl-size="${s}"`))),
+    strokes: row([['thin', 1], ['', 1.5], ['bold', 2]].map(([s, n]) => figure('truck', s ? `${s}, ${n}` : `${n}`, s && `data-rl-stroke="${s}"`))),
+    solids: row(['star', 'star-solid', 'heart', 'heart-solid', 'success', 'success-solid'].map((name) => figure(name, name))),
     button: `<div class="icon-row"><button class="rl-button" type="button" aria-label="Add to cart">${iconUse('cart-add').replace('class="rl-icon"', 'class="rl-icon" data-rl-size="20"')}</button></div>`,
     text: `<div class="icon-row"><p class="rl-icon-sample">${iconUse('truck').replace('class="rl-icon"', 'class="rl-icon" data-rl-size="text"')} Delivery in two days</p></div>`,
   };
-  const replace = { count, sprite: spriteBytes.toLocaleString('en-US'), spriteGzip: spriteGzip.toLocaleString('en-US'), cssGzip: cssGzip.toLocaleString('en-US'), controlMedium: rem(tokens.control.medium), controlLarge: rem(tokens.control.large) };
+  const replace = { count, solids, sprite: spriteBytes.toLocaleString('en-US'), spriteGzip: spriteGzip.toLocaleString('en-US'), cssGzip: cssGzip.toLocaleString('en-US'), controlMedium: rem(tokens.control.medium), controlLarge: rem(tokens.control.large) };
   const { html, headings } = render(fill(read(edit), replace));
   const filled = html.replace(/<p>@@(\w+)@@<\/p>/g, (_, name) => samples[name]);
   return page(file, group, area, 'Using icons', edit, { html: filled, headings });

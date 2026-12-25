@@ -36,6 +36,7 @@ const rules = {
     ['p', /(?<=\s)--?[A-Za-z][\w-]*/],
   ],
 };
+rules.jsx = rules.js;
 rules.npm = rules.sh;
 rules.powershell = rules.sh;
 
@@ -80,7 +81,7 @@ function html(code) {
 }
 
 export function highlight(code, language) {
-  if (language === 'html') return html(code);
+  if (['html', 'vue', 'svelte'].includes(language)) return html(code);
   const list = rules[language];
   return list ? run(code, list) : escape(code);
 }

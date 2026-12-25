@@ -59,7 +59,7 @@ describe('html blocks', () => {
   test('there are blocks to try, and the fragments are few and each is named', () => {
     assert.ok(of('html').length > 20, `${of('html').length} html blocks`);
     const fragments = of('html fragment');
-    assert.ok(fragments.length <= 7, `${fragments.length} fragments: ${fragments.map((f) => f.file)}`);
+    assert.ok(fragments.length <= 8, `${fragments.length} fragments: ${fragments.map((f) => f.file)}`);
   });
 
   for (const scheme of ['light', 'dark']) {

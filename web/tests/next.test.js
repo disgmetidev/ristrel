@@ -238,8 +238,11 @@ describe('icons', () => {
     await context.close();
   });
 
-  test('every icon of the grid draws something', () => open('icons/', {}, async (page) => {
+  test('every icon of the grid draws something and is under its own name and category', () => open('icons/', {}, async (page) => {
     await page.waitForSelector('#icon-tools:not([hidden])');
+    const shown = await page.$$eval('.icon-cell', (all) => all.map((c) => [c.id, c.querySelector('span').textContent, c.querySelector('use').getAttribute('href').split('#')[1], c.closest('.icon-group').dataset.category]));
+    const set = JSON.parse(readFileSync(join(dist, 'assets/icons.json'), 'utf8')).icons;
+    assert.deepEqual(shown.sort((a, b) => a[0].localeCompare(b[0])), set.map((i) => [i.name, i.name, i.name, i.category]).sort((a, b) => a[0].localeCompare(b[0])));
     const empty = await page.$$eval('.icon-cell svg', (all) => all.filter((svg) => { const b = svg.getBoundingClientRect(); return !b.width || !b.height; }).length);
     assert.equal(empty, 0);
     const sizes = await page.$$eval('.icon-cell svg', (all) => [...new Set(all.map((s) => s.getBoundingClientRect().width))]);
@@ -279,15 +282,18 @@ describe('icons', () => {
     await page.click('[data-act=name]');
     assert.equal(await page.evaluate(() => window.copied), 'cart');
     await page.click('[data-act=svg]');
-    assert.match(await page.evaluate(() => window.copied), /^<svg xmlns=.*width="48" height="48".*stroke-width="2".*<path d="M3 4H6V16/);
-    await page.click('[data-act=markup]');
-    assert.equal(await page.evaluate(() => window.copied), '<svg class="rl-icon" aria-hidden="true" focusable="false" style="--rl-icon-size: 48px"><use href="icons.svg#cart"/></svg>');
-    await page.fill('#icon-size', '24');
+    assert.match(await page.evaluate(() => window.copied), /^<svg xmlns=.*width="24" height="24".*stroke-width="1.5".*<path d="M3 4/);
+    const copied = async (act) => { await page.click(`[data-act=${act}]`); return page.evaluate(() => window.copied); };
+    assert.equal(await copied('sprite'), '<svg class="rl-icon" aria-hidden="true" focusable="false"><use href="/sprite.svg#cart"/></svg>', 'the defaults add nothing');
+    assert.match(await copied('class'), /^<svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4[^"]+"\/><\/svg>$/);
+    assert.equal(await copied('module'), "import { cartIcon, svg } from '@disgmetidev/ristrel-icons';\n\nsvg(cartIcon, { size: 24 });");
+    await page.fill('#icon-size', '40');
     await page.fill('#icon-stroke', '1');
-    assert.equal(await page.$eval('#icon-big', (s) => ({ width: s.getBoundingClientRect().width, stroke: getComputedStyle(s).strokeWidth })).then((v) => JSON.stringify(v)), JSON.stringify({ width: 24, stroke: '1px' }));
-    assert.equal(await page.textContent('#icon-markup'), '<svg class="rl-icon" aria-hidden="true" focusable="false" style="--rl-icon-stroke: 1"><use href="icons.svg#cart"/></svg>');
-    await page.fill('#icon-stroke', '2');
-    assert.equal(await page.textContent('#icon-markup'), '<svg class="rl-icon" aria-hidden="true" focusable="false"><use href="icons.svg#cart"/></svg>', 'the defaults add nothing');
+    assert.equal(await copied('sprite'), '<svg class="rl-icon" style="--rl-icon-size: 40px; --rl-icon-stroke: 1" aria-hidden="true" focusable="false"><use href="/sprite.svg#cart"/></svg>');
+    assert.match(await copied('module'), /size: 40, stroke: 1 /);
+    await page.fill('#icon-size', '20');
+    await page.fill('#icon-stroke', '1.5');
+    assert.equal(await copied('sprite'), '<svg class="rl-icon" data-rl-size="md" aria-hidden="true" focusable="false"><use href="/sprite.svg#cart"/></svg>');
     const [download] = await Promise.all([page.waitForEvent('download'), page.click('[data-act=download]')]);
     assert.equal(download.suggestedFilename(), 'cart.svg');
     await page.goto(`${origin}${BASE}icons/#truck`);
@@ -310,6 +316,65 @@ describe('icons', () => {
     await page.goto(`${origin}${BASE}icons/#truck`);
     await page.waitForSelector('#icon-panel:not([hidden])');
     assert.equal(await page.textContent('#icon-name'), 'truck');
+  }));
+
+  test('the panel shows the icon at six sizes with its category, aliases and tags', () => open('icons/#cart', {}, async (page) => {
+    await page.waitForFunction(() => document.getElementById('icon-name').textContent === 'cart');
+    assert.deepEqual(await page.$$eval('#icon-preview svg', (all) => all.map((s) => s.getBoundingClientRect().width)), [80, 16, 20, 24, 32, 48]);
+    const cart = JSON.parse(readFileSync(join(dist, 'assets/icons.json'), 'utf8')).icons.find((i) => i.name === 'cart');
+    const text = await page.textContent('#icon-meta');
+    for (const word of ['Commerce and payments', ...cart.aliases, ...cart.tags]) assert.ok(text.includes(word), word);
+    assert.equal(await page.isVisible('#icon-variants'), false, 'cart has no solid variant');
+  }));
+
+  test('the solid variant: the grid shows only the icons that have one, and every copy names it', () => open('icons/', {}, async (page) => {
+    await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (v) => { window.copied = v; } } }));
+    const solids = JSON.parse(readFileSync(join(dist, 'assets/icons.json'), 'utf8')).icons.filter((i) => i.solid);
+    await page.waitForSelector('#icon-panel:not([hidden])');
+    await page.click('[data-variant=solid]');
+    assert.equal(await page.locator('.icon-cell:visible').count(), solids.length);
+    assert.equal(await page.$eval('#star use', (u) => u.getAttribute('href').split('#')[1]), 'star-solid');
+    await page.click('#star a');
+    await page.waitForFunction(() => document.getElementById('icon-name').textContent === 'star-solid');
+    const copied = async (act) => { await page.click(`[data-act=${act}]`); return page.evaluate(() => window.copied); };
+    assert.equal(await copied('name'), 'star-solid');
+    assert.match(await copied('sprite'), /#star-solid"/);
+    assert.match(await copied('module'), /\{ starSolidIcon, svg \}/);
+    assert.match(await copied('svg'), /<path fill="currentColor" stroke="none" d="/);
+    await page.click('[data-form=outline]');
+    assert.equal(await copied('name'), 'star');
+    await page.click('[data-variant=outline]');
+    assert.equal(await page.locator('.icon-cell:visible').count(), count);
+  }));
+
+  test('a search marks what matched, in the name or in the alias or tag, and the count of each group follows', () => open('icons/', {}, async (page) => {
+    await page.fill('#icon-query', 'trolley');
+    assert.equal(await page.$eval('#cart small mark', (m) => m.textContent), 'trolley');
+    assert.equal(await page.$eval('[data-category=commerce] .rl-chip', (c) => c.textContent), '1');
+    await page.fill('#icon-query', 'tru');
+    assert.deepEqual(await page.$eval('#truck span', (s) => [s.textContent, s.querySelector('mark').textContent]), ['truck', 'tru']);
+    await page.fill('#icon-query', '');
+    assert.equal(await page.locator('.icon-cell mark, .icon-cell small').count(), 0);
+  }));
+
+  test('a link by a solid name, an alias or a name of 0.2.0 opens the icon', async () => {
+    for (const [hash, name] of [['heart-solid', 'heart-solid'], ['trolley', 'cart'], ['visible', 'eye'], ['star-filled', 'star-solid'], ['cart', 'cart']]) {
+      await open(`icons/#${hash}`, {}, async (page) => { await page.waitForFunction((n) => document.getElementById('icon-name').textContent === n, name); });
+    }
+    await open('icons/#using', {}, async (page) => { await page.waitForSelector('#icon-panel:not([hidden])'); assert.equal(await page.textContent('#icon-name'), 'menu'); });
+  });
+
+  test('the ways to use an icon are tabs, name the version of the package, and import what exists', () => open('icons/#using', {}, async (page) => {
+    assert.deepEqual(await page.$$eval('#using [role=tab]', (all) => all.map((t) => t.textContent)), ['HTML and sprite', 'Inline SVG', 'ES module', 'CDN', 'React', 'Vue', 'Svelte']);
+    await page.click('#use-tab-react');
+    assert.equal(await page.isVisible('#use-react'), true);
+    assert.equal(await page.isVisible('#use-sprite'), false);
+    const code = (await page.$$eval('#using pre', (all) => all.map((p) => p.textContent))).join('\n');
+    const { version } = JSON.parse(readFileSync(new URL('../../packages/ristrel-icons/package.json', import.meta.url), 'utf8'));
+    assert.equal(code.match(/ristrel-icons@[\d.]+/g).every((v) => v === `ristrel-icons@${version}`), true);
+    const module = await import('../../packages/ristrel-icons/dist/index.js');
+    for (const [, names] of code.matchAll(/import \{ ([^}]+) \} from/g)) for (const name of names.split(', ')) assert.ok(name in module, name);
+    for (const [, file] of code.matchAll(/ristrel-icons@[\d.]+\/([\w./-]+)/g)) assert.ok(existsSync(new URL(`../../packages/ristrel-icons/${file}`, import.meta.url)), file);
   }));
 
   test('Ctrl K finds an icon by name, alias and tag', () => open(PAGES.install, {}, async (page) => {
