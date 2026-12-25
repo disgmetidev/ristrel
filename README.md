@@ -7,7 +7,7 @@ Complete web pages from native HTML, with no CSS of your own.
 <!-- badges:start -->
 <p align="center">
 <a href="https://www.npmjs.com/package/@disgmetidev/ristrel"><img src="https://img.shields.io/npm/v/@disgmetidev/ristrel?color=00616B" alt="Version on npm"></a>
-<a href="https://github.com/disgmetidev/ristrel#size"><img src="https://img.shields.io/badge/all%20the%20CSS-20.4%20kB%20gzip-00616B" alt="All the CSS: 20.4 kB gzip"></a>
+<a href="https://github.com/disgmetidev/ristrel#size"><img src="https://img.shields.io/badge/all%20the%20CSS-20.8%20kB%20gzip-00616B" alt="All the CSS: 20.8 kB gzip"></a>
 <a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-00616B" alt="MIT license"></a>
 </p>
 <!-- badges:end -->
@@ -22,7 +22,7 @@ This page is [store.html](https://github.com/disgmetidev/ristrel/blob/main/docs/
 From a CDN, with nothing to install:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
 ```
 
 Pin the version: a version that is published does not change. From npm:
@@ -52,7 +52,7 @@ Header with a menu on a phone, hero, prices, form and footer. Save it as `index.
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tallyhouse</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <header class="rl-header">
@@ -175,7 +175,7 @@ npx @disgmetidev/ristrel utilities src --out src/utilities.css
 <!-- sizes:start -->
 | What | gzip |
 | --- | ---: |
-| `ristrel-all.min.css`, every stylesheet in one file | 20,416 B |
+| `ristrel-all.min.css`, every stylesheet in one file | 20,776 B |
 | `ristrel.min.css`, the core alone | 7,136 B |
 | The whole behavior, bundled and minified | 4,636 B |
 | `behavior/index.js` alone, which imports the other modules | 385 B |
@@ -192,23 +192,23 @@ Link only the files of this table: for any other name the CDN answers 404 and th
 
 | File | Import | CDN address | gzip | Holds |
 | --- | --- | --- | ---: | --- |
-| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel.css` | 9,589 B | The core, not minified |
-| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel.min.css` | 7,136 B | The core: tokens, base styles, layout and the components |
-| `dist/ristrel-utilities.min.css` | `@disgmetidev/ristrel/utilities.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-utilities.min.css` | 775 B | The static utility classes; the generator writes the rest |
-| `dist/ristrel-primitives.min.css` | `@disgmetidev/ristrel/primitives.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-primitives.min.css` | 1,529 B | Display type, band, rule, quote, avatar, ratio, grid options |
-| `dist/ristrel-columns.min.css` | `@disgmetidev/ristrel/columns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-columns.min.css` | 933 B | Columns, spans, starts and order by size |
-| `dist/ristrel-labels.min.css` | `@disgmetidev/ristrel/labels.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-labels.min.css` | 1,280 B | Badge, pill, rating, icon |
-| `dist/ristrel-surfaces.min.css` | `@disgmetidev/ristrel/surfaces.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-surfaces.min.css` | 520 B | Surface, elevation, glass |
-| `dist/ristrel-overlay.min.css` | `@disgmetidev/ristrel/overlay.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-overlay.min.css` | 1,056 B | Media, overlay, scroll row |
-| `dist/ristrel-patterns.min.css` | `@disgmetidev/ristrel/patterns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-patterns.min.css` | 3,086 B | Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder |
-| `dist/ristrel-extras.min.css` | `@disgmetidev/ristrel/extras.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-extras.min.css` | 802 B | Toast, spinner, pagination, list group |
-| `dist/ristrel-screens.min.css` | `@disgmetidev/ristrel/screens.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-screens.min.css` | 2,902 B | Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes |
-| `dist/ristrel-interactive.min.css` | `@disgmetidev/ristrel/interactive.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-interactive.min.css` | 2,344 B | Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones |
-| `dist/ristrel-motion.min.css` | `@disgmetidev/ristrel/motion.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-motion.min.css` | 786 B | Hover effects, transitions, entry of blocks, dialogs, popovers and toasts, and reveal on scroll |
-| `dist/ristrel-themes.min.css` | `@disgmetidev/ristrel/themes.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-themes.min.css` | 2,759 B | 8 looks and classic, set by data-rl-look |
-| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css` | 20,416 B | The core and the optional files above, in layer order, in one file |
-| `behavior/index.js` | `@disgmetidev/ristrel/behavior` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js` | 385 B | The entry of the optional behavior: it imports the modules beside it |
-| `tokens/tokens.json` | `@disgmetidev/ristrel/tokens.json` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/tokens/tokens.json` | 1,147 B | The design tokens as JSON |
+| `dist/ristrel.css` | `@disgmetidev/ristrel/css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel.css` | 9,589 B | The core, not minified |
+| `dist/ristrel.min.css` | `@disgmetidev/ristrel/css/min` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel.min.css` | 7,136 B | The core: tokens, base styles, layout and the components |
+| `dist/ristrel-utilities.min.css` | `@disgmetidev/ristrel/utilities.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-utilities.min.css` | 775 B | The static utility classes; the generator writes the rest |
+| `dist/ristrel-primitives.min.css` | `@disgmetidev/ristrel/primitives.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-primitives.min.css` | 1,529 B | Display type, band, rule, quote, avatar, ratio, grid options |
+| `dist/ristrel-columns.min.css` | `@disgmetidev/ristrel/columns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-columns.min.css` | 933 B | Columns, spans, starts and order by size |
+| `dist/ristrel-labels.min.css` | `@disgmetidev/ristrel/labels.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-labels.min.css` | 1,429 B | Badge, pill, rating, icon |
+| `dist/ristrel-surfaces.min.css` | `@disgmetidev/ristrel/surfaces.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-surfaces.min.css` | 520 B | Surface, elevation, glass |
+| `dist/ristrel-overlay.min.css` | `@disgmetidev/ristrel/overlay.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-overlay.min.css` | 1,056 B | Media, overlay, scroll row |
+| `dist/ristrel-patterns.min.css` | `@disgmetidev/ristrel/patterns.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-patterns.min.css` | 3,128 B | Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder |
+| `dist/ristrel-extras.min.css` | `@disgmetidev/ristrel/extras.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-extras.min.css` | 802 B | Toast, spinner, pagination, list group |
+| `dist/ristrel-screens.min.css` | `@disgmetidev/ristrel/screens.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-screens.min.css` | 3,115 B | Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes |
+| `dist/ristrel-interactive.min.css` | `@disgmetidev/ristrel/interactive.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-interactive.min.css` | 2,344 B | Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones |
+| `dist/ristrel-motion.min.css` | `@disgmetidev/ristrel/motion.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-motion.min.css` | 786 B | Hover effects, transitions, entry of blocks, dialogs, popovers and toasts, and reveal on scroll |
+| `dist/ristrel-themes.min.css` | `@disgmetidev/ristrel/themes.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-themes.min.css` | 2,759 B | 8 looks and classic, set by data-rl-look |
+| `dist/ristrel-all.min.css` | `@disgmetidev/ristrel/all.css` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css` | 20,776 B | The core and the optional files above, in layer order, in one file |
+| `behavior/index.js` | `@disgmetidev/ristrel/behavior` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js` | 385 B | The entry of the optional behavior: it imports the modules beside it |
+| `tokens/tokens.json` | `@disgmetidev/ristrel/tokens.json` | `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/tokens/tokens.json` | 1,147 B | The design tokens as JSON |
 
 <!-- files:end -->
 
@@ -229,7 +229,11 @@ Install it from the [Marketplace page](https://marketplace.visualstudio.com/item
 
 ## Icons
 
-`@disgmetidev/ristrel-icons` has 231 outline icons drawn for Ristrel on a 24 by 24 grid, as SVG files, a sprite and an ES module. It does not need the core package.
+<!-- icons:start -->
+[![A sample of the icons](https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/brand/icons.png)](https://disgmetidev.github.io/ristrel/icons/)
+
+`@disgmetidev/ristrel-icons` has 420 outline icons in 17 categories, 17 of them with a solid variant, drawn for Ristrel on a 24 by 24 grid. They come as SVG files, a sprite and an ES module, and do not need the core package.
+<!-- icons:end -->
 
 ```
 npm install @disgmetidev/ristrel-icons

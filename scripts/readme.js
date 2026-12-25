@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { writeText } from './write.js';
 import { gzipSync } from 'node:zlib';
 
+import { CATEGORIES, load } from '../packages/ristrel-icons/src/set.js';
+
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8').replaceAll('\r\n', '\n');
 const gz = (path) => gzipSync(readFileSync(new URL(`packages/ristrel/${path}`, root)), { level: 9 }).length;
@@ -40,7 +42,14 @@ export function engines() {
   return `Tested in Edge (Chromium ${of('chromium')}), Firefox ${of('firefox')} and WebKit ${of('webkit')}, the builds of the last run of\n\`npm run test:engines\`. Older versions are not tested.`;
 }
 
-const blocks = { badges, page: () => `\`\`\`html\n${page()}\`\`\``, sizes, engines };
+function icons() {
+  const set = load();
+  return `[![A sample of the icons](https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/brand/icons.png)](https://disgmetidev.github.io/ristrel/icons/)
+
+\`@disgmetidev/ristrel-icons\` has ${set.length} outline icons in ${CATEGORIES.length} categories, ${set.filter((i) => i.solid).length} of them with a solid variant, drawn for Ristrel on a 24 by 24 grid. They come as SVG files, a sprite and an ES module, and do not need the core package.`;
+}
+
+const blocks = { badges, icons, page: () => `\`\`\`html\n${page()}\`\`\``, sizes, engines };
 
 export function fill(text) {
   for (const [name, write] of Object.entries(blocks)) {

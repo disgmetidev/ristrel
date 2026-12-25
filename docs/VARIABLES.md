@@ -530,7 +530,7 @@ component. Properties that start with `--_` are private.
 | `--rl-carousel-gap` | `var(--rl-space-4)` | Space between the slides of a carousel |
 | `--rl-carousel-radius` | `var(--rl-radius-card)` | Corner radius of the slides of a carousel |
 | `--rl-icon-size` | `1rem` | Width and height of an icon |
-| `--rl-icon-stroke` | `2` | Width of the line of an icon, in units of its 24 by 24 grid |
+| `--rl-icon-stroke` | `1` | Width of the line of an icon, in units of its 24 by 24 grid |
 | `--rl-icon-button-size` | `2.75rem` | Width and height of a button that holds only an icon |
 | `--rl-motion-duration` | `120ms` | Time of a hover effect and of a change with data-rl-transition |
 | `--rl-hover-lift` | `-0.25rem` | How far a block with data-rl-hover="lift" moves; negative is up |

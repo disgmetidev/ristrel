@@ -53,7 +53,7 @@ const assets = readFileSync(new URL('../ASSETS.md', import.meta.url), 'utf8');
 
 test('the drawings in the recipes are those of the icon set, hidden from the names of the controls', () => {
   const folder = new URL('../packages/ristrel-icons/dist/svg/', import.meta.url);
-  const drawings = new Set(readdirSync(folder).map((f) => readFileSync(new URL(f, folder), 'utf8').match(/ d="([^"]+)"/)[1]));
+  const drawings = new Set(readdirSync(folder).filter((f) => f.endsWith('.svg')).map((f) => readFileSync(new URL(f, folder), 'utf8').match(/ d="([^"]+)"/)[1]));
   let count = 0;
   for (const file of recipes) {
     for (const [svg, d] of read(file).matchAll(/<svg class="rl-icon"[^>]*><path d="([^"]+)"\/><\/svg>/g)) {

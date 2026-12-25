@@ -874,7 +874,7 @@ describe('primitives', () => {
 describe('labels: badge, pill and rating', () => {
   const chromiumOnly = engine === 'chromium' ? false : 'forced colors can only be emulated in Chromium';
   const rgb = (page, selector, property = 'backgroundColor') => style(page, selector, property);
-  const starPath = readFileSync(new URL('../packages/ristrel-icons/src/icons/star-filled.svg', import.meta.url), 'utf8').match(/ d="([^"]+)"/)[1];
+  const starPath = readFileSync(new URL('../packages/ristrel-icons/dist/svg/star.svg', import.meta.url), 'utf8').match(/ d="([^"]+)"/)[1];
 
   test('a badge is a small boxed label; the tones change the fill, and the text keeps 4.5:1 on it', () => open('labels.html', { look: 'classic' }, async (page) => {
     const ratio = (a, b) => { const l = (c) => c.match(/\d+/g).slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0); const [lo, hi] = [l(a), l(b)].sort((x, y) => x - y); return (hi + 0.05) / (lo + 0.05); };
@@ -932,9 +932,9 @@ describe('labels: badge, pill and rating', () => {
     assert.ok(Math.abs((await pct('#v5')) - 1) < 0.01);
   }));
 
-  test('the stars are drawn from the star-filled icon of the icon package', () => {
+  test('the stars are drawn from the star icon of the icon package', () => {
     const css = readFileSync(new URL('../packages/ristrel/css/labels.css', import.meta.url), 'utf8');
-    assert.ok(css.includes(starPath), 'the path of star-filled is in labels.css');
+    assert.ok(css.includes(starPath), 'the path of star is in labels.css');
   });
 
   test('a rating draws an empty star and a full one differently, in forced colors too', { skip: chromiumOnly }, () => open('labels.html', { forcedColors: 'active' }, async (page) => {

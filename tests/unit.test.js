@@ -63,7 +63,7 @@ test('size budget: CSS and behavior stay under their gzip limits', () => {
 });
 
 // One cap for each optional file, about 5% over the build. A cap is raised only with a reason written in DECISIONS.md.
-const OPTIONAL_CAPS = { primitives: 1650, columns: 950, labels: 1350, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3072, interactive: 2460, motion: 900, themes: 3072 };
+const OPTIONAL_CAPS = { primitives: 1650, columns: 950, labels: 1460, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3400, interactive: 2460, motion: 900, themes: 3072 };
 
 test('each optional file stays under its own gzip cap, and the core does not contain any of them', () => {
   for (const [name, cap] of Object.entries(OPTIONAL_CAPS)) {

@@ -14,6 +14,7 @@ Example: [screens.html](../examples/screens.html).
 - Waiting and nothing: `rl-skeleton` shapes and `rl-empty`.
 - Charts: inline `svg.rl-chart-line`, `rl-chart-area` or `rl-chart-bar`. The page draws the shapes; the class colors them.
 - Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.
+- `rl-inspector`: the details of what is chosen in a list. It stays beside the list, and under 64rem it is a sheet at the foot of the window. It is a plain block: the script of the page opens it with `hidden`. `rl-icon-preview` in it is a large drawing over the same icon in several sizes, and `rl-icon-range` is an `rl-field` with a range input that shares a row.
 - Other: `rl-avatars` overlaps a row of `rl-avatar`; `rl-version-list` and `rl-release` show a changelog.
 
 ## Variants

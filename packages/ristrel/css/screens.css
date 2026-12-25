@@ -120,6 +120,19 @@
   .rl-icon-tile:is([aria-pressed="true"], [aria-current="true"]) { color: var(--rl-ink); border-color: var(--rl-accent); outline: var(--rl-edge-thin) solid var(--rl-accent); box-shadow: var(--rl-shadow-2); }
   .rl-icon-tile:is([aria-pressed="true"], [aria-current="true"]) svg { color: var(--rl-accent); }
 
+  .rl-icon-tile mark { color: inherit; background: color-mix(in srgb, var(--rl-accent) 22%, transparent); }
+  .rl-icon-tile small { display: block; }
+  .rl-icon-range { flex: 1 1 8rem; min-inline-size: 0; max-inline-size: 16rem; }
+  .rl-icon-range .rl-input { min-inline-size: 0; }
+  .rl-icon-preview { --rl-icon-size: 5rem; display: grid; justify-items: center; gap: var(--rl-space-3); padding: var(--rl-space-4) var(--rl-space-2); background: var(--rl-plane); border-radius: var(--rl-radius-tile); }
+  .rl-icon-preview ul { --rl-icon-size: 3rem; display: flex; align-items: flex-end; justify-content: space-between; gap: var(--rl-space-3); margin: 0; padding: 0; list-style: none; font-size: 0.75rem; color: var(--rl-ink-soft); }
+  .rl-icon-preview li { display: grid; justify-items: center; gap: var(--rl-space-1); margin: 0; }
+  .rl-icon-preview svg { color: var(--rl-ink); }
+
+  /* The details of what is chosen in a list: beside it, and a sheet at the foot of a small window. */
+  .rl-inspector { display: grid; gap: var(--rl-space-3); position: sticky; inset-block-start: 5rem; max-block-size: calc(100vh - 6rem); overflow-y: auto; }
+  @media (max-width: 63.99rem) { .rl-inspector { position: fixed; inset: auto 0 0; z-index: 20; max-inline-size: 40rem; max-block-size: 65vh; margin-inline: auto; } .rl-inspector .rl-icon-preview { grid-template-columns: auto 1fr; align-items: center; } }
+
   /* The releases of a project: the versions on one side, a panel for each. */
   .rl-version-list { display: grid; gap: var(--rl-space-1); margin: 0; padding: 0; list-style: none; }
   @container (max-width: 47.99rem) { .rl-version-list { display: flex; flex-wrap: wrap; } }

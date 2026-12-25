@@ -4,16 +4,16 @@
 
 | Group | Names |
 |---|---:|
-| Component and layout classes | 110 |
+| Component and layout classes | 113 |
 | Utility classes | 165 |
-| Data attributes | 43 |
+| Data attributes | 44 |
 | Custom properties | 509 |
 | Exported functions | 14 |
 | CLI commands | 1 |
 
 ## Component and layout classes
 
-`rl-accordion`, `rl-addon`, `rl-avatar`, `rl-avatars`, `rl-badge`, `rl-band`, `rl-brand`, `rl-button`, `rl-button-group`, `rl-card`, `rl-carousel`, `rl-carousel-bar`, `rl-carousel-dots`, `rl-carousel-track`, `rl-catalog`, `rl-center`, `rl-chart-area`, `rl-chart-bar`, `rl-chart-line`, `rl-checks`, `rl-chip`, `rl-choice`, `rl-clearfix`, `rl-close`, `rl-code`, `rl-code-head`, `rl-delta`, `rl-dialog`, `rl-dialog-foot`, `rl-dialog-head`, `rl-display`, `rl-docs-layout`, `rl-empty`, `rl-error`, `rl-example`, `rl-features`, `rl-field`, `rl-float`, `rl-footer`, `rl-form`, `rl-grid`, `rl-group`, `rl-header`, `rl-help`, `rl-hero`, `rl-hero-stack`, `rl-icon`, `rl-icon-button`, `rl-icon-grid`, `rl-icon-link`, `rl-icon-tile`, `rl-input`, `rl-item`, `rl-kbd`, `rl-label`, `rl-lead`, `rl-list-group`, `rl-logos`, `rl-media`, `rl-menu-button`, `rl-metric`, `rl-metric-label`, `rl-metric-value`, `rl-nav`, `rl-notice`, `rl-overlay`, `rl-page`, `rl-pagination`, `rl-pill`, `rl-placeholder`, `rl-plan`, `rl-plan-price`, `rl-popover`, `rl-quote`, `rl-range`, `rl-rating`, `rl-ratio`, `rl-release`, `rl-row`, `rl-rule`, `rl-schedule`, `rl-scroll-row`, `rl-section`, `rl-segmented`, `rl-shell`, `rl-sidebar`, `rl-skeleton`, `rl-skip`, `rl-spinner`, `rl-split`, `rl-stack`, `rl-stat-band`, `rl-steps`, `rl-stretch`, `rl-stretched`, `rl-surface`, `rl-table`, `rl-theme-button`, `rl-tile`, `rl-tiles`, `rl-timeline`, `rl-tip`, `rl-toast`, `rl-toc`, `rl-toolbar`, `rl-tooltip`, `rl-trail`, `rl-truncate`, `rl-version-list`, `rl-vr`
+`rl-accordion`, `rl-addon`, `rl-avatar`, `rl-avatars`, `rl-badge`, `rl-band`, `rl-brand`, `rl-button`, `rl-button-group`, `rl-card`, `rl-carousel`, `rl-carousel-bar`, `rl-carousel-dots`, `rl-carousel-track`, `rl-catalog`, `rl-center`, `rl-chart-area`, `rl-chart-bar`, `rl-chart-line`, `rl-checks`, `rl-chip`, `rl-choice`, `rl-clearfix`, `rl-close`, `rl-code`, `rl-code-head`, `rl-delta`, `rl-dialog`, `rl-dialog-foot`, `rl-dialog-head`, `rl-display`, `rl-docs-layout`, `rl-empty`, `rl-error`, `rl-example`, `rl-features`, `rl-field`, `rl-float`, `rl-footer`, `rl-form`, `rl-grid`, `rl-group`, `rl-header`, `rl-help`, `rl-hero`, `rl-hero-stack`, `rl-icon`, `rl-icon-button`, `rl-icon-grid`, `rl-icon-link`, `rl-icon-preview`, `rl-icon-range`, `rl-icon-tile`, `rl-input`, `rl-inspector`, `rl-item`, `rl-kbd`, `rl-label`, `rl-lead`, `rl-list-group`, `rl-logos`, `rl-media`, `rl-menu-button`, `rl-metric`, `rl-metric-label`, `rl-metric-value`, `rl-nav`, `rl-notice`, `rl-overlay`, `rl-page`, `rl-pagination`, `rl-pill`, `rl-placeholder`, `rl-plan`, `rl-plan-price`, `rl-popover`, `rl-quote`, `rl-range`, `rl-rating`, `rl-ratio`, `rl-release`, `rl-row`, `rl-rule`, `rl-schedule`, `rl-scroll-row`, `rl-section`, `rl-segmented`, `rl-shell`, `rl-sidebar`, `rl-skeleton`, `rl-skip`, `rl-spinner`, `rl-split`, `rl-stack`, `rl-stat-band`, `rl-steps`, `rl-stretch`, `rl-stretched`, `rl-surface`, `rl-table`, `rl-theme-button`, `rl-tile`, `rl-tiles`, `rl-timeline`, `rl-tip`, `rl-toast`, `rl-toc`, `rl-toolbar`, `rl-tooltip`, `rl-trail`, `rl-truncate`, `rl-version-list`, `rl-vr`
 
 ## Utility classes
 
@@ -21,7 +21,7 @@
 
 ## Data attributes
 
-`data-rl-align`, `data-rl-anchor`, `data-rl-collapse`, `data-rl-cols`, `data-rl-columns`, `data-rl-dismiss`, `data-rl-elevation`, `data-rl-emphasis`, `data-rl-enter`, `data-rl-featured`, `data-rl-fill`, `data-rl-hint`, `data-rl-hover`, `data-rl-justify`, `data-rl-level`, `data-rl-look`, `data-rl-message`, `data-rl-order`, `data-rl-orphan`, `data-rl-ratio`, `data-rl-reveal`, `data-rl-rows`, `data-rl-scrim`, `data-rl-scroll`, `data-rl-scroll-for`, `data-rl-shape`, `data-rl-side`, `data-rl-size`, `data-rl-span`, `data-rl-spy`, `data-rl-start`, `data-rl-surface`, `data-rl-tabs`, `data-rl-theme`, `data-rl-theme-toggle`, `data-rl-toggle`, `data-rl-tone`, `data-rl-transition`, `data-rl-validate`, `data-rl-value`, `data-rl-weights`, `data-rl-wide`, `data-rl-width`
+`data-rl-align`, `data-rl-anchor`, `data-rl-collapse`, `data-rl-cols`, `data-rl-columns`, `data-rl-dismiss`, `data-rl-elevation`, `data-rl-emphasis`, `data-rl-enter`, `data-rl-featured`, `data-rl-fill`, `data-rl-hint`, `data-rl-hover`, `data-rl-justify`, `data-rl-level`, `data-rl-look`, `data-rl-message`, `data-rl-order`, `data-rl-orphan`, `data-rl-ratio`, `data-rl-reveal`, `data-rl-rows`, `data-rl-scrim`, `data-rl-scroll`, `data-rl-scroll-for`, `data-rl-shape`, `data-rl-side`, `data-rl-size`, `data-rl-span`, `data-rl-spy`, `data-rl-start`, `data-rl-stroke`, `data-rl-surface`, `data-rl-tabs`, `data-rl-theme`, `data-rl-theme-toggle`, `data-rl-toggle`, `data-rl-tone`, `data-rl-transition`, `data-rl-validate`, `data-rl-value`, `data-rl-weights`, `data-rl-wide`, `data-rl-width`
 
 ## Custom properties
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.10.0
+
+The controls drawn by the stylesheet use the new icons, and `rl-icon` works the same with the sprite and with inline SVG. No class or attribute was renamed or removed.
+
+### Visual changes
+
+- Change: the menu, close, moon and sun of the header buttons, and the star of `rl-rating`, are the drawings of `@disgmetidev/ristrel-icons` 0.3.0, with circles and round ends.
+- Change: `rl-icon` has a line of 1.5 with round ends. It was 2 with flat ends. For the earlier weight, set `--rl-icon-stroke: 2` or `data-rl-stroke="bold"`.
+
+### Added
+
+- New: `data-rl-size="sm"`, `md`, `lg` and `xl` on `rl-icon`, for 16, 20, 24 and 32 px. The numbers still work.
+- New: `data-rl-stroke="thin"` and `"bold"` on `rl-icon`.
+- New: `rl-inspector`, a panel for the details of what is chosen in a list; it is a sheet at the foot of a small window. `rl-icon-preview` and `rl-icon-range` go with it.
+
 ## 0.9.0
 
 Icons for the controls of a header, light and dark with one button, effects by attribute and a steadier margin on phones and tablets. No class or attribute was renamed or removed.

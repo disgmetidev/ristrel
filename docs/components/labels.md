@@ -31,14 +31,15 @@ Example: [labels.html](../examples/labels.html).
 
 ```html
 <button class="rl-button rl-icon-button" type="button" aria-label="Add to the bag">
-  <svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V20 M4 12H20"/></svg>
+  <svg class="rl-icon" data-rl-size="md" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5V19M5 12H19"/></svg>
 </button>
 ```
 
 ## Variants
 
 - `data-rl-tone` on `rl-badge`: `accent` or `alert`. Without it the badge is a quiet box.
-- `data-rl-size` on `rl-icon`: `16`, `20`, `24`, `32` or `text`.
+- `data-rl-size` on `rl-icon`: `sm`, `md`, `lg`, `xl` for 16, 20, 24 and 32 px, or `text` for the size of the text around it. The numbers `16`, `20`, `24` and `32` work too.
+- `data-rl-stroke` on `rl-icon`: `thin` or `bold`, a line of 1 or 2 units of the 24 unit grid. Without it the line is 1.5.
 - `data-rl-value` on `rl-rating`: `0` to `5` in steps of `0.5`.
 
 ## States
@@ -72,7 +73,7 @@ Pills that are links or buttons use the keys of a link or a button. Nothing else
 - A rating shows a value. It does not collect one: for a form field use radio buttons.
 - The star is a mask, so it is one color. Each half step is drawn as a cut through a star, not as a half star.
 - A pill does not close, truncate or wrap its text in a special way.
-- The filled star is also the icon `star-filled` of `@disgmetidev/ristrel-icons` 0.2.0; the rating does not need the icon package.
+- The filled star is also the solid variant of `star` in `@disgmetidev/ristrel-icons`; the rating does not need the icon package.
 
 ## Related
 
