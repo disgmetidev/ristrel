@@ -1,28 +1,23 @@
-/* Ristrel icons. One class, four sizes, one stroke width; the color is the text color. */
-:root {
-  --rl-icon-size: 1.5rem;
-  --rl-icon-stroke: 2;
-}
-
+/* Ristrel icons. One class; the color is the text color. Size and stroke are attributes or custom properties. */
 .rl-icon {
   flex: none;
-  inline-size: var(--rl-icon-size);
-  block-size: var(--rl-icon-size);
+  inline-size: var(--rl-icon-size, 1.5rem);
+  block-size: var(--rl-icon-size, 1.5rem);
   fill: none;
   stroke: currentColor;
-  stroke-width: var(--rl-icon-stroke);
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
-  stroke-miterlimit: 4;
+  stroke-width: var(--rl-icon-stroke, 1.5);
+  stroke-linecap: round;
+  stroke-linejoin: round;
   vertical-align: middle;
 }
 
-.rl-icon[data-rl-size="16"] { --rl-icon-size: 1rem; }
-.rl-icon[data-rl-size="20"] { --rl-icon-size: 1.25rem; }
-.rl-icon[data-rl-size="24"] { --rl-icon-size: 1.5rem; }
-.rl-icon[data-rl-size="32"] { --rl-icon-size: 2rem; }
+.rl-icon:is([data-rl-size="sm"], [data-rl-size="16"]) { --rl-icon-size: 1rem; }
+.rl-icon:is([data-rl-size="md"], [data-rl-size="20"]) { --rl-icon-size: 1.25rem; }
+.rl-icon:is([data-rl-size="lg"], [data-rl-size="24"]) { --rl-icon-size: 1.5rem; }
+.rl-icon:is([data-rl-size="xl"], [data-rl-size="32"]) { --rl-icon-size: 2rem; }
 
 /* Next to text, the icon takes the size of the text. */
 .rl-icon[data-rl-size="text"] { --rl-icon-size: 1em; }
 
-/* Forced colors need no rule: the stroke is currentColor, and the browser sets the text color. */
+.rl-icon[data-rl-stroke="thin"] { --rl-icon-stroke: 1; }
+.rl-icon[data-rl-stroke="bold"] { --rl-icon-stroke: 2; }

@@ -1,0 +1,18 @@
+# Solid variants: name | silhouette | marks cut out of it
+star | =star |
+heart | =heart |
+bookmark | =bookmark |
+location | M12 21C8 17 5 13.5 5 10A7 7 0 0 1 19 10C19 13.5 16 17 12 21Z | o 12 10 2.25
+flag | p 5,4 19,4,1 16,8.5,.5 19,13,1 5,13 z; l 5,4 5,21 |
+bell | =bell |
+success | o 12 12 9 | l 7.8,12.2 10.8,15.2 16.2,9.8
+error | o 12 12 9 | =cross-mark~45
+info | o 12 12 9 | l 12,11 12,16.5; . 12 7.7
+help | o 12 12 9 | M9.5 9.5A2.5 2.5 0 1 1 12 12V13.3; . 12 16.6
+warning | p 12,1.2,2.5 22.6,20,2.5 1.4,20,2.5 z | l 12,9 12,13; . 12 16.6
+verified | seal 12 12 9 8 | l 8.3,12.2 10.9,14.8 15.6,10.1
+play | =play |
+pause | =pause |
+media-stop | =media-stop |
+thumbs-up | =thumb-solid |
+thumbs-down | =thumb-solid~y |

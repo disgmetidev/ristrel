@@ -1,0 +1,36 @@
+arrow-up | l 12,20 12,4; l 6,10 12,4 18,10 | direction, north |  | 0.1.0
+arrow-down | =arrow-up~y | direction, south |  | 0.1.0
+arrow-left | l 20,12 4,12; l 10,6 4,12 10,18 | direction, west, previous | back | 0.1.0
+arrow-right | =arrow-left~x | direction, east | forward, next | 0.1.0
+arrow-up-right | l 6.5,17.5 17.5,6.5; l 8.5,6.5 17.5,6.5 17.5,15.5 | diagonal, north east, grow | arrow-ne | 0.3.0
+arrow-up-left | =arrow-up-right~x | diagonal, north west | arrow-nw | 0.3.0
+arrow-down-right | =arrow-up-right~y | diagonal, south east | arrow-se | 0.3.0
+arrow-down-left | =arrow-up-right~x~y | diagonal, south west, incoming | arrow-sw | 0.3.0
+chevron-up | l 6,15 12,9 18,15 | disclosure, north | caret-up | 0.1.0
+chevron-down | =chevron-up~y | disclosure, dropdown, south | caret-down | 0.1.0
+chevron-left | l 15,6 9,12 15,18 | disclosure, west | caret-left | 0.1.0
+chevron-right | =chevron-left~x | disclosure, east, breadcrumb | caret-right | 0.1.0
+chevrons-up | l 6.5,11.5 12,6 17.5,11.5; l 6.5,17.5 12,12 17.5,17.5 | top, rank, fast | double-up, level-up | 0.3.0
+chevrons-down | =chevrons-up~y | bottom, lower, fast | double-down | 0.3.0
+chevrons-left | l 11.5,6.5 6,12 11.5,17.5; l 17.5,6.5 12,12 17.5,17.5 | start, first, fast | double-left, first-page | 0.3.0
+chevrons-right | =chevrons-left~x | end, last, fast | double-right, last-page | 0.3.0
+chevrons-up-down | l 7.5,9.5 12,5 16.5,9.5; l 7.5,14.5 12,19 16.5,14.5 | select, dropdown, choose | selector | 0.3.0
+transfer | l 4,8 20,8; l 16,4 20,8 16,12; l 20,16 4,16; l 8,12 4,16 8,20 | bank, exchange | send-money | 0.1.0
+sort | l 8,19 8,5; l 4,9 8,5 12,9; l 16,5 16,19; l 12,15 16,19 20,15 | arrange, reorder | order | 0.1.0
+move | l 12,3 12,21; l 3,12 21,12; l 9,6 12,3 15,6; l 9,18 12,21 15,18; l 6,9 3,12 6,15; l 18,9 21,12 18,15 | drag, position | pan | 0.3.0
+corner-up-left | p 20,19 20,9.5,3 4,9.5; l 9,4.5 4,9.5 9,14.5 | answer, back, turn | reply | 0.3.0
+corner-up-right | =corner-up-left~x | send on, turn | forward-message | 0.3.0
+corner-down-left | =corner-up-left~y | return key, submit, new line | enter, return-key | 0.3.0
+corner-down-right | =corner-up-left~x~y | nested, child, turn | sub-item | 0.3.0
+undo | l 8,5 4,9 8,13; M4 9H15A5 5 0 0 1 15 19H9 | back, history | revert | 0.1.0
+redo | =undo~x | forward, history |  | 0.1.0
+refresh | M4.06 11A8 8 0 0 1 19.2 8.5; l 20,4 20,8.5 15.5,8.5; M19.94 13A8 8 0 0 1 4.8 15.5; l 4,20 4,15.5 8.5,15.5 | update, repeat | reload, sync | 0.1.0
+rotate-left | l 4,4 4,8.5 8.5,8.5; M4.8 8.5A8 8 0 1 1 4.06 13 | turn, counterclockwise | restart | 0.3.0
+rotate-right | =rotate-left~x | turn, clockwise | turn-right | 0.3.0
+expand | l 14,4 20,4 20,10; l 20,4 14,10; l 10,20 4,20 4,14; l 4,20 10,14 | bigger, open | grow, enlarge | 0.1.0
+collapse | l 20,10 14,10 14,4; l 14,10 20,4; l 4,14 10,14 10,20; l 10,14 4,20 | smaller, close | shrink, reduce | 0.1.0
+external-link | p 10,5 4,5,3 4,20,3 19,20,3 19,14; l 14,4 20,4 20,10; l 20,4 11,13 | outside, new-window | open-new, launch | 0.1.0
+back-to-top | l 5,4 19,4; l 12,20 12,9; l 6.5,14.5 12,9 17.5,14.5 | up, jump | scroll-top | 0.1.0
+arrows-horizontal | l 3,12 21,12; l 7,8 3,12 7,16; l 17,8 21,12 17,16 | width, resize, stretch | arrow-left-right | 0.3.0
+arrows-vertical | =arrows-horizontal~90 | height, resize, stretch | arrow-up-down | 0.3.0
+reply-all | p 20,18 20,10.5,3 9,10.5; l 13,6.5 9,10.5 13,14.5; l 8,6.5 4,10.5 8,14.5 | answer, mail, everyone | answer-all | 0.3.0

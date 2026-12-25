@@ -1,104 +1,106 @@
 # Icon design
 
-Rules for every icon in `@disgmetidev/ristrel-icons`. The script `scripts/validate.mjs` checks the ones that can be checked.
-Status: all 231 icons are drawn and the style is approved.
+How the icons of `@disgmetidev/ristrel-icons` are drawn. `src/check.js` measures every rule that has a number, and the build stops when one is broken.
 
-## Construction
+The template is `docs/brand/icon-template.svg` in the repository: the grid, the safe area, the key shapes and the axes.
 
-Every segment of every icon is horizontal, vertical or at 45 degrees. There are no curves and no other angles. A round form,
-such as a lens, a clock face or a status badge, is an octagon: 45 degree cuts on a square. This is the identity of the set.
-It follows the square mark of Ristrel and the near-straight edges of the components.
+## What makes them one set
 
-- Grid: 24 by 24, `viewBox="0 0 24 24"`, no `width` or `height`.
-- Coordinates: whole numbers only. With a stroke of 2 a line on a whole number covers whole pixels at 24 px.
-- Safe area: the center line of every stroke lies between 3 and 21 on both axes, so the drawing keeps a margin of 2 inside the box.
-- Stroke: 2 units by default, `stroke-linecap="butt"`, `stroke-linejoin="miter"`, `stroke-miterlimit="4"`. Outline only; no fills, with one exception: `star-filled` (0.2.0), the drawing of `star` with `fill="currentColor"` on its path, so that a rating can show a full star next to an empty one.
-- Octagon: a box of 16 or 18 units with cuts of 3 to 6 units. Cuts and flat sides are whole numbers; the octagon is not regular.
-- Details: a gap between two strokes is at least 3 units, and a mark such as a dot is at least 2 by 2 units. Smaller details
-  turn to grey at 16 px, where 1 unit is 0.67 px.
-- Optical weight: the main form fills 16 to 18 units of the box, a container has an interior of 12 units or more, and one icon
-  holds at most 3 separate strokes inside its main form. Icons of one family (frames, documents, containers) share the same
-  outer size and the same corner cuts.
-- Files: one `<path d="...">` per shape, using only `M L H V Z` in absolute form. No ids, classes, styles, colors, sizes,
-  transforms, scripts or links. The source file is exactly the wrapper below around its paths.
+- Real circles and arcs, straight lines, and round corners. One line, one width, round ends.
+- One idea for each icon, drawn with as few parts as it needs. No decoration and no perspective, except in objects that are only known by it, such as a box.
+- Parts that touch or parts with air between them. Nothing almost touches.
+- The same object is the same drawing in every icon: the file, the folder, the calendar, the person, the cloud and the message are pieces that others build on.
 
-```
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-  stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" aria-hidden="true" focusable="false">
-  <path d="..."/>
-</svg>
-```
+Version 0.2.0 was made only of horizontal, vertical and 45 degree lines, with octagons for circles. That is gone.
 
-Why straight lines: they need no curve commands, so the files are small (231 icons: 280 bytes on average, 353 at most,
-wrapper included), and every point sits on the pixel grid at 24 px and at 48 px. The cost is that some forms are less
-familiar. A five-point star has angles of 72 degrees and cannot be drawn under this rule (see Exceptions).
+## Grid
 
-## Exceptions
+| | Units |
+|---|---|
+| Square | 24 by 24 |
+| Margin with no ink | 2 on each side |
+| Center of a line | from 3 to 21, with 0.15 of slack for the tip of a curve |
+| Center of the drawing | the middle of its box within 1 unit of 12, 12, and the center of its ink within 3 |
 
-None yet. `star` (rating) is the only planned icon that needs one: it would be drawn with free angles on whole-number
-coordinates and marked in the metadata. Decision pending in phase A.
+`volume-low` keeps the place of `volume`, so the speaker does not move when the level changes. It is the only drawing out of center.
 
-## Color, stroke and size
+## Key shapes
 
-The icon has no color of its own; the stroke is `currentColor`. Stroke width and size are custom properties on the element or
-on any ancestor, so a page or a component can change them without touching the file.
+They give a round, a square and a long drawing the same weight. The numbers are for the center of the line.
 
-| Property | Default | Notes |
+| Shape | Size | Outside, with the line |
 |---|---|---|
-| `--rl-icon-size` | `1.5rem` | Set by `data-rl-size`: `16`, `20`, `24`, `32`, or `text` for `1em` |
-| `--rl-icon-stroke` | `2` | Units of the 24 box. 1 to 2.5 keeps the forms open; at 3 small details close up |
+| Circle | radius 9 | 19.5 |
+| Square | 16 by 16 | 17.5 |
+| Wide | 18 by 14, or 18 by 16 with a header | 19.5 by 15.5 |
+| Tall | 14 by 18 | 15.5 by 19.5 |
 
-The stroke scales with the size. At 16 px a stroke of 2 is 1.33 px; at 32 px it is 2.67 px. A project that wants a constant
-pixel stroke sets `--rl-icon-stroke` from the size (for example 1.5 at 32 px).
+## Line
 
-## Legibility
+The width is 1.5 units, with round ends and joins. 1.5 and 2 were compared over the whole set:
 
-Each icon is checked at 16, 20, 24 and 32 px in light and dark, and at 16 px enlarged without smoothing
-(`scripts/preview.mjs`). An icon that does not read at 16 px is redrawn or listed here.
+| | 1.5 | 2 |
+|---|---:|---:|
+| Line at 16, 20 and 24 px | 1, 1.25, 1.5 px | 1.33, 1.67, 2 px |
+| Share of the square with ink, mean | 0.162 | 0.217 |
+| Icons with a gap under 1 px at 16 px | 38 | 100 |
+| Icons with a gap under half a pixel at 16 px | 0 | 21 |
 
-Readable at 16 px with a note, phase A:
+At 16 px a line of 1.5 is one pixel, and no gap of the set closes. `data-rl-stroke="bold"` gives 2 for a page with heavy text.
 
-- `drag-handle`, `more-horizontal`, `more-vertical`, `toggle`, `life` and `mana`: the dots and the stepped edges are the smallest marks of the set and look soft at 16 px. They stay readable; use 20 px where the icon alone carries the meaning.
-- `sun`: the diagonal rays are 2 units long and blur to dots. The sun still reads as a ring with a halo.
-- `settings`: the center octagon is 6 units wide and closes up. Use it at 20 px or more where the hole matters.
-- `calendar`: the two date marks blur into one bar. Use it at 20 px or more where the marks matter.
+## Corners and arcs
 
-## Accessibility
+- Corner of a frame: 3. Corner of a part inside a frame or of a small box: 1.5 or 2. Corner between two lines of an object: 1 or 1.5.
+- A corner is sharp only where a line turns alone: arrows, checks, crosses.
+- Arcs are parts of circles. A free curve is used where a circle does not give the form: leaf, flame, drop, heart.
 
-- Icons are decorative by default: `aria-hidden="true"` and `focusable="false"`.
-- An icon that carries meaning alone gets `role="img"` and an accessible name (`aria-label` or a `<title>`). In the module API
-  the `title` option does this.
-- A button that holds only an icon uses `rl-button`, has an `aria-label`, and keeps a touch area of at least 24 by 24 CSS px,
-  44 by 44 where there is room. The component already sets the height; the icon never sets the target size.
-- An icon that carries meaning keeps 3:1 against its background. The color comes from the text, so the pairs that the
-  site and the library already check apply.
-- Forced colors: the stroke is `currentColor`, which the browser maps to the system text color. The icon needs no rule.
-- No screen reader has been used on the set (see NOT verified).
+## Space
 
-## Naming and metadata
+Two parts that do not touch have at least 2.25 units between the centers of their lines, which leaves 0.75 of air, or half a pixel at 16 px. A dot has a radius of 1.25 or 1.5 with its line.
 
-Names are English, kebab-case and stable. Renaming an icon after release is a breaking change; an alias is not.
-`src/catalog.json` lists every planned icon with category, aliases and tags. It is the only hand-written metadata. `icons.json`,
-the site page, the search index and the extension data are generated from it and from the SVG files.
+## Weight
 
-## Originality and license
+The ink of an icon covers between 3 and 30 percent of the square. Under that it is lost beside the others, and over it, it is a blot. A dense object loses details before it gets smaller.
 
-Every drawing is made for Ristrel, from coordinates, under the construction rule above. How that is kept:
+## Two icons are not one
 
-- No icon was copied, traced, converted or redrawn from another set, and no other set was open while drawing. The common
-  metaphors (cart, magnifier, gear, envelope, trophy) are drawn from the rule, not from a model.
-- The set has a rule that other sets do not follow (only horizontal, vertical and 45 degree segments), so a drawing that
-  breaks the rule is not one of ours. `validate.mjs` fails on any other angle.
-- `validate.mjs` fails on two icons with the same drawing.
-- No brand logos: no social network, store, payment provider or platform. Game icons are generic objects (gamepad, dice,
-  trophy, sword, gem, chest). No character, item or symbol of a franchise.
-- The files contain no text, no fonts and no embedded images.
+At 16 px, in gray, two icons differ by at least 3 pixels of ink (the sum of the differences of every pixel). Under that they are drawn again, joined with an alias, or one leaves the set. The closest pairs are those with a sign in a corner: `user-add` and `user-remove` at 3.1.
 
-Checks that a tool cannot make, listed in NOT verified: that no drawing resembles a drawing in a set the author has not seen.
-License: MIT, like the rest of the repository.
+## Solid variants
 
-## NOT verified
+- Only where a filled icon says something: a state that is on, a rating, a status, a transport button.
+- The silhouette is the outline icon with its line, and nothing more. Changing one for the other moves nothing.
+- Marks inside, such as a check, are holes, so they show the background.
+- The fill is `currentColor`.
 
-- No screen reader, no touch device and no forced-colors screen has been used on the icons.
-- Resemblance to other sets is not checked by any tool. The only guarantee is how the icons were made.
-- Legibility at 16 px was judged by eye on one screen and one browser (Edge).
+## Source
+
+Each category is a text file in `src/set/`, with a line for each icon: name, drawing, tags, aliases and the version that added it. The drawing is written with a few pieces, explained at the top of `src/shapes.js`:
+
+```
+search | o 11 11 7; l 16,16 20,20 | query, lookup | find, lens, magnifier | 0.1.0
+zoom-in | =search; l 11,8 11,14; l 8,11 14,11 | magnify, larger | | 0.1.0
+```
+
+The build writes the path data, checks it and makes the sprite, the files, the module, the types and `icons.json`.
+
+## To add an icon
+
+1. Write its line in the file of its category, with two tags or more.
+2. `npm run build -w packages/ristrel-icons`. Read what the checks say.
+3. `npm run sheets -w packages/ristrel-icons` draws the contact sheets at 16, 20, 24, 32 and 48 px, light and dark. Look at the icon at 16 px beside its neighbors.
+4. `npm test`.
+
+## Names
+
+- What the thing is, in kebab-case: `trash`, not `delete`. The action is an alias.
+- A sign comes last: `user-add`, `file-check`, `bell-off`.
+- A name that is published stays. If it changes, the old one goes in `src/former.json` and still works.
+
+## Color and access
+
+An icon has no color of its own: line and fill are `currentColor`. A file is decorative as it is (`aria-hidden="true"`); the page gives a name to the ones that mean something alone.
+
+## Origin
+
+Every drawing is made for this set from its description in the source. No drawing was copied or traced from another set. There are no logos or symbols of brands; the Bluetooth sign of 0.2.0 was removed for that reason. That no drawing resembles one of a set that exists is not verified.

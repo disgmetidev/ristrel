@@ -1,0 +1,27 @@
+location | M12 21C8 17 5 13.5 5 10A7 7 0 0 1 19 10C19 13.5 16 17 12 21Z; o 12 10 2.5 | map, address | marker, place | 0.1.0
+map | p 3,6.5,1 9,4 15,6.5 21,4,1 21,17.5,1 15,20 9,17.5 3,20,1 z; l 9,4 9,17.5; l 15,6.5 15,20 | route, area |  | 0.1.0
+route | o 6 18 3; o 18 6 3; M9 18H15A3 3 0 0 0 15 12H9A3 3 0 0 1 9 6H15 | navigation, trip | path | 0.1.0
+compass | o 12 12 9; p 16,8,.5 13.5,13.5,.5 8,16,.5 10.5,10.5,.5 z | direction, explore | navigate | 0.1.0
+navigation | p 20.5,3.5,1 13,20.5,1 11,13,1 3.5,11,1 z | direction, gps, locate me | locate | 0.3.0
+signpost | p 5,5 17,5,1 20.5,8.5,1 17,12,1 5,12 z; l 12,3 12,5; l 12,12 12,21 | direction, guide, way | directions | 0.3.0
+flag | l 5,21 5,4; p 5,4 19,4,1 16,8.5,.5 19,13,1 5,13 | goal, mark | checkpoint | 0.1.0
+globe | o 12 12 9; e 12 12 4 9; l 3,12 21,12 | earth, region | world, international | 0.1.0
+building | p 5,21 5,3,3 19,3,3 19,21; l 3,21 21,21; . 9.5 8; . 14.5 8; . 9.5 12; . 14.5 12; l 12,17.5 12,21 | company, city | office | 0.3.0
+bank | p 3,9,1 12,3.5,1 21,9,1 z; l 6,12.5 6,17; l 12,12.5 12,17; l 18,12.5 18,17; l 3,20.5 21,20.5 | finance, building | institution | 0.1.0
+anchor | o 12 5.5 2.5; l 12,8 12,21; M4 13A8 8 0 0 0 20 13; l 9,11.5 15,11.5 | sea, marina | port | 0.3.0
+car | p 5,11 7,5,2 17,5,2 19,11; r 3 11 18 7 2; l 6,18 6,20; l 18,18 18,20; . 7 14.5; . 17 14.5 | drive, taxi | vehicle | 0.3.0
+bus | r 4 4 16 14; l 4,11.5 20,11.5; . 8 14.75; . 16 14.75; l 7.5,18 7.5,20.5; l 16.5,18 16.5,20.5 | public transport, travel | transit | 0.3.0
+bicycle | o 6.5 15.5 3.5; o 17.5 15.5 3.5; l 6.5,15.5 9.5,9 15,9 17.5,15.5; l 15,9 12,15.5 9.5,9; l 14,5.5 15,9 ; l 8,6 11,6 | cycling, sport | bike | 0.3.0
+plane | M12 3C13.3 3 14 4.4 14 6V10L21 14.5V16.8L14 14.7V18L16.5 19.8V21L12 19.8L7.5 21V19.8L10 18V14.7L3 16.8V14.5L10 10V6C10 4.4 10.7 3 12 3Z | flight, transport | air-freight | 0.1.0
+ship | p 3,14 21,14 18,20 6,20 z; p 7,14 7,8 17,8 17,14; l 12,8 12,4 | transport, cargo | sea-freight, boat | 0.1.0
+bed | l 3,6 3,19; M3 11H18A3 3 0 0 1 21 14V19; l 3,16 21,16 | sleep, room | hotel | 0.3.0
+utensils | l 8.5,3 8.5,21; M5.5 3V7A3 3 0 0 0 11.5 7V3; M18.5 21V3C16.3 5 15.5 8 15.5 13.5H18.5 | food, eat, menu | restaurant | 0.3.0
+coffee | M4 8.5H16V15A4 4 0 0 1 12 19H8A4 4 0 0 1 4 15Z; M16 10.5H17.5A2.5 2.5 0 0 1 17.5 15.5H16; l 8,4 8,5.5; l 12,4 12,5.5 | break, tea | cafe, cup | 0.3.0
+crosshair | o 12 12 7; *4 l 12,3 12,8 | aim, position, center map | locate-fixed | 0.3.0
+train | r 5 3 14 15 4; l 5,11 19,11; l 12,3 12,11; . 9 14.5; . 15 14.5; l 8,18 6,21; l 16,18 18,21 | rail, metro, travel | metro | 0.3.0
+luggage | r 6 7 12 13; p 9,7 9,3 15,3 15,7; l 10,11 10,16; l 14,11 14,16; l 9,20 9,21; l 15,20 15,21 | suitcase, travel, baggage | suitcase | 0.3.0
+parking | r 4 4 16 16; M10 17V7.5H13A3 3 0 0 1 13 13.5H10 | car park, garage, lot | garage | 0.3.0
+hospital | r 4 3 16 18; l 12,7 12,13; l 9,10 15,10; p 10,21 10,17,1 14,17,1 14,21 | clinic, health, medical | clinic | 0.3.0
+factory | p 3,20,2 3,4,1 7.5,4,1 7.5,11.5,0 14,8,1 14,11.5,0 21,8,1 21,20,2 z; . 8 16; . 12 16; . 16 16 | industry, plant, manufacturing | industry | 0.3.0
+tent | p 12,3,1 21.4,20,1 2.6,20,1 z; l 8,20 12,12.5 16,20 | camping, outdoor, trip | camping | 0.3.0
+education | p 12,5,1 21.5,9.5,.5 12,14,1 2.5,9.5,.5 z; M6.5 11.6V16C9 18.7 15 18.7 17.5 16V11.6; l 21,10 21,15 | school, course, learn, degree | graduation-cap, school | 0.3.0

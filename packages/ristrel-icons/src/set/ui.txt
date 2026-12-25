@@ -1,0 +1,51 @@
+menu | l 4,6 20,6; l 4,12 20,12; l 4,18 20,18 | navigation, navbar, bars | hamburger, burger | 0.1.0
+close | l 6,6 18,18; l 18,6 6,18 | cross, exit, remove | dismiss, cancel, x | 0.1.0
+plus | l 12,5 12,19; l 5,12 19,12 | create, increase | add, new | 0.1.0
+minus | l 5,12 19,12 | decrease, less | remove, subtract | 0.1.0
+circle-plus | o 12 12 9; l 12,8 12,16; l 8,12 16,12 | add, new, create | add-circle | 0.3.0
+search | o 11 11 7; l 16,16 20,20 | query, lookup | find, lens, magnifier | 0.1.0
+zoom-in | =search; l 11,8 11,14; l 8,11 14,11 | magnify, larger |  | 0.1.0
+zoom-out | =search; l 8,11 14,11 | magnify, smaller |  | 0.1.0
+filter | p 3,4,1 21,4,1 14,12.5,1 14,18 10,20.5 10,12.5,1 z | refine, narrow | funnel | 0.1.0
+filter-list | l 4,7 20,7; l 7,12 17,12; l 10,17 14,17 | refine, narrow, sort | filter-lines | 0.3.0
+sliders | l 4,8 11,8; o 14 8 3; l 17,8 20,8; l 4,16 7,16; o 10 16 3; l 13,16 20,16 | settings, range | adjust, controls | 0.1.0
+sort-ascending | l 4,6 8,6; l 4,12 10,12; l 4,18 12,18; l 17,19 17,5; l 13.5,8.5 17,5 20.5,8.5 | order, a-z | sort-up | 0.1.0
+sort-descending | l 4,6 12,6; l 4,12 10,12; l 4,18 8,18; l 17,5 17,19; l 13.5,15.5 17,19 20.5,15.5 | order, z-a | sort-down | 0.1.0
+home | p 4,10.2,1.5 12,3,1.5 20,10.2,1.5 20,21,3 4,21,3 z; p 9.5,21 9.5,14.5 14.5,14.5 14.5,21 | main, index | house, start | 0.1.0
+more-horizontal | o 5 12 .75; o 12 12 .75; o 19 12 .75 | overflow, options | ellipsis, dots | 0.1.0
+more-vertical | o 12 5 .75; o 12 12 .75; o 12 19 .75 | overflow, options | kebab | 0.1.0
+drag-handle | o 9 6 .75; o 15 6 .75; o 9 12 .75; o 15 12 .75; o 9 18 .75; o 15 18 .75 | move, grab | grip, reorder-handle | 0.1.0
+maximize | *4 p 4,9 4,4,3 9,4 | window, larger | fullscreen | 0.1.0
+minimize | *4 p 9,4 9,9,2 4,9 | window, smaller |  | 0.1.0
+window | r 3 4 18 16; l 3,9 21,9 | app, frame | browser | 0.3.0
+sidebar | r 3 4 18 16; l 9,4 9,20 | layout, drawer | panel | 0.1.0
+panel-bottom | r 3 4 18 16; l 3,15 21,15 | drawer, console | dock | 0.3.0
+layout | r 3 4 18 16; l 3,10 21,10; l 10,10 10,20 | structure, page | panes | 0.1.0
+columns | r 3 4 18 16; l 12,4 12,20 | split, two columns, side by side | split-view | 0.3.0
+kanban | r 3 4 18 16; l 8,8.5 8,15.5; l 12,8.5 12,11.5; l 16,8.5 16,13.5 | tasks, project | board | 0.3.0
+grid | r 4 4 6 6 1.5; r 14 4 6 6 1.5; r 4 14 6 6 1.5; r 14 14 6 6 1.5 | layout, cells | tiles | 0.1.0
+list | l 9.5,6 20,6; l 9.5,12 20,12; l 9.5,18 20,18; . 4.75 6; . 4.75 12; . 4.75 18 | items, rows | bullets | 0.1.0
+list-check | l 11.5,6 20,6; l 11.5,12 20,12; l 11.5,18 20,18; l 3.5,6 5.2,7.7 8.2,4.7; l 3.5,18 5.2,19.7 8.2,16.7 | tasks, checklist | todo | 0.3.0
+layers | p 12,3,1 21.4,7.8,1 12,12.6,1 2.6,7.8,1 z; l 3,12 12,16.7 21,12; l 3,16.2 12,20.9 21,16.2 | levels, depth | stack | 0.3.0
+checkbox | r 4 4 16 16 | form, option | tick-box | 0.1.0
+checkbox-checked | r 4 4 16 16; l 8,12.5 11,15.5 16.5,10 | form, selected | ticked | 0.1.0
+radio | o 12 12 9; o 12 12 3.5 | option, choice, select one | radio-button | 0.3.0
+toggle | r 3 6 18 12 6; o 15 12 2.5 | form, on-off | switch | 0.1.0
+cursor | p 4.5,4.5 20,10,1 13,13,1 10,20,1 z | mouse, select | pointer | 0.3.0
+pin | l 8,3 16,3; p 9,3 9,9.5 6,14.5 18,14.5 15,9.5 15,3; l 12,14.5 12,21 | keep, attach, fixed | pushpin | 0.3.0
+bookmark | p 6,3,3 18,3,3 18,21,1 12,16.4,1 6,21,1 z | keep, read-later | saved | 0.1.0
+link | M9 7H8A5 5 0 0 0 8 17H9; M15 7H16A5 5 0 0 1 16 17H15; l 8.5,12 15.5,12 | connect, href | chain, url | 0.1.0
+unlink | M9 7H8A5 5 0 0 0 8 17H9; M15 7H16A5 5 0 0 1 16 17H15; l 12,4 12,6; l 12,18 12,20 | disconnect, remove link | broken-link | 0.1.0
+eye | M3 12C5 8 8 6 12 6C16 6 19 8 21 12C19 16 16 18 12 18C8 18 5 16 3 12Z; o 12 12 3 | view, reveal | show | 0.1.0
+eye-off | M3 7C5 11 8 13 12 13C16 13 19 11 21 7; l 12,13 12,17; l 6.6,11.4 4.6,14.8; l 17.4,11.4 19.4,14.8 | conceal, private | hide | 0.1.0
+settings | gear 12 12 6.7 9 8; o 12 12 2.8 | options, configure | gear, cog, preferences | 0.1.0
+accessibility | o 12 5 2; M4.5 9.5C9 11.2 15 11.2 19.5 9.5; l 12,10.8 12,14; l 8,21 12,14 16,21 | inclusive, people | a11y | 0.1.0
+language | l 3.5,6 13.5,6; l 8.5,3.5 8.5,6; M11.5 6C10.5 10 8 13 4 14.5; M5.8 9C7 11.5 9 13.5 12 14.5; l 12,20.5 16,11.5 20,20.5; l 13.4,17.5 18.6,17.5 | locale, text | translate, i18n | 0.1.0
+contrast | o 12 12 9; l 12,3 12,21; l 12,8 20.06,8; l 12,12 21,12; l 12,16 20.06,16 | display, color | theme | 0.1.0
+power | l 12,3 12,11; M7.5 6.39A8 8 0 1 0 16.5 6.39 | switch, energy | on-off | 0.1.0
+wand | l 4,20 14,10; l 17.5,3 17.5,8; l 15,5.5 20,5.5; l 18.5,14 18.5,16; l 9,5 9,7 | magic, automatic, effect | magic-wand | 0.3.0
+circle-minus | o 12 12 9; l 8,12 16,12 | remove, less, collapse | remove-circle | 0.3.0
+panel-right | =sidebar~x | drawer, inspector, details | sidebar-right | 0.3.0
+checkbox-indeterminate | r 4 4 16 16; l 8,12 16,12 | partial, mixed, some selected | square-minus | 0.3.0
+cursor-text | l 12,6.5 12,17.5; M8.5 4H9.5A2.5 2.5 0 0 1 12 6.5A2.5 2.5 0 0 1 14.5 4H15.5; M8.5 20H9.5A2.5 2.5 0 0 0 12 17.5A2.5 2.5 0 0 0 14.5 20H15.5 | caret, type, input | text-cursor | 0.3.0
+scan | *4 p 4,8.5 4,4,3 8.5,4; l 4,12 20,12 | read, document, camera, reader | scanner | 0.3.0

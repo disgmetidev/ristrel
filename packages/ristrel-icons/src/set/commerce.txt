@@ -1,0 +1,30 @@
+cart | p 3,4 6,4,1 8,15.5,1 18.5,15.5,1 20.5,7.5,1 6.7,7.5; o 9.5 19.5 1; o 17 19.5 1 | shop, buy, checkout | trolley | 0.1.0
+cart-add | p 3,4 6,4,1 8,15.5,1 18.5,15.5,1 19.3,12.5; l 15,4 15,10; l 12,7 18,7; o 9.5 19.5 1; o 17 19.5 1 | shop, plus | add-to-cart | 0.1.0
+cart-remove | p 3,4 6,4,1 8,15.5,1 18.5,15.5,1 19.3,12.5; l 12,7 18,7; o 9.5 19.5 1; o 17 19.5 1 | shop, minus | remove-from-cart | 0.1.0
+bag | p 5,8,1 19,8,1 20,21,3 4,21,3 z; M8 11.5V7A4 4 0 0 1 16 7V11.5 | shop, buy | shopping-bag | 0.1.0
+basket | p 3.5,10,1 20.5,10,1 18.5,20,2 5.5,20,2 z; l 7,10 10.5,4; l 17,10 13.5,4; l 10,13.5 10,16.5; l 14,13.5 14,16.5 | shop, groceries |  | 0.1.0
+checkout | p 5,8,1 19,8,1 20,21,3 4,21,3 z; M8 8V7A4 4 0 0 1 16 7V8; l 8.5,14 11,16.5 15.5,12 | purchase, finish | pay-now | 0.1.0
+store | p 5,4,1 19,4,1 21,9 3,9 z; M3 9A3 3 0 0 0 9 9A3 3 0 0 0 15 9A3 3 0 0 0 21 9; p 5,15 5,20,2 19,20,2 19,15 | retail, market | shop, storefront | 0.1.0
+tag | p 4,4,3 12.5,4,1 20.5,12,1.5 12,20.5,1.5 4,12.5,1 z; o 8.5 8.5 .6 | price, sale | price-tag, label | 0.1.0
+discount | seal 12 12 9 8; l 14.5,9.5 9.5,14.5; . 9.3 9.3; . 14.7 14.7 | percent, sale | offer, deal | 0.1.0
+coupon | M6 5H18A3 3 0 0 1 21 8V9.5A2.5 2.5 0 0 0 21 14.5V16A3 3 0 0 1 18 19H6A3 3 0 0 1 3 16V14.5A2.5 2.5 0 0 0 3 9.5V8A3 3 0 0 1 6 5Z; l 14,9 14,10; l 14,14 14,15 | code, discount | voucher, promo | 0.1.0
+gift | r 3 8 18 4 1; p 5,12 5,21,3 19,21,3 19,12; l 12,8 12,21; M12 8C10.5 4.5 9 3 7.5 3A2.5 2.5 0 0 0 7.5 8; M12 8C13.5 4.5 15 3 16.5 3A2.5 2.5 0 0 1 16.5 8 | reward, box | present | 0.1.0
+compare | l 12,3 12,21; p 8.5,5 3,5,3 3,19,3 8.5,19; p 15.5,5 21,5,3 21,19,3 15.5,19 | difference, side by side | versus | 0.1.0
+review | =message; l 8.5,10 11,12.5 15.5,8 | rating, opinion | feedback, comment | 0.1.0
+barcode | l 4,5 4,19; l 8,5 8,15; l 12,5 12,15; l 16,5 16,15; l 20,5 20,19; l 8,19 16,19 | scan, product |  | 0.1.0
+qr-code | r 4 4 6 6 1.5; r 14 4 6 6 1.5; r 4 14 6 6 1.5; . 14.5 14.5; . 19.5 14.5; . 17 17; . 14.5 19.5; . 19.5 19.5 | scan, product | qr | 0.1.0
+invoice | =file; l 9,8.5 10.5,8.5; r 8.5 12.5 7 5 1 | document, payment | bill | 0.1.0
+receipt | M5 20.5V6A3 3 0 0 1 8 3H16A3 3 0 0 1 19 6V20.5L16.67 18.8L14.33 20.5L12 18.8L9.67 20.5L7.33 18.8Z; l 9,8 15,8; l 9,12 15,12 | proof, purchase | ticket | 0.1.0
+credit-card | r 3 5 18 14; l 3,10 21,10; l 7,15 10,15 | payment, bank | debit-card | 0.1.0
+card-check | p 11,19 3,19,3 3,5,3 21,5,3 21,11.5; l 3,10 21,10; l 14,17 16.5,19.5 21,15 | padlock, safe | secure-payment, payment-confirmed | 0.1.0
+wallet | r 3 8 18 12; p 3,11 3,4,3 17,4,1.5 17,8; o 16.5 14 .6 | money, payment | purse | 0.1.0
+banknote | r 3 6 18 12; o 12 12 2.5; . 6.5 12; . 17.5 12 | money, currency | cash | 0.1.0
+coin | o 12 12 9; =dollar-mark | currency, cash | money | 0.1.0
+coins | o 9 9 6; M17.9 9.7A6 6 0 1 1 9.7 17.9 | currency, savings | money-stack | 0.1.0
+dollar | l 12,3 12,21; M17 8.4C16.4 6.6 14.6 5.6 12 5.6C9 5.6 7 6.8 7 8.8C7 13.4 17 10.6 17 15.2C17 17.2 15 18.4 12 18.4C9.4 18.4 7.4 17.4 7 15.6 | currency, price, money | usd | 0.3.0
+euro | M18.8 6A7.5 7.5 0 1 0 18.8 18; l 5,10.2 14.5,10.2; l 5,13.8 14.5,13.8 | currency, price, money | eur | 0.3.0
+pound | M16.8 7A4.3 4.3 0 0 0 8.5 8.3V16C8.5 18 7.6 19.3 6 20H18; l 6,13 14,13 | currency, price, money | gbp | 0.3.0
+yen | l 6,4 12,12 18,4; l 12,12 12,20; l 7,12 17,12; l 7,16 17,16 | currency, price, money | jpy, yuan | 0.3.0
+currency-exchange | =refresh; =dollar-small | rate, swap | convert-money | 0.1.0
+refund | =rotate-left; =dollar-small | return, payment | money-back | 0.1.0
+scale | l 12,3 12,21; l 8,21 16,21; l 5.5,6 18.5,6; M3 13L6 6L9 13; M3 13A3 3 0 0 0 9 13Z; M15 13L18 6L21 13; M15 13A3 3 0 0 0 21 13Z | justice, balance, weigh | legal, law | 0.3.0

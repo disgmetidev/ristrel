@@ -1,0 +1,25 @@
+text | l 5,7.5 5,5 19,5 19,7.5; l 12,5 12,19; l 9,19 15,19 | content, letters | type | 0.1.0
+heading | l 6,5 6,19; l 18,5 18,19; l 6,12 18,12 | h1, section | title | 0.3.0
+bold | M7 5H13A3.5 3.5 0 0 1 13 12H7Z; M7 12H14A3.5 3.5 0 0 1 14 19H7Z | text, format |  | 0.1.0
+italic | l 10.5,5 18,5; l 6,19 13.5,19; l 14.5,5 9.5,19 | text, format |  | 0.1.0
+underline | M7 4V10.5A5 5 0 0 0 17 10.5V4; l 6,20 18,20 | text, format |  | 0.1.0
+strikethrough | M16.8 7.8C16.2 5.7 14.5 4.5 12 4.5C9 4.5 7 6 7 8.3C7 10.2 8.2 11.3 10 12; l 4,12 20,12; M15.5 12C16.6 12.9 17 14 17 15.4C17 18 15 19.5 12 19.5C9.2 19.5 7.4 18.3 6.8 16 | delete, crossed out, cancel | strike | 0.3.0
+font-size | l 3,19 7.5,6 12,19; l 4.7,14 10.3,14; l 15,19 18,11 21,19; l 16,16.2 20,16.2 | letter, bigger, smaller | text-size | 0.3.0
+align-left | l 4,6 20,6; l 4,12 13,12; l 4,18 17,18 | text, paragraph |  | 0.1.0
+align-center | l 4,6 20,6; l 7.5,12 16.5,12; l 5.5,18 18.5,18 | text, paragraph |  | 0.1.0
+align-right | =align-left~x | text, paragraph |  | 0.1.0
+align-justify | l 4,4.5 20,4.5; l 4,9.5 20,9.5; l 4,14.5 20,14.5; l 4,19.5 20,19.5 | paragraph, full width, lines | justify | 0.3.0
+list-ordered | l 10.5,6 20,6; l 10.5,12 20,12; l 10.5,18 20,18; l 4.2,5.2 5.7,4 5.7,9; M4.2 15.7A1.6 1.6 0 0 1 7.3 16.1C7.3 17.4 4.4 18.4 4.2 20H7.4 | items, steps | numbered-list | 0.1.0
+indent | l 4,5 20,5; l 11.5,12 20,12; l 4,19 20,19; l 4,9 7,12 4,15 | nest, tab, right | increase-indent | 0.3.0
+outdent | l 4,5 20,5; l 11.5,12 20,12; l 4,19 20,19; l 7,9 4,12 7,15 | unnest, tab, left | decrease-indent | 0.3.0
+quote | M10 6.5C6 8 4 10.5 4 14.5; o 7 14.5 3; M20 6.5C16 8 14 10.5 14 14.5; o 17 14.5 3 | citation, testimonial | blockquote | 0.3.0
+edit | p 4,20,1 4,16,.5 16,4,1.5 20,8,1.5 8,20,.5 z; l 13,7 17,11 | change, modify | pencil, write | 0.1.0
+compose | p 11,5 4,5,3 4,20,3 19,20,3 19,13; p 10,14,.5 10,11,.5 18,3,1.5 21,6,1.5 13,14,.5 z | write, new post, edit | edit-box | 0.3.0
+eraser | p 8.5,20 3.5,15,1.5 14.5,4,1.5 20.5,10,1.5 10.5,20; l 20,20 8.5,20; l 9,9.5 15,15.5 | clear, rubber, remove format | clear-format | 0.3.0
+brush | p 20.5,3.5,.5 13.6,14,0 10,10.4,0 z; M10 10.4C6 11.4 7 17 3.5 18.8C7.5 21.4 14.4 19.5 13.6 14 | style, art | paint | 0.3.0
+palette | M12 3A9 9 0 0 0 12 21C13.6 21 14.2 19.9 13.8 18.6C13.3 16.9 14.3 15.5 16 15.5H18A3 3 0 0 0 21 12.5C21 7 17 3 12 3Z; . 7.5 12.5; . 9.5 8; . 14.5 7.8 | color, paint, theme | colors | 0.3.0
+crop | p 7,3 7,17 21,17; p 3,7 17,7 17,21 | resize, picture | trim | 0.3.0
+scissors | o 6 6.5 3; o 6 17.5 3; l 8.2,8.5 20,19; l 8.2,15.5 20,5 | trim, clip | cut | 0.3.0
+paragraph | l 13,4 13,20; l 17.5,4 17.5,20; M19.5 4H9.5A4.5 4.5 0 0 0 9.5 13H13 | pilcrow, block, line break | pilcrow | 0.3.0
+superscript | l 4,8 12,19; l 12,8 4,19; M15.6 5.4A2.1 2.1 0 0 1 19.8 5.6C19.8 7.4 15.8 8.6 15.6 10.6H20 | exponent, power, footnote | exponent | 0.3.0
+ruler | =ruler-flat~-45 | measure, size, spacing | measure | 0.3.0

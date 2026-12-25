@@ -1,77 +1,112 @@
-// Builds dist/ from src/: individual SVG files, one sprite, an ES module, type declarations and icons.json.
-// Everything is generated from src/icons/*.svg and src/catalog.json; nothing in dist/ is written by hand.
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+// Draws the set of src/ and writes dist/: SVG files, sprite, metadata, modules and types.
+import { writeReadme } from './readme.mjs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { check } from '../src/check.js';
+import { svg } from '../src/render.js';
+import { CATEGORIES, exportName, former, load } from '../src/set.js';
+import { sprite } from '../src/sprite.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const at = (...parts) => resolve(root, ...parts);
 const { version } = JSON.parse(readFileSync(at('package.json'), 'utf8'));
-const catalog = JSON.parse(readFileSync(at('src/catalog.json'), 'utf8'));
-const SINCE = '0.1.0';
 
-const camel = (name) => name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()) + 'Icon';
-const pathOf = (name) => readFileSync(at('src/icons', `${name}.svg`), 'utf8').match(/<path(?: fill="currentColor")? d="([^"]+)"\/>/)[1];
-
-const files = readdirSync(at('src/icons')).map((f) => f.replace(/\.svg$/, '')).sort();
-const names = catalog.icons.map((i) => i.name);
-const problems = [];
-for (const n of names) if (!files.includes(n)) problems.push(`${n}: in the catalog, no drawing`);
-for (const n of files) if (!names.includes(n)) problems.push(`${n}: drawn, not in the catalog`);
-const taken = new Map(names.map((n) => [n, n]));
-for (const i of catalog.icons) {
-  if (!catalog.categories.some((c) => c.id === i.category)) problems.push(`${i.name}: unknown category ${i.category}`);
-  if (!i.tags?.length) problems.push(`${i.name}: no tags`);
-  for (const a of i.aliases ?? []) {
-    if (taken.has(a)) problems.push(`${i.name}: alias ${a} is also ${taken.get(a)}`);
-    taken.set(a, i.name);
-  }
-}
+const set = load();
+const problems = check(set, former);
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 
-const icons = catalog.icons.map((i) => ({ name: i.name, category: i.category, tags: i.tags, aliases: i.aliases ?? [], since: i.since ?? SINCE, export: camel(i.name), ...(i.filled ? { filled: true } : {}), path: pathOf(i.name) }));
+const icons = set.map(({ name, category, tags, aliases, since, path, solid }) => ({ name, category, tags, aliases, variants: solid ? ['outline', 'solid'] : ['outline'], since, export: exportName(name), path, ...(solid ? { solid } : {}) }));
+const byName = new Map(icons.map((i) => [i.name, i]));
+// Everything that has a drawing: the icons, their solid variants and the names of before 0.3.0.
+const entries = [
+  ...icons.map((i) => ({ id: i.name, path: i.path })),
+  ...icons.filter((i) => i.solid).map((i) => ({ id: `${i.name}-solid`, solid: i.solid })),
+  ...Object.entries(former).map(([id, [name, variant]]) => ({ id, former: name, ...(variant === 'solid' ? { solid: byName.get(name).solid } : { path: byName.get(name).path }) })),
+];
+const value = (e) => (e.solid ? `{ solid: '${e.solid}' }` : `'${e.path}'`);
+const file = (e) => svg(e.solid ? e : e.path) + '\n';
 
 rmSync(at('dist'), { recursive: true, force: true });
-mkdirSync(at('dist/svg'), { recursive: true });
-for (const { name } of icons) writeFileSync(at('dist/svg', `${name}.svg`), readFileSync(at('src/icons', `${name}.svg`)));
+for (const folder of ['svg/solid', 'icons']) mkdirSync(at('dist', folder), { recursive: true });
+for (const i of icons) {
+  writeFileSync(at('dist/svg', `${i.name}.svg`), file({ path: i.path }));
+  if (i.solid) writeFileSync(at('dist/svg/solid', `${i.name}.svg`), file({ solid: i.solid }));
+}
+for (const e of entries.filter((x) => x.former)) writeFileSync(at('dist/svg', `${e.id}.svg`), file(e));
+for (const e of entries) writeFileSync(at('dist/icons', `${e.id}.js`), `export default ${value(e)};\n`);
 
-// The symbols carry the stroke settings that never change. The width comes from the element that uses them
-// (css/icons.css, or a stroke-width attribute), so one sprite serves every width.
-writeFileSync(at('dist/sprite.svg'), `<svg xmlns="http://www.w3.org/2000/svg">\n${icons.map((i) => `<symbol id="${i.name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"><path${i.filled ? ' fill="currentColor"' : ''} d="${i.path}"/></symbol>`).join('\n')}\n</svg>\n`);
+writeFileSync(at('dist/sprite.svg'), sprite(entries));
+writeFileSync(at('dist/icons.json'), JSON.stringify({ version, categories: CATEGORIES, former, icons }, null, 1) + '\n');
 
-writeFileSync(at('dist/icons.json'), JSON.stringify({ version, categories: catalog.categories, icons }, null, 1) + '\n');
+const note = '// Generated by scripts/build.mjs.';
+copyFileSync(at('src/render.js'), at('dist/render.js'));
+writeFileSync(at('dist/index.js'), `${note} Each icon is a constant, so a bundler keeps only the ones imported.
+export { svg } from './render.js';
+${entries.map((e) => `export const ${exportName(e.id)} = ${value(e)};`).join('\n')}
+`);
+const solids = icons.filter((i) => i.solid);
+const lead = Object.fromEntries([...Object.entries(former).map(([old, [name, variant]]) => [old, variant === 'solid' ? `${name}-solid` : name]), ...icons.flatMap((i) => i.aliases.map((a) => [a, i.name]))]);
+writeFileSync(at('dist/all.js'), `${note} The whole set, found by name. It loads every icon.
+import { svg as render } from './render.js';
+export const icons = {
+${icons.map((i) => `  '${i.name}': '${i.path}',`).join('\n')}
+};
+export const solid = {
+${solids.map((i) => `  '${i.name}': '${i.solid}',`).join('\n')}
+};
+export const aliases = ${JSON.stringify(lead)};
 
-writeFileSync(at('dist/index.js'), `// Generated by scripts/build.mjs. Each icon is its path data, so a bundler keeps only the ones imported.
-${icons.map((i) => `export const ${i.export} = '${i.path}';`).join('\n')}
-
-const escape = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/**
- * Returns the markup of an icon. Without a title the icon is decorative and hidden from assistive technology.
- * With a title it is an image named by that text.
- */
-export function svg(path, { size, stroke = 2, title, className, filled = false } = {}) {
-  const box = size === undefined ? '' : \` width="\${size}" height="\${size}"\`;
-  const cls = className === undefined ? '' : \` class="\${escape(className)}"\`;
-  const label = title === undefined ? ' aria-hidden="true" focusable="false"' : ' role="img"';
-  const inner = title === undefined ? '' : \`<title>\${escape(title)}</title>\`;
-  return \`<svg xmlns="http://www.w3.org/2000/svg"\${cls}\${box} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="\${stroke}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"\${label}>\${inner}<path\${filled ? ' fill="currentColor"' : ''} d="\${path}"/></svg>\`;
+/** The markup of the icon with that name, alias or former name. variant: 'solid' draws the filled one. */
+export function svg(name, { variant = 'outline', ...options } = {}) {
+  const has = (set, key) => Object.hasOwn(set, key);
+  let key = has(icons, name) || !has(aliases, name) ? name : aliases[name];
+  let filled = variant === 'solid';
+  if (!has(icons, key) && key.endsWith('-solid')) { key = key.slice(0, -6); filled = true; }
+  if (!has(filled ? solid : icons, key)) throw new Error(\`ristrel-icons: no \${filled ? 'solid ' : ''}icon called \${name}\`);
+  return render(filled ? { solid: solid[key] } : icons[key], options);
 }
 `);
 
-writeFileSync(at('dist/index.d.ts'), `${icons.map((i) => `export declare const ${i.export}: string;`).join('\n')}
-
+const union = (list) => list.map((n) => `'${n}'`).join(' | ');
+writeFileSync(at('dist/render.d.ts'), `/** Path data of an outline icon. */
+export type OutlineIcon = string;
+/** Path data of a solid icon. */
+export interface SolidIcon { readonly solid: string }
 export interface SvgOptions {
-  /** Width and height in pixels. Leave out to size the icon with CSS. */
-  size?: number;
-  /** Stroke width in the 24 unit grid. Default 2. */
+  /** Width and height, in pixels or any CSS length. Leave out to size the icon with CSS. */
+  size?: number | string;
+  /** Stroke width in the 24 unit grid. Default 1.5. A solid icon has no stroke. */
   stroke?: number;
   /** Accessible name. Leave out for a decorative icon. */
   title?: string;
   className?: string;
-  /** Fill the shape with the text color. Use it for the icons whose filled is true in icons.json. */
-  filled?: boolean;
 }
-export declare function svg(path: string, options?: SvgOptions): string;
+export declare function svg(icon: OutlineIcon | SolidIcon, options?: SvgOptions): string;
 `);
-console.log(`${icons.length} icons, version ${version}, dist/ written`);
+writeFileSync(at('dist/names.d.ts'), `export type IconName = ${union(icons.map((i) => i.name))};
+export type SolidIconName = ${union(solids.map((i) => i.name))};
+export type IconAlias = ${union(Object.keys(lead))};
+export type IconCategory = ${union(CATEGORIES.map((c) => c.id))};
+`);
+writeFileSync(at('dist/index.d.ts'), `import type { SolidIcon } from './render.js';
+export { svg } from './render.js';
+export type { OutlineIcon, SolidIcon, SvgOptions } from './render.js';
+export type { IconName, SolidIconName, IconAlias, IconCategory } from './names.js';
+${entries.map((e) => `${e.former ? `/** @deprecated Use ${exportName(e.solid ? `${e.former}-solid` : e.former)}. */\n` : ''}export declare const ${exportName(e.id)}: ${e.solid ? 'SolidIcon' : 'string'};`).join('\n')}
+`);
+writeFileSync(at('dist/all.d.ts'), `import type { SvgOptions } from './render.js';
+import type { IconAlias, IconName, SolidIconName } from './names.js';
+export type { IconAlias, IconName, SolidIconName, SvgOptions };
+export declare const icons: Readonly<Record<IconName, string>>;
+export declare const solid: Readonly<Record<SolidIconName, string>>;
+export declare const aliases: Readonly<Record<IconAlias, string>>;
+export declare function svg(name: SolidIconName, options: SvgOptions & { variant: 'solid' }): string;
+export declare function svg(name: IconName | IconAlias | \`\${SolidIconName}-solid\`, options?: SvgOptions & { variant?: 'outline' }): string;
+`);
+writeFileSync(at('dist/icon.d.ts'), `import type { SolidIcon } from './render.js';
+declare const icon: string & SolidIcon;
+export default icon;
+`);
+writeReadme();
+console.log(`${icons.length} icons, ${solids.length} solid variants, version ${version}, dist/ written`);

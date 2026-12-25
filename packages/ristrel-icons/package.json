@@ -1,13 +1,22 @@
 {
   "name": "@disgmetidev/ristrel-icons",
-  "version": "0.2.0",
-  "description": "Outline icons for Ristrel: 24 by 24, only horizontal, vertical and 45 degree lines, as SVG files, a sprite and an ES module.",
+  "version": "0.3.0",
+  "description": "Outline icons with solid variants for Ristrel, and usable on their own: SVG files, a sprite, an ES module and a small stylesheet, with no dependencies.",
   "keywords": [
     "icons",
+    "icon-set",
     "svg",
+    "svg-icons",
     "sprite",
-    "ristrel",
-    "outline-icons"
+    "svg-sprite",
+    "outline-icons",
+    "solid-icons",
+    "ui-icons",
+    "currentcolor",
+    "tree-shakeable",
+    "no-dependencies",
+    "accessible-icons",
+    "ristrel"
   ],
   "author": "disgmetidev",
   "license": "MIT",
@@ -22,10 +31,28 @@
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "style": "./css/icons.css",
+  "jsdelivr": "./dist/sprite.svg",
+  "unpkg": "./dist/sprite.svg",
+  "bin": {
+    "ristrel-icons": "scripts/cli.mjs"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./all": {
+      "types": "./dist/all.d.ts",
+      "default": "./dist/all.js"
+    },
+    "./render": {
+      "types": "./dist/render.d.ts",
+      "default": "./dist/render.js"
+    },
+    "./icons/*": {
+      "types": "./dist/icon.d.ts",
+      "default": "./dist/icons/*.js"
     },
     "./css": "./css/icons.css",
     "./sprite.svg": "./dist/sprite.svg",
@@ -36,12 +63,14 @@
   "files": [
     "dist",
     "css",
+    "scripts/cli.mjs",
+    "src/sprite.js",
     "ICON-DESIGN.md",
     "CHANGELOG.md"
   ],
   "scripts": {
-    "validate": "node scripts/validate.mjs",
-    "build": "node scripts/validate.mjs && node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "sheets": "node scripts/sheets.mjs",
     "prepack": "npm run build"
   }
 }

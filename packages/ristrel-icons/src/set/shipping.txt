@@ -1,0 +1,9 @@
+box | p 12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5 z; l 4.4,7.7 12,12 19.6,7.7; l 12,12 12,20.6; l 8,5.3 16,9.7 | delivery, product | package, parcel | 0.1.0
+boxes | r 8 4 8 8 1.5; r 4 12 8 8 1.5; r 12 12 8 8 1.5 | inventory, delivery | packages, stock | 0.1.0
+package-check | =parcel; l 8.5,14.5 11,17 15.5,12.5 | box, done | delivered | 0.1.0
+package-open | p 5,11 5,20,3 19,20,3 19,11; l 5,11 19,11; l 5,11 3,6.5; l 19,11 21,6.5; l 12,8 12,3; l 9.5,5.5 12,3 14.5,5.5 | box, unpack | unbox | 0.1.0
+return | =parcel; l 10,11.5 7,14.5 10,17.5; l 7,14.5 17,14.5 | refund, package | send-back | 0.1.0
+delivery-clock | p 10,20 3,20,3 3,8 6,4 18,4 21,8,1 21,10.5; l 3,8 21,8; o 17 17 4; l 17,15.3 17,17 18.3,17.8 | time, shipping | eta | 0.1.0
+truck | p 5,17.5 3,17.5 3,5 14,5 14,17.5; p 14,9 18,9 21,12.5 21,17.5 19,17.5; o 7 17.5 2; o 17 17.5 2; l 9,17.5 15,17.5 | shipping, transport | delivery, van | 0.1.0
+warehouse | p 3,21 3,9 12,4 21,9 21,21; p 8,21 8,13 16,13 16,21; l 8,17 16,17 | stock, building | depot, storage | 0.1.0
+tracking | o 6 6 2.5; o 6 18 2.5; l 6,8.5 6,15.5; l 12,6 20,6; l 12,10 16,10; l 12,18 20,18 | status, delivery | track-order | 0.1.0

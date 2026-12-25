@@ -1,0 +1,15 @@
+{
+  "star-filled": ["star", "solid"],
+  "favorite": ["heart", "outline"],
+  "visible": ["eye", "outline"],
+  "hidden": ["eye-off", "outline"],
+  "profile": ["user-circle", "outline"],
+  "address": ["contacts", "outline"],
+  "life": ["heart-pulse", "outline"],
+  "mana": ["potion", "outline"],
+  "sale": ["discount", "outline"],
+  "card": ["credit-card", "outline"],
+  "offline": ["cloud-off", "outline"],
+  "tools": ["wrench", "outline"],
+  "screen": ["monitor", "outline"]
+}

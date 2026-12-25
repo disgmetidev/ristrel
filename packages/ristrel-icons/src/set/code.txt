@@ -1,0 +1,24 @@
+code | l 8,7 3,12 8,17; l 16,7 21,12 16,17; l 13.5,5 10.5,19 | programming, brackets | source | 0.1.0
+braces | M9 4A3 3 0 0 0 6 7V9A3 3 0 0 1 3 12A3 3 0 0 1 6 15V17A3 3 0 0 0 9 20; M15 4A3 3 0 0 1 18 7V9A3 3 0 0 0 21 12A3 3 0 0 0 18 15V17A3 3 0 0 1 15 20 | object, css, curly | curly-braces, json | 0.3.0
+brackets | p 8.5,4 4,4 4,20 8.5,20; p 15.5,4 20,4 20,20 15.5,20 | square, code | array | 0.3.0
+terminal | r 3 4 18 16; l 7,9 10,12 7,15; l 13,15 17,15 | command, line | console, shell | 0.1.0
+branch | o 6 6 3; o 6 18 3; o 18 6 3; l 6,9 6,15; M18 9V10A3 3 0 0 1 15 13H6 | version, code |  | 0.1.0
+fork | o 6 6 3; o 18 6 3; o 12 18 3; M6 9A3 3 0 0 0 9 12H15A3 3 0 0 0 18 9; l 12,12 12,15 | git, copy, repository | git-fork | 0.3.0
+merge | o 6 6 3; o 6 18 3; o 18 15 3; l 6,9 6,15; M6 9C6 13 10 15 15 15 | git, join, combine | git-merge | 0.3.0
+pull-request | o 6 6 3; o 6 18 3; l 6,9 6,15; o 18 18 3; M18 15V9A3 3 0 0 0 15 6H12; l 15,3 12,6 15,9 | git, review, change | merge-request | 0.3.0
+commit | o 12 12 4; l 3,12 8,12; l 16,12 21,12 | git, change, version, node | git-commit | 0.3.0
+bug | r 7 9 10 12 5; M9 10V7A3 3 0 0 1 15 7V10; l 3,14.5 7,14.5; l 17,14.5 21,14.5; l 4,8 8,11; l 20,8 16,11; l 4,21 7.76,18.65; l 20,21 16.24,18.65 | defect, debug | issue | 0.1.0
+database | e 12 6 8 3; M4 6V18C4 19.7 7.6 21 12 21C16.4 21 20 19.7 20 18V6; M4 12C4 13.7 7.6 15 12 15C16.4 15 20 13.7 20 12 | storage, records | data-store | 0.1.0
+server | r 3 4 18 6.5 2; r 3 13.5 18 6.5 2; . 7 7.25; . 7 16.75; l 14,7.25 17,7.25; l 14,16.75 17,16.75 | machine, network | host | 0.1.0
+cpu | r 6 6 12 12; r 10 10 4 4 1; *4 l 9.5,3 9.5,6; *4 l 14.5,3 14.5,6 | hardware, computer, performance | processor, chip | 0.3.0
+hash | l 4.5,9 20,9; l 4,15 19.5,15; l 10,4 8,20; l 16,4 14,20 | number, channel, topic | hashtag | 0.3.0
+robot | r 4 8 16 12; l 12,4.5 12,8; o 12 3.9 .6; . 9 13; . 15 13; l 9.5,16.5 14.5,16.5 | ai, assistant, automation | bot | 0.3.0
+sparkles | M10 6C10.6 11 12 12.4 17 13C12 13.6 10.6 15 10 20C9.4 15 8 13.6 3 13C8 12.4 9.4 11 10 6Z; l 18.5,3 18.5,8; l 16,5.5 21,5.5 | new, magic, clean | ai | 0.3.0
+wrench | M16.5 3.4L13.8 6.2V10.2H17.8L20.6 7.5A5.5 5.5 0 0 1 13.4 14.1L7.4 20.1A2.47 2.47 0 0 1 3.9 16.6L9.9 10.6A5.5 5.5 0 0 1 16.5 3.4Z | fix, maintenance | toolbox, repair | 0.1.0
+flask | l 8.5,3 15.5,3; p 10,3 10,9,1 4.2,21,2.5 19.8,21,2.5 14,9,1 14,3; l 7.1,15 16.9,15 | test, beta | experiment, lab | 0.3.0
+rocket | M12 3C16 6 17 10.5 16 16H8C7 10.5 8 6 12 3Z; o 12 10 1.6; p 7.7,12 4.5,15.5 4.5,19.5,.5 8,16; p 16.3,12 19.5,15.5 19.5,19.5,.5 16,16; l 12,19 12,21 | launch, start, fast | launch-rocket, deploy | 0.3.0
+idea | M9 17C9 14.6 6 13 6 9A6 6 0 0 1 18 9C18 13 15 14.6 15 17Z; l 10,21 14,21 | light, suggestion | bulb, tip | 0.1.0
+puzzle | M5 8H8.6A2.6 2.6 0 1 1 13.4 8H17V11.6A2.6 2.6 0 1 1 17 16.4V20H5Z | game, logic | piece | 0.1.0
+command | r 9 9 6 6 0; *4 M9 9H6A3 3 0 1 1 9 6Z | key, keyboard | shortcut | 0.3.0
+asterisk | *3 l 12,5 12,19 | wildcard, required, glob | wildcard | 0.3.0
+workflow | r 3 3 7 7 2; r 14 14 7 7 2; p 6.5,10 6.5,17.5,3 14,17.5 | flow, pipeline, automation | flow | 0.3.0
