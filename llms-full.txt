@@ -1,6 +1,6 @@
-# Ristrel 0.9.0: vocabulary for AIs
+# Ristrel 0.10.0: vocabulary for AIs
 
-> Everything the stylesheets of @disgmetidev/ristrel 0.9.0 expose, generated from the build. A name that is not in this file does not exist.
+> Everything the stylesheets of @disgmetidev/ristrel 0.10.0 expose, generated from the build. A name that is not in this file does not exist.
 
 ## Rules
 
@@ -22,7 +22,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -36,7 +36,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -71,23 +71,23 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 
 Link only these. Each is a stylesheet except where it says otherwise. Load the core first, then the optional files, or load `ristrel-all.min.css` alone.
 
-- `dist/ristrel.css` (9,589 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel.css
-- `dist/ristrel.min.css` (7,136 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel.min.css
-- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-utilities.min.css
-- `dist/ristrel-primitives.min.css` (1,529 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-primitives.min.css
-- `dist/ristrel-columns.min.css` (933 B gzip): Columns, spans, starts and order by size. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-columns.min.css
-- `dist/ristrel-labels.min.css` (1,280 B gzip): Badge, pill, rating, icon. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-labels.min.css
-- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-surfaces.min.css
-- `dist/ristrel-overlay.min.css` (1,056 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-overlay.min.css
-- `dist/ristrel-patterns.min.css` (3,086 B gzip): Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-patterns.min.css
-- `dist/ristrel-extras.min.css` (802 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-extras.min.css
-- `dist/ristrel-screens.min.css` (2,902 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-screens.min.css
-- `dist/ristrel-interactive.min.css` (2,344 B gzip): Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-interactive.min.css
-- `dist/ristrel-motion.min.css` (786 B gzip): Hover effects, transitions, entry of blocks, dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-motion.min.css
-- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-themes.min.css
-- `dist/ristrel-all.min.css` (20,416 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css
-- `behavior/index.js` (385 B gzip): The entry of the optional behavior: it imports the modules beside it. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js
-- `tokens/tokens.json` (1,147 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/tokens/tokens.json
+- `dist/ristrel.css` (9,589 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel.css
+- `dist/ristrel.min.css` (7,136 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,529 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-columns.min.css` (933 B gzip): Columns, spans, starts and order by size. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-columns.min.css
+- `dist/ristrel-labels.min.css` (1,429 B gzip): Badge, pill, rating, icon. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (1,056 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (3,128 B gzip): Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-extras.min.css` (802 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-extras.min.css
+- `dist/ristrel-screens.min.css` (3,115 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-screens.min.css
+- `dist/ristrel-interactive.min.css` (2,344 B gzip): Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-interactive.min.css
+- `dist/ristrel-motion.min.css` (786 B gzip): Hover effects, transitions, entry of blocks, dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-motion.min.css
+- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (20,776 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css
+- `behavior/index.js` (385 B gzip): The entry of the optional behavior: it imports the modules beside it. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js
+- `tokens/tokens.json` (1,147 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/tokens/tokens.json
 
 ## What to use for what
 
@@ -198,12 +198,15 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-hide-md-up`: Utility: hidden when the window matches (min-width: 48rem).
 - `rl-hide-sm-down`: Utility: hidden when the window matches (max-width: calc(36rem - 0.01rem)).
 - `rl-hide-sm-up`: Utility: hidden when the window matches (min-width: 36rem).
-- `rl-icon`: An inline svg of 24 by 24 drawn as an outline in the color of the text. data-rl-size 16, 20, 24, 32 or text. In ristrel-labels.min.css.
+- `rl-icon`: An inline svg of 24 by 24 drawn as an outline in the color of the text. data-rl-size sm, md, lg, xl or text; data-rl-stroke thin or bold. In ristrel-labels.min.css.
 - `rl-icon-button`: On an rl-button that holds only an rl-icon: a square of 44 px. Needs an aria-label. In ristrel-labels.min.css.
 - `rl-icon-grid`: A grid of rl-icon-tile. In ristrel-screens.min.css.
 - `rl-icon-link`: A link that holds an svg and text, side by side.
+- `rl-icon-preview`: A large drawing of an icon over a list of the same icon in several sizes. In ristrel-screens.min.css.
+- `rl-icon-range`: An rl-field with a range input that shares a row with others. In ristrel-screens.min.css.
 - `rl-icon-tile`: A button or link with an icon over its name. aria-pressed marks the chosen one. In ristrel-screens.min.css.
 - `rl-input`: The outline of a native input, select or textarea.
+- `rl-inspector`: The details of what is chosen in a list: a panel that stays beside it, and a sheet at the foot of a window under 64rem. In ristrel-screens.min.css.
 - `rl-item`: A picture beside its text at any width: a story, a dish, a person. The picture is the first child. data-rl-size large for a wider picture. In ristrel-patterns.min.css.
 - `rl-items-center`: Utility: align-items: center.
 - `rl-items-end`: Utility: align-items: flex-end.
@@ -339,10 +342,11 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `data-rl-scroll-for`: On a button with `data-rl-scroll`: the `id` of the `rl-scroll-row` to move.
 - `data-rl-shape` (`large`, `pill`): large or pill on rl-surface: the corner radius.
 - `data-rl-side` (`bottom`, `end`, `start`): start or end on rl-dialog, and on the nav[popover] of rl-header: a side panel on that side. bottom on rl-tooltip.
-- `data-rl-size` (`16`, `20`, `24`, `32`, `full`, `large`, `small`, `text`, `tight`): small or large on rl-button, rl-avatar and others: a smaller or larger step. small or tight on rl-band: less space above and below. small, large or full on rl-dialog: its width.
+- `data-rl-size` (`16`, `20`, `24`, `32`, `full`, `large`, `lg`, `md`, `sm`, `small`, `text`, `tight`, `xl`): small or large on rl-button, rl-avatar and others: a smaller or larger step. small or tight on rl-band: less space above and below. small, large or full on rl-dialog: its width. sm, md, lg, xl or text on rl-icon: 16, 20, 24 or 32 px, or the size of the text.
 - `data-rl-span` (`1`, `10`, `11`, `12`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `full`, `lg:1`, `lg:10`, `lg:11`, `lg:12`, `lg:2`, `lg:3`, `lg:4`, `lg:5`, `lg:6`, `lg:7`, `lg:8`, `lg:9`, `md:1`, `md:10`, `md:11`, `md:12`, `md:2`, `md:3`, `md:4`, `md:5`, `md:6`, `md:7`, `md:8`, `md:9`, `sm:1`, `sm:10`, `sm:11`, `sm:12`, `sm:2`, `sm:3`, `sm:4`, `sm:5`, `sm:6`, `sm:7`, `sm:8`, `sm:9`): On a child of rl-grid: 2 makes it two columns wide and full the whole row, from 40rem of its container. In a grid with data-rl-cols it is a list by size, such as "12 md:6 lg:4".
 - `data-rl-spy`: On a nav of links to ids: the behavior module marks the link of the section in view with aria-current.
 - `data-rl-start` (`1`, `10`, `11`, `12`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `lg:1`, `lg:10`, `lg:11`, `lg:12`, `lg:2`, `lg:3`, `lg:4`, `lg:5`, `lg:6`, `lg:7`, `lg:8`, `lg:9`, `md:1`, `md:10`, `md:11`, `md:12`, `md:2`, `md:3`, `md:4`, `md:5`, `md:6`, `md:7`, `md:8`, `md:9`, `sm:1`, `sm:10`, `sm:11`, `sm:12`, `sm:2`, `sm:3`, `sm:4`, `sm:5`, `sm:6`, `sm:7`, `sm:8`, `sm:9`): On a child of a grid with data-rl-cols: the column it starts at, such as "md:3". It leaves the columns before it empty.
+- `data-rl-stroke` (`bold`, `thin`): thin or bold on rl-icon: a line of 1 or 2 units instead of 1.5.
 - `data-rl-surface` (`glass`): glass on rl-surface: a translucent panel.
 - `data-rl-tabs`: On a ul of links to ids: the behavior module turns it into tabs.
 - `data-rl-theme` (`dark`, `light`): light or dark on html or any element: forces the color scheme of that subtree.
@@ -1335,23 +1339,23 @@ The body of each page. The stylesheet is `ristrel-all.min.css`; a page with tabs
 <h1>Icons</h1>
 <div class="rl-grid" data-rl-weights="2-1">
   <ul class="rl-icon-grid">
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V11L12 3L20 11V20Z M10 20V14H14V20"/></svg>home</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4H12L16 8V12L12 16H8L4 12V8Z M14 14L21 21"/></svg>search</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 6L10 3H14L17 6V9L14 12H10L7 9Z M4 21V20L7 17H17L20 20V21"/></svg>user</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 18V10L9 7H15L18 10V18 M3 18H21 M12 3V7 M10 21H14"/></svg>bell</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H10 M14 15H16"/></svg>calendar</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4H6V16H20 M6 8H21V13H6 M5 20H8 M15 20H18"/></svg>cart</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12L10 17L19 8"/></svg>check</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5L19 19 M19 5L5 19"/></svg>close</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4V20 M4 12H20"/></svg>plus</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12H20"/></svg>minus</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3L15 9L21 10L16 14L18 21L12 17L6 21L8 14L3 10L9 9Z"/></svg>star</button></li>
-  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5H21L14 12V19H10V12Z"/></svg>filter</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.75L11 3.9a1.5 1.5 0 0 1 2 0l6.5 5.85a1.5 1.5 0 0 1 .5 1.12V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V10.87a1.5 1.5 0 0 1 .5-1.12zM9.5 21V16a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5"/></svg>home</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11a6.99 6.99 0 0 1-14 0a6.99 6.99 0 0 1 14 0zM16 16l4 4"/></svg>search</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>user</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17c1.2-1.2 1.5-3 1.5-7a5.49 5.49 0 0 1 11 0c0 4 .3 5.8 1.5 7zM9.8 19.9a2.7 2.7 0 0 0 4.4 0M12 3V4.5"/></svg>bell</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7"/></svg>calendar</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4H5.16a1 1 0 0 1 .98 .83l1.72 9.84a1 1 0 0 0 .98 .83h8.88a1 1 0 0 0 .97-.76l1.5-6a1 1 0 0 0-.97-1.24H6.7M10.5 19.5a.99 .99 0 0 1-2 0a.99 .99 0 0 1 2 0zM18 19.5a.99 .99 0 0 1-2 0a.99 .99 0 0 1 2 0z"/></svg>cart</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12l5 5l10-10"/></svg>check</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>close</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>plus</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12H19"/></svg>minus</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.6 4.49l1.61 3.69l4.01 .39a1.75 1.75 0 0 1 .99 3.05L17.2 14.29l.86 3.93a1.75 1.75 0 0 1-2.59 1.88L12 18.07L8.53 20.1a1.75 1.75 0 0 1-2.59-1.88l.86-3.93L3.79 11.62a1.75 1.75 0 0 1 .99-3.05l4.01-.39L10.4 4.49a1.75 1.75 0 0 1 3.2 0z"/></svg>star</button></li>
+  <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.12 4H18.88a1 1 0 0 1 .77 1.64l-5.42 6.58a1 1 0 0 0-.23 .64v4.31a1.5 1.5 0 0 1-.71 1.27l-1 .63a1.5 1.5 0 0 1-2.29-1.28V12.86a1 1 0 0 0-.23-.64L4.35 5.64a1 1 0 0 1 .77-1.64z"/></svg>filter</button></li>
   </ul>
   <aside class="rl-surface rl-stack" data-rl-level="2" aria-label="Selected icon">
     <h2>calendar</h2>
     <p>Outline, 24 px grid.</p>
-    <div class="rl-row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H10 M14 15H16"/></svg></div>
+    <div class="rl-row"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7"/></svg></div>
     <button class="rl-button" data-rl-emphasis="solid" type="button">Copy SVG</button>
   </aside>
 </div>

@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#shop">Skip to the shop</a>
@@ -24,7 +24,7 @@
     </ul>
   </nav>
   <div class="rl-row">
-    <button class="rl-button" type="button" command="show-modal" commandfor="bag"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8H19V21H5Z M9 8V6L11 4H13L15 6V8"/></svg><span class="rl-visually-hidden">Bag, pieces in it: </span><span class="rl-badge" data-rl-tone="accent" data-sim="count">2</span></button>
+    <button class="rl-button" type="button" command="show-modal" commandfor="bag"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.93 8H18.07a1 1 0 0 1 1 .92l.68 8.85a3 3 0 0 1-2.99 3.23H7.24a3 3 0 0 1-2.99-3.23l.68-8.85a1 1 0 0 1 1-.92zM8 11.5V7a3.99 3.99 0 0 1 8 0v4.5"/></svg><span class="rl-visually-hidden">Bag, pieces in it: </span><span class="rl-badge" data-rl-tone="accent" data-sim="count">2</span></button>
     <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
@@ -36,7 +36,7 @@
     <div class="rl-item"><img src="../photos/store-hat.webp" srcset="../photos/store-hat-640.webp 640w, ../photos/store-hat.webp 800w" sizes="6rem" width="800" height="1000" alt="A person in a knitted hat and a fur collar facing a frozen lake" loading="lazy"><div class="rl-stack rl-gap-1"><strong>Harbour wool hat</strong><span class="rl-muted">Charcoal</span><span>$38</span></div></div>
     <hr class="rl-rule">
     <div class="rl-row" data-rl-justify="between"><span>Total</span><strong>$278</strong></div>
-    <button class="rl-button" data-rl-emphasis="solid" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8H19V21H5Z M9 8V6L11 4H13L15 6V8 M9 15L11 17L15 13"/></svg>Go to checkout</button>
+    <button class="rl-button" data-rl-emphasis="solid" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.93 8H18.07a1 1 0 0 1 1 .92l.68 8.85a3 3 0 0 1-2.99 3.23H7.24a3 3 0 0 1-2.99-3.23l.68-8.85a1 1 0 0 1 1-.92zM8 8V7a3.99 3.99 0 0 1 8 0V8M8.5 14L11 16.5L15.5 12"/></svg>Go to checkout</button>
     <p class="rl-muted rl-text-sm">Delivery is free over $150. Returns are free for 60 days.</p>
   </div>
 </dialog>
@@ -76,7 +76,7 @@
       <p>Down where you lose heat, stretch fabric where you move. It packs into its own pocket and weighs less than a loaf of bread.</p>
       <fieldset class="rl-stack rl-gap-2"><legend class="rl-label">Size</legend><div class="rl-row"><label class="rl-choice"><input type="radio" name="size" value="S"> S</label><label class="rl-choice"><input type="radio" name="size" value="M" checked> M</label><label class="rl-choice"><input type="radio" name="size" value="L"> L</label><label class="rl-choice"><input type="radio" name="size" value="XL" disabled> XL, sold out</label></div></fieldset>
       <ul class="rl-checks"><li>Arrives in two days</li><li>Sixty days to send it back</li><li>Zips and seams repaired for life</li></ul>
-      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="button" data-sim="add"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4H6V16H20 M6 8H13V13H6 M18 4V10 M15 7H21 M5 20H8 M15 20H18"/></svg>Add to bag, $240</button></div>
+      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="button" data-sim="add"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4H5.16a1 1 0 0 1 .98 .83l1.72 9.84a1 1 0 0 0 .98 .83h8.89a1 1 0 0 0 .97-.74l.6-2.26M15 4v6M12 7h6M10.5 19.5a.99 .99 0 0 1-2 0a.99 .99 0 0 1 2 0zM18 19.5a.99 .99 0 0 1-2 0a.99 .99 0 0 1 2 0z"/></svg>Add to bag, $240</button></div>
     </form>
   </section>
 
@@ -105,7 +105,7 @@
   <p class="rl-muted rl-text-sm">2026 Northfold. Prices include tax.</p>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

@@ -1,7 +1,7 @@
 // Scaffolding of the demonstration, not part of Ristrel: it makes the recipes feel alive and says that nothing is real.
 // A page of your own does not need this file, the data-sim-* attributes or the notice at the top of the recipes.
 // The motion is in motion.js. This file is what answers a click, a key or a form.
-import { toast } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/toast.js';
+import { toast } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/toast.js';
 import { move } from './motion.js';
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
