@@ -7,7 +7,8 @@ const one = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
 init(document);
 
-const isDark = () => (root.dataset.rlTheme ? root.dataset.rlTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+const system = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (root.dataset.rlTheme ? root.dataset.rlTheme === 'dark' : system.matches);
 // The looks of the home page: every panel is in the page; with script one is shown at a time.
 const chips = all('.live-chips [data-look]');
 function showLook(chip, announce = true) {
@@ -37,28 +38,21 @@ function paintFrames() {
   }
 }
 for (const frame of frames) frame.addEventListener('load', paintFrames);
-function paint() {
-  const dark = isDark();
-  paintFrames();
-  one('#theme').textContent = dark ? 'Light' : 'Dark';
-  one('#theme').setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-}
-one('#theme').addEventListener('click', () => {
-  root.dataset.rlTheme = isDark() ? 'light' : 'dark';
-  try { localStorage.setItem('ristrel-theme', root.dataset.rlTheme); } catch {}
-  paint();
-});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
-paint();
+// The button is data-rl-theme-toggle of the behavior module, which keeps the choice. The frames follow it.
+new MutationObserver(paintFrames).observe(root, { attributeFilter: ['data-rl-theme'] });
+system.addEventListener('change', paintFrames);
+paintFrames();
 
 for (const button of all('[data-copy]')) {
   button.addEventListener('click', async () => {
     if (button.getAttribute('aria-disabled') === 'true') return;
     let said = 'Copied';
     try { await navigator.clipboard.writeText(button.closest('.rl-code').querySelector('code').textContent); } catch { said = 'Copy failed'; }
-    button.textContent = said;
+    const [text, drawing] = [button.querySelector('span'), button.querySelector('use')];
+    const show = (word, icon) => { text.textContent = word; drawing.setAttribute('href', drawing.getAttribute('href').replace(/#.*/, `#${icon}`)); };
+    show(said, said === 'Copied' ? 'check' : 'error');
     one('#said').textContent = said;
-    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+    setTimeout(() => show('Copy', 'copy'), 2000);
   });
 }
 

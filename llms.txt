@@ -1,11 +1,11 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.8.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.9.0.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 ```
 
 ## A complete page
@@ -19,7 +19,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
     init(document);
   </script>
   -->

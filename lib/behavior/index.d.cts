@@ -28,6 +28,8 @@ export function initSpy(root?: Root): () => void;
 export function initCollapse(root?: Root): () => void;
 /** Buttons with `data-rl-dismiss`. `rl:close` can be cancelled. */
 export function initDismiss(root?: Root): () => void;
+/** Buttons with `data-rl-theme-toggle`: light or dark, kept for the next page. `rl:change` with `detail.theme`. */
+export function initTheme(root?: Root): () => void;
 /** Shows a short message that closes by itself after `ms` (4000 by default) or when it is pressed. */
 export function toast(text: string, options?: { ms?: number; tone?: 'ok' | 'warn'; root?: Document }): HTMLElement;
 
@@ -35,5 +37,5 @@ export function toast(text: string, options?: { ms?: number; tone?: 'ok' | 'warn
 export interface RistrelEventMap {
   'rl:open': CustomEvent<{ kind: 'dialog' | 'popover' | 'details' | 'collapse' }>;
   'rl:close': CustomEvent<{ kind: 'dialog' | 'popover' | 'details' | 'collapse' | 'dismiss'; returnValue?: string }>;
-  'rl:change': CustomEvent<{ index?: number; id?: string }>;
+  'rl:change': CustomEvent<{ index?: number; id?: string; theme?: 'light' | 'dark' }>;
 }

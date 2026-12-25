@@ -33,10 +33,10 @@ try {
 <a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
 <nav class="rl-nav" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/" aria-current="page">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <div class="rl-row">
-<button type="button" class="rl-button" data-rl-size="small" id="open-search" aria-haspopup="dialog">Search <kbd class="rl-kbd rl-hide-md-down">Ctrl K</kbd></button>
-<span class="rl-chip rl-hide-md-down">0.8.0</span>
-<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
-<button type="button" class="rl-button rl-menu-button" data-rl-size="small" command="show-modal" commandfor="menu">Menu</button>
+<button type="button" class="rl-button" id="open-search" aria-haspopup="dialog" aria-label="Search Ctrl K"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#search"/></svg><span class="rl-hide-md-down">Search <kbd class="rl-kbd">Ctrl K</kbd></span></button>
+<span class="rl-chip rl-hide-md-down">0.9.0</span>
+<button type="button" class="rl-button rl-theme-button" id="theme" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button>
+<button type="button" class="rl-button rl-menu-button" command="show-modal" commandfor="menu">Menu</button>
 </div>
 </header>
 <main id="content" tabindex="-1"><div class="rl-page"><div class="rl-stack">
@@ -99,38 +99,36 @@ try {
 <aside class="icon-panel rl-surface rl-stack" data-rl-level="2" id="icon-panel" aria-label="Selected icon" hidden>
 <div class="icon-preview rl-center"><svg class="rl-icon" aria-hidden="true" focusable="false" id="icon-big"><use href=""/></svg></div>
 <div class="icon-detail rl-stack">
-<div class="rl-row rl-justify-between"><h2 class="rl-text-lg" id="icon-name"></h2><button type="button" class="rl-button" data-rl-emphasis="quiet" id="icon-close">Close</button></div>
+<div class="rl-row rl-justify-between"><h2 class="rl-text-lg" id="icon-name"></h2><button type="button" class="rl-close" id="icon-close" aria-label="Close"></button></div>
 <p class="rl-muted rl-text-sm" id="icon-meta"></p>
 <div class="rl-grid" data-rl-columns="2">
 <label class="rl-field"><span class="rl-label">Size <output id="icon-size-out" for="icon-size">48 px</output></span><input class="rl-input" id="icon-size" type="range" min="16" max="96" step="8" value="48"></label>
 <label class="rl-field"><span class="rl-label">Stroke <output id="icon-stroke-out" for="icon-stroke">2</output></span><input class="rl-input" id="icon-stroke" type="range" min="1" max="2.5" step="0.5" value="2"></label>
 </div>
 <div class="rl-row icon-actions">
-<button type="button" class="rl-button" data-rl-emphasis="solid" data-act="name">Copy name</button>
-<button type="button" class="rl-button" data-act="markup">Copy HTML</button>
-<button type="button" class="rl-button" data-act="svg">Copy SVG</button>
-<button type="button" class="rl-button" data-act="download">Download</button>
+<button type="button" class="rl-button" data-rl-emphasis="solid" data-act="name"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg>Copy name</button>
+<button type="button" class="rl-button" data-act="markup"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Copy HTML</button>
+<button type="button" class="rl-button" data-act="svg"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#image"/></svg>Copy SVG</button>
+<button type="button" class="rl-button" data-act="download"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#download"/></svg>Download</button>
 </div>
 <div class="rl-code" data-wrap><div class="rl-code-head"><span>HTML</span></div><pre tabindex="0" role="region" aria-label="Markup of the icon"><code id="icon-markup"></code></pre></div>
 </div>
 </aside>
 </div>
-<div class="rl-code" data-language="sh" data-wrap><div class="rl-code-head"><span>npm</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy npm code, install">Copy</button></div><pre tabindex="0" role="region" aria-label="npm code, install"><code><span class="t-k">npm</span> install @disgmetidev/ristrel-icons</code></pre></div>
+<div class="rl-code" data-language="sh" data-wrap><div class="rl-code-head"><span>npm</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy npm code, install"><svg class="rl-icon" data-rl-size="16" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="npm code, install"><code><span class="t-k">npm</span> install @disgmetidev/ristrel-icons</code></pre></div>
 <p class="rl-muted rl-text-sm">Version 0.2.0. <a href="/ristrel/docs/icons.html">Using icons</a>. <a href="https://github.com/disgmetidev/ristrel/tree/main/packages/ristrel-icons">Source</a>.</p>
 </div></div></main>
 <dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
-<h2 id="menu-title">ristrel 0.8.0</h2>
-<nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul>
+<div class="rl-dialog-head"><h2 id="menu-title">ristrel 0.9.0</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
+<nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Docs</a></li><li><a href="/ristrel/examples/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Examples</a></li><li><a href="/ristrel/components/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg>Components</a></li><li><a href="/ristrel/icons/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg>Icons</a></li><li><a href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg>Recipes</a></li><li><a href="/ristrel/changelog.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#history"/></svg>Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#branch"/></svg>Repository</a></li></ul>
 </nav>
-<form method="dialog"><button class="rl-button">Close</button></form>
 </div></dialog>
 <dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
-<h2 id="find-title">Search</h2>
+<div class="rl-dialog-head"><h2 id="find-title">Search</h2><button class="rl-close" type="button" command="close" commandfor="find" aria-label="Close"></button></div>
 <label class="rl-label" for="query">Pages and headings</label>
 <input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
 <ul id="results" role="listbox" aria-label="Results"></ul>
 <p class="rl-visually-hidden" id="count" role="status"></p>
-<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
 </div></dialog>
 <p class="rl-visually-hidden" id="said" role="status"></p>
 <footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
@@ -141,6 +139,6 @@ try {
 <nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
 </div>
 <hr class="rl-rule">
-<p class="rl-muted rl-text-sm">ristrel 0.8.0. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>
+<p class="rl-muted rl-text-sm">ristrel 0.9.0. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>
 </body>
 </html>

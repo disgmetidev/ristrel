@@ -33,10 +33,10 @@ try {
 <a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
 <nav class="rl-nav" aria-label="Main"><ul class="rl-row"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <div class="rl-row">
-<button type="button" class="rl-button" data-rl-size="small" id="open-search" aria-haspopup="dialog">Search <kbd class="rl-kbd rl-hide-md-down">Ctrl K</kbd></button>
-<span class="rl-chip rl-hide-md-down">0.8.0</span>
-<button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" id="theme">Dark</button>
-<button type="button" class="rl-button rl-menu-button" data-rl-size="small" command="show-modal" commandfor="menu">Menu</button>
+<button type="button" class="rl-button" id="open-search" aria-haspopup="dialog" aria-label="Search Ctrl K"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#search"/></svg><span class="rl-hide-md-down">Search <kbd class="rl-kbd">Ctrl K</kbd></span></button>
+<span class="rl-chip rl-hide-md-down">0.9.0</span>
+<button type="button" class="rl-button rl-theme-button" id="theme" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button>
+<button type="button" class="rl-button rl-menu-button" command="show-modal" commandfor="menu">Menu</button>
 </div>
 </header>
 <main id="content" tabindex="-1"><section class="rl-band">
@@ -44,8 +44,8 @@ try {
 <div class="rl-stack">
 <h1 class="rl-display">Whole pages, in plain HTML.</h1>
 <p class="rl-lead">One stylesheet for a complete page: header, hero, catalog, prices, forms and footer. You write HTML and no CSS of your own, with no dependencies and no build step.</p>
-<div class="rl-code" data-language="sh" data-wrap><div class="rl-code-head"><span>npm</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy npm code, install">Copy</button></div><pre tabindex="0" role="region" aria-label="npm code, install"><code><span class="t-k">npm</span> install @disgmetidev/ristrel</code></pre></div>
-<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="/ristrel/docs/installation.html">Read the documentation</a><a class="rl-button" data-rl-size="large" href="/ristrel/recipes/">See whole pages</a></div>
+<div class="rl-code" data-language="sh" data-wrap><div class="rl-code-head"><span>npm</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy npm code, install"><svg class="rl-icon" data-rl-size="16" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="npm code, install"><code><span class="t-k">npm</span> install @disgmetidev/ristrel</code></pre></div>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="/ristrel/docs/installation.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Read the documentation</a><a class="rl-button" data-rl-size="large" href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg>See whole pages</a></div>
 </div>
 <div class="rl-hero-stack">
     <div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Orders today</span><span class="rl-metric-value">214 <span class="rl-delta" data-rl-tone="ok">+12</span></span></div></div>
@@ -56,39 +56,43 @@ try {
 </section>
 <section class="rl-band" data-rl-fill="plane" aria-labelledby="proof">
 <div class="rl-grid rl-gap-8" data-rl-cols="12" data-rl-align="center">
-<a class="rl-surface rl-p-1" data-rl-elevation="3" data-rl-span="12 md:7" href="/ristrel/recipes/store.html"><img src="/ristrel/assets/thumbs/page.webp" width="960" height="840" alt="The store recipe: a winter hero, a catalog with search and filters, and product cards"></a>
+<a class="rl-surface rl-p-1" data-rl-elevation="3" data-rl-span="12 md:7" href="/ristrel/recipes/store.html"><img class="shot-light" src="/ristrel/assets/thumbs/page.webp" width="960" height="840" loading="lazy" alt="The store recipe: a winter hero, a catalog with search and filters, and product cards"><img class="shot-dark" src="/ristrel/assets/thumbs/page-dark.webp" width="960" height="840" loading="lazy" alt="The store recipe: a winter hero, a catalog with search and filters, and product cards"></a>
 <div class="rl-stack" data-rl-span="12 md:5">
 <h2 id="proof">This page is one link and HTML.</h2>
 <p class="rl-lead">A store with a bag in a side panel, a catalog that filters and a product with sizes.</p>
-<div class="rl-code" data-language="html" data-wrap><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, The only stylesheet of the page">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, The only stylesheet of the page"><code>&lt;<span class="t-t">link</span> <span class="t-a">rel</span>=<span class="t-s">&quot;stylesheet&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css&quot;</span>&gt;</code></pre></div>
-<div class="rl-stat-band"><div class="rl-metric"><span class="rl-metric-label">Lines of HTML</span><span class="rl-metric-value">112</span></div><div class="rl-metric"><span class="rl-metric-label">Lines of its own CSS</span><span class="rl-metric-value">0</span></div></div>
-<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="/ristrel/recipes/store.html">Open the page</a><a class="rl-button" href="https://github.com/disgmetidev/ristrel/blob/main/docs/recipes/store.html">Read its HTML</a></div>
+<div class="rl-code" data-language="html" data-wrap><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, The only stylesheet of the page"><svg class="rl-icon" data-rl-size="16" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="HTML code, The only stylesheet of the page"><code>&lt;<span class="t-t">link</span> <span class="t-a">rel</span>=<span class="t-s">&quot;stylesheet&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css&quot;</span>&gt;</code></pre></div>
+<div class="rl-stat-band"><div class="rl-metric"><span class="rl-metric-label">Lines of HTML</span><span class="rl-metric-value">113</span></div><div class="rl-metric"><span class="rl-metric-label">Lines of its own CSS</span><span class="rl-metric-value">0</span></div></div>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="/ristrel/recipes/store.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#external-link"/></svg>Open the page</a><a class="rl-button" href="https://github.com/disgmetidev/ristrel/blob/main/docs/recipes/store.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Read its HTML</a></div>
 </div>
 </div>
 </section>
-<section class="rl-band" aria-labelledby="recipes">
-<div class="rl-row" data-rl-justify="between"><h2 id="recipes">Start from a page like yours</h2><a href="/ristrel/recipes/">All 12 recipes</a></div>
-<div class="rl-grid" data-rl-cols="1 sm:2 lg:3"><article class="rl-example">
-<div><img src="/ristrel/assets/thumbs/agency.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"></div>
-<div><strong>Halftone</strong><a href="/ristrel/recipes/agency.html">Open</a></div>
-</article><article class="rl-example">
-<div><img src="/ristrel/assets/thumbs/saas.webp" width="640" height="400" loading="lazy" alt="The Tallyhouse recipe"></div>
-<div><strong>Tallyhouse</strong><a href="/ristrel/recipes/saas.html">Open</a></div>
-</article><article class="rl-example">
-<div><img src="/ristrel/assets/thumbs/restaurant.webp" width="640" height="400" loading="lazy" alt="The Ember recipe"></div>
-<div><strong>Ember</strong><a href="/ristrel/recipes/restaurant.html">Open</a></div>
-</article><article class="rl-example">
-<div><img src="/ristrel/assets/thumbs/news.webp" width="640" height="400" loading="lazy" alt="The The Meridian Post recipe"></div>
-<div><strong>The Meridian Post</strong><a href="/ristrel/recipes/news.html">Open</a></div>
-</article><article class="rl-example">
-<div><img src="/ristrel/assets/thumbs/conference.webp" width="640" height="400" loading="lazy" alt="The Plain Text 26 recipe"></div>
-<div><strong>Plain Text 26</strong><a href="/ristrel/recipes/conference.html">Open</a></div>
-</article><article class="rl-example">
-<div><img src="/ristrel/assets/thumbs/dashboard.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"></div>
-<div><strong>Beacon</strong><a href="/ristrel/recipes/dashboard.html">Open</a></div>
+<section class="rl-band" aria-labelledby="parts">
+<h2 id="parts">What is in it</h2>
+<ul class="rl-grid" data-rl-cols="1 sm:2 lg:3"><li class="rl-surface rl-stack rl-gap-2 rl-stretch" data-rl-hover="lift"><svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg><h3><a class="rl-stretched" href="/ristrel/docs/layout-guide.html">Layout</a></h3><p>Bands, grids and columns that change by size, from a phone to a wide window.</p></li><li class="rl-surface rl-stack rl-gap-2 rl-stretch" data-rl-hover="lift"><svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg><h3><a class="rl-stretched" href="/ristrel/components/">Components</a></h3><p>30 pages of components on native elements, each with its keyboard and its states.</p></li><li class="rl-surface rl-stack rl-gap-2 rl-stretch" data-rl-hover="lift"><svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#contrast"/></svg><h3><a class="rl-stretched" href="/ristrel/docs/theming.html">Looks</a></h3><p>9 looks, in light and dark. One attribute changes the whole page.</p></li><li class="rl-surface rl-stack rl-gap-2 rl-stretch" data-rl-hover="lift"><svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg><h3><a class="rl-stretched" href="/ristrel/icons/">Icons</a></h3><p>231 outline icons that take the color of the text.</p></li><li class="rl-surface rl-stack rl-gap-2 rl-stretch" data-rl-hover="lift"><svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#play"/></svg><h3><a class="rl-stretched" href="/ristrel/components/motion.html">Motion</a></h3><p>Hover, entry and scroll effects by attribute. All off with reduced motion.</p></li><li class="rl-surface rl-stack rl-gap-2 rl-stretch" data-rl-hover="lift"><svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#check-double"/></svg><h3><a class="rl-stretched" href="/ristrel/docs/ai.html">A check for your page</a></h3><p>One command reads your HTML and names each class that does not exist.</p></li></ul>
+</section>
+<section class="rl-band" data-rl-fill="plane" aria-labelledby="recipes">
+<div class="rl-row" data-rl-justify="between"><h2 id="recipes">Start from a page like yours</h2><a class="rl-icon-link" href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#gallery"/></svg>All 12 recipes</a></div>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:3"><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/agency.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/agency-dark.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/agency.html">Halftone</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/saas.webp" width="640" height="400" loading="lazy" alt="The Tallyhouse recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/saas-dark.webp" width="640" height="400" loading="lazy" alt="The Tallyhouse recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/saas.html">Tallyhouse</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/restaurant.webp" width="640" height="400" loading="lazy" alt="The Ember recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/restaurant-dark.webp" width="640" height="400" loading="lazy" alt="The Ember recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/restaurant.html">Ember</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/news.webp" width="640" height="400" loading="lazy" alt="The The Meridian Post recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/news-dark.webp" width="640" height="400" loading="lazy" alt="The The Meridian Post recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/news.html">The Meridian Post</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/conference.webp" width="640" height="400" loading="lazy" alt="The Plain Text 26 recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/conference-dark.webp" width="640" height="400" loading="lazy" alt="The Plain Text 26 recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/conference.html">Plain Text 26</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/dashboard.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/dashboard-dark.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/dashboard.html">Beacon</a></strong></div>
 </article></div>
 </section>
-<section class="rl-band" data-rl-fill="plane" aria-labelledby="themes"><div class="rl-stack rl-gap-2"><h2 id="themes">Same HTML, nine looks</h2>
+<section class="rl-band" aria-labelledby="themes"><div class="rl-stack rl-gap-2"><h2 id="themes">Same HTML, nine looks</h2>
 <p>Each look is one attribute on a container. Pick one; each shows a different screen.</p></div>
 <div class="live-chips rl-toolbar" role="group" aria-label="Look"><div class="rl-row"><button type="button" class="rl-pill" data-look="default" aria-pressed="true">Default</button><button type="button" class="rl-pill" data-look="bold-agency" aria-pressed="false">Bold agency</button><button type="button" class="rl-pill" data-look="editorial" aria-pressed="false">Editorial</button><button type="button" class="rl-pill" data-look="sober-consulting" aria-pressed="false">Sober consulting</button><button type="button" class="rl-pill" data-look="dark-dev" aria-pressed="false">Dark dev</button><button type="button" class="rl-pill" data-look="clean-saas" aria-pressed="false">Clean SaaS</button><button type="button" class="rl-pill" data-look="dark-security" aria-pressed="false">Dark security</button><button type="button" class="rl-pill" data-look="warm-craft" aria-pressed="false">Warm craft</button><button type="button" class="rl-pill" data-look="playful" aria-pressed="false">Playful</button></div></div>
 <div class="looks rl-stack"><section class="look rl-surface rl-stack" id="look-default" aria-label="Default look">
@@ -241,18 +245,18 @@ try {
 <nav class="rl-toc" aria-label="On this page"><a href="#look-playful-adapt" aria-current="true">Adaptable columns</a><a href="#look-playful-attributes">Attributes</a></nav>
 </div>
 </section></div>
-<p class="rl-text-sm"><a href="/ristrel/docs/theming.html">How theming works</a>. <a href="/ristrel/theme-builder/">Make your own in the Theme builder</a>.</p>
+<div class="rl-row"><a class="rl-button" href="/ristrel/theme-builder/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#sliders"/></svg>Make your own look</a><a class="rl-button" data-rl-emphasis="quiet" href="/ristrel/docs/theming.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#info"/></svg>How looks work</a></div>
 </section>
-<section class="rl-band" data-rl-size="small" aria-labelledby="figures"><h2 id="figures">Measured in this build</h2><div class="rl-stat-band"><div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Core stylesheet, gzip</span><span class="rl-metric-value">7,078 B</span></div></div><div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Behavior module, gzip</span><span class="rl-metric-value">4,167 B</span></div></div><div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Runtime dependencies</span><span class="rl-metric-value">0</span></div></div><div class="rl-surface"><div class="rl-metric"><span class="rl-metric-label">Icons in the set</span><span class="rl-metric-value">231</span></div></div></div></section>
-<section class="rl-band" data-rl-fill="plane" aria-labelledby="quick"><div class="rl-stack rl-gap-2"><h2 id="quick">Start a page</h2>
+<section class="rl-band" data-rl-fill="plane" data-rl-size="small" aria-labelledby="figures"><h2 id="figures">Measured in this build</h2><div class="rl-stat-band"><div class="rl-surface"><div class="rl-metric"><svg class="rl-icon" data-rl-size="24" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-code"/></svg><span class="rl-metric-label">Core stylesheet, gzip</span><span class="rl-metric-value">7,136 B</span></div></div><div class="rl-surface"><div class="rl-metric"><svg class="rl-icon" data-rl-size="24" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#bolt"/></svg><span class="rl-metric-label">Behavior module, gzip</span><span class="rl-metric-value">4,636 B</span></div></div><div class="rl-surface"><div class="rl-metric"><svg class="rl-icon" data-rl-size="24" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#package-check"/></svg><span class="rl-metric-label">Runtime dependencies</span><span class="rl-metric-value">0</span></div></div><div class="rl-surface"><div class="rl-metric"><svg class="rl-icon" data-rl-size="24" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg><span class="rl-metric-label">Icons in the set</span><span class="rl-metric-value">231</span></div></div></div></section>
+<section class="rl-band" aria-labelledby="quick"><div class="rl-stack rl-gap-2"><h2 id="quick">Start a page</h2>
 <p>A complete page that needs nothing installed. <a href="/ristrel/docs/first-page.html">Your first page</a> builds on it. An AI agent reads <a href="/ristrel/llms.txt">llms.txt</a> and checks its page with <a href="/ristrel/docs/ai.html">ristrel check</a>.</p></div>
-<div class="rl-code" data-language="html" data-wrap><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, A complete page">Copy</button></div><pre tabindex="0" role="region" aria-label="HTML code, A complete page"><code><span class="t-k">&lt;!DOCTYPE html&gt;</span>
+<div class="rl-code" data-language="html" data-wrap><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, A complete page"><svg class="rl-icon" data-rl-size="16" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="HTML code, A complete page"><code><span class="t-k">&lt;!DOCTYPE html&gt;</span>
 &lt;<span class="t-t">html</span> <span class="t-a">lang</span>=<span class="t-s">&quot;en&quot;</span> <span class="t-a">data-rl-look</span>=<span class="t-s">&quot;clean-saas&quot;</span>&gt;
 &lt;<span class="t-t">head</span>&gt;
   &lt;<span class="t-t">meta</span> <span class="t-a">charset</span>=<span class="t-s">&quot;utf-8&quot;</span>&gt;
   &lt;<span class="t-t">meta</span> <span class="t-a">name</span>=<span class="t-s">&quot;viewport&quot;</span> <span class="t-a">content</span>=<span class="t-s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;
   &lt;<span class="t-t">title</span>&gt;My page&lt;/<span class="t-t">title</span>&gt;
-  &lt;<span class="t-t">link</span> <span class="t-a">rel</span>=<span class="t-s">&quot;stylesheet&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css&quot;</span>&gt;
+  &lt;<span class="t-t">link</span> <span class="t-a">rel</span>=<span class="t-s">&quot;stylesheet&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css&quot;</span>&gt;
 &lt;/<span class="t-t">head</span>&gt;
 &lt;<span class="t-t">body</span>&gt;
   &lt;<span class="t-t">main</span>&gt;
@@ -266,7 +270,7 @@ try {
   &lt;/<span class="t-t">main</span>&gt;
   <span class="t-c">&lt;!-- Optional: tabs, form messages and the command attribute in older browsers.
   &lt;script type=&quot;module&quot;&gt;
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
     init(document);
   &lt;/script&gt;
   --&gt;</span>
@@ -275,18 +279,16 @@ try {
 </code></pre></div>
 </section></main>
 <dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
-<h2 id="menu-title">ristrel 0.8.0</h2>
-<nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li></ul>
+<div class="rl-dialog-head"><h2 id="menu-title">ristrel 0.9.0</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
+<nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Docs</a></li><li><a href="/ristrel/examples/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Examples</a></li><li><a href="/ristrel/components/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg>Components</a></li><li><a href="/ristrel/icons/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg>Icons</a></li><li><a href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg>Recipes</a></li><li><a href="/ristrel/changelog.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#history"/></svg>Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#branch"/></svg>Repository</a></li></ul>
 </nav>
-<form method="dialog"><button class="rl-button">Close</button></form>
 </div></dialog>
 <dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
-<h2 id="find-title">Search</h2>
+<div class="rl-dialog-head"><h2 id="find-title">Search</h2><button class="rl-close" type="button" command="close" commandfor="find" aria-label="Close"></button></div>
 <label class="rl-label" for="query">Pages and headings</label>
 <input class="rl-input" id="query" type="search" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off">
 <ul id="results" role="listbox" aria-label="Results"></ul>
 <p class="rl-visually-hidden" id="count" role="status"></p>
-<form method="dialog"><button class="rl-button" data-rl-size="small">Close</button></form>
 </div></dialog>
 <p class="rl-visually-hidden" id="said" role="status"></p>
 <footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
@@ -297,6 +299,6 @@ try {
 <nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
 </div>
 <hr class="rl-rule">
-<p class="rl-muted rl-text-sm">ristrel 0.8.0. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>
+<p class="rl-muted rl-text-sm">ristrel 0.9.0. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>
 </body>
 </html>

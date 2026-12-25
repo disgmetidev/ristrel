@@ -7,16 +7,17 @@
   <meta name="description" content="A cooking site: a table full of food, dishes to filter by time and kind, and one recipe whose quantities follow the servings.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#dishes">Skip to the dishes</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header" data-rl-collapse="small">
   <a class="rl-brand" href="#top">Tuesday Table</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#cook" aria-current="page">Tonight</a></li>
+      <li><a href="#cook">Tonight</a></li>
       <li><a href="#dishes">Dishes</a></li>
       <li><a href="#letter">Letter</a></li>
     </ul>
@@ -40,10 +41,10 @@
       <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="Soup, pasta"></div>
     </div>
     <ul class="rl-catalog">
-      <li class="rl-card" data-group="Quick" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge">20 minutes</span><img src="../photos/cook-spaghetti.webp" srcset="../photos/cook-spaghetti-640.webp 640w, ../photos/cook-spaghetti.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="676" alt="A plate of spaghetti with bread and a glass of red wine" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">Lemon and butter spaghetti</a></h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5" data-rl-justify="start"></span></div></li>
-      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge">35 minutes</span><img src="../photos/cook-pumpkin.webp" srcset="../photos/cook-pumpkin-640.webp 640w, ../photos/cook-pumpkin.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="900" alt="A bowl of orange pumpkin soup with seeds and white cheese" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">Pumpkin soup with too much pepper</a></h3><span class="rl-rating" data-rl-value="4.5" role="img" aria-label="Rated 4.5 out of 5" data-rl-justify="start"></span></div></li>
-      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge">15 minutes</span><img src="../photos/cook-bowl.webp" srcset="../photos/cook-bowl-640.webp 640w, ../photos/cook-bowl.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="600" alt="A white bowl of salad on a white table" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">The clear-the-fridge bowl</a></h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5" data-rl-justify="start"></span></div></li>
-      <li class="rl-card" data-group="Sweet" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge">10 minutes</span><img src="../photos/cook-berries.webp" srcset="../photos/cook-berries-640.webp 640w, ../photos/cook-berries.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="600" alt="Raspberries in a white cup on a blue cloth" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">Berries, cream, done</a></h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5" data-rl-justify="start"></span></div></li>
+      <li class="rl-card" data-group="Quick" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge"><svg class="rl-icon" data-rl-size="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H15L21 9V15L15 21H9L3 15V9Z M12 7V12L16 16"/></svg> 20 minutes</span><img src="../photos/cook-spaghetti.webp" srcset="../photos/cook-spaghetti-640.webp 640w, ../photos/cook-spaghetti.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="676" alt="A plate of spaghetti with bread and a glass of red wine" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">Lemon and butter spaghetti</a></h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5" data-rl-justify="start"></span></div></li>
+      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge"><svg class="rl-icon" data-rl-size="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H15L21 9V15L15 21H9L3 15V9Z M12 7V12L16 16"/></svg> 35 minutes</span><img src="../photos/cook-pumpkin.webp" srcset="../photos/cook-pumpkin-640.webp 640w, ../photos/cook-pumpkin.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="900" alt="A bowl of orange pumpkin soup with seeds and white cheese" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">Pumpkin soup with too much pepper</a></h3><span class="rl-rating" data-rl-value="4.5" role="img" aria-label="Rated 4.5 out of 5" data-rl-justify="start"></span></div></li>
+      <li class="rl-card" data-group="Vegetarian" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge"><svg class="rl-icon" data-rl-size="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H15L21 9V15L15 21H9L3 15V9Z M12 7V12L16 16"/></svg> 15 minutes</span><img src="../photos/cook-bowl.webp" srcset="../photos/cook-bowl-640.webp 640w, ../photos/cook-bowl.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="600" alt="A white bowl of salad on a white table" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">The clear-the-fridge bowl</a></h3><span class="rl-rating" data-rl-value="4" role="img" aria-label="Rated 4 out of 5" data-rl-justify="start"></span></div></li>
+      <li class="rl-card" data-group="Sweet" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><span class="rl-badge"><svg class="rl-icon" data-rl-size="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H15L21 9V15L15 21H9L3 15V9Z M12 7V12L16 16"/></svg> 10 minutes</span><img src="../photos/cook-berries.webp" srcset="../photos/cook-berries-640.webp 640w, ../photos/cook-berries.webp 900w" sizes="(min-width: 56rem) 25vw, 50vw" width="900" height="600" alt="Raspberries in a white cup on a blue cloth" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3><a href="#">Berries, cream, done</a></h3><span class="rl-rating" data-rl-value="5" role="img" aria-label="Rated 5 out of 5" data-rl-justify="start"></span></div></li>
     </ul>
     <div class="rl-empty" data-sim="empty" hidden><h3>We have not cooked that yet</h3><p>Try one ingredient, such as lemon or pumpkin.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
   </section>
@@ -78,7 +79,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

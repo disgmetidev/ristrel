@@ -7,16 +7,17 @@
   <meta name="description" content="A restaurant that cooks over fire: a full picture, the menu in tabs, the kitchen, opening hours and a table to book in a dialog.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#menu-title">Skip to the menu</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header" data-rl-collapse="small">
   <a class="rl-brand" href="#top">Ember</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">The fire</a></li>
+      <li><a href="#top" aria-current="true">The fire</a></li>
       <li><a href="#food">Menu</a></li>
       <li><a href="#kitchen">Kitchen</a></li>
       <li><a href="#hours">Hours</a></li>
@@ -40,7 +41,7 @@
 <main id="top">
   <section class="rl-media rl-hero" data-rl-scrim="side" aria-labelledby="hero-title" data-rl-sample>
     <img src="../photos/rest-fire.webp" srcset="../photos/rest-fire-640.webp 640w, ../photos/rest-fire.webp 960w" sizes="100vw" width="960" height="640" alt="Iron pans over a wood fire, seen from above" fetchpriority="high">
-    <div class="rl-overlay rl-stack"><h1 class="rl-display" id="hero-title">Oak, salt and forty seats.</h1><p class="rl-lead">We light the fire at four. Dinner is ready when it is.</p><div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="button" command="show-modal" commandfor="book">Book a table</button></div></div>
+    <div class="rl-overlay rl-stack"><h1 class="rl-display" id="hero-title">Oak, salt and forty seats.</h1><p class="rl-lead">We light the fire at four. Dinner is ready when it is.</p><div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="button" command="show-modal" commandfor="book"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H10 M14 15H16"/></svg>Book a table</button></div></div>
   </section>
 
   <section class="rl-band" id="food" aria-labelledby="menu-title" data-rl-sample>
@@ -79,7 +80,7 @@
     <div class="rl-stack">
       <h2 id="hours-title">Come hungry</h2>
       <ul class="rl-schedule"><li><span>Tue to Thu</span><span>18:00 to 23:00</span></li><li><span>Fri, Sat</span><span>18:00 to 00:30</span></li><li><span>Sunday</span><span>13:00 to 17:00, one long lunch</span></li><li><span>Monday</span><span>Closed. The ash needs a day.</span></li></ul>
-      <p>9 Kiln Street, behind the old brewery<br><a href="tel:+15550100">+1 555 0100</a></p>
+      <p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21L4 13V8L9 3H15L20 8V13Z M12 9V12"/></svg>9 Kiln Street, behind the old brewery</p><p><a class="rl-icon-link" href="tel:+15550100"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6L7 3H10L13 6L10 9L15 14L18 11L21 14V17L18 20H15L4 9Z"/></svg>+1 555 0100</a></p>
     </div>
   </section>
 </main>
@@ -90,7 +91,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

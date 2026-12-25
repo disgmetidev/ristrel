@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-rl-look="dark-dev" data-rl-theme="dark">
+<html lang="en" data-rl-look="dark-dev" data-rl-theme="dark" data-sim-light="clean-saas">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,16 +7,17 @@
   <meta name="description" content="Game server hosting: a server panel in the opening, games in a carousel, a price that follows a slider and the status of the network.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#plans">Skip to the plans</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">Pixelpit</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Overview</a></li>
+      <li><a href="#top" aria-current="true">Overview</a></li>
       <li><a href="#games">Games</a></li>
       <li><a href="#plans">Plans</a></li>
       <li><a href="#status">Status</a></li>
@@ -44,7 +45,7 @@
 [18:04] backup 0412 saved in 3.1 s
 [18:07] tom found diamonds
 [18:09] mod "Tall Trees" updated</code></pre></div>
-        <div class="rl-row"><button class="rl-button" type="button">Restart</button><button class="rl-button" type="button">Back up now</button><button class="rl-button" type="button">Copy the address</button></div>
+        <div class="rl-row"><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6H9L5 10V16L9 20H15L19 16V12 M11 3L14 6L11 9"/></svg>Restart</button><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 17L3 14V12L6 9L9 6H13L16 9H18L21 12V14L18 17 M12 21V12 M9 15L12 12L15 15"/></svg>Back up now</button><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8H20V21H8Z M8 16H4V3H16V8"/></svg>Copy the address</button></div>
       </div>
     </div>
   </section>
@@ -58,7 +59,7 @@
         <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-shooter.webp" srcset="../photos/host-shooter-640.webp 640w, ../photos/host-shooter.webp 1000w" sizes="(min-width: 48rem) 33vw, 100vw" width="1000" height="774" alt="A dark game controller seen from above" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Team shooters</h3><p class="rl-muted">128 ticks a second on every size.</p></div></li>
         <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-cables.webp" srcset="../photos/host-cables-640.webp 640w, ../photos/host-cables.webp 1024w" sizes="(min-width: 48rem) 33vw, 100vw" width="1024" height="639" alt="Network cables in a rack" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Your own image</h3><p class="rl-muted">Bring a container and we run it.</p></div></li>
       </ul>
-      <div class="rl-carousel-bar"><button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="prev">Previous</button><div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div><button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="next">Next</button></div>
+      <div class="rl-carousel-bar"><button class="rl-button rl-icon-button" type="button" data-rl-scroll="prev" aria-label="Previous"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5L9 12L16 19"/></svg></button><div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div><button class="rl-button rl-icon-button" type="button" data-rl-scroll="next" aria-label="Next"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5L15 12L8 19"/></svg></button></div>
     </div>
   </section>
 
@@ -96,7 +97,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

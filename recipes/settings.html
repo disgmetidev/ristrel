@@ -7,21 +7,22 @@
   <meta name="description" content="The account pages of a product: a sign-in card, a profile form, switches, sessions, a table of invoices and a delete dialog.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#signin-title">Skip to the sign-in form</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header" data-rl-collapse="small">
   <a class="rl-brand" href="#top">Ledgerline</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Sign in</a></li>
+      <li><a href="#top" aria-current="true">Sign in</a></li>
       <li><a href="#settings">Settings</a></li>
     </ul>
   </nav>
   <div class="rl-row">
-    <button class="rl-button" type="button" popovertarget="account">Account</button><div class="rl-popover" id="account" popover><ul class="rl-stack rl-gap-1"><li><button class="rl-button" data-rl-emphasis="quiet" type="button">Switch company</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">Export my data</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">Sign out</button></li></ul></div>
+    <button class="rl-button" type="button" popovertarget="account"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 6L10 3H14L17 6V9L14 12H10L7 9Z M4 21V20L7 17H17L20 20V21"/></svg>Account</button><div class="rl-popover" id="account" popover><ul class="rl-stack rl-gap-1"><li><button class="rl-button" data-rl-emphasis="quiet" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 6H9L5 10V16L9 20H15L19 16V12 M11 3L14 6L11 9"/></svg>Switch company</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3V16 M6 10L12 16L18 10 M4 16V21H20V16"/></svg>Export my data</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 4H4V20H13 M10 12H21 M17 8L21 12L17 16"/></svg>Sign out</button></li></ul></div>
     <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
@@ -42,7 +43,7 @@
       <label class="rl-field"><span class="rl-label">Password</span><input class="rl-input" type="password" name="password" autocomplete="current-password" required></label>
       <div class="rl-row" data-rl-justify="between"><label class="rl-choice"><input type="checkbox" name="remember"> <span>Keep me signed in</span></label><a href="#">Forgot it?</a></div>
       <button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="submit">Sign in</button>
-      <button class="rl-button" type="button">Send me a link instead</button>
+      <button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H21V19H3Z M3 5L12 14L21 5"/></svg>Send me a link instead</button>
     </form>
   </section>
 
@@ -52,15 +53,15 @@
       <nav class="rl-toc" data-rl-spy data-rl-span="12 md:3" aria-label="Settings sections"><a href="#profile">Profile</a><a href="#notifications">Notifications</a><a href="#sessions">Sessions</a><a href="#billing">Billing</a><a href="#danger">Delete the account</a></nav>
       <div class="rl-stack rl-gap-8" data-rl-span="12 md:9">
         <section class="rl-surface rl-stack" id="profile" aria-labelledby="profile-title"><h3 id="profile-title">Profile</h3>
-          <div class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">AR</span><button class="rl-button" data-rl-size="small" type="button">Change the picture</button></div>
+          <div class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">AR</span><button class="rl-button" data-rl-size="small" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7H8L10 5H14L16 7H21V19H3Z M10 10H14L16 12V16L14 18H10L8 16V12Z"/></svg>Change the picture</button></div>
           <form class="rl-stack" action="#"><div class="rl-grid" data-rl-columns="2"><label class="rl-field"><span class="rl-label">Display name</span><input class="rl-input" name="display" value="Ana Ruiz" autocomplete="name"></label><label class="rl-field"><span class="rl-label">Language</span><select class="rl-input" name="lang"><option>English</option><option>Spanish</option></select></label></div><div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Save changes</button></div></form>
         </section>
         <section class="rl-surface rl-stack" id="notifications" aria-labelledby="notif-title"><h3 id="notif-title">Notifications</h3><label class="rl-choice"><input type="checkbox" role="switch" checked> <span>Weekly summary<br><span class="rl-muted rl-text-sm">Mondays at 8:00</span></span></label><label class="rl-choice"><input type="checkbox" role="switch" checked> <span>A payment is late<br><span class="rl-muted rl-text-sm">As soon as it happens</span></span></label><label class="rl-choice"><input type="checkbox" role="switch"> <span>Product news<br><span class="rl-muted rl-text-sm">Once a month at most</span></span></label></section>
         <section class="rl-stack" id="sessions" aria-labelledby="sessions-title"><h3 id="sessions-title">Where you are signed in</h3>
-          <ul class="rl-list-group"><li><div class="rl-row" data-rl-justify="between"><span><strong>Laptop, Lisbon</strong><br><span class="rl-muted">This one</span></span><span class="rl-chip" data-rl-tone="ok">Active</span></div></li><li><div class="rl-row" data-rl-justify="between"><span><strong>Phone, Lisbon</strong><br><span class="rl-muted">Two hours ago</span></span><button class="rl-button" data-rl-size="small" type="button">Sign it out</button></div></li></ul></section>
+          <ul class="rl-list-group"><li><div class="rl-row" data-rl-justify="between"><span class="rl-row"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5H19V16H5Z M3 20H21"/></svg><span><strong>Laptop, Lisbon</strong><br><span class="rl-muted">This one</span></span></span><span class="rl-chip" data-rl-tone="ok">Active</span></div></li><li><div class="rl-row" data-rl-justify="between"><span class="rl-row"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3H17V21H7Z M11 18H13"/></svg><span><strong>Phone, Lisbon</strong><br><span class="rl-muted">Two hours ago</span></span></span><button class="rl-button" data-rl-size="small" type="button">Sign it out</button></div></li></ul></section>
         <section class="rl-stack" id="billing" aria-labelledby="billing-title"><h3 id="billing-title">Billing</h3>
           <div role="region" aria-label="Invoices" tabindex="0"><table class="rl-table"><caption>Invoices of this year</caption><thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">2026-03</th><td>1 March</td><td>$49.00</td><td><span class="rl-chip" data-rl-tone="warn">Due</span></td></tr><tr><th scope="row">2026-02</th><td>1 February</td><td>$49.00</td><td><span class="rl-chip" data-rl-tone="ok">Paid</span></td></tr><tr><th scope="row">2026-01</th><td>1 January</td><td>$49.00</td><td><span class="rl-chip" data-rl-tone="ok">Paid</span></td></tr></tbody></table></div></section>
-        <section class="rl-notice rl-stack" data-rl-tone="alert" id="danger" aria-labelledby="danger-title"><h3 id="danger-title">Delete the account</h3><p>Every workspace you own goes with it. We keep nothing after 30 days.</p><div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="button" command="show-modal" commandfor="delete">Delete account</button></div></section>
+        <section class="rl-notice rl-stack" data-rl-tone="alert" id="danger" aria-labelledby="danger-title"><h3 id="danger-title">Delete the account</h3><p>Every workspace you own goes with it. We keep nothing after 30 days.</p><div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="button" command="show-modal" commandfor="delete"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20 M9 6V3H15V6 M6 6V21H18V6 M10 10V17 M14 10V17"/></svg>Delete account</button></div></section>
       </div>
     </div>
   </section>
@@ -72,7 +73,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

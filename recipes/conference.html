@@ -7,17 +7,18 @@
   <meta name="description" content="A two day conference: an opening made of type, speakers, the program in tabs, the venue in pictures and tickets.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#program">Skip to the program</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">Plain Text 26</a>
-  <nav class="rl-nav" id="menu" popover data-rl-side="end" aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-side="end" data-rl-spy aria-label="Main">
     <button class="rl-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu"></button>
     <ul class="rl-row">
-      <li><a href="#speakers" aria-current="page">Speakers</a></li>
+      <li><a href="#speakers">Speakers</a></li>
       <li><a href="#program">Program</a></li>
       <li><a href="#venue">Venue</a></li>
       <li><a href="#tickets">Tickets</a></li>
@@ -33,8 +34,8 @@
   <section class="rl-band" data-rl-fill="accent" aria-labelledby="hero-title" data-rl-sample>
     <h1 class="rl-display" id="hero-title">Two days about the web that still works in ten years.</h1>
     <div class="rl-row rl-gap-8" data-rl-justify="between">
-      <p><strong>12 and 13 June 2026</strong><br>Thursday and Friday</p>
-      <p><strong>The Old Exchange</strong><br>Lisbon, 640 seats</p>
+      <p class="rl-row"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H21V21H3Z M3 10H21 M8 3V7 M16 3V7 M8 15H10 M14 15H16"/></svg><span><strong>12 and 13 June 2026</strong><br>Thursday and Friday</span></p>
+      <p class="rl-row"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21L4 13V8L9 3H15L20 8V13Z M12 9V12"/></svg><span><strong>The Old Exchange</strong><br>Lisbon, 640 seats</span></p>
       <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#tickets">Get a ticket</a><a class="rl-button" data-rl-size="large" href="#program">See the program</a></div>
     </div>
   </section>
@@ -74,7 +75,7 @@
   </section>
 
   <section class="rl-band" id="venue" aria-labelledby="venue-title" data-rl-sample>
-    <div class="rl-row" data-rl-justify="between"><h2 id="venue-title">The Old Exchange</h2><p>Six minutes on foot from the river station</p></div>
+    <div class="rl-row" data-rl-justify="between"><h2 id="venue-title">The Old Exchange</h2><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H7V9H3Z M17 15H21V19H17Z M7 7H14V17H17"/></svg>Six minutes on foot from the river station</p></div>
     <ul class="rl-grid" data-rl-cols="12">
       <li data-rl-span="12 md:12"><div class="rl-ratio" data-rl-ratio="21x9"><img src="../photos/conf-hall.webp" srcset="../photos/conf-hall-640.webp 640w, ../photos/conf-hall.webp 960w" sizes="(min-width: 72rem) 70rem, 100vw" width="960" height="568" alt="People in the red seats of a hall lit in blue before a talk" loading="lazy"></div></li>
       <li data-rl-span="12 md:6"><div class="rl-ratio" data-rl-ratio="16x9"><img src="../photos/conf-seats.webp" srcset="../photos/conf-seats-640.webp 640w, ../photos/conf-seats.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="640" alt="Rows of red seats beside the lit steps of an auditorium" loading="lazy"></div></li>
@@ -85,9 +86,9 @@
   <section class="rl-band" id="tickets" data-rl-fill="plane" aria-labelledby="tickets-title" data-rl-sample>
     <h2 id="tickets-title">Tickets</h2>
     <ul class="rl-grid" data-rl-cols="1 md:3">
-      <li class="rl-plan"><h3>Student</h3><p><span class="rl-plan-price">$70</span></p><ul><li>Both days</li><li>Lunch</li></ul><a class="rl-button" href="#">Take a student seat</a></li>
-      <li class="rl-plan" data-rl-featured><h3>Regular</h3><p><span class="rl-plan-price">$290</span></p><ul><li>Both days</li><li>Lunch and the Thursday dinner</li><li>Recordings the week after</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Take a seat</a></li>
-      <li class="rl-plan"><h3>Early <span class="rl-badge">Sold out</span></h3><p><span class="rl-plan-price">$190</span></p><ul><li>Both days</li><li>Lunch and the Thursday dinner</li></ul><button class="rl-button" type="button" disabled>Sold out</button></li>
+      <li class="rl-plan" data-rl-hover="lift"><h3>Student</h3><p><span class="rl-plan-price">$70</span></p><ul><li>Both days</li><li>Lunch</li></ul><a class="rl-button" href="#">Take a student seat</a></li>
+      <li class="rl-plan" data-rl-featured data-rl-hover="lift"><h3>Regular</h3><p><span class="rl-plan-price">$290</span></p><ul><li>Both days</li><li>Lunch and the Thursday dinner</li><li>Recordings the week after</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Take a seat</a></li>
+      <li class="rl-plan" data-rl-hover="lift"><h3>Early <span class="rl-badge">Sold out</span></h3><p><span class="rl-plan-price">$190</span></p><ul><li>Both days</li><li>Lunch and the Thursday dinner</li></ul><button class="rl-button" type="button" disabled>Sold out</button></li>
     </ul>
     <p class="rl-muted">Cannot pay for a ticket? Write to <a href="mailto:seats@example.com">seats@example.com</a>. We keep thirty free ones.</p>
   </section>
@@ -99,7 +100,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

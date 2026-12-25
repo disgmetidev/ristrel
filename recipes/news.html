@@ -7,23 +7,24 @@
   <meta name="description" content="The front page of a newspaper: a dated masthead, a lead story beside a column of short news, sections with filters and an opinion page.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/dist/ristrel-all.min.css">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#latest">Skip to the latest news</a>
-<aside class="rl-notice" aria-label="Simulation"><strong>This is a demo page.</strong> Buttons, forms and links here are a simulation: nothing is sent, saved or bought. <a href="./">All recipes</a></aside>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#top">The Meridian Post</a>
-  <nav class="rl-nav" id="menu" popover aria-label="Main">
+  <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
-      <li><a href="#top" aria-current="page">Front page</a></li>
+      <li><a href="#top" aria-current="true">Front page</a></li>
       <li><a href="#latest">Latest</a></li>
       <li><a href="#opinion">Opinion</a></li>
       <li><a href="#briefing">Briefing</a></li>
     </ul>
   </nav>
   <div class="rl-row">
-    <a class="rl-button rl-hide-sm-down" data-rl-emphasis="solid" href="#briefing">Subscribe</a>
+    <a class="rl-button rl-hide-sm-down" data-rl-emphasis="solid" href="#briefing"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5H21V19H3Z M3 5L12 14L21 5"/></svg>Subscribe</a>
     <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
@@ -48,7 +49,7 @@
           <li><time datetime="16:15">16:15</time><a href="#">Court publishes the fishing rights ruling</a></li>
           <li><time datetime="15:58">15:58</time><a href="#">Museum returns eleven bronzes</a></li>
         </ul>
-        <a href="#">Everything from today</a>
+        <a class="rl-icon-link" href="#"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3H15L21 9V15L15 21H9L4 16 M12 8V12L15 15 M4 12V16H8"/></svg>Everything from today</a>
       </section>
     </div>
   </section>
@@ -77,7 +78,7 @@
   <section class="rl-band" id="briefing" data-rl-size="small" aria-labelledby="briefing-title" data-rl-sample>
     <form class="rl-grid rl-gap-8" data-rl-cols="1 md:2" data-rl-align="center" action="#">
       <div class="rl-stack rl-gap-2"><h2 id="briefing-title">The evening briefing</h2><p>Six stories and one long read, at six, free.</p></div>
-      <div class="rl-group"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Send it to me</button></div>
+      <div class="rl-group"><input class="rl-input" type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required><button class="rl-button" data-rl-emphasis="solid" type="submit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19L19 5 M9 5H19V15"/></svg>Send it to me</button></div>
     </form>
   </section>
 </main>
@@ -92,7 +93,7 @@
   <p class="rl-muted rl-text-sm">2026 The Meridian Post</p>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.8.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>
