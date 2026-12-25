@@ -20,7 +20,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -34,7 +34,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -83,7 +83,7 @@ Type `rl:` in an HTML-like file (the languages of the `ristrel.languages` settin
 | Over the page | `rl:modal`, `rl:side-panel`, `rl:dialog`, `rl:menu`, `rl:popover`, `rl:tooltip`, `rl:toast` |
 | Content | `rl:card`, `rl:plan`, `rl:table`, `rl:carousel`, `rl:accordion`, `rl:tabs`, `rl:code`, `rl:empty`, `rl:notice` |
 | Places and progress | `rl:trail`, `rl:pagination`, `rl:steps`, `rl:progress`, `rl:spy`, `rl:toggle` |
-| Controls | `rl:button`, `rl:button-group`, `rl:icon`, `rl:icon-button`, `rl:stretch`, `rl:behavior` |
+| Controls | `rl:button`, `rl:button-group`, `rl:icon`, `rl:icon-inline`, `rl:icon-named`, `rl:icon-module`, `rl:icon-button`, `rl:stretch`, `rl:behavior` |
 
 They come first in the list, ahead of Emmet abbreviations. Each snippet is checked against the package by the tests of this extension, so it uses only names that exist.
 
@@ -97,25 +97,27 @@ A name that starts with `rl-`, `data-rl-` or `--rl-` and is not in Ristrel is re
 
 **Icons**
 
-The 231 icons of [`@disgmetidev/ristrel-icons`](https://disgmetidev.github.io/ristrel/icons/) are built into the extension, so they work without the package installed and without a connection.
+The icons of [`@disgmetidev/ristrel-icons`](https://disgmetidev.github.io/ristrel/icons/) are built into the extension, with their solid variants, so they work without the package installed and without a connection.
 
 ![The list of icon names after the # of a sprite reference, with a drawing of truck beside the list](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/icon-completion.png)
 
 - Names are completed after the `#` of `<use href="...#">` and inside the braces of an import from `@disgmetidev/ristrel-icons`. Each entry shows a drawing and its category. Aliases and tags are searched too: `trolley` finds `cart`.
-- Hover an icon name, or an exported name such as `truckIcon`, to see the drawing.
+- Hover an icon name, or an exported name such as `truckIcon`, to see the drawing, the aliases, the tags and the solid variant if there is one.
 
 ![Hover on truck inside a sprite reference showing its drawing, its category and its module export](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/icon-hover.png)
 
-- `Ristrel: Insert icon` opens a picker with a drawing for each icon and writes the icon at the cursor.
+- `Ristrel: Insert icon` opens a picker with a drawing for each icon, asks for the form and writes it at the cursor: a reference to the sprite, an inline `svg` with the class `rl-icon`, the whole SVG, or a call for the ES module. The form that suits the language of the file is the first.
 
-![The Insert icon picker listing icons with a drawing, a category and tags](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/icon-picker.png)
+![The Insert icon picker listing icons with a drawing, a category, aliases and tags](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/icon-picker.png)
 
-- `Ristrel: Show icon gallery` opens every icon in a panel with search. It copies the name, the markup or the SVG, or inserts the icon. The panel loads nothing from the network.
+![The four forms of an icon: sprite, inline with rl-icon, whole SVG and ES module](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/icon-form.png)
+
+- `Ristrel: Show icon gallery` opens every icon in a panel with search. It shows the aliases of the chosen icon, and copies its name or the form chosen in the list, or inserts it. The panel loads nothing from the network.
 
 ![The icon gallery panel beside the editor](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/icon-gallery.png)
 
-- `rl:icon` and `rl:icon-button` are snippets for a decorative icon and for a button that has only an icon and an accessible name.
-- `rl-icon`, the sizes of `data-rl-size` and `--rl-icon-size` and `--rl-icon-stroke` are known to completion and diagnostics.
+- Snippets: `rl:icon` for the sprite, `rl:icon-inline` for the drawing in the page, `rl:icon-named` for an icon that means something alone, `rl:icon-module` for the ES module and `rl:icon-button` for a button that has only an icon and an accessible name.
+- `rl-icon`, the values of `data-rl-size` and `data-rl-stroke`, and `--rl-icon-size` and `--rl-icon-stroke` are known to completion and diagnostics.
 
 **Commands**
 
@@ -145,7 +147,7 @@ The package is read as text. Nothing in it is run.
 |---|---|---|
 | `ristrel.diagnostics` | `warning` | `off`, `information`, `warning` or `error` |
 | `ristrel.classAttributes` | `class`, `className`, `:class`, `class:list`, `ngClass` | Attributes whose value is a list of classes |
-| `ristrel.icons.insertAs` | `auto` | What Insert icon writes: `sprite`, `inline` or `module`. `auto` is `module` in JavaScript and TypeScript and `sprite` elsewhere |
+| `ristrel.icons.insertAs` | `ask` | What Insert icon writes: `sprite`, `class`, `inline` or `module`. `ask` shows the four forms, and `auto` is `module` in JavaScript and TypeScript and `sprite` elsewhere |
 | `ristrel.icons.spritePath` | `/sprite.svg` | The address of your sprite file, used by the `sprite` form |
 | `ristrel.languages` | HTML-like languages, scripts, `css`, `scss`, `less` | Languages the extension works in. Reload the window after a change |
 

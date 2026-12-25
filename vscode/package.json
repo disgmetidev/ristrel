@@ -2,7 +2,7 @@
   "name": "ristrel",
   "displayName": "Ristrel",
   "description": "Completion, hover documentation, snippets, diagnostics and an icon picker for the Ristrel CSS library.",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "publisher": "disgmetidev",
   "license": "MIT",
   "author": "disgmetidev",
@@ -162,13 +162,15 @@
         "ristrel.icons.insertAs": {
           "type": "string",
           "enum": [
+            "ask",
             "auto",
             "sprite",
+            "class",
             "inline",
             "module"
           ],
-          "default": "auto",
-          "markdownDescription": "What Insert icon writes. `sprite` is an `svg` with a `use` that points to the sprite, `inline` is the whole SVG, `module` is `svg(nameIcon)` for the ES module. `auto` writes `module` in JavaScript and TypeScript files and `sprite` elsewhere."
+          "default": "ask",
+          "markdownDescription": "What Insert icon writes. `ask` shows the forms after the icon is chosen. `sprite` is an `svg` with a `use` that points to the sprite, `class` is an inline `svg` with the class `rl-icon`, `inline` is the whole SVG, `module` is `svg(nameIcon)` for the ES module. `auto` writes `module` in JavaScript and TypeScript files and `sprite` elsewhere."
         },
         "ristrel.icons.spritePath": {
           "type": "string",

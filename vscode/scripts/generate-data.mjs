@@ -102,15 +102,19 @@ export function buildIcons() {
   const data = JSON.parse(readFileSync(built, 'utf8'));
   const css = read('packages/ristrel-icons/css/icons.css');
   const sizes = [...css.matchAll(/\[data-rl-size="([^"]+)"\]/g)].map((m) => m[1]);
-  const defaults = Object.fromEntries([...css.match(/:root \{([^}]*)\}/)[1].matchAll(/(--rl-icon-[a-z]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+  const strokes = [...css.matchAll(/\[data-rl-stroke="([^"]+)"\]/g)].map((m) => m[1]);
+  const defaults = Object.fromEntries([...css.matchAll(/var\((--rl-icon-[a-z]+), ([^)]+)\)/g)].map((m) => [m[1], m[2]]));
   const summary = css.match(/^\/\* (.+?) \*\//)[1];
   return {
     version: data.version,
     site: SITE,
     categories: data.categories,
-    icons: data.icons.map(({ name, category, tags, aliases, export: exported, path }) => ({ name, category, tags, aliases, export: exported, path })),
+    former: data.former,
+    icons: data.icons.map(({ name, category, tags, aliases, export: exported, path, solid }) => ({ name, category, tags, aliases, export: exported, path, ...(solid ? { solid } : {}) })),
     classes: [{ name: 'rl-icon', kind: 'component', package: 'icons', text: summary, title: 'Using icons', page: 'docs/icons.html' }],
-    attributes: [{ name: 'data-rl-size', values: [...new Set(sizes)].sort(), text: 'Icon size in pixels, or text for the size of the surrounding text.', title: 'Using icons', page: 'docs/icons.html' }],
+    attributes: [
+      { name: 'data-rl-size', values: [...new Set(sizes)].sort(), text: 'Icon size: sm, md, lg and xl are 16, 20, 24 and 32 px, and text is the size of the surrounding text.', title: 'Using icons', page: 'docs/icons.html' },
+      { name: 'data-rl-stroke', values: strokes, text: 'Line of an icon: thin is 1 and bold is 2, in units of its 24 unit grid. Without it, 1.5.', title: 'Using icons', page: 'docs/icons.html' }],
     properties: [
       { name: '--rl-icon-size', level: 'icons', effect: 'Width and height of an icon', value: defaults['--rl-icon-size'] },
       { name: '--rl-icon-stroke', level: 'icons', effect: 'Stroke width of an icon, in units of its 24 unit grid', value: defaults['--rl-icon-stroke'] },

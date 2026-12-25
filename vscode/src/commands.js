@@ -1,7 +1,7 @@
 const vscode = require('vscode');
 const { symbolAt } = require('./markup');
 const { installedFor } = require('./project');
-const { iconAt, dataUri, previewSvg, iconText, resolveMode } = require('./icons');
+const { iconAt, dataUri, previewSvg, iconText, resolveMode, FORMS } = require('./icons');
 const settings = require('./settings');
 const gallery = require('./gallery');
 
@@ -19,7 +19,7 @@ function openDocs(index) {
     if (editor) {
       const line = editor.document.lineAt(editor.selection.active.line).text;
       const onIcon = iconAt(line, editor.selection.active.character, index.icons);
-      if (onIcon) return open(`${index.url('icons/')}#${onIcon.icon.name}`);
+      if (onIcon) return open(`${index.url('icons/')}#${onIcon.icon.of ?? onIcon.icon.name}`);
       const found = symbolAt(line, editor.selection.active.character);
       const entry = found && (index.classes.get(found.symbol) ?? index.attributes.get(found.symbol));
       if (entry?.page) return open(index.url(entry.page));
@@ -52,15 +52,20 @@ function insertIcon(index) {
   const command = async () => {
     const items = index.icons.icons.map((icon) => ({
       label: icon.name,
-      description: index.icons.categories.get(icon.category),
-      detail: [...icon.aliases, ...icon.tags].join(', '),
+      description: `${index.icons.categories.get(icon.category)}${icon.solid ? ', solid' : ''}`,
+      detail: [icon.aliases.length ? `Aliases: ${icon.aliases.join(', ')}` : '', `Tags: ${icon.tags.join(', ')}`].filter(Boolean).join('. '),
       iconPath: vscode.Uri.parse(dataUri(previewSvg(icon, 32))),
       icon,
     }));
     const chosen = await vscode.window.showQuickPick(items, { placeHolder: 'Choose an icon to insert', matchOnDescription: true, matchOnDetail: true });
     if (!chosen) return undefined;
     const { insertAs, spritePath } = settings.read();
-    return insert(chosen.icon, insertAs, spritePath);
+    if (insertAs !== 'ask') return insert(chosen.icon, insertAs, spritePath);
+    // The form that suits the language of the file is first, so Enter takes it.
+    const usual = resolveMode('auto', vscode.window.activeTextEditor?.document.languageId);
+    const forms = [...FORMS].sort((a, b) => (b.mode === usual) - (a.mode === usual));
+    const form = await vscode.window.showQuickPick(forms, { placeHolder: `How to write ${chosen.icon.name}` });
+    return form && insert(chosen.icon, form.mode, spritePath);
   };
   return { command, insert };
 }

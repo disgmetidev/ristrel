@@ -1,5 +1,5 @@
 {
- "ristrel": "0.9.0",
+ "ristrel": "0.10.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -353,6 +353,20 @@
    "page": "components/helper-classes.html"
   },
   {
+   "name": "rl-icon-preview",
+   "kind": "component",
+   "text": "`rl-icon-preview` in it is a large drawing over the same icon in several sizes, and `rl-icon-range` is an `rl-field` with a range input that shares a row.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
+   "name": "rl-icon-range",
+   "kind": "component",
+   "text": "`rl-icon-preview` in it is a large drawing over the same icon in several sizes, and `rl-icon-range` is an `rl-field` with a range input that shares a row.",
+   "title": "Screens",
+   "page": "components/screens.html"
+  },
+  {
    "name": "rl-icon-tile",
    "kind": "component",
    "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
@@ -365,6 +379,13 @@
    "text": "`rl-form` > `rl-field` > `rl-label`, `rl-input`, `rl-help`, `rl-error`.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "rl-inspector",
+   "kind": "component",
+   "text": "`rl-inspector`: the details of what is chosen in a list.",
+   "title": "Screens",
+   "page": "components/screens.html"
   },
   {
    "name": "rl-item",
@@ -2420,9 +2441,13 @@
     "32",
     "full",
     "large",
+    "lg",
+    "md",
+    "sm",
     "small",
     "text",
-    "tight"
+    "tight",
+    "xl"
    ],
    "text": "`data-rl-size=\"small\"` or `\"large\"`.",
    "title": "Button",
@@ -2547,6 +2572,16 @@
    "text": "`rl-grid` with `data-rl-cols=\"1 sm:2 lg:4\"` takes that number of columns at each size, and `data-rl-span`, `data-rl-start` and `data-rl-order` on a child set its width, its first column and its place.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "data-rl-stroke",
+   "values": [
+    "bold",
+    "thin"
+   ],
+   "text": "`data-rl-stroke` on `rl-icon`: `thin` or `bold`, a line of 1 or 2 units of the 24 unit grid.",
+   "title": "Labels",
+   "page": "components/labels.html"
   },
   {
    "name": "data-rl-surface",
@@ -5696,7 +5731,7 @@
    "name": "--rl-icon-stroke",
    "level": "component",
    "effect": "Width of the line of an icon, in units of its 24 by 24 grid",
-   "value": "2"
+   "value": "1"
   },
   {
    "name": "--rl-icon-button-size",

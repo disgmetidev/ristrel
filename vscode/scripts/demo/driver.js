@@ -178,6 +178,8 @@ async function run_() {
   await wait(900);
   await typeText('card');
   await shot('15-icon-picker', 1200);
+  await run('workbench.action.acceptSelectedQuickOpenItem');
+  await shot('15b-icon-form', 1200);
   await run('workbench.action.closeQuickOpen').catch(() => {});
   await run('ristrel.showIcons');
   await shot('16-gallery', 1800);

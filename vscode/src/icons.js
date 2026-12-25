@@ -3,14 +3,25 @@
 const bundled = require('../data/icons.json');
 
 function createIconIndex(data = bundled) {
-  const byName = new Map(data.icons.map((icon) => [icon.name, icon]));
-  const byAlias = new Map(data.icons.flatMap((icon) => icon.aliases.map((alias) => [alias, icon])));
+  // A solid variant is an entry of its own after its outline, with the name the sprite gives it.
+  const entries = data.icons.flatMap((icon) => {
+    if (!icon.solid) return [icon];
+    const { solid, path, ...rest } = icon;
+    return [{ ...rest, path }, { ...rest, name: `${icon.name}-solid`, aliases: icon.aliases.map((a) => `${a}-solid`), export: icon.export.replace(/Icon$/, 'SolidIcon'), solid, of: icon.name }];
+  });
+  const byName = new Map(entries.map((icon) => [icon.name, icon]));
+  const byAlias = new Map(entries.filter((icon) => !icon.of).flatMap((icon) => icon.aliases.map((alias) => [alias, icon])));
+  // Names of before 0.3.0. They still work in the package.
+  const former = Object.entries(data.former).map(([old, [name, variant]]) => [old, byName.get(variant === 'solid' ? `${name}-solid` : name)]);
+  for (const [old, icon] of former) byAlias.set(old, icon);
+  const exported = (name) => `${name.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())}Icon`;
   return {
     version: data.version,
-    icons: data.icons,
+    icons: entries,
+    count: data.icons.length,
     categories: new Map(data.categories.map((c) => [c.id, c.label])),
     byName,
-    byExport: new Map(data.icons.map((icon) => [icon.export, icon])),
+    byExport: new Map([...former.map(([old, icon]) => [exported(old), icon]), ...entries.map((icon) => [icon.export, icon])]),
     find: (name) => byName.get(name) ?? byAlias.get(name),
   };
 }
@@ -47,29 +58,38 @@ function iconAt(line, column, index) {
   return null;
 }
 
-const STYLE = 'fill="none" stroke="#7f8790" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"';
-const previewSvg = (icon, size = 48) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" ${STYLE}><path d="${icon.path}"/></svg>`;
+const LINE = 'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+const drawing = (icon, color = 'currentColor') => (icon.solid ? `<path fill="${color}" stroke="none" d="${icon.solid}"/>` : `<path d="${icon.path}"/>`);
+const previewSvg = (icon, size = 48) => `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#7f8790" ${LINE}>${drawing(icon, '#7f8790')}</svg>`;
 const dataUri = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
 
 function iconMarkdown(index, icon, site) {
-  const also = [...icon.aliases, ...icon.tags];
   return [
     `![${icon.name}](${dataUri(previewSvg(icon, 64))})`,
-    `**\`${icon.name}\`** icon, ${index.categories.get(icon.category)}`,
-    also.length ? `Also found as: ${also.join(', ')}.` : '',
+    `**\`${icon.name}\`** ${icon.solid ? 'solid icon' : 'icon'}, ${index.categories.get(icon.category)}`,
+    icon.aliases.length ? `Aliases: ${icon.aliases.join(', ')}.` : '',
+    icon.tags.length ? `Tags: ${icon.tags.join(', ')}.` : '',
+    index.byName.has(`${icon.name}-solid`) ? `Solid variant: \`${icon.name}-solid\`.` : '',
     `Module export: \`${icon.export}\`.`,
-    `[Icons](${site}icons/#${icon.name})`,
+    `[Icons](${site}icons/#${icon.of ?? icon.name})`,
   ].filter(Boolean).join('\n\n');
 }
 
-// What goes into the file: a sprite reference, the whole SVG, or a call of the module function.
+// The forms of an icon in a file. The first two need the class rl-icon; the third needs nothing.
+const FORMS = [
+  { mode: 'sprite', label: 'Sprite', description: 'svg with a use that points to the sprite, class rl-icon' },
+  { mode: 'class', label: 'Inline with rl-icon', description: 'svg with its path; the class sets size, stroke and color' },
+  { mode: 'inline', label: 'Whole SVG', description: 'svg with its path and every attribute, no stylesheet needed' },
+  { mode: 'module', label: 'ES module', description: 'a call of svg() with the exported name' },
+];
 function iconText(icon, mode, spritePath = '/sprite.svg') {
   if (mode === 'module') return `svg(${icon.export})`;
-  if (mode === 'inline') return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" aria-hidden="true" focusable="false"><path d="${icon.path}"/></svg>`;
+  if (mode === 'inline') return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" ${LINE} aria-hidden="true" focusable="false">${drawing(icon)}</svg>`;
+  if (mode === 'class') return `<svg class="rl-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${drawing(icon)}</svg>`;
   return `<svg class="rl-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="${spritePath}#${icon.name}"/></svg>`;
 }
 
 const SCRIPT_LANGUAGES = ['javascript', 'typescript', 'javascriptreact', 'typescriptreact'];
-const resolveMode = (setting, languageId) => (setting === 'auto' ? (SCRIPT_LANGUAGES.includes(languageId) ? 'module' : 'sprite') : setting);
+const resolveMode = (setting, languageId) => (setting === 'auto' || setting === 'ask' ? (SCRIPT_LANGUAGES.includes(languageId) ? 'module' : 'sprite') : setting);
 
-module.exports = { createIconIndex, iconContext, iconAt, previewSvg, dataUri, iconMarkdown, iconText, resolveMode };
+module.exports = { createIconIndex, iconContext, iconAt, previewSvg, dataUri, iconMarkdown, iconText, resolveMode, FORMS };

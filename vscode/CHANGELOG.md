@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0
+
+Names are those of Ristrel 0.10.0. Icons are those of @disgmetidev/ristrel-icons 0.3.0.
+
+- Change: the icons are the new set, with circles and curves. The solid variants are in the lists, as `star-solid`.
+- New: `Ristrel: Insert icon` asks how to write the icon: sprite, inline with `rl-icon`, whole SVG or ES module. `ristrel.icons.insertAs` keeps one form; its default is now `ask`.
+- New: the gallery has a list for the form that is copied or inserted, and shows the aliases of the chosen icon.
+- New: hover shows the aliases, the tags and the solid variant of an icon apart. An earlier name, such as `visible`, leads to the icon that replaced it.
+- New: snippets `rl:icon-inline`, `rl:icon-named` and `rl:icon-module`.
+- New: completion for `data-rl-stroke` and the sizes `sm`, `md`, `lg` and `xl`.
+
 ## 0.9.0
 
 Names are those of Ristrel 0.9.0. Icons are those of @disgmetidev/ristrel-icons 0.2.0.

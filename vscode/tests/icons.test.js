@@ -24,7 +24,11 @@ test('the index finds an icon by name, alias and export', () => {
   assert.equal(icons.find('cart').name, 'cart');
   assert.equal(icons.find('trolley').name, 'cart');
   assert.equal(icons.byExport.get('arrowRightIcon').name, 'arrow-right');
-  assert.equal(icons.icons.length, 231);
+  assert.equal(icons.count, data.icons.length);
+  assert.equal(icons.icons.length, data.icons.length + data.icons.filter((i) => i.solid).length, 'a solid variant is an entry of its own');
+  assert.equal(icons.find('star-solid').solid, data.icons.find((i) => i.name === 'star').solid);
+  assert.equal(icons.find('visible').name, 'eye', 'a name of 0.2.0 still leads to its icon');
+  assert.equal(icons.byExport.get('starFilledIcon').name, 'star-solid');
 });
 
 test('a sprite reference is a context only in a use element or after .svg#', () => {
@@ -51,11 +55,16 @@ test('iconAt reads the name in a sprite reference and an exported identifier', (
   assert.equal(iconAt('<a href="#truck">', 12, icons), null);
 });
 
-test('the text inserted has three forms and honors the language for auto', () => {
+test('the text inserted has four forms and honors the language for auto', () => {
   const cart = icons.find('cart');
   assert.match(iconText(cart, 'sprite', '/img/sprite.svg'), /^<svg class="rl-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="\/img\/sprite\.svg#cart"\/><\/svg>$/);
   assert.equal(iconText(cart, 'module'), 'svg(cartIcon)');
-  assert.match(iconText(cart, 'inline'), /^<svg xmlns=.* stroke="currentColor" .*<path d="M3 4H6V16/);
+  assert.match(iconText(cart, 'inline'), /^<svg xmlns=.* stroke="currentColor" .*<path d="M3 4/);
+  assert.match(iconText(cart, 'class'), /^<svg class="rl-icon" viewBox="0 0 24 24" .*<path d="M3 4/);
+  const star = icons.find('star-solid');
+  assert.equal(iconText(star, 'module'), 'svg(starSolidIcon)');
+  assert.match(iconText(star, 'sprite'), /#star-solid"/);
+  for (const mode of ['inline', 'class']) assert.match(iconText(star, mode), /<path fill="currentColor" stroke="none" d="/);
   assert.equal(resolveMode('auto', 'typescript'), 'module');
   assert.equal(resolveMode('auto', 'html'), 'sprite');
   assert.equal(resolveMode('inline', 'typescript'), 'inline');
@@ -90,7 +99,7 @@ test('completion offers icon names with a preview and finds them by alias', () =
     const { text, offset } = at('<svg><use href="/sprite.svg#tro|"/></svg>');
     const doc = document(text);
     const items = provider.provideCompletionItems(doc, doc.positionAt(offset));
-    assert.equal(items.length, 231);
+    assert.equal(items.length, icons.icons.length);
     const cart = items.find((i) => i.label === 'cart');
     assert.match(cart.documentation.value, /data:image\/svg\+xml;base64,/);
     assert.ok(cart.filterText.includes('trolley'));
@@ -110,7 +119,7 @@ test('hover shows the icon under the cursor', () => {
     env.extension.activate({ subscriptions: [] });
     const doc = document('<use href="/sprite.svg#truck"/>');
     const hover = env.registered.hover[0].provider.provideHover(doc, new Position(0, 25));
-    assert.match(hover.contents.value, /\*\*`truck`\*\* icon, Shipping and logistics/);
+    assert.match(hover.contents.value, /\*\*`truck`\*\* icon, Shipping/);
     assert.equal(env.registered.hover[0].provider.provideHover(doc, new Position(0, 2)), undefined);
   } finally { env.restore(); }
 });
@@ -125,9 +134,24 @@ test('Insert icon writes the form the setting asks for into the active editor', 
       env.api.window.showQuickPick = async (items, options) => { env.api.picked = { items, options }; return items.find((i) => i.label === 'cart'); };
       await env.registered.commands.get('ristrel.insertIcon')();
       assert.match(written, expected, `${setting} ${languageId}`);
-      assert.equal(env.api.picked.items.length, 231);
+      assert.equal(env.api.picked.items.length, icons.icons.length);
       assert.match(env.api.picked.items[0].iconPath.value, /^data:image\/svg\+xml;base64,/);
       assert.equal(env.api.picked.options.matchOnDetail, true);
+    } finally { env.restore(); }
+  }
+});
+
+test('Insert icon asks for the form, with the one of the language first, and does nothing when it is dismissed', async () => {
+  for (const [languageId, first, answer, expected] of [['html', 'sprite', 'class', /^<svg class="rl-icon" viewBox/], ['typescript', 'module', 'module', /^svg\(cartIcon\)$/], ['html', 'sprite', undefined, undefined]]) {
+    const env = load({ 'icons.insertAs': 'ask' });
+    try {
+      env.extension.activate({ subscriptions: [] });
+      let written, asked;
+      env.api.window.activeTextEditor = { document: { languageId }, selection: {}, edit: async (fn) => { fn({ replace: (selection, text) => { written = text; } }); return true; } };
+      env.api.window.showQuickPick = async (items) => { if (items[0].icon) return items.find((i) => i.label === 'cart'); asked = items; return items.find((i) => i.mode === answer); };
+      await env.registered.commands.get('ristrel.insertIcon')();
+      assert.equal(asked[0].mode, first);
+      if (expected) assert.match(written, expected); else assert.equal(written, undefined);
     } finally { env.restore(); }
   }
 });
@@ -153,7 +177,7 @@ test('the gallery page is offline and its messages are checked', async () => {
   const html = galleryHtml(icons, 'abc');
   assert.match(html, /default-src 'none'; style-src 'nonce-abc'; script-src 'nonce-abc'/);
   assert.ok(!/https?:/.test(html), 'no address of any kind');
-  assert.equal((html.match(/<li><button/g) ?? []).length, 231);
+  assert.equal((html.match(/<li><button/g) ?? []).length, icons.icons.length);
   const env = load();
   try {
     env.extension.activate({ subscriptions: [] });
@@ -161,7 +185,7 @@ test('the gallery page is offline and its messages are checked', async () => {
     const panel = env.api.panels[0];
     assert.deepEqual(panel.options.localResourceRoots, []);
     await panel.send({ what: 'name', name: 'cart' });
-    await panel.send({ what: 'markup', name: 'cart' });
+    await panel.send({ what: 'copy', name: 'cart', form: 'sprite' });
     await panel.send({ what: 'name', name: 'not-an-icon' });
     await panel.send(undefined);
     assert.deepEqual(env.api.copied.slice(0, 1), ['cart']);
@@ -184,6 +208,6 @@ test('the manifest declares the icon commands and settings', () => {
   const ids = manifest.contributes.commands.map((c) => c.command);
   assert.ok(ids.includes('ristrel.insertIcon') && ids.includes('ristrel.showIcons'));
   const props = manifest.contributes.configuration.properties;
-  assert.deepEqual(props['ristrel.icons.insertAs'].enum, ['auto', 'sprite', 'inline', 'module']);
+  assert.deepEqual(props['ristrel.icons.insertAs'].enum, ['ask', 'auto', 'sprite', 'class', 'inline', 'module']);
   assert.equal(props['ristrel.icons.spritePath'].default, '/sprite.svg');
 });

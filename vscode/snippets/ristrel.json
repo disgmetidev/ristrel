@@ -238,7 +238,31 @@
     "prefix": "rl:icon",
     "description": "Decorative icon from the sprite",
     "body": [
-      "<svg class=\"rl-icon\" data-rl-size=\"${2|16,20,24,32,text|}\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/sprite.svg#${1:cart}\"/></svg>"
+      "<svg class=\"rl-icon\" data-rl-size=\"${2|lg,sm,md,xl,text|}\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><use href=\"/sprite.svg#${1:cart}\"/></svg>"
+    ]
+  },
+  "Ristrel icon inline": {
+    "prefix": "rl:icon-inline",
+    "description": "Icon with its path in the page",
+    "body": [
+      "<svg class=\"rl-icon\" data-rl-size=\"${1|md,sm,lg,xl,text|}\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"${2:M12 5V19M5 12H19}\"/></svg>"
+    ]
+  },
+  "Ristrel icon named": {
+    "prefix": "rl:icon-named",
+    "description": "Icon that carries meaning alone, with a name",
+    "body": [
+      "<svg class=\"rl-icon\" role=\"img\" aria-label=\"${1:Cart}\"><use href=\"/sprite.svg#${2:cart}\"/></svg>"
+    ]
+  },
+  "Ristrel icon module": {
+    "prefix": "rl:icon-module",
+    "description": "Icon from the ES module",
+    "scope": "javascript,typescript,javascriptreact,typescriptreact",
+    "body": [
+      "import { ${1:cart}Icon, svg } from '@disgmetidev/ristrel-icons';",
+      "",
+      "${2:element}.innerHTML = svg(${1:cart}Icon, { size: ${3:20} });"
     ]
   },
   "Ristrel icon button": {
@@ -246,7 +270,7 @@
     "description": "Button that holds only an icon",
     "body": [
       "<button class=\"rl-button rl-icon-button\" type=\"button\" aria-label=\"${1:Add}\">",
-      "  <svg class=\"rl-icon\" data-rl-size=\"${2|20,16,24,32|}\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"${3:M12 4V20 M4 12H20}\"/></svg>",
+      "  <svg class=\"rl-icon\" data-rl-size=\"${2|md,sm,lg,xl|}\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"${3:M12 5V19M5 12H19}\"/></svg>",
       "</button>"
     ]
   },
@@ -538,7 +562,7 @@
   },
   "Ristrel starter page": {
     "prefix": "rl-starter",
-    "description": "A complete page that loads Ristrel 0.9.0 from a CDN",
+    "description": "A complete page that loads Ristrel 0.10.0 from a CDN",
     "body": [
       "<!DOCTYPE html>",
       "<html lang=\"en\" data-rl-look=\"clean-saas\">",
@@ -546,7 +570,7 @@
       "  <meta charset=\"utf-8\">",
       "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
       "  <title>My page</title>",
-      "  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/dist/ristrel-all.min.css\">",
+      "  <link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css\">",
       "</head>",
       "<body>",
       "  <main>",
@@ -560,7 +584,7 @@
       "  </main>",
       "  <!-- Optional: tabs, form messages and the command attribute in older browsers.",
       "  <script type=\"module\">",
-      "    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.9.0/behavior/index.js';",
+      "    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';",
       "    init(document);",
       "  </script>",
       "  -->",
