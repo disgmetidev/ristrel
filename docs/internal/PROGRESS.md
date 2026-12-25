@@ -219,3 +219,22 @@ Closed with evidence: 1 (one starter, version test), 2 (layout guide and grid op
 - Both: 0 unknown classes or attributes, `check` 0 errors and 0 warnings, 0 own CSS lines, axe 0 serious or critical at 1280 and 390, no overflow at 390 and 360.
 - Seen in the screenshots: the hero of f-library runs to the edge and does not line up with the column of the page; in g-releases the side navigation stacks above the content on a phone and the h2 headings sit close to the block before them.
 - Documentation gaps both agents reported, not fixed: no anatomy example for header with mobile menu, footer, split, hero, release and code block; how rl-shell and rl-docs-layout behave on a phone; rl-segmented with data-rl-tabs; ids that data-rl-validate expects; whether command/commandfor needs init. Candidates for 0.7.1.
+
+## 0.10.0 and ristrel-icons 0.3.0, Part 13 (2026-12-25)
+
+State: all phases done and committed locally. Nothing pushed or published. The commands are in PUBLISHING.md.
+To resume: "Lee docs/internal/PROGRESS.md y PUBLISHING.md; la Parte 13 esta terminada y falta publicar".
+
+- Decisions: D154 to D166 in DECISIONS.md. Identity of the icons: D154. Line: D155. Limit between two icons: D157.
+- Audit, passes and figures: AUDIT-ICONS.md. Sheets: `icons/before`, `icons/after`, `icons/before-after.png`.
+- npm test: 1,023 tests, 1,021 pass, 1 skipped, 1 failed: a test that read the drawings of 0.2.0. After the fix its file and `browser.test.js` pass, 357 of 357. The whole suite was not run again after that.
+- test:package, the extension in a real editor, the links of the site and the recipes: pass.
+- Engines: WebKit 27.2 and 18.2 pass, 551 tests each. Firefox 162.0.1 and 132.0 had one failure, 43.999996 px where the test wanted 44; the test now allows 0.01 px and that file passes in the four engines.
+
+Not verified:
+
+- Screen readers, touch devices, displays other than one.
+- That no icon resembles one of another set.
+- The Vue and Svelte snippets were not compiled, and the React one was not run in an application.
+- The CDN addresses of 0.3.0 and 0.10.0: they exist after publishing.
+- The film of the extension is the one of 0.4.0 and shows the earlier icons.

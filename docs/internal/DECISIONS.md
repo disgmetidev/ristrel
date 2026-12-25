@@ -761,3 +761,16 @@ attributes, 287 custom properties), a typo in one gives no error, and the docume
 - D151. The links of a preview point at `about:srcdoc#` and its forms are `method="dialog"`. In a `srcdoc` frame `#` is the address of the page around it, so the site opened inside its own example. The code shown is not changed.
 - D152. The manual screen reader scripts of `docs/a11y` are for who works on the library and name a local server. They left the public page and are linked from CONTRIBUTING.md.
 - D153. Caps raised in `tests/unit.test.js`: core 7,100 to 7,200 B (the gutter and the gap of a link with an icon), labels 1,200 to 1,350 (icons), patterns 2,560 to 3,250 (the drawings of the menu, the moon and the sun), interactive 2,300 to 2,460 (the theme button in a notice, tabs on a phone). The bundled behavior goes from 7,168 to 7,680 B (the theme button and the new current section).
+- D154. Identity of the icons: true circles, arcs and round corners, one line and few parts. The rule of 0, 45 and 90 degrees made octagons of circles; 15 icons shared one frame and four status icons could not be told apart at 16 px. What stays of it is the plain geometry and the low number of parts.
+- D155. The line is 1.5 with round ends. Over the 420 icons, at 16 px, 38 have a gap under 1 px with 1.5 and 100 with 2; under half a pixel, 0 and 21. `data-rl-stroke="bold"` gives 2.
+- D156. The icons are written in text files, one line each, with pieces that other icons reuse. The SVG files are output. A rule is measured on the shapes, not on the text of an SVG.
+- D157. Two icons must differ by 3 pixels of ink at 16 px. The cosine of the rasters was tried first and dropped: two icons in the same frame are over 0.95 when they read well. Redrawn for being under 3: `lock` and `unlock` (2.3), `file-text` and `invoice` (2.8). Joined: `sale` in `discount`, `tools` in `wrench`.
+- D158. 17 solid variants, computed from the outline: the silhouette with its line, and the marks as holes. No solid where it says nothing.
+- D159. A name that changed still works in the sprite, the module, the files and the site. `former.json` has them.
+- D160. `bluetooth` left the set: its sign is a registered trademark.
+- D161. The exports stay strings for outline icons and are objects for solid ones, so `svg()` cannot draw one as the other. `/all` is apart because finding by name loads the whole set.
+- D162. Budgets of the icons, gzip: sprite 18,500, module 17,500, `icons.css` 500, one icon with `svg()` 620, one icon from its file 260; mean path 135 characters. The sprite went from 5.5 to 17.7 kB: 1.8 times the icons, and curves instead of whole numbers. The sprite command is for who needs less.
+- D163. Caps raised in `tests/unit.test.js`: labels 1,350 to 1,460 B (round ends, named sizes, the new star), screens 3,072 to 3,400 (`rl-inspector` and the preview of an icon).
+- D164. The core goes to 0.10.0 and the icons to 0.3.0: the look of `rl-icon` changes, and nothing is removed from the core.
+- D165. The extension asks for the form of an icon by default. Before, it chose by language, and three of the forms were only found in the settings.
+- D166. The size and stroke of the Icons page are over the grid and change every icon. The Solid button shows only the icons that have the variant.
