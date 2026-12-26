@@ -124,7 +124,7 @@ const editorImage = (name, alt, width, height) => `<img loading="lazy" src="${BA
 
 function editorPage(file, group, area, label, edit) {
   const { html, headings } = render(read(edit));
-  const demo = `<figure class="editor-demo">${editorImage('demo.gif', 'Film of the extension: class and attribute completion, hover, a misspelled class and its quick fix, a snippet and custom properties', 800, 475)}<figcaption>A 50 second film recorded in Visual Studio Code with the extension, on a page that links Ristrel 0.3.1.</figcaption></figure>`;
+  const demo = `<figure class="editor-demo">${editorImage('demo.gif', 'The extension at work: class completion, the values of an attribute, hover documentation, a misspelled class and its quick fix, a snippet and the icon gallery', 1000, 594)}<figcaption>A 26 second film drawn from the data of extension 0.11.0. The pictures below are captures of Visual Studio Code.</figcaption></figure>`;
   const gallery = `<div class="editor-gallery">${EDITOR_IMAGES.map(([name, alt, caption]) => `<figure>${editorImage(`${name}.png`, alt, 1000, 594)}<figcaption>${escape(caption)}</figcaption></figure>`).join('')}</div>`;
   return page(file, group, area, label, edit, { html: html.replace('<p>@@demo@@</p>', demo).replace('<p>@@gallery@@</p>', gallery), headings });
 }

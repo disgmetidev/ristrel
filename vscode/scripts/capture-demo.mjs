@@ -22,7 +22,7 @@ if (readdirSync(frames).includes('error.txt') || taken.length < 19) {
 }
 mkdirSync(output, { recursive: true });
 
-// Stills: the frame that shows each feature best, 1000 px wide. The film and its GIF come from film-demo.mjs.
+// Stills: the frame that shows each feature best, 1000 px wide. The film of the README, demo.gif, is made apart.
 const STILLS = {
   'completion': '02-class-filtered', 'attribute-values': '05-attribute-values', 'hover': '06-hover-class',
   'diagnostic': '07-diagnostic', 'quick-fix': '08-quick-fix', 'snippet': '10-snippet-inserted', 'properties': '11-property-list',

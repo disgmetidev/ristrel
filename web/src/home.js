@@ -33,6 +33,15 @@ const parts = ({ components, icons, looks }) => [
   ['check-double', 'A check for your page', 'One command reads your HTML and names each class that does not exist.', 'docs/ai.html'],
 ];
 
+// The film is on YouTube in two cuts: the wide one is for a window of 64rem or more and the vertical one for a tablet and a phone.
+// The page keeps only their covers: site.js puts the player in the place of a cover when it is pressed.
+const FILM = [
+  { href: 'https://www.youtube.com/watch?v=3YhAvLH-lv8', show: 'rl-hide-lg-down', ratio: '16x9', span: '12 lg:8', image: 'film', width: 1280, height: 720 },
+  { href: 'https://www.youtube.com/shorts/EG4Uo2DW5uQ', show: 'rl-hide-lg-up', ratio: '9x16', span: '12 sm:6', image: 'film-short', width: 720, height: 1280 },
+];
+const cover = ({ href, show, ratio, span, image, width, height }) => `<a class="rl-ratio rl-media film ${show}" data-rl-ratio="${ratio}" data-rl-span="${span}" data-rl-hover="zoom" data-film="${href.split(/[=/]/).pop()}" href="${href}">
+<img src="${BASE}assets/thumbs/${image}.webp" width="${width}" height="${height}" loading="lazy" alt=""><span class="rl-overlay"><span class="rl-button" data-rl-emphasis="solid" data-rl-size="large">${icon('play')}Play the film</span></span></a>`;
+
 export function home({ version, looks, figures, components, icons }) {
   const hero = read('docs/screens/hero.html');
   const stack = hero.slice(hero.indexOf('<div class="rl-hero-stack"'), hero.indexOf('\n</div>\n</main>')).replace(' id="start"', '');
@@ -58,6 +67,17 @@ ${codeBlock('npm install @disgmetidev/ristrel', 'install', 'sh wrap')}
 <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="${BASE}docs/installation.html">${icon('file-text')}Read the documentation</a><a class="rl-button" data-rl-size="large" href="${BASE}recipes/">${icon('layout')}See whole pages</a></div>
 </div>
 ${stack}
+</div>
+</section>
+<section class="rl-band" aria-labelledby="film">
+<div class="rl-grid rl-gap-6" data-rl-cols="12" data-rl-align="center">
+<div class="rl-stack" data-rl-span="12 sm:6 lg:4">
+<h2 id="film">See it in a minute</h2>
+<p>An empty file becomes a page, changes its look with one attribute and passes its check. Then come the recipes, the components and the icons.</p>
+<p class="rl-muted rl-text-sm">The player is loaded from YouTube when you press play, not before.</p>
+<div class="rl-row">${FILM.map(({ href, show }) => `<a class="rl-button ${show}" href="${href}">${icon('external-link')}Watch on YouTube</a>`).join('')}</div>
+</div>
+${FILM.map(cover).join('\n')}
 </div>
 </section>
 <section class="rl-band" data-rl-fill="plane" aria-labelledby="proof">

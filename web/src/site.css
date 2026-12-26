@@ -20,6 +20,12 @@ html { scroll-padding-block-start: 5rem; }
 #find [role="option"]:is([aria-selected="true"], :hover) { background: var(--rl-plane); }
 .logo { display: block; fill: var(--rl-accent); }
 .capture { margin: 0; }
+/* The covers of the film keep the shape of the film. The vertical one has its button at the end and does not get taller than a window. */
+.film { --rl-media-min: 0; border-radius: var(--rl-radius-card); }
+.film > .rl-overlay { place-self: center; padding: 0; }
+.film[data-rl-ratio="9x16"] { inline-size: 100%; max-inline-size: 24rem; margin-inline: auto; }
+.film[data-rl-ratio="9x16"] > .rl-overlay { align-self: end; padding-block-end: var(--rl-space-6); }
+.film > iframe { border: 0; }
 .shot-dark { display: none; }
 :root[data-rl-theme="dark"] .shot-light { display: none; }
 :root[data-rl-theme="dark"] .shot-dark { display: block; }

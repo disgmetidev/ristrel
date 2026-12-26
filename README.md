@@ -251,7 +251,7 @@ An AI agent gets the rules and the vocabulary from `llms.txt`, `llms-full.txt` a
 
 Ristrel has a Visual Studio Code extension: completion for classes, data attributes and custom properties, hover documentation, snippets, diagnostics with a quick fix, and an icon picker with a gallery. It reads your installed package as text and runs no project code.
 
-![Film of the extension: class and attribute completion, hover, a misspelled class and its quick fix, a snippet and custom properties](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/demo.gif?v=2)
+![The extension at work: class completion, the values of an attribute, hover documentation, a misspelled class and its quick fix, a snippet and the icon gallery](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/demo.gif?v=3)
 
 | | |
 |---|---|

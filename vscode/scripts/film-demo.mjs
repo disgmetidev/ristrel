@@ -1,5 +1,5 @@
 // Records the extension at work in a real VS Code, adds a title card, captions and a closing card, and writes
-// vscode/images/demo.gif. Windows only; needs `code` and `ffmpeg` on the path. It opens a window for about 80 seconds.
+// vscode/images/recording.gif. The film of the README, demo.gif, is made apart. Windows only; needs `code` and `ffmpeg` on the path. It opens a window for about 80 seconds.
 // Run it: node vscode/scripts/film-demo.mjs
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from 'node:fs';
@@ -98,6 +98,6 @@ ffmpeg('-f', 'concat', '-safe', '0', '-i', join(frames, 'list.txt'), '-c', 'copy
 // The video becomes a GIF: one palette for the whole film, no dithering, only the changed part of each frame stored.
 mkdirSync(output, { recursive: true });
 const GIF = 'fps=15,scale=800:-1:flags=lanczos';
-ffmpeg('-i', join(frames, 'demo.mp4'), '-vf', `${GIF},split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', join(output, 'demo.gif'));
-console.log(`demo.gif ${(statSync(join(output, 'demo.gif')).size / 1e6).toFixed(1)} MB in ${output}`);
+ffmpeg('-i', join(frames, 'demo.mp4'), '-vf', `${GIF},split[a][b];[a]palettegen=max_colors=96:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`, '-loop', '0', join(output, 'recording.gif'));
+console.log(`recording.gif ${(statSync(join(output, 'recording.gif')).size / 1e6).toFixed(1)} MB in ${output}`);
 if (process.env.RISTREL_KEEP_FILM) console.log(`film kept in ${frames}`); else rmSync(temp, { recursive: true, force: true });

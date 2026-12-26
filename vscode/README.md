@@ -4,9 +4,9 @@ Completion, hover documentation, snippets, diagnostics and an icon picker for [R
 
 The extension has no dependencies and runs no code from your project.
 
-![Film of the extension: class and attribute completion, hover, a misspelled class and its quick fix, a snippet and custom properties](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/demo.gif?v=2)
+![The extension at work: class completion, the values of an attribute, hover documentation, a misspelled class and its quick fix, a snippet and the icon gallery](https://raw.githubusercontent.com/disgmetidev/ristrel/main/vscode/images/demo.gif?v=3)
 
-The film is 50 seconds long and was recorded in Visual Studio Code 1.151 with this extension, on a page that links Ristrel 0.4.0.
+The film is drawn from the data of extension 0.11.0: the names, the documentation, the messages and the icons in it are its own. The pictures below are captures of Visual Studio Code.
 
 ## A complete page
 

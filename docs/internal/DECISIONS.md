@@ -828,3 +828,8 @@ The pictures named here are in `docs/internal/refs/`. Each gave a direction of c
 - D199. The form in steps reads the box of the legend before it gives it the focus: Firefox does not focus a legend that was just shown and has no box yet.
 - D200. The message queue keeps in two variables whether the pointer and the focus are in it, and does not ask `:hover`. Firefox 132 still matches `:hover` during `pointerleave`, and Firefox and WebKit do not send `focusout` when the focused button is removed. In both cases the messages stayed for ever.
 - D201. Without week data in `Intl.Locale` (Firefox 132) the calendar starts on Monday. No table of countries is added for it.
+
+### Film of the extension
+
+- D202. `vscode/images/demo.gif` is no longer a recording. It is drawn from the published extension, with its own functions for the documentation, the messages and the icons, so the version and the figures are read and not typed. 50 frames in a second, the most a GIF has in browsers.
+- D203. The home page has the film of YouTube: the wide cut in a window of 64rem or more, the vertical one in a tablet and a phone. The page keeps the two covers (`web/assets/thumbs/film.webp` and `film-short.webp`) and asks nothing of YouTube until a cover is pressed; without script a cover is a link. One film plays at a time.
