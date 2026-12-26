@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data grid with filters</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Invoices</h1>
+  <!-- data-rl-filter-for takes the id of the grid. A pill looks for a cell with its value, the search looks in the whole row. -->
+  <div class="rl-toolbar" role="group" aria-label="Filters">
+    <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" type="search" id="search" data-rl-filter-for="invoices"></div>
+    <div class="rl-row">
+      <button class="rl-pill" type="button" aria-pressed="true" value="" data-rl-filter-for="invoices">All</button>
+      <button class="rl-pill" type="button" aria-pressed="false" value="Open" data-rl-filter-for="invoices">Open</button>
+      <button class="rl-pill" type="button" aria-pressed="false" value="Late" data-rl-filter-for="invoices">Late</button>
+      <button class="rl-pill" type="button" aria-pressed="false" value="Paid" data-rl-filter-for="invoices">Paid</button>
+    </div>
+  </div>
+  <div class="rl-grid-data" id="invoices">
+    <div role="region" aria-label="Invoices" tabindex="0">
+      <table class="rl-table">
+        <thead><tr><th><input type="checkbox" aria-label="Choose every row of this page"></th><th scope="col" data-rl-sort>Client</th><th scope="col">State</th><th scope="col" data-rl-sort data-rl-align="end">Amount</th></tr></thead>
+        <tbody>
+          <tr><td><input type="checkbox" value="101" aria-label="Choose Alder Books"></td><th scope="row">Alder Books</th><td>Paid</td><td data-rl-align="end"><data value="12500">$12,500</data></td></tr>
+          <tr><td><input type="checkbox" value="102" aria-label="Choose Bistro Norte"></td><th scope="row">Bistro Norte</th><td>Open</td><td data-rl-align="end"><data value="980">$980</data></td></tr>
+          <tr><td><input type="checkbox" value="103" aria-label="Choose Casa Lumen"></td><th scope="row">Casa Lumen</th><td>Late</td><td data-rl-align="end"><data value="4300">$4,300</data></td></tr>
+          <tr><td><input type="checkbox" value="104" aria-label="Choose Delta Print"></td><th scope="row">Delta Print</th><td>Open</td><td data-rl-align="end"><data value="2150">$2,150</data></td></tr>
+          <tr><td><input type="checkbox" value="105" aria-label="Choose Fern Hotel"></td><th scope="row">Fern Hotel</th><td>Late</td><td data-rl-align="end"><data value="760">$760</data></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-rl-when="empty">No invoice has those words.</p>
+  </div>
+  <div class="rl-row">
+    <button class="rl-button" type="button" id="add">Add a row</button>
+    <button class="rl-button" type="button" id="pay">Mark the chosen ones as paid</button>
+    <span id="state" role="status">5 rows, none chosen</span>
+  </div>
+</main>
+<script type="module">
+  import { initApps } from '../../packages/ristrel/behavior/apps.js';
+
+  initApps(document);
+  const grid = document.getElementById('invoices');
+  const body = grid.querySelector('tbody');
+  grid.addEventListener('rl:change', ({ detail }) => {
+    document.getElementById('state').textContent = `${detail.matches} rows, ${detail.selected.length || 'none'} chosen`;
+  });
+  document.getElementById('add').addEventListener('click', () => {
+    const row = body.rows[0].cloneNode(true);
+    const number = String(101 + body.rows.length);
+    row.hidden = false;
+    row.cells[0].firstChild.value = number;
+    row.cells[0].firstChild.checked = false;
+    row.cells[0].firstChild.setAttribute('aria-label', `Choose Client ${number}`);
+    row.cells[1].textContent = `Client ${number}`;
+    row.cells[2].textContent = 'Open';
+    body.append(row);
+    grid.refresh();
+  });
+  // selected() returns the values of the checkboxes that are on.
+  document.getElementById('pay').addEventListener('click', () => {
+    for (const value of grid.selected()) {
+      const box = body.querySelector(`input[value="${value}"]`);
+      box.closest('tr').cells[2].textContent = 'Paid';
+      box.checked = false;
+    }
+    grid.refresh();
+  });
+</script>
+</body>
+</html>

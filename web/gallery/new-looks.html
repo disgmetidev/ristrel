@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-rl-look="brutalist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The five looks of 0.11.0</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1>One page, five looks</h1>
+  <!-- The markup under these buttons does not change. The look is data-rl-look on html, the mode is data-rl-theme. -->
+  <div class="rl-row" role="group" aria-label="Look">
+    <button class="rl-pill" type="button" aria-pressed="true" value="brutalist" data-set="look">Brutalist</button>
+    <button class="rl-pill" type="button" aria-pressed="false" value="editorial-mag" data-set="look">Editorial mag</button>
+    <button class="rl-pill" type="button" aria-pressed="false" value="kinetic" data-set="look">Kinetic</button>
+    <button class="rl-pill" type="button" aria-pressed="false" value="mono" data-set="look">Mono</button>
+    <button class="rl-pill" type="button" aria-pressed="false" value="glass-aurora" data-set="look">Glass aurora</button>
+  </div>
+  <div class="rl-row" role="group" aria-label="Mode">
+    <button class="rl-pill" type="button" aria-pressed="false" value="light" data-set="theme">Light</button>
+    <button class="rl-pill" type="button" aria-pressed="false" value="dark" data-set="theme">Dark</button>
+  </div>
+  <div class="rl-grid" data-rl-cols="1 md:2" data-rl-align="start">
+    <article class="rl-card">
+      <div class="rl-ratio" data-rl-ratio="2x1"><div class="rl-placeholder" role="img" aria-label="Placeholder for the hall"></div></div>
+      <div class="rl-stack"><h2>North hall</h2><p>Racks from 1 to 42 units. <a href="new-looks.html">See the plan</a>.</p><p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Book a rack</button> <button class="rl-button" type="button">Visit</button></p></div>
+    </article>
+    <div class="rl-surface rl-stack">
+      <div class="rl-field"><label class="rl-label" for="who">Name</label><input class="rl-input" id="who" name="who" autocomplete="off" placeholder="Ana Sosa"></div>
+      <div role="region" aria-label="Prices" tabindex="0">
+        <table class="rl-table">
+          <thead><tr><th scope="col">Size</th><th scope="col">Month</th></tr></thead>
+          <tbody><tr><th scope="row">Quarter</th><td>$210</td></tr><tr><th scope="row">Half</th><td>$390</td></tr><tr><th scope="row">Whole</th><td>$720</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+  const page = document.documentElement;
+  const buttons = [...document.querySelectorAll('[data-set]')];
+  const dark = () => (page.dataset.rlTheme ? page.dataset.rlTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  const mark = () => {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.value === (button.dataset.set === 'look' ? page.dataset.rlLook : dark() ? 'dark' : 'light')));
+  };
+  for (const button of buttons) {
+    button.addEventListener('click', () => { page.dataset[button.dataset.set === 'look' ? 'rlLook' : 'rlTheme'] = button.value; });
+  }
+  new MutationObserver(mark).observe(page, { attributeFilter: ['data-rl-look', 'data-rl-theme'] });
+  mark();
+</script>
+</body>
+</html>

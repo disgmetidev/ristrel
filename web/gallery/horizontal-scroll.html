@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horizontal scroll</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-band" data-rl-sample>
+  <h1 class="rl-text-lg">Halls</h1>
+  <!-- At some widths the next block is just out of sight, so a line says that there is more. -->
+  <p id="more">Three halls. Scroll sideways to see them all.</p>
+  <!-- tabindex="0" lets the arrow keys move it, and role="region" with a name says what it is.
+       Without tabindex "ristrel check" gives the warning sideways-without-keyboard. -->
+  <div class="rl-hscroll" role="region" aria-label="Halls" aria-describedby="more" tabindex="0">
+    <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder for the north hall"></div></div><div class="rl-stack"><h2>North</h2><p>120 racks.</p></div></article>
+    <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder for the river hall"></div></div><div class="rl-stack"><h2>River</h2><p>80 racks.</p></div></article>
+    <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder for the old hall"></div></div><div class="rl-stack"><h2>Old mill</h2><p>40 racks.</p></div></article>
+  </div>
+</main>
+</body>
+</html>

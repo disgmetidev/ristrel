@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll motion presets</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<!-- progress: an empty div, the first element of the body. The bar on the top edge fills as the page is read. -->
+<div data-rl-motion="progress" aria-hidden="true"></div>
+<main data-rl-sample>
+  <section class="rl-band"><h1>Scroll down</h1><p>Each block moves while it enters the window. data-rl-delay="1" to "5" makes it enter a little later.</p></section>
+  <section class="rl-band" data-rl-fill="plane">
+    <div class="rl-grid" data-rl-cols="1 sm:2 lg:3">
+      <div class="rl-surface" data-rl-motion="fade"><h2>fade</h2><p>Only its opacity.</p></div>
+      <div class="rl-surface" data-rl-motion="rise" data-rl-delay="1"><h2>rise</h2><p>From below. Delay 1.</p></div>
+      <div class="rl-surface" data-rl-motion="scale" data-rl-delay="2"><h2>scale</h2><p>From a little smaller. Delay 2.</p></div>
+      <div class="rl-surface" data-rl-motion="clip" data-rl-delay="3"><h2>clip</h2><p>Uncovered from the top. Delay 3.</p></div>
+      <div class="rl-surface" data-rl-motion="slide-left" data-rl-delay="4"><h2>slide-left</h2><p>Towards the left. Delay 4.</p></div>
+      <div class="rl-surface" data-rl-motion="slide-right" data-rl-delay="5"><h2>slide-right</h2><p>Towards the right. Delay 5.</p></div>
+    </div>
+  </section>
+  <section class="rl-band">
+    <h2>parallax</h2>
+    <!-- data-rl-depth="1" to "5": a higher number moves more against the page. -->
+    <div class="rl-grid" data-rl-cols="5">
+      <div class="rl-mask" data-rl-tint="1" data-rl-motion="parallax" data-rl-depth="1" aria-hidden="true"></div>
+      <div class="rl-mask" data-rl-tint="2" data-rl-motion="parallax" data-rl-depth="2" aria-hidden="true"></div>
+      <div class="rl-mask" data-rl-tint="3" data-rl-motion="parallax" data-rl-depth="3" aria-hidden="true"></div>
+      <div class="rl-mask" data-rl-tint="4" data-rl-motion="parallax" data-rl-depth="4" aria-hidden="true"></div>
+      <div class="rl-mask" data-rl-tint="1" data-rl-motion="parallax" data-rl-depth="5" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-fill="plane">
+    <!-- pin holds a block while the one beside it passes. It is position: sticky, so it works in every browser. -->
+    <div class="rl-scene">
+      <div class="rl-surface" data-rl-motion="pin"><h2>pin</h2><p>This one stays.</p></div>
+      <ol class="rl-scene-steps"><li><p>The text goes up.</p></li><li><p>And then it ends.</p></li></ol>
+    </div>
+  </section>
+</main>
+</body>
+</html>

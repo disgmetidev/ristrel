@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon panel</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Try an icon</h1>
+  <!-- rl-inspector stays beside the content from 64rem of window. Under it, it is a sheet at the foot. -->
+  <div class="rl-sidebar" data-rl-side="end">
+    <div class="rl-row">
+      <!-- rl-icon-range is a field that shares its line with others. -->
+      <label class="rl-field rl-icon-range"><span class="rl-label">Size <output id="size-out" for="size">80 px</output></span><input class="rl-range" id="size" type="range" min="16" max="128" step="8" value="80"></label>
+      <label class="rl-field rl-icon-range"><span class="rl-label">Stroke <output id="stroke-out" for="stroke">1.5</output></span><input class="rl-range" id="stroke" type="range" min="1" max="2.5" step="0.25" value="1.5"></label>
+    </div>
+    <aside class="rl-inspector rl-surface" data-rl-level="2" aria-label="Selected icon">
+      <h2 class="rl-text-lg">cpu</h2>
+      <!-- rl-icon-preview: the large drawing first, then the list of sizes. -->
+      <div class="rl-icon-preview" id="preview">
+        <svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM11 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM9.5 3V6M21 9.5H18M14.5 21V18M3 14.5H6M14.5 3V6M21 14.5H18M9.5 21V18M3 9.5H6"/></svg>
+        <ul><li><svg class="rl-icon" data-rl-size="sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM11 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM9.5 3V6M21 9.5H18M14.5 21V18M3 14.5H6M14.5 3V6M21 14.5H18M9.5 21V18M3 9.5H6"/></svg>16</li><li><svg class="rl-icon" data-rl-size="md" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM11 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM9.5 3V6M21 9.5H18M14.5 21V18M3 14.5H6M14.5 3V6M21 14.5H18M9.5 21V18M3 9.5H6"/></svg>20</li><li><svg class="rl-icon" data-rl-size="lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM11 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM9.5 3V6M21 9.5H18M14.5 21V18M3 14.5H6M14.5 3V6M21 14.5H18M9.5 21V18M3 9.5H6"/></svg>24</li><li><svg class="rl-icon" data-rl-size="xl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM11 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM9.5 3V6M21 9.5H18M14.5 21V18M3 14.5H6M14.5 3V6M21 14.5H18M9.5 21V18M3 9.5H6"/></svg>32</li></ul>
+      </div>
+    </aside>
+  </div>
+</main>
+<script type="module">
+  // The two properties of rl-icon. Everything inside the panel follows them, except the icons with a size of their own.
+  const preview = document.getElementById('preview');
+  const large = preview.querySelector('svg');
+  const follow = (id, run) => document.getElementById(id).addEventListener('input', ({ target }) => run(target.value));
+  follow('size', (value) => { large.style.setProperty('--rl-icon-size', `${value}px`); document.getElementById('size-out').textContent = `${value} px`; });
+  follow('stroke', (value) => { preview.style.setProperty('--rl-icon-stroke', value); document.getElementById('stroke-out').textContent = value; });
+</script>
+</body>
+</html>

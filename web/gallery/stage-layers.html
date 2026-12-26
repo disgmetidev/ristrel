@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twelve columns with layers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <section class="rl-band">
+    <!-- Three blocks in the same row. data-rl-span and data-rl-start say the columns, data-rl-layer says which one is on top.
+         Under 40rem of width each one takes the twelve columns, one under the other. -->
+    <div class="rl-stage" data-rl-cols="12">
+      <div class="rl-placeholder rl-mask" data-rl-mask="arch" role="img" aria-label="Placeholder cut as an arch" data-rl-span="12 md:5" data-rl-start="md:1" data-rl-row="md:1"></div>
+      <!-- data-rl-offset moves the block from its place and leaves the others where they are. -->
+      <div class="rl-surface rl-stack" data-rl-span="12 md:6" data-rl-start="md:4" data-rl-row="md:1" data-rl-layer="2" data-rl-offset="down-8">
+        <h1>Hall seven</h1>
+        <p>On a wide window this panel covers one column and a half of the arch, and it sits eight steps lower.</p>
+      </div>
+      <div class="rl-mask" data-rl-mask="ring" data-rl-tint="4" aria-hidden="true" data-rl-span="12 md:3" data-rl-start="md:10" data-rl-row="md:1"></div>
+    </div>
+    <!-- data-rl-bleed takes a child of the band to both edges of the window. -->
+    <div class="rl-ratio" data-rl-ratio="21x9" data-rl-bleed><div class="rl-placeholder" role="img" aria-label="Placeholder from edge to edge"></div></div>
+  </section>
+</main>
+</body>
+</html>

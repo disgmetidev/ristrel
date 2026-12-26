@@ -68,7 +68,7 @@ const footer = (version) => `<footer class="rl-band" data-rl-fill="plane"><div c
 ${FOOT(version).map(([name, list]) => `<nav aria-label="${name}" class="rl-stack"><h2>${name}</h2><ul class="rl-stack">${list.map(([label, url, external]) => `<li><a href="${external ? url : BASE + url}">${label}</a></li>`).join('')}</ul></nav>`).join('\n')}
 </div>
 <hr class="rl-rule">
-<p class="rl-muted rl-text-sm">ristrel ${version}. MIT license. No analytics. Only the recipes make a request to another host: they load the package from jsDelivr, as your page would.</p></footer>`;
+<p class="rl-muted rl-text-sm">ristrel ${version}. MIT license. No analytics. Two parts make a request to another host: the recipes load the package from jsDelivr, as your page would, and the examples with a photo load it from Unsplash.</p></footer>`;
 
 const dialog = `<dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
 <div class="rl-dialog-head"><h2 id="find-title">Search</h2><button class="rl-close" type="button" command="close" commandfor="find" aria-label="Close"></button></div>
@@ -279,7 +279,7 @@ ${footer(version)}
   const index = [{ section: 'Home', page: 'ristrel', title: 'ristrel', url: BASE }, ...pages.flatMap((p) => {
     const section = p.group ? groupOf(p) : MAIN.find(([, , id]) => id === p.area)[0];
     const url = BASE + p.file.replace(/(^|\/)index\.html$/, '$1');
-    return [{ section, page: p.title, title: p.title, url }, ...p.toc.map((h) => ({ section, page: p.title, title: h.text, url: `${url}#${h.id}` }))];
+    return [{ section, page: p.title, title: p.title, url }, ...p.toc.map((h) => ({ section, page: p.title, title: h.text, url: `${url}#${h.id}`, keywords: h.keywords }))];
   })];
   index.push({ section: 'Tools', page: 'Theme builder', title: 'Theme builder', url: BASE + PAGES.builder }, ...['Contrast of every pair', 'Export', 'The themes of this build'].map((t) => ({ section: 'Tools', page: 'Theme builder', title: t, url: `${BASE}${PAGES.builder}#${{ 'Contrast of every pair': 'contrast', Export: 'export' }[t] ?? 'eight'}` })));
   // One entry per custom property, found by its name and sent to the table of the page that lists it.

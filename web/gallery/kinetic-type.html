@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split text, counters and pointer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <section class="rl-band" data-rl-size="tight">
+    <!-- The letters enter one by one. A screen reader gets the whole text, and the markup comes back when the entry ends. -->
+    <h1 class="rl-mega" data-rl-split="letters">Lights on</h1>
+    <p class="rl-lead" data-rl-split="words">Each word comes in after the one before it.</p>
+  </section>
+  <section class="rl-band" data-rl-size="tight" data-rl-fill="plane">
+    <ul class="rl-grid" data-rl-cols="1 sm:3">
+      <!-- The decimal sign is the one of the nearest lang: a point in English, a comma in German. -->
+      <li class="rl-metric"><span class="rl-metric-label">Requests today</span><span class="rl-metric-value" data-rl-count>12,480</span></li>
+      <li class="rl-metric"><span class="rl-metric-label">Load, lang="en"</span><span class="rl-metric-value" data-rl-count>4.8</span></li>
+      <li class="rl-metric"><span class="rl-metric-label">Load, lang="de"</span><span class="rl-metric-value" lang="de" data-rl-count>4,8</span></li>
+    </ul>
+  </section>
+  <!-- data-rl-cursor: a ring follows the mouse inside this band. Not with a finger. -->
+  <section class="rl-band" data-rl-size="tight" data-rl-cursor>
+    <h2>Pointer</h2>
+    <p>Move the mouse here. The ring grows over a link or a button.</p>
+    <p><a href="kinetic-type.html">Open this page again, with a cross-fade</a></p>
+  </section>
+</main>
+<script type="module">
+  import { initMotion, initTransitions } from '../../packages/ristrel/behavior/motion.js';
+
+  // Text, counters, sequences and pointer.
+  initMotion(document);
+  // Apart from the others, because it changes how the site is navigated. Both pages have to call it.
+  initTransitions();
+</script>
+</body>
+</html>

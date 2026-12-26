@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masks</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Shapes</h1>
+  <!-- rl-mask cuts a picture, a placeholder or an empty block. Without a value it is a circle. -->
+  <div class="rl-grid" data-rl-cols="2 sm:3 md:5" data-rl-align="center">
+    <figure><div class="rl-placeholder rl-mask" data-rl-mask="circle" role="img" aria-label="Placeholder cut as a circle"></div><figcaption>circle</figcaption></figure>
+    <figure><div class="rl-placeholder rl-mask" data-rl-mask="arch" role="img" aria-label="Placeholder cut as an arch"></div><figcaption>arch</figcaption></figure>
+    <figure><div class="rl-placeholder rl-mask" data-rl-mask="pill" role="img" aria-label="Placeholder cut as a pill"></div><figcaption>pill</figcaption></figure>
+    <figure><div class="rl-placeholder rl-mask" data-rl-mask="blob" role="img" aria-label="Placeholder cut as an uneven round shape"></div><figcaption>blob</figcaption></figure>
+    <!-- An empty block is decoration: it takes a tint and aria-hidden. -->
+    <figure><div class="rl-mask" data-rl-mask="ring" data-rl-tint="1" aria-hidden="true"></div><figcaption>ring</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carousel with photos</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">What is in the gym</h1>
+  <section class="rl-carousel" id="gym" aria-label="The gym" aria-roledescription="carousel">
+    <!-- The row scrolls on its own, with a finger, the wheel or the arrow keys. The module adds the buttons and the dots. -->
+    <ul class="rl-carousel-track" data-rl-columns="2" tabindex="0" aria-label="Slides">
+      <li class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&amp;fit=crop&amp;w=640&amp;q=70" width="640" height="427" alt="Barbell on a squat rack" loading="lazy" decoding="async"></div><div class="rl-stack"><h2 class="rl-text-lg">Squat rack</h2><p>Four of them, with bars.</p></div></li>
+      <li class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1544033527-b192daee1f5b?auto=format&amp;fit=crop&amp;w=640&amp;q=70" width="640" height="427" alt="Two long rows of dumbbells on their racks" loading="lazy" decoding="async"></div><div class="rl-stack"><h2 class="rl-text-lg">Dumbbells</h2><p>From 2 to 40 kg.</p></div></li>
+      <li class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1591291621164-2c6367723315?auto=format&amp;fit=crop&amp;w=640&amp;q=70" width="640" height="427" alt="Pink exercise mat with a foam block, a towel and two small dumbbells" loading="lazy" decoding="async"></div><div class="rl-stack"><h2 class="rl-text-lg">Mats</h2><p>Foam blocks and light weights.</p></div></li>
+    </ul>
+    <div class="rl-carousel-bar">
+      <button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="prev">Previous</button>
+      <div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div>
+      <button class="rl-button" data-rl-size="small" type="button" data-rl-scroll="next">Next</button>
+    </div>
+  </section>
+  <!-- The same from a script, with the methods of the section. -->
+  <div class="rl-row"><button class="rl-button" type="button" id="back">previous()</button> <button class="rl-button" type="button" id="on">next()</button></div>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+
+  init(document);
+  const gym = document.getElementById('gym');
+  document.getElementById('back').addEventListener('click', () => gym.previous());
+  document.getElementById('on').addEventListener('click', () => gym.next());
+</script>
+</body>
+</html>

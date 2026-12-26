@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos cut to a shape</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">rl-mask on an img</h1>
+  <!-- The class goes on the img. A photo that says something keeps its alt; one that only gives color takes alt="". -->
+  <div class="rl-grid" data-rl-cols="2 sm:3 md:5" data-rl-align="center">
+    <figure><img class="rl-mask" data-rl-mask="circle" src="https://images.unsplash.com/photo-1707916579962-055a5ce073f1?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="480" alt="Wavy lines in orange and white" loading="lazy" decoding="async"><figcaption>circle</figcaption></figure>
+    <figure><img class="rl-mask" data-rl-mask="arch" src="https://images.unsplash.com/photo-1671716784499-a3d26826d844?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="720" alt="Soft waves in cream, peach and light orange" loading="lazy" decoding="async"><figcaption>arch</figcaption></figure>
+    <figure><img class="rl-mask" data-rl-mask="pill" src="https://images.unsplash.com/photo-1638072536413-61c5c62b652e?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="300" alt="Orange background with wavy lines" loading="lazy" decoding="async"><figcaption>pill</figcaption></figure>
+    <figure><img class="rl-mask" data-rl-mask="blob" src="https://images.unsplash.com/photo-1700938551374-7ec1983ef60d?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="320" alt="Blurred orange and black colors" loading="lazy" decoding="async"><figcaption>blob</figcaption></figure>
+    <figure><img class="rl-mask" data-rl-mask="ring" src="https://images.unsplash.com/photo-1751601454754-68dce3c26795?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="720" alt="" loading="lazy" decoding="async"><figcaption>ring, as decoration</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>

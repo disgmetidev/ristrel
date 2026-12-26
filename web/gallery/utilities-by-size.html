@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utilities from a width</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">rl-sm, rl-md and rl-lg</h1>
+  <p>The same utilities, from a width of the window: <code>rl-sm-*</code> from 36rem, <code>rl-md-*</code> from 48rem and <code>rl-lg-*</code> from 64rem. They are not in the published files. The command reads your pages and writes the ones they use.</p>
+  <div class="rl-code"><div class="rl-code-head"><span>page.html</span></div><pre tabindex="0" role="region" aria-label="The markup"><code>&lt;p class="rl-p-2 rl-sm-p-4 rl-md-p-6 rl-lg-align-center"&gt;
+  More room on a wide window.
+&lt;/p&gt;</code></pre></div>
+  <div class="rl-code"><div class="rl-code-head"><span>Shell</span></div><pre tabindex="0" role="region" aria-label="The command"><code>npx @disgmetidev/ristrel utilities page.html --out utilities.css</code></pre></div>
+  <!-- What the command writes for that page. A test of the site compares it with the command. -->
+  <div class="rl-code"><div class="rl-code-head"><span>utilities.css</span></div><pre tabindex="0" role="region" aria-label="The file it writes"><code id="written">@layer rl.utilities {
+  .rl-p-2 { padding: var(--rl-space-2); }
+  @media (min-width: 36rem) { .rl-sm-p-4 { padding: var(--rl-space-4); } }
+  @media (min-width: 48rem) { .rl-md-p-6 { padding: var(--rl-space-6); } }
+  @media (min-width: 64rem) { .rl-lg-align-center { text-align: center; } }
+}</code></pre></div>
+</main>
+</body>
+</html>

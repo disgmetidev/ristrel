@@ -25,6 +25,7 @@ slashes, when building and serving.
 | Component pages | `docs/components/*.md`, `docs/examples/`, `docs/a11y/`, the CSS sources |
 | Demos | `docs/examples/`, copied with the path to the library rewritten |
 | Example screens | `web/examples/` |
+| Examples page | `packages/ristrel/examples/`, `web/gallery/` (a page for each one, shown in a frame) and `web/src/gallery-data.js` |
 | Comparison table | `benchmarks/results/compare.json` (`npm run benchmark`) |
 | Other pages | the Markdown files in `docs/` and `packages/ristrel/CHANGELOG.md` |
 

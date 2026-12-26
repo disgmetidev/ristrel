@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slider with a filled track</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Size of the server</h1>
+  <div class="rl-field">
+    <!-- data-rl-filled paints the track up to the handle. It is CSS only: the script below writes the number. -->
+    <label class="rl-label" for="memory">Memory <output id="amount" for="memory">16 GB</output></label>
+    <input class="rl-range" data-rl-filled id="memory" name="memory" type="range" min="4" max="64" step="4" value="16">
+  </div>
+  <div class="rl-field">
+    <label class="rl-label" for="disk">Disk, without data-rl-filled</label>
+    <input class="rl-range" id="disk" name="disk" type="range" min="0" max="100" value="40">
+  </div>
+</main>
+<script type="module">
+  document.getElementById('memory').addEventListener('input', ({ target }) => {
+    document.getElementById('amount').textContent = `${target.value} GB`;
+  });
+</script>
+</body>
+</html>

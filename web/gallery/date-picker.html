@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date picker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Maintenance</h1>
+  <div class="rl-field">
+    <label class="rl-label" for="day">Day of the work</label>
+    <!-- A popover opens from the button beside the field. min and max are those of the native input. -->
+    <div class="rl-datepicker"><input class="rl-input" type="date" id="day" name="day" value="2026-03-12" min="2026-03-05" max="2026-05-20"></div>
+  </div>
+  <h2 class="rl-text-lg" id="reminder">Reminder</h2>
+  <!-- data-rl-mode="inline" keeps the calendar in the page. -->
+  <div class="rl-datepicker" data-rl-mode="inline"><input class="rl-input" type="date" name="reminder" aria-labelledby="reminder" value="2026-03-10"></div>
+</main>
+<script type="module">
+  import { initApps } from '../../packages/ristrel/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

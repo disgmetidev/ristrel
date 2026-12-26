@@ -1,3 +1,61 @@
+# Progress: Ristrel, Part 16 (the Examples page with 0.11.0, only the site)
+
+State: done and verified, 2026-12-26; what is left is to publish the site. Nothing committed, pushed or published: the owner does it with the commands of the final report.
+To resume, say: "Lee docs/internal/PROGRESS.md y continua la Parte 16 desde lo que figura como pendiente".
+
+### How the page is made (step 0)
+
+- `npm run site` runs `web/src/build.js`, which writes `web/dist`. The body of the page comes from `examplesBody()` in `web/src/gallery.js`.
+- The first 16 examples are the files of `packages/ristrel/examples`. They are placed in the page itself: `web/src/snippets.js` puts a prefix before their ids and drops their scripts, and `web/src/site.js` calls `init` once.
+- The filters are buttons with `data-filter`, made from the kind of each example; `site.js` hides the cards of the other kinds.
+- "View code" is a `details` with `codeBlock()` of `web/src/blocks.js`; its Copy button is served by `site.js`.
+- The search (Ctrl K) reads `assets/search.json`, which `build.js` writes from the contents of every page. An entry takes extra words in `keywords`.
+- The page loaded no optional module besides `init`. `lib/behavior` is copied whole, so `apps.js` and `motion.js` were already served: each new example imports what it needs in its own frame.
+
+### What changed
+
+- `web/gallery/`: 61 new examples, each a whole page. `web/src/gallery-data.js`: kind, text, keys and height of the 77, in the order of the page.
+- `gallery.js` counts the examples, reads the title of each from its file and works out the "Needs" line from the class names, the attributes and the imports.
+- `site.js` gives each frame the height of its content, between 14 and 48 rem, or the one its entry says.
+- `web/tests/examples.test.js`: 31 tests of the files, the page and the use of each example.
+
+### Decisions
+
+- D204. The new examples run in a frame with `loading="lazy"`. A shortcut on the document, a look on `html`, ids that repeat and motion that follows the scroll need a page of their own. The 16 of before stay as they were, inside the page. The height of the frame is set by `site.js`: no CSS was added.
+- D205. Six photos of the list were changed. All 19 answered 200, but these show a brand or a person: 1695668548342 (audio maker and a logo), 1783419752280 (server maker), 1620188467120 (brand on the plates), 1599058917212 (a person that can be recognised, and a brand), 1541534741688 (a person and a brand), 1521805103424 (brand on the plate). In their place: 1544197150-b99a580bb7a8, 1551703599-6b3e8379aa8c, 1590487988256-9ed24133863e, 1638536532686-d610adfc8e5c, 1591291621164-2c6367723315 and 1544033527-b192daee1f5b, each requested and looked at in full size.
+- D206. `ristrel check` warns of each photo from another site (57 warnings, code `remote-image`). They are expected and left as they are; any other warning fails the test. The page says that the photos are from Unsplash, only for the demonstration, and the footer that the browser asks Unsplash for them.
+- D207. No "Copy link" button. The only one in the site is that of the theme builder, which copies a theme and not a place of a page. The title of each example is a link to its own anchor.
+- D208. The look and the mode of "The five looks of 0.11.0" change `data-rl-look` and `data-rl-theme` on the `html` of the frame, as a page would. The rest of the site does not change.
+- D209. The reading progress runs in its frame, so it has its own bar and follows its own scroll. The request asked to use the bar of the site, which has none on this page.
+- D210. The utilities by size (`rl-sm-*`, `rl-md-*`, `rl-lg-*`) are shown as markup, command and result. The classes are not in the published files, so live markup would draw nothing and `check` would warn. A test runs the command and compares its output with the text.
+- D211. The example of avatars and empty state of the package cannot change without touching `packages/`. The wider one, with photos, is a new example.
+- D212. `sitemap.xml` has the page of examples. The 61 pages of the frames are left out, as the demos of the documentation are.
+- D213. "Needs" lists every file that styles something in the example, not only the one of its component. `ristrel-all.min.css` holds them all, and the page says so.
+- D214. The tests answer the requests to `images.unsplash.com` with a drawing of the size of the photo, so they do not depend on another site. One test blocks them. The addresses were requested apart, one by one.
+- D215. The photos over which there is text keep it dark in both modes with `data-rl-theme="light"` on the band of the hero: orange paper needs dark letters by day and by night.
+
+- D216. `web/tests/next.test.js` opens the examples without photos with the rules of every page. Those with photos ask Unsplash for them, which that test forbids, so `examples.test.js` opens them. A region that scrolls sideways has to show a hint there: for `rl-hscroll`, `rl-kanban` and the tabs it is the next block cut at the edge, which the test measures, or a line of text named by `aria-describedby`. The test found that at 1280 px the third block of `rl-hscroll` was just out of sight, so both examples with it have that line. The focus and the name are asked of all of them, as before.
+
+### Results
+
+- 77 examples, counted from the list: Apps 13, Stage 10, Motion 6, Looks 1, Images 14, Icons 12, Overlays 6, Navigation 6, Content 2, Feedback 2, Forms 2, Layout 2, Tables 1. 61 are new.
+- `ristrel check` on the 61: 0 errors, 57 warnings, all of them `remote-image`.
+- Tests of the site in Edge: 220, 220 pass. The library and the extension: 1067, 1065 pass, 0 fail, 2 skipped.
+- The 61 pages at 390, 768 and 1280 px, light and dark: 0 findings of axe, no sideways scroll, no console error.
+- 41 addresses of 19 photos: 41 answered 200. With `images.unsplash.com` blocked every box keeps its size and every alt is there.
+- Contrast of the icons, lowest: 4.93 to 1 in light, 7.78 in dark. Over the real photo with the dark scrim, against the least favorable pixel: 10.82 in both.
+- Broken links and anchors in the site: 0. The page weighs 48.9 kB gzip.
+- `packages/` and `dist/` have no change in `git status`.
+
+### NOT verified
+
+- The licence of each photo. The pages of unsplash.com answer an automated browser with a check for robots. What is known: each is served from `images.unsplash.com` and not from `plus.unsplash.com`.
+- Any screen reader. The names, roles and focus were checked with axe and with the keyboard.
+- The new examples in Firefox and WebKit: they were tried in Edge (Chromium). The components they use have their own tests in the three engines from Part 14.
+- A real phone: the widths were emulated.
+
+---
+
 # Progress: Ristrel 0.11.0, Part 14 (agencies, motion, complex apps)
 
 State: every phase is done and verified on 2026-12-25; what is left is to publish. Nothing committed, pushed or published: in this part the commit is made by the owner with the commands of the final report and of `PUBLISHING.md`.

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorer: tree, data grid and split pane</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Storage</h1>
+  <div class="rl-split-pane">
+    <nav class="rl-p-4" aria-label="Folders">
+      <ul class="rl-tree" id="folders" aria-label="Folders">
+        <li data-value=""><button type="button" aria-current="true">Everything</button></li>
+        <li data-value="Photos"><button type="button">Photos</button></li>
+        <li><details open><summary>Work</summary><ul>
+          <li data-value="Contracts"><button type="button">Contracts</button></li>
+          <li data-value="Reports"><button type="button">Reports</button></li>
+        </ul></details></li>
+      </ul>
+    </nav>
+    <div role="separator" aria-label="Width of the folders" aria-valuenow="28" aria-valuemin="18" aria-valuemax="60"></div>
+    <div class="rl-p-4">
+      <div class="rl-grid-data" id="files" data-rl-page-size="5">
+        <div role="region" aria-label="Files" tabindex="0">
+          <table class="rl-table">
+            <thead><tr><th scope="col" data-rl-sort>Name</th><th scope="col">Folder</th><th scope="col" data-rl-sort data-rl-align="end">Size</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">cover.webp</th><td>Photos</td><td data-rl-align="end"><data value="214">214 KB</data></td></tr>
+              <tr><th scope="row">hall.webp</th><td>Photos</td><td data-rl-align="end"><data value="388">388 KB</data></td></tr>
+              <tr><th scope="row">lease.pdf</th><td>Contracts</td><td data-rl-align="end"><data value="96">96 KB</data></td></tr>
+              <tr><th scope="row">power.pdf</th><td>Contracts</td><td data-rl-align="end"><data value="71">71 KB</data></td></tr>
+              <tr><th scope="row">march.csv</th><td>Reports</td><td data-rl-align="end"><data value="12">12 KB</data></td></tr>
+              <tr><th scope="row">april.csv</th><td>Reports</td><td data-rl-align="end"><data value="15">15 KB</data></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-rl-when="empty">This folder is empty.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+  import { initApps } from '../../packages/ristrel/behavior/apps.js';
+
+  initApps(document);
+  // The three pieces do not know each other. The tree says what was chosen with rl:select, this handler puts
+  // the rows of that folder in the table, and refresh() tells the grid to read them again.
+  const grid = document.getElementById('files');
+  const body = grid.querySelector('tbody');
+  const rows = [...body.rows];
+  document.getElementById('folders').addEventListener('rl:select', ({ detail }) => {
+    body.replaceChildren(...rows.filter((row) => !detail.value || row.cells[1].textContent === detail.value));
+    grid.refresh();
+  });
+</script>
+</body>
+</html>

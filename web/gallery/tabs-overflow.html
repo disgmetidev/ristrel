@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs that scroll, and three ratios</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Visits in 2026</h1>
+  <!-- data-rl-overflow="scroll" keeps the tabs in one line. Without it they wrap. -->
+  <div class="rl-stack">
+    <ul class="rl-row" data-rl-tabs data-rl-overflow="scroll" aria-label="Months"><li><a class="rl-button" href="#january">January</a></li><li><a class="rl-button" href="#february">February</a></li><li><a class="rl-button" href="#march">March</a></li><li><a class="rl-button" href="#april">April</a></li><li><a class="rl-button" href="#may">May</a></li><li><a class="rl-button" href="#june">June</a></li><li><a class="rl-button" href="#july">July</a></li><li><a class="rl-button" href="#august">August</a></li><li><a class="rl-button" href="#september">September</a></li><li><a class="rl-button" href="#october">October</a></li><li><a class="rl-button" href="#november">November</a></li><li><a class="rl-button" href="#december">December</a></li></ul>
+    <section id="january"><h2 class="rl-text-lg">January</h2><p>14 visits to the hall.</p></section>
+    <section id="february"><h2 class="rl-text-lg">February</h2><p>9 visits to the hall.</p></section>
+    <section id="march"><h2 class="rl-text-lg">March</h2><p>21 visits to the hall.</p></section>
+    <section id="april"><h2 class="rl-text-lg">April</h2><p>17 visits to the hall.</p></section>
+    <section id="may"><h2 class="rl-text-lg">May</h2><p>26 visits to the hall.</p></section>
+    <section id="june"><h2 class="rl-text-lg">June</h2><p>30 visits to the hall.</p></section>
+    <section id="july"><h2 class="rl-text-lg">July</h2><p>12 visits to the hall.</p></section>
+    <section id="august"><h2 class="rl-text-lg">August</h2><p>8 visits to the hall.</p></section>
+    <section id="september"><h2 class="rl-text-lg">September</h2><p>19 visits to the hall.</p></section>
+    <section id="october"><h2 class="rl-text-lg">October</h2><p>23 visits to the hall.</p></section>
+    <section id="november"><h2 class="rl-text-lg">November</h2><p>16 visits to the hall.</p></section>
+    <section id="december"><h2 class="rl-text-lg">December</h2><p>11 visits to the hall.</p></section>
+  </div>
+  <!-- New values of data-rl-ratio in 0.11.0. -->
+  <div class="rl-grid" data-rl-cols="1 sm:3" data-rl-align="start">
+    <figure><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder of three by two"></div></div><figcaption>3x2</figcaption></figure>
+    <figure><div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder of five by four"></div></div><figcaption>5x4</figcaption></figure>
+    <figure><div class="rl-ratio" data-rl-ratio="2x1"><div class="rl-placeholder" role="img" aria-label="Placeholder of two by one"></div></div><figcaption>2x1</figcaption></figure>
+  </div>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+
+  init(document);
+</script>
+</body>
+</html>

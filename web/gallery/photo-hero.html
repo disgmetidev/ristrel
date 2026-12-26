@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hero with photos in layers</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <!-- The title is over the photos, so its color cannot follow the mode: on light orange it has to be dark in both.
+       data-rl-theme="light" on the band keeps it so. -->
+  <section class="rl-band" data-rl-theme="light" data-rl-tint="4">
+    <div class="rl-stage" data-rl-cols="12">
+      <h1 class="rl-mega" data-rl-span="12" data-rl-start="md:1" data-rl-row="1" data-rl-layer="3">Warm air out</h1>
+      <img class="rl-mask" data-rl-mask="arch" data-rl-span="8 md:5" data-rl-start="md:7" data-rl-row="md:1" data-rl-layer="1" src="https://images.unsplash.com/photo-1707916579962-055a5ce073f1?auto=format&amp;fit=crop&amp;w=960&amp;q=70" width="960" height="960" alt="Wavy lines in orange and white" loading="lazy" decoding="async">
+      <img class="rl-mask" data-rl-mask="circle" data-rl-span="6 md:3" data-rl-start="md:5" data-rl-row="md:1" data-rl-layer="2" data-rl-offset="up-8" src="https://images.unsplash.com/photo-1671716784499-a3d26826d844?auto=format&amp;fit=crop&amp;w=640&amp;q=70" width="640" height="960" alt="Soft waves in cream, peach and light orange" loading="lazy" decoding="async">
+      <p class="rl-lead" data-rl-span="12 md:4" data-rl-start="md:1" data-rl-row="md:2" data-rl-layer="3">Nine months of the year the street cools the hall.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

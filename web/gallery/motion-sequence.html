@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timed sequence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <!-- data-rl-step is the turn, from 1 to 9. It runs once, on load: it follows time and not the scroll. -->
+  <section class="rl-band rl-sequence" data-rl-size="tight" id="scene">
+    <h1 data-rl-step="1">Tonight</h1>
+    <ol class="rl-grid" data-rl-cols="2 md:4">
+      <li class="rl-surface" data-rl-step="2">22:00 Doors</li>
+      <li class="rl-surface" data-rl-step="3">22:15 Racks</li>
+      <li class="rl-surface" data-rl-step="4">22:40 Cables</li>
+      <li class="rl-surface" data-rl-step="5">23:10 Power</li>
+      <li class="rl-surface" data-rl-step="6">23:30 Network</li>
+      <li class="rl-surface" data-rl-step="7">00:00 Tests</li>
+      <li class="rl-surface" data-rl-step="8">01:00 Clients</li>
+      <li class="rl-surface" data-rl-step="9">02:00 Lights out</li>
+    </ol>
+  </section>
+  <section class="rl-band" data-rl-size="tight"><button class="rl-button" type="button" id="again" data-rl-justify="start"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4V8.5H15.5M19.2 8.5a8 8 0 1 0 .74 4.5"/></svg> Play it again</button></section>
+</main>
+<script type="module">
+  import { initSequence } from '../../packages/ristrel/behavior/motion.js';
+
+  // Without this module every scene runs on load. With it, a scene further down waits until it is seen.
+  initSequence(document);
+  // Only for this example: taking the class off and on starts the animation again.
+  const scene = document.getElementById('scene');
+  document.getElementById('again').addEventListener('click', () => {
+    scene.classList.remove('rl-sequence');
+    requestAnimationFrame(() => scene.classList.add('rl-sequence'));
+  });
+</script>
+</body>
+</html>

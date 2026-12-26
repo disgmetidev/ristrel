@@ -24,6 +24,8 @@ const looksOfThePackage = Object.keys(JSON.parse(read('packages/ristrel/tokens/t
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 // Every page of the site; the demo frames hold the library examples, which the library suite checks.
 const pageFiles = walk(dist).map((file) => relative(dist, file).replaceAll('\\', '/')).filter((file) => file.endsWith('.html') && !file.startsWith('demo/') && !(file.startsWith('recipes/') && file !== 'recipes/index.html'));
+// An example with photos asks Unsplash for them, so examples.test.js opens it, with the photos answered there.
+const opened = pageFiles.filter((file) => !(file.startsWith('examples/') && file !== 'examples/index.html' && readFileSync(join(dist, file), 'utf8').includes('https://images.unsplash.com/')));
 const schemes = ['light', 'dark'];
 
 let server;
@@ -99,7 +101,7 @@ describe('files', () => {
 describe('every page', () => {
   for (const scheme of schemes) {
     test(`axe, no sideways scroll, own requests only, ${scheme}`, async () => {
-      for (const file of pageFiles) {
+      for (const file of opened) {
         for (const width of [320, 768, 1280]) {
           await open(file, { colorScheme: scheme, viewport: { width, height: 800 } }, async (page) => {
             assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `${file} ${width}`);
@@ -113,7 +115,7 @@ describe('every page', () => {
     });
 
     test(`outlines of controls reach 3:1, ${scheme}`, async () => {
-      for (const file of pageFiles) {
+      for (const file of opened) {
         await open(file, { colorScheme: scheme }, async (page) => {
           const edges = await page.$$eval('input.rl-input, select.rl-input, .rl-button:not([data-rl-emphasis]):not([role="tab"]):not([data-rl-tone]):not(.rl-segmented *)', (all) => all.filter((el) => el.checkVisibility()).map((el) => {
             // A glass surface is mixed with what is under it, down to the first solid one.
@@ -672,17 +674,19 @@ describe('what the layout pages say about containers', () => {
 describe('scrolling regions', () => {
   test('whatever scrolls sideways can be focused, is named and shows a hint', async () => {
     let seen = 0;
-    for (const file of pageFiles) {
+    for (const file of opened) {
       for (const width of [320, 1280]) {
         await open(file, { viewport: { width, height: 800 } }, async (page) => {
           const scrolling = await page.$$eval('main *', (all) => all.filter((el) => {
             const overflow = getComputedStyle(el).overflowX;
             return (overflow === 'auto' || overflow === 'scroll') && el.scrollWidth > el.clientWidth + 1;
-          }).map((el) => ({ track: el.matches('.rl-carousel-track'), bar: Boolean(el.closest('.rl-carousel[aria-label], .rl-carousel[aria-labelledby]')?.querySelector('.rl-carousel-bar button')), tag: el.tagName, tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), name: el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'), hint: getComputedStyle(el).backgroundImage.includes('gradient') })));
+          }).map((el) => ({ track: el.matches('.rl-carousel-track'), bar: Boolean(el.closest('.rl-carousel[aria-label], .rl-carousel[aria-labelledby]')?.querySelector('.rl-carousel-bar button')), row: el.matches('.rl-hscroll, .rl-kanban, [role="tablist"]'), reached: el.getAttribute('tabindex') === '0' || Boolean(el.querySelector('[role="tab"][tabindex="0"], [role="tab"]:not([tabindex])')), cut: Boolean(document.getElementById(el.getAttribute('aria-describedby'))?.textContent.includes('sideways')) || [...el.children].some((child) => { const c = child.getBoundingClientRect(); const edge = el.getBoundingClientRect().right; return c.left < edge && c.right > edge; }), tag: el.tagName, tabindex: el.getAttribute('tabindex'), role: el.getAttribute('role'), name: el.getAttribute('aria-label') || el.getAttribute('aria-labelledby'), hint: getComputedStyle(el).backgroundImage.includes('gradient') })));
           seen += scrolling.length;
           for (const el of scrolling) {
             // The track of a carousel is a list inside a named section, and its hint is the bar of buttons and dots.
             if (el.track) { assert.deepEqual({ tabindex: el.tabindex, named: Boolean(el.name), bar: el.bar }, { tabindex: '0', named: true, bar: true }, `${file} ${width} carousel`); continue; }
+            // A row of blocks, a board and a line of tabs show the next block cut at the edge, or a line says that there is more: that is their hint.
+            if (el.row) { assert.deepEqual({ reached: el.reached, named: Boolean(el.role && el.name), cut: el.cut }, { reached: true, named: true, cut: true }, `${file} ${width} row`); continue; }
             assert.deepEqual({ tabindex: el.tabindex, role: el.role, named: Boolean(el.name), hint: el.hint }, { tabindex: '0', role: 'region', named: true, hint: true }, `${file} ${width} ${el.tag}`);
           }
         });

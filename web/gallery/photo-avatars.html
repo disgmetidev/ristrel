@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avatars and an empty state</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Crews</h1>
+  <!-- An avatar is a span with initials or an img. In a list next to its name the photo is decoration and takes alt="". -->
+  <ul class="rl-stack">
+    <li class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">AR</span> <span>Ada Ruiz, day</span></li>
+    <li class="rl-row"><img class="rl-avatar" data-rl-size="large" src="https://images.unsplash.com/photo-1700938551374-7ec1983ef60d?auto=format&amp;fit=crop&amp;w=160&amp;q=70" width="160" height="107" alt="" loading="lazy" decoding="async"> <span>Evening crew</span></li>
+    <li class="rl-row"><img class="rl-avatar" src="https://images.unsplash.com/photo-1707916579962-055a5ce073f1?auto=format&amp;fit=crop&amp;w=160&amp;q=70" width="160" height="160" alt="" loading="lazy" decoding="async"> <span>Night crew</span></li>
+  </ul>
+  <!-- On its own, without a name beside it, the avatar has to say who it is. -->
+  <div class="rl-row"><ul class="rl-avatars" aria-label="On duty"><li class="rl-avatar"><abbr title="Ada Ruiz">AR</abbr></li><li class="rl-avatar"><abbr title="Mika Kern">MK</abbr></li><li><img class="rl-avatar" src="https://images.unsplash.com/photo-1707916579962-055a5ce073f1?auto=format&amp;fit=crop&amp;w=160&amp;q=70" width="160" height="160" alt="Night crew" loading="lazy" decoding="async"></li></ul><span>3 on duty</span></div>
+  <div class="rl-empty">
+    <div class="rl-avatar" data-rl-size="large"><div class="rl-placeholder" role="img" aria-label="Placeholder for the drawing of an empty hall"></div></div>
+    <h2>No crew for Sunday</h2>
+    <p>Choose one and it shows here.</p>
+    <button class="rl-button" data-rl-emphasis="solid" type="button">Choose a crew</button>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Children one after the other</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <section class="rl-band"><h1>Scroll down</h1><p>The four cards enter one after the other, from the first to the last.</p><p>There is one attribute, on the list.</p><p>Keep going.</p></section>
+  <section class="rl-band" data-rl-fill="plane">
+    <!-- data-rl-stagger goes on the parent: fade, rise or scale. The children carry nothing. -->
+    <ul class="rl-grid" data-rl-cols="1 sm:2" data-rl-stagger="rise">
+      <li class="rl-surface"><h2>Racks</h2><p>Twelve in a row.</p></li>
+      <li class="rl-surface"><h2>Power</h2><p>Two lines.</p></li>
+      <li class="rl-surface"><h2>Cooling</h2><p>Air from outside.</p></li>
+      <li class="rl-surface"><h2>Fibre</h2><p>Three carriers.</p></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

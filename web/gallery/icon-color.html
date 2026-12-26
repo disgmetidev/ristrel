@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icons take the color of the text</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <!-- No icon here has a color of its own: stroke is currentColor in every one. -->
+  <section class="rl-band" data-rl-size="tight">
+    <h1 class="rl-text-lg">On the page</h1>
+    <div class="rl-row">
+      <button class="rl-button" data-rl-emphasis="solid" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> Solid button</button>
+      <button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> Button</button>
+      <span class="rl-chip" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> Accent chip</span>
+      <span class="rl-chip" data-rl-tone="ok"><svg class="rl-icon" data-rl-size="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> Ok chip</span>
+      <span class="rl-muted"><svg class="rl-icon" data-rl-size="text" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> Soft text</span>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-size="tight" data-rl-fill="accent"><h2 class="rl-text-lg"><svg class="rl-icon" data-rl-size="text" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> data-rl-fill="accent"</h2></section>
+  <section class="rl-band" data-rl-size="tight" data-rl-tint="3"><h2 class="rl-text-lg"><svg class="rl-icon" data-rl-size="text" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 16a4.49 4.49 0 0 1-9 0a4.49 4.49 0 0 1 9 0zM11.2 12.8L20 4M16.5 7.5l3 3"/></svg> data-rl-tint="3"</h2></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toast queue</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Backups</h1>
+  <div class="rl-row">
+    <button class="rl-button" type="button" id="ok">Run a backup</button>
+    <button class="rl-button" type="button" id="warn">Fill the disk</button>
+    <button class="rl-button" type="button" id="undo">Delete a backup</button>
+  </div>
+  <p class="rl-muted">Three messages at most. The others wait for their turn.</p>
+</main>
+<script type="module">
+  import { toastQueue } from '../../packages/ristrel/behavior/apps.js';
+
+  const queue = toastQueue({ limit: 3 });
+  const on = (id, run) => document.getElementById(id).addEventListener('click', run);
+  on('ok', () => queue.add('Backup finished', { tone: 'ok' }));
+  on('warn', () => queue.add('The disk is almost full', { tone: 'warn' }));
+  // ms: 0 keeps the message until it is closed, so there is time to press its action.
+  on('undo', () => queue.add('Backup deleted', { ms: 0, action: { label: 'Undo', run: () => queue.add('Backup restored', { tone: 'ok' }) } }));
+</script>
+</body>
+</html>

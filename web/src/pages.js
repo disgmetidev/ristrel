@@ -242,7 +242,7 @@ const manifest = () => (existsSync(new URL('web/assets/screenshots/manifest.json
 export const CAPTURE_WIDTHS = [320, 1280];
 
 // The examples that are also served alone, in the frames of the component pages.
-const PLACES = [['web/examples/', 'examples/'], ['docs/recipes/', 'recipes/'], ['docs/examples/', 'demo/']];
+const PLACES = [['web/examples/', 'examples/'], ['web/gallery/', 'examples/'], ['docs/recipes/', 'recipes/'], ['docs/examples/', 'demo/']];
 const exampleList = () => PLACES.flatMap(([folder, served]) => list(folder, '.html').map((example) => ({ folder, served, example })));
 
 function overviewPage(file, group, area, componentPages) {
