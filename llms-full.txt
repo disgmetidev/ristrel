@@ -1,6 +1,6 @@
-# Ristrel 0.10.0: vocabulary for AIs
+# Ristrel 0.11.0: vocabulary for AIs
 
-> Everything the stylesheets of @disgmetidev/ristrel 0.10.0 expose, generated from the build. A name that is not in this file does not exist.
+> Everything the stylesheets of @disgmetidev/ristrel 0.11.0 expose, generated from the build. A name that is not in this file does not exist.
 
 ## Rules
 
@@ -22,7 +22,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -36,7 +36,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -52,42 +52,72 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 
 - [Halftone: agency recipe](https://disgmetidev.github.io/ristrel/recipes/agency.html): A studio or agency: a hero beside a picture, projects of different sizes, a contact form. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/agency.html
 - [Field Notes: blog recipe](https://disgmetidev.github.io/ristrel/recipes/blog.html): A blog or magazine: a featured article, a list, a reading column. Look `editorial`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/blog.html
+- [Set for Eight: booking admin recipe](https://disgmetidev.github.io/ristrel/recipes/booking-admin.html): The office side of a booking site: a calendar, a table of bookings and a form in steps. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/booking-admin.html
 - [Plain Text 26: conference recipe](https://disgmetidev.github.io/ristrel/recipes/conference.html): A conference or event: a schedule in tabs, a venue, tickets and registration. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/conference.html
 - [Tuesday Table: cooking recipe](https://disgmetidev.github.io/ristrel/recipes/cooking.html): A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/cooking.html
 - [Handmade School: courses recipe](https://disgmetidev.github.io/ristrel/recipes/courses.html): Online courses: a catalog, lessons with a progress bar, plans. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/courses.html
 - [Beacon: dashboard recipe](https://disgmetidev.github.io/ristrel/recipes/dashboard.html): A dashboard: figures that update, a table, side navigation. Look `dark-security`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/dashboard.html
 - [Pixelpit: game hosting recipe](https://disgmetidev.github.io/ristrel/recipes/hosting.html): Game server hosting: games in a carousel, a price that follows a slider, a status table. Look `dark-dev`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/hosting.html
+- [Counter: inbox recipe](https://disgmetidev.github.io/ristrel/recipes/inbox.html): An inbox or a list of orders: folders in a tree, a data table with filters and pages, a searchable list of people. Look `mono`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/inbox.html
+- [Say It: kinetic type recipe](https://disgmetidev.github.io/ristrel/recipes/kinetic.html): An event or a launch told with type: letters that enter one by one, lines that cross with the scroll, a marquee with its pause. Look `kinetic`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/kinetic.html
 - [The Meridian Post: news recipe](https://disgmetidev.github.io/ristrel/recipes/news.html): A news site: a front page with a lead story, the last hour, sections, a letter to sign up for. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/news.html
 - [Ember: restaurant recipe](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, opening hours, a booking dialog. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
 - [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
+- [One night at the lighthouse: scroll story recipe](https://disgmetidev.github.io/ristrel/recipes/scrollstory.html): A story read by scrolling: parallax, a pinned picture and a bar of reading progress. Look `editorial-mag`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/scrollstory.html
 - [Ledgerline: sign in and settings recipe](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
 - [Northfold: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
+- [Low Tide, a case study: studio recipe](https://disgmetidev.github.io/ristrel/recipes/studio-case.html): A case study: a cover, the facts of the job, a pinned picture, a gallery and the next project. Look `brutalist`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/studio-case.html
+- [Corner Shop: studio recipe](https://disgmetidev.github.io/ristrel/recipes/studio.html): A design studio with its own identity: very large type over shapes, a cut band, projects in a bento, work read sideways, stacked cards. Look `brutalist`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/studio.html
+- [Garden: task board recipe](https://disgmetidev.github.io/ristrel/recipes/taskboard.html): A task manager: a board of cards, a command palette and a panel that can be resized. Look `glass-aurora`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/taskboard.html
 
 ## Events of the behavior module
 
 `rl:open`, `rl:close` (dialog, popover, details, a region of `data-rl-toggle`, a notice with `data-rl-dismiss`) and `rl:change` (tabs, carousel, `data-rl-spy`). They bubble; the values are in `event.detail`: `kind`, `returnValue`, `index`, `id`.
 
+`behavior/apps.js` sends `rl:select` (command palette, tree), `rl:change` (combobox, date picker, data table, split pane, form in steps) and `rl:move` (board).
+
+## Two more modules
+
+`init` does not start these. Load them only on a page that uses them, after the stylesheet, from the same version:
+
+```html
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/apps.js';
+  import { initMotion } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/motion.js';
+  init(document);
+  initApps(document);
+  initMotion(document);
+</script>
+```
+
+Methods, on the element: `show`, `hide` and `toggle` (dialog, popover, details, a region of `data-rl-toggle`), `select` (tabs, carousel, combobox, date picker, tree, form in steps, theme button), `next` and `previous` (carousel), `refresh` and `sort` (data table), `move` and `refresh` (board).
+
 ## Files
 
 Link only these. Each is a stylesheet except where it says otherwise. Load the core first, then the optional files, or load `ristrel-all.min.css` alone.
 
-- `dist/ristrel.css` (9,589 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel.css
-- `dist/ristrel.min.css` (7,136 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel.min.css
-- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-utilities.min.css
-- `dist/ristrel-primitives.min.css` (1,529 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-primitives.min.css
-- `dist/ristrel-columns.min.css` (933 B gzip): Columns, spans, starts and order by size. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-columns.min.css
-- `dist/ristrel-labels.min.css` (1,429 B gzip): Badge, pill, rating, icon. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-labels.min.css
-- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-surfaces.min.css
-- `dist/ristrel-overlay.min.css` (1,056 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-overlay.min.css
-- `dist/ristrel-patterns.min.css` (3,128 B gzip): Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-patterns.min.css
-- `dist/ristrel-extras.min.css` (802 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-extras.min.css
-- `dist/ristrel-screens.min.css` (3,115 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-screens.min.css
-- `dist/ristrel-interactive.min.css` (2,344 B gzip): Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-interactive.min.css
-- `dist/ristrel-motion.min.css` (786 B gzip): Hover effects, transitions, entry of blocks, dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-motion.min.css
-- `dist/ristrel-themes.min.css` (2,759 B gzip): 8 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-themes.min.css
-- `dist/ristrel-all.min.css` (20,776 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css
-- `behavior/index.js` (385 B gzip): The entry of the optional behavior: it imports the modules beside it. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js
-- `tokens/tokens.json` (1,147 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/tokens/tokens.json
+- `dist/ristrel.css` (9,589 B gzip): The core, not minified. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel.css
+- `dist/ristrel.min.css` (7,119 B gzip): The core: tokens, base styles, layout and the components. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel.min.css
+- `dist/ristrel-utilities.min.css` (775 B gzip): The static utility classes; the generator writes the rest. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-utilities.min.css
+- `dist/ristrel-primitives.min.css` (1,672 B gzip): Display type, band, rule, quote, avatar, ratio, grid options. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-primitives.min.css
+- `dist/ristrel-columns.min.css` (928 B gzip): Columns, spans, starts and order by size. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-columns.min.css
+- `dist/ristrel-labels.min.css` (1,429 B gzip): Badge, pill, rating, icon. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-labels.min.css
+- `dist/ristrel-surfaces.min.css` (520 B gzip): Surface, elevation, glass. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-surfaces.min.css
+- `dist/ristrel-overlay.min.css` (1,065 B gzip): Media, overlay, scroll row. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-overlay.min.css
+- `dist/ristrel-patterns.min.css` (3,114 B gzip): Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-patterns.min.css
+- `dist/ristrel-extras.min.css` (795 B gzip): Toast, spinner, pagination, list group. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-extras.min.css
+- `dist/ristrel-screens.min.css` (3,101 B gzip): Metric, segmented control, plan, shell, docs layout, timeline, empty state, skeleton, charts and release notes. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-screens.min.css
+- `dist/ristrel-interactive.min.css` (2,326 B gzip): Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-interactive.min.css
+- `dist/ristrel-motion.min.css` (782 B gzip): Hover effects, transitions, entry of blocks, dialogs, popovers and toasts, and reveal on scroll. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-motion.min.css
+- `dist/ristrel-content.min.css` (950 B gzip): Titles of level four to six, quote, rule, meter, slider with a filled track, larger targets for a finger. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-content.min.css
+- `dist/ristrel-stage.min.css` (3,384 B gzip): Free composition: stage, templates of areas, cut bands, giant type, marquee, masks, bento, masonry, stacked cards, case study. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-stage.min.css
+- `dist/ristrel-motion-scroll.min.css` (1,179 B gzip): Motion that follows the scroll: presets, parallax, pinned scene, reading progress, timed sequence. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-motion-scroll.min.css
+- `dist/ristrel-apps.min.css` (2,952 B gzip): Command palette, combobox, date picker, data table, board, tree, split pane, form in steps, message queue. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-apps.min.css
+- `dist/ristrel-themes.min.css` (4,029 B gzip): 13 looks and classic, set by data-rl-look. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-themes.min.css
+- `dist/ristrel-all.min.css` (28,046 B gzip): The core and the optional files above, in layer order, in one file. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css
+- `behavior/index.js` (397 B gzip): The entry of the optional behavior: it imports the modules beside it. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js
+- `tokens/tokens.json` (1,147 B gzip): The design tokens as JSON. https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/tokens/tokens.json
 
 ## What to use for what
 
@@ -126,6 +156,27 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 | A form | `form.rl-form` of `rl-field`, each with `rl-label`, `rl-input`, `rl-help` and `rl-error` |
 | Questions and answers | `details.rl-accordion` items with the same `name` |
 | A tag or a category in a list | `rl-pill` or `rl-badge` |
+| Blocks in any place, one over the other | `rl-stage` with `data-rl-areas="md:poster"`, `split`, `corner` or `stairs` and `data-rl-area` on its children; or `data-rl-cols="12"` with `data-rl-span`, `data-rl-start` and `data-rl-row` on each child, and `data-rl-layer` for what is on top |
+| Very large type | `rl-mega`, with `data-rl-fit` and the number of characters of the longest line to fill the width; `rl-outline-text` on a `span` inside it |
+| A band with a diagonal, a curve or teeth | `data-rl-cut` on the `rl-band`, and a `data-rl-tint` or a `data-rl-fill` so that the edge is seen |
+| A moving line of words | `rl-marquee` with an `rl-marquee-track` and its `rl-marquee-pause`: the pause is not optional |
+| A grid of uneven blocks | `rl-bento` with `data-rl-cell` on each child; `rl-masonry` for items of different height |
+| A section read sideways | `rl-hscroll` with `role="region"`, an `aria-label` and `tabindex="0"` |
+| A picture with a shape | `rl-mask` with `data-rl-mask="arch"`, `circle`, `blob`, `pill` or `ring` |
+| A case study | `rl-case` with a cover, an `rl-facts`, an `rl-case-gallery` and an `rl-case-next` |
+| Motion that follows the scroll | `data-rl-motion` with `fade`, `rise`, `scale`, `clip`, `slide-left`, `slide-right` or `parallax`; `data-rl-stagger` on a parent. Nothing is hidden where the browser lacks it |
+| A picture that stays while the text passes | `rl-scene` with a child that has `data-rl-motion="pin"` and an `rl-scene-steps` |
+| A bar with how much has been read | `<div data-rl-motion="progress" aria-hidden="true"></div>` as the first element of the body |
+| Letters or words that enter one by one, a figure that counts | `data-rl-split` and `data-rl-count`; need `initMotion` from `behavior/motion.js` |
+| A command palette | `dialog.rl-dialog.rl-command`; needs `initApps` from `behavior/apps.js`, as the next ones |
+| A list that can be searched, one value or several | `rl-combobox` or `rl-multiselect` around a native `select` |
+| A date or two with a calendar | `rl-datepicker` around one or two `input type="date"` |
+| A table that sorts, filters, selects and has pages | `rl-grid-data` around a native table in its region |
+| A board of cards | `rl-kanban`: cards move by dragging, with the keyboard and from a menu |
+| A tree of folders or pages | `rl-tree`, nested lists with `details` for the branches |
+| Two panels with a line that moves | `rl-split-pane` with two children |
+| A form in steps | `form.rl-stepper` with a `fieldset.rl-step` for each one |
+| Several messages with an action | `toastQueue()` from `behavior/apps.js` |
 
 ## Classes
 
@@ -138,14 +189,22 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-avatars`: A row of overlapping rl-avatar, such as the people on a task. In ristrel-screens.min.css.
 - `rl-badge`: A short boxed label on a span, such as New or Last units. data-rl-tone accent or alert. In ristrel-labels.min.css.
 - `rl-band`: A section that fills the window width and keeps its content at page width. Top level only, never inside rl-page. In ristrel-primitives.min.css.
+- `rl-bento`: A grid of blocks of different sizes. data-rl-cell on each child. In ristrel-stage.min.css.
 - `rl-brand`: The name of the site in a header: heading face, no underline. In ristrel-patterns.min.css.
 - `rl-button`: A button or a link that looks like one. data-rl-emphasis solid or quiet, data-rl-tone alert.
 - `rl-button-group`: Buttons joined in one shape. On a div with role="group" and an aria-label. In ristrel-interactive.min.css.
+- `rl-calendar`: The calendar of an rl-datepicker, added by the module. In ristrel-apps.min.css; needs initApps.
+- `rl-calendar-arrow`: A button to the month before or after, added by the module. In ristrel-apps.min.css; needs initApps.
+- `rl-calendar-head`: The month and its two arrows, added by the module. In ristrel-apps.min.css; needs initApps.
+- `rl-calendar-title`: The name of the month, added by the module. In ristrel-apps.min.css; needs initApps.
 - `rl-card`: A product or content card: a picture in rl-ratio, a body in rl-stack, the action anchored to the bottom. In ristrel-patterns.min.css.
 - `rl-carousel`: Slides that scroll and snap. Holds an rl-carousel-track and an rl-carousel-bar. In ristrel-interactive.min.css.
 - `rl-carousel-bar`: The line with the previous and next buttons (data-rl-scroll) and the dots. In ristrel-interactive.min.css.
 - `rl-carousel-dots`: An empty div the behavior module fills with one button per position. In ristrel-interactive.min.css.
 - `rl-carousel-track`: The ul of slides, with tabindex="0" and an aria-label. data-rl-columns 2 or 3 shows several at once. In ristrel-interactive.min.css.
+- `rl-case`: A case study: its parts one under the other, with rl-facts, rl-case-gallery and rl-case-next. In ristrel-stage.min.css.
+- `rl-case-gallery`: Pictures of a case study: one wide and two beside each other. In ristrel-stage.min.css.
+- `rl-case-next`: The link to the next project at the end of a case study. In ristrel-stage.min.css.
 - `rl-catalog`: A ul of rl-card: two columns on a phone, three from 40rem and four from 56rem, with no card alone in the last row. In ristrel-patterns.min.css.
 - `rl-center`: Narrows a block to the measure of prose and centers it. In ristrel-primitives.min.css.
 - `rl-chart-area`: An inline svg chart drawn as a filled area in the accent. Give it role="img" and an aria-label. In ristrel-screens.min.css.
@@ -158,10 +217,15 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-close`: A square button with a cross. Needs an aria-label. In a dialog use command="close"; in a notice, data-rl-dismiss. In ristrel-interactive.min.css.
 - `rl-code`: A block of code with an optional head. On a div that holds a pre.
 - `rl-code-head`: The head of an rl-code block: its name and a copy button.
+- `rl-combobox`: A select that can be searched: a div around a native select. In ristrel-apps.min.css; needs initApps.
+- `rl-combobox-chips`: The chosen values of an rl-multiselect, added by the module. In ristrel-apps.min.css; needs initApps.
+- `rl-command`: A command palette, on a dialog.rl-dialog with a text field and an rl-options of buttons or links. In ristrel-apps.min.css; needs initApps.
+- `rl-cursor`: The ring that initCursor adds for data-rl-cursor. Do not write it. In ristrel-motion-scroll.min.css.
 - `rl-d-block`: Utility: display: block.
 - `rl-d-flex`: Utility: display: flex.
 - `rl-d-grid`: Utility: display: grid.
 - `rl-d-none`: Utility: display: none.
+- `rl-datepicker`: A calendar for the one or two date inputs inside it. In ristrel-apps.min.css; needs initApps.
 - `rl-delta`: The change beside an rl-metric value. data-rl-tone ok or warn. In ristrel-screens.min.css.
 - `rl-dialog`: A native dialog. With data-rl-side start or end it is a side panel, used for a menu or a cart.
 - `rl-dialog-foot`: The actions of a dialog, at the end of the line. In ristrel-interactive.min.css.
@@ -171,6 +235,7 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-empty`: What a list shows when it has nothing: a title, a line and an action. In ristrel-screens.min.css.
 - `rl-error`: The error message of a field. In rl-field, after the control.
 - `rl-example`: A preview over its name and a link to its code. In ristrel-screens.min.css.
+- `rl-facts`: A dl of short facts in a row, each dt and dd in a div. In ristrel-stage.min.css.
 - `rl-features`: A row of short statements with a rule between them, such as three benefits. On a ul. In ristrel-patterns.min.css.
 - `rl-field`: A label, a control and its messages as one unit. On a div or a label.
 - `rl-flex-column`: Utility: flex-direction: column.
@@ -187,6 +252,8 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-gap-6`: Utility: gap: var(--rl-space-6).
 - `rl-gap-8`: Utility: gap: var(--rl-space-8).
 - `rl-grid`: Equal columns that fit the width. data-rl-columns 2, 3, 4, 5 or 6 sets the number it aims at, data-rl-wide the number when the container is at least 60rem wide, data-rl-weights unequal columns, data-rl-span a wider item.
+- `rl-grid-data`: A data table: a div with an id around a region with an rl-table, with sorting, filters, selection, widths and pages. In ristrel-apps.min.css; needs initApps.
+- `rl-grid-pages`: The pages under an rl-grid-data, added by the module. In ristrel-apps.min.css; needs initApps.
 - `rl-group`: A control and a button or an rl-addon side by side in one outline, for a search or a subscription.
 - `rl-header`: The top bar: brand, navigation and actions on one line, fixed while scrolling. In ristrel-patterns.min.css.
 - `rl-help`: Help text of a field. In rl-field, after the control.
@@ -198,6 +265,7 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-hide-md-up`: Utility: hidden when the window matches (min-width: 48rem).
 - `rl-hide-sm-down`: Utility: hidden when the window matches (max-width: calc(36rem - 0.01rem)).
 - `rl-hide-sm-up`: Utility: hidden when the window matches (min-width: 36rem).
+- `rl-hscroll`: A section read sideways, with its items in one line. Give it role="region", a name and tabindex="0". In ristrel-stage.min.css.
 - `rl-icon`: An inline svg of 24 by 24 drawn as an outline in the color of the text. data-rl-size sm, md, lg, xl or text; data-rl-stroke thin or bold. In ristrel-labels.min.css.
 - `rl-icon-button`: On an rl-button that holds only an rl-icon: a square of 44 px. Needs an aria-label. In ristrel-labels.min.css.
 - `rl-icon-grid`: A grid of rl-icon-tile. In ristrel-screens.min.css.
@@ -215,11 +283,20 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-justify-center`: Utility: justify-content: center.
 - `rl-justify-end`: Utility: justify-content: flex-end.
 - `rl-justify-start`: Utility: justify-content: flex-start.
+- `rl-kanban`: A board of columns whose cards move by dragging, with the arrow keys or from a menu. In ristrel-apps.min.css; needs initApps.
+- `rl-kanban-column`: A column of an rl-kanban: a section with a title and a list of cards. In ristrel-apps.min.css; needs initApps.
+- `rl-kanban-count`: The number of cards of a column, written by the module in an empty span. In ristrel-apps.min.css; needs initApps.
+- `rl-kanban-move`: The Move button of a card, added by the module. In ristrel-apps.min.css; needs initApps.
 - `rl-kbd`: A keyboard key, on kbd.
 - `rl-label`: The label of a field. On a label or a span.
 - `rl-lead`: The paragraph under a display heading, larger and softer. In ristrel-primitives.min.css.
 - `rl-list-group`: A list of rows in a box. A link or button as a row is a target, and aria-current marks the chosen row.
 - `rl-logos`: A row of names or marks, centered, with no gap in the last line. In ristrel-screens.min.css.
+- `rl-marquee`: A line of words that moves without end: an rl-marquee-track and an rl-marquee-pause. In ristrel-stage.min.css.
+- `rl-marquee-pause`: A label with a checkbox that stops an rl-marquee. Always include it. In ristrel-stage.min.css.
+- `rl-marquee-track`: The moving part of an rl-marquee: the same list twice, the second with aria-hidden="true". In ristrel-stage.min.css.
+- `rl-mask`: A picture, a placeholder or an empty block cut to a shape. data-rl-mask for the shape. In ristrel-stage.min.css.
+- `rl-masonry`: Items of different height in columns. The order goes down each column. In ristrel-stage.min.css.
 - `rl-mbe-1`: Utility: margin-block-end: var(--rl-space-1).
 - `rl-mbe-2`: Utility: margin-block-end: var(--rl-space-2).
 - `rl-mbe-3`: Utility: margin-block-end: var(--rl-space-3).
@@ -234,16 +311,21 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-mbs-6`: Utility: margin-block-start: var(--rl-space-6).
 - `rl-mbs-8`: Utility: margin-block-start: var(--rl-space-8).
 - `rl-media`: A picture, video or placeholder that fills its box, with an optional scrim and an rl-overlay layer. In ristrel-overlay.min.css.
+- `rl-mega`: Very large type on a heading or a paragraph. data-rl-fit makes it as wide as its container. In ristrel-stage.min.css.
 - `rl-menu-button`: The button that opens the menu, drawn as three lines; its text is its name and is not seen. It shows only under the collapse width of an rl-header. In ristrel-patterns.min.css.
+- `rl-meter`: A native meter with its bar in the colors of the page. In ristrel-content.min.css.
 - `rl-metric`: A number with its label. Holds rl-metric-label and rl-metric-value. In ristrel-screens.min.css.
 - `rl-metric-label`: The name of an rl-metric. In ristrel-screens.min.css.
 - `rl-metric-value`: The number of an rl-metric, large and tabular. In ristrel-screens.min.css.
 - `rl-mie-auto`: Utility: margin-inline-end: auto.
 - `rl-mis-auto`: Utility: margin-inline-start: auto.
+- `rl-multiselect`: A select of several values that can be searched: a div around a select with multiple. In ristrel-apps.min.css; needs initApps.
 - `rl-muted`: Utility: color: var(--rl-ink-soft).
 - `rl-mx-auto`: Utility: margin-inline: auto.
 - `rl-nav`: A list of places inside nav. The current one carries aria-current.
 - `rl-notice`: A message box. data-rl-tone alert for an error. On a div with role status or alert.
+- `rl-options`: The list of options of a command palette or a combobox. In ristrel-apps.min.css; needs initApps.
+- `rl-outline-text`: Only the outline of the letters, on a span or on rl-mega. In ristrel-stage.min.css.
 - `rl-overlay`: The layer of text over an rl-media. In ristrel-overlay.min.css.
 - `rl-p-1`: Utility: padding: var(--rl-space-1).
 - `rl-p-2`: Utility: padding: var(--rl-space-2).
@@ -275,20 +357,30 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-rating`: Five stars filled up to data-rl-value 0 to 5. In ristrel-labels.min.css.
 - `rl-ratio`: A box with a fixed shape that crops its picture. data-rl-ratio 16x9, 4x5 and others.
 - `rl-release`: The panel of one release: a heading, a line and a ul of changes. In ristrel-screens.min.css.
+- `rl-resizer`: The line that changes the width of a column, added by the module. In ristrel-apps.min.css; needs initApps.
 - `rl-row`: A wrapping line of items with a gap.
 - `rl-rule`: A thin visible line, on hr. In ristrel-primitives.min.css.
+- `rl-scene`: Two columns: a block with data-rl-motion="pin" and an rl-scene-steps that passes beside it. In ristrel-motion-scroll.min.css.
+- `rl-scene-steps`: The list of steps of an rl-scene. In ristrel-motion-scroll.min.css.
 - `rl-schedule`: A ul of rows, each with a time element and what happens. In ristrel-screens.min.css.
 - `rl-scroll-row`: A row of items that scrolls sideways. On a ul with tabindex 0 and an aria-label. In ristrel-overlay.min.css.
 - `rl-section`: A heading and its content; the heading moves to a column beside the content when it is wide.
 - `rl-segmented`: A pill switch: buttons with aria-pressed, or a list with data-rl-tabs. In ristrel-screens.min.css.
+- `rl-sequence`: A block whose children enter in the order of their data-rl-step, once. In ristrel-motion-scroll.min.css.
 - `rl-shell`: An application frame: a side column and the work beside it. In ristrel-screens.min.css.
 - `rl-sidebar`: Content beside a side column that wraps by its own width. The side column is an aside or a nav.
 - `rl-skeleton`: A grey shape where content will arrive. Hide it with aria-hidden and say so in text. In ristrel-screens.min.css.
 - `rl-skip`: A link to the main content that shows when it takes focus. First element of the body.
+- `rl-sort`: The button in a sortable header, added by the module. In ristrel-apps.min.css; needs initApps.
 - `rl-spinner`: A ring that turns while something loads. Give it role="status" and a label. It stands still with reduced motion.
 - `rl-split`: A picture and a text block side by side, filling the width. data-rl-order reverse puts the picture last. In ristrel-patterns.min.css.
+- `rl-split-pane`: Two panes with a role="separator" between them that can be moved. In ristrel-apps.min.css; needs initApps.
 - `rl-stack`: A vertical list of children with a gap. Its children fill its width: see data-rl-justify.
+- `rl-stack-cards`: Cards that stay at the top of the window while the next one covers them. In ristrel-stage.min.css.
+- `rl-stage`: Twelve columns where a block can be in any cell and over another: data-rl-areas for a template, or data-rl-cols="12" with a span, a start and a row on each child. In ristrel-stage.min.css.
 - `rl-stat-band`: A row of metrics that never leaves a gap in its last line. In ristrel-screens.min.css.
+- `rl-step`: One step of an rl-stepper, on a fieldset with a legend. In ristrel-apps.min.css; needs initApps.
+- `rl-stepper`: A form in steps: an rl-steps, one rl-step for each and buttons with data-rl-go. In ristrel-apps.min.css; needs initApps.
 - `rl-steps`: An ol of the steps of a process. aria-current="step" marks the current one; those before it are drawn as done. In ristrel-interactive.min.css.
 - `rl-sticky-top`: Utility: position: sticky; inset-block-start: 0; z-index: var(--rl-header-layer, 10).
 - `rl-stretch`: A box that a link with rl-stretched covers as a whole.
@@ -303,10 +395,12 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 - `rl-timeline`: A list of events in order, with a dot at each one. In ristrel-screens.min.css.
 - `rl-tip`: The wrapper of a control and its rl-tooltip. In ristrel-interactive.min.css.
 - `rl-toast`: A short message that leaves by itself: popover="manual" and role="status". The behavior module's toast() makes one.
+- `rl-toast-queue`: The list of messages that toastQueue adds. Do not write it. In ristrel-apps.min.css; needs initApps.
 - `rl-toc`: The headings of this page, beside the text in an rl-docs-layout. In ristrel-screens.min.css.
 - `rl-toolbar`: A search, the filters and a sort control on one line that wraps. In ristrel-patterns.min.css.
 - `rl-tooltip`: A short text about a control, shown on hover and on focus. role="tooltip", after the control in an rl-tip. data-rl-side bottom puts it under. In ristrel-interactive.min.css.
 - `rl-trail`: A breadcrumb trail. On an ol inside nav.
+- `rl-tree`: A tree of files or pages, from nested lists with details and summary. In ristrel-apps.min.css; needs initApps.
 - `rl-truncate`: One line that ends in an ellipsis instead of wrapping.
 - `rl-version-list`: The versions of a project, as links. aria-current marks the one shown. In ristrel-screens.min.css.
 - `rl-visually-hidden`: Utility: position: absolute; inset-inline-start: 0; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap.
@@ -314,55 +408,94 @@ Link only these. Each is a stylesheet except where it says otherwise. Load the c
 
 ## Attributes and their values
 
-- `data-rl-align` (`center`, `end`, `start`, `stretch`): center on rl-stack: centers the text and the items. start, center, end or stretch on rl-row or rl-grid: aligns the items on the cross axis.
+- `data-rl-active`: Set by the module on the option the keyboard is on. Do not write it.
+- `data-rl-align` (`center`, `end`, `start`, `stretch`): center on rl-stack: centers the text and the items. start, center, end or stretch on rl-row or rl-grid: aligns the items on the cross axis. center or end on rl-stage. end on a cell of rl-table: a number.
 - `data-rl-anchor` (`end`): end on a child of rl-stack: pushes it to the bottom of the stack, so the actions of cards in a row line up.
+- `data-rl-area` (`aside`, `media`, `text`, `title`): On a child of a stage with data-rl-areas: title, media, text or aside, the place it takes.
+- `data-rl-areas` (`corner`, `lg:corner`, `lg:poster`, `lg:split`, `lg:stairs`, `md:corner`, `md:poster`, `md:split`, `md:stairs`, `poster`, `split`, `stairs`): On rl-stage: a template by size, such as "md:poster". poster is a title over a picture, corner a picture with the text at its foot, split five and seven columns, stairs goes down in steps.
+- `data-rl-bleed` (`end`, `start`): On a child of a band: it reaches both edges of the window. start or end for one edge.
+- `data-rl-cell` (`full`, `large`, `small`, `wide`): On a child of rl-bento: large, wide, small or full.
+- `data-rl-closed`: Set by the module on a pane that is closed. Do not write it.
 - `data-rl-collapse` (`large`, `small`): small or large on rl-header: the width under which the navigation becomes the menu button. Default 48rem.
 - `data-rl-cols` (`1`, `12`, `2`, `3`, `4`, `5`, `6`, `lg:1`, `lg:12`, `lg:2`, `lg:3`, `lg:4`, `lg:5`, `lg:6`, `md:1`, `md:12`, `md:2`, `md:3`, `md:4`, `md:5`, `md:6`, `sm:1`, `sm:12`, `sm:2`, `sm:3`, `sm:4`, `sm:5`, `sm:6`): On rl-grid: the number of columns by width of the container, such as "1 sm:2 lg:4". No prefix is every width, sm from 28rem, md from 40rem, lg from 60rem. With 12, each child says how many it takes. In ristrel-columns.min.css.
 - `data-rl-columns` (`2`, `3`, `4`, `5`, `6`): On rl-grid: the number of columns it aims at.
+- `data-rl-count`: On a number: it counts from zero to what is written, once. Read by initCount of behavior/motion.js.
+- `data-rl-cursor`: On a block: a ring follows the mouse inside it. Read by initCursor of behavior/motion.js.
+- `data-rl-cut` (`curve`, `diagonal`, `diagonal-down`, `teeth`): On rl-band: the shape of its lower edge. diagonal, diagonal-down, curve or teeth. The next band shows under it.
+- `data-rl-day` (`between`, `other`): Set by the module on the days of another month and on those inside a range. Do not write it.
+- `data-rl-delay` (`1`, `2`, `3`, `4`, `5`): 1 to 5 on a block with data-rl-motion: it enters a little later.
+- `data-rl-depth` (`1`, `2`, `3`, `4`, `5`): 1 to 5 with data-rl-motion="parallax": how much it moves.
 - `data-rl-dismiss`: On a button, usually rl-close: the behavior module removes the notice, card or surface that holds it.
+- `data-rl-dragging`: Set by the module on the card that is dragged. Do not write it.
 - `data-rl-elevation` (`0`, `1`, `2`, `3`): 1, 2 or 3 on any element: a shadow of that height.
 - `data-rl-emphasis` (`quiet`, `solid`): solid or quiet on rl-button: the filled or the plain button.
 - `data-rl-enter` (`fade`, `scale`, `stagger`): A block that enters once when the page opens: a rise with no value, or fade, scale, or stagger for its children one after the other. In ristrel-motion.min.css.
 - `data-rl-featured`: On an rl-plan: the one to look at, drawn as a dark panel.
 - `data-rl-fill` (`accent`, `plane`): plane or accent on rl-band: the band takes the plane color, or the accent with the text that reads on it.
+- `data-rl-filled`: On rl-range: the track up to the handle takes the accent color.
+- `data-rl-filter-for`: On a search field, a select or a button with a value: the id of the rl-grid-data it filters.
+- `data-rl-fit` (`10`, `11`, `12`, `13`, `14`, `15`, `16`, `4`, `5`, `6`, `7`, `8`, `9`): On rl-mega: the number of characters of the longest line, 4 to 16. The type takes the size that makes it fit the width.
+- `data-rl-go`: prev or next on a button of rl-stepper. Write the button with hidden: the module shows it.
 - `data-rl-hint` (`fade`): fade on rl-scroll-row: the end of the row fades while there is more to scroll.
 - `data-rl-hover` (`glow`, `grow`, `lift`, `zoom`): lift, grow, zoom or glow on any block: the effect under the pointer. lift raises it, grow scales it, zoom scales the picture in it, glow draws a ring. Off with reduced motion. In ristrel-motion.min.css; lift and zoom of rl-card are in ristrel-patterns.min.css.
 - `data-rl-justify` (`between`, `center`, `end`, `start`): start, center or end on a child of rl-stack, rl-page or rl-band, and on the rl-overlay of rl-hero: gives the child its natural width, or the text of the hero its place, on that side. between on rl-row: the ends of the row at the ends of the line.
+- `data-rl-layer` (`1`, `2`, `3`, `4`, `5`): 1 to 5: what covers what when two blocks share a cell. A higher number is over a lower one.
 - `data-rl-level` (`2`, `3`): On an rl-surface: 2 floats it, 3 is for what sits over the page.
-- `data-rl-look` (`bold-agency`, `classic`, `clean-saas`, `dark-dev`, `dark-security`, `editorial`, `playful`, `sober-consulting`, `warm-craft`): The name of a theme on html or any element. The eight themes are in ristrel-themes.min.css.
+- `data-rl-look` (`bold-agency`, `brutalist`, `classic`, `clean-saas`, `dark-dev`, `dark-security`, `editorial`, `editorial-mag`, `glass-aurora`, `kinetic`, `mono`, `playful`, `sober-consulting`, `warm-craft`): The name of a look on html or any element. They are in ristrel-themes.min.css.
+- `data-rl-mask` (`arch`, `blob`, `circle`, `pill`, `ring`): On rl-mask: circle, arch, pill, blob or ring.
 - `data-rl-message`: On a control inside a data-rl-validate form: the message to show when it is invalid.
+- `data-rl-mode` (`inline`): inline on rl-datepicker: the calendar is in the page and not in a popover.
+- `data-rl-motion` (`clip`, `fade`, `parallax`, `pin`, `progress`, `rise`, `scale`, `slide-left`, `slide-right`): What a block does as it is scrolled to: fade, rise, scale, clip, slide-left, slide-right, parallax or pin. progress on an empty div is the bar of reading progress.
+- `data-rl-offset` (`down-24`, `down-4`, `down-8`, `end-24`, `end-4`, `end-8`, `start-24`, `start-4`, `start-8`, `up-24`, `up-4`, `up-8`): Moves a block from its place without moving the others: start, end, up or down with a step of 4, 8 or 24, such as "up-8 end-4".
 - `data-rl-order` (`first`, `last`, `lg:first`, `lg:last`, `lg:none`, `md:first`, `md:last`, `md:none`, `none`, `reverse`, `sm:first`, `sm:last`, `sm:none`): reverse on rl-split: the picture goes last. In a grid with data-rl-cols, first, last or none by size, such as "md:first". It moves only what is seen: the keyboard and a screen reader follow the HTML.
 - `data-rl-orphan` (`fill`, `span`): span on rl-grid: an odd last item takes both columns on a narrow window. fill makes the items of the last line share its width.
-- `data-rl-ratio` (`16x9`, `1x1`, `21x9`, `2x3`, `3x4`, `4x3`, `4x5`, `9x16`): On rl-ratio: the shape of the box, such as 16x9, 4x5 or 1x1.
+- `data-rl-over`: Set by the module on the column under a dragged card. Do not write it.
+- `data-rl-overflow` (`scroll`): scroll on a list with data-rl-tabs: the tabs stay in one line that scrolls sideways.
+- `data-rl-page-size`: On rl-grid-data: how many rows each page has.
+- `data-rl-ratio` (`16x9`, `1x1`, `21x9`, `2x1`, `2x3`, `3x2`, `3x4`, `4x3`, `4x5`, `5x4`, `9x16`): On rl-ratio: the shape of the box, such as 16x9, 3x2, 5x4, 2x1, 4x5 or 1x1.
+- `data-rl-ready`: Set by the module on a component it has prepared. Do not write it.
+- `data-rl-resizable`: On rl-grid-data: the width of its columns can be changed.
 - `data-rl-reveal` (`fade`, `scale`): A block that appears as it is scrolled to: a rise with no value, or fade or scale, where the browser supports scroll timelines. In ristrel-motion.min.css.
-- `data-rl-rows` (`2`): 2 on a child of rl-grid: two rows tall once its container is at least 40rem wide.
+- `data-rl-row` (`1`, `2`, `3`, `4`, `5`, `6`, `lg:1`, `lg:2`, `lg:3`, `lg:4`, `lg:5`, `lg:6`, `md:1`, `md:2`, `md:3`, `md:4`, `md:5`, `md:6`): On a child of rl-stage: the row it starts at, 1 to 6, by size, such as "md:1". Give it a data-rl-start too.
+- `data-rl-rows` (`2`, `3`, `4`, `lg:2`, `lg:3`, `lg:4`, `md:2`, `md:3`, `md:4`): 2 on a child of rl-grid: two rows tall once its container is at least 40rem wide. In a stage, 2 to 4 rows by size, such as "md:2".
 - `data-rl-sample`: Marks content that was made up for a page or a recipe and must be replaced. It has no style and no script.
 - `data-rl-scrim` (`bottom`, `dark`, `light`, `side`): dark, light, bottom or side on rl-media: the layer that keeps the text over a picture readable.
 - `data-rl-scroll`: On a button: `prev` or `next`. In an `rl-carousel` it moves one slide; with `data-rl-scroll-for` it moves that scroll row by nearly one width. Read by the behavior module; it has no style.
 - `data-rl-scroll-for`: On a button with `data-rl-scroll`: the `id` of the `rl-scroll-row` to move.
 - `data-rl-shape` (`large`, `pill`): large or pill on rl-surface: the corner radius.
+- `data-rl-shortcut`: On rl-command: the keys that open it, such as "mod+k". mod is Command on a Mac and Control in the others.
 - `data-rl-side` (`bottom`, `end`, `start`): start or end on rl-dialog, and on the nav[popover] of rl-header: a side panel on that side. bottom on rl-tooltip.
-- `data-rl-size` (`16`, `20`, `24`, `32`, `full`, `large`, `lg`, `md`, `sm`, `small`, `text`, `tight`, `xl`): small or large on rl-button, rl-avatar and others: a smaller or larger step. small or tight on rl-band: less space above and below. small, large or full on rl-dialog: its width. sm, md, lg, xl or text on rl-icon: 16, 20, 24 or 32 px, or the size of the text.
+- `data-rl-size` (`16`, `20`, `24`, `32`, `full`, `large`, `lg`, `md`, `screen`, `sm`, `small`, `text`, `tight`, `xl`): small or large on rl-button, rl-avatar and others: a smaller or larger step. small or tight on rl-band: less space above and below. small, large or full on rl-dialog: its width. sm, md, lg, xl or text on rl-icon: 16, 20, 24 or 32 px, or the size of the text. screen on rl-stage: as tall as the window.
+- `data-rl-sort`: On a th of rl-grid-data: its column can be sorted.
 - `data-rl-span` (`1`, `10`, `11`, `12`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `full`, `lg:1`, `lg:10`, `lg:11`, `lg:12`, `lg:2`, `lg:3`, `lg:4`, `lg:5`, `lg:6`, `lg:7`, `lg:8`, `lg:9`, `md:1`, `md:10`, `md:11`, `md:12`, `md:2`, `md:3`, `md:4`, `md:5`, `md:6`, `md:7`, `md:8`, `md:9`, `sm:1`, `sm:10`, `sm:11`, `sm:12`, `sm:2`, `sm:3`, `sm:4`, `sm:5`, `sm:6`, `sm:7`, `sm:8`, `sm:9`): On a child of rl-grid: 2 makes it two columns wide and full the whole row, from 40rem of its container. In a grid with data-rl-cols it is a list by size, such as "12 md:6 lg:4".
+- `data-rl-split`: letters, words or lines on a block of plain text: it enters piece by piece. Read by initSplit of behavior/motion.js.
 - `data-rl-spy`: On a nav of links to ids: the behavior module marks the link of the section in view with aria-current.
+- `data-rl-stagger` (`rise`, `scale`): On a parent: its children enter one after the other, with fade, rise or scale.
 - `data-rl-start` (`1`, `10`, `11`, `12`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `lg:1`, `lg:10`, `lg:11`, `lg:12`, `lg:2`, `lg:3`, `lg:4`, `lg:5`, `lg:6`, `lg:7`, `lg:8`, `lg:9`, `md:1`, `md:10`, `md:11`, `md:12`, `md:2`, `md:3`, `md:4`, `md:5`, `md:6`, `md:7`, `md:8`, `md:9`, `sm:1`, `sm:10`, `sm:11`, `sm:12`, `sm:2`, `sm:3`, `sm:4`, `sm:5`, `sm:6`, `sm:7`, `sm:8`, `sm:9`): On a child of a grid with data-rl-cols: the column it starts at, such as "md:3". It leaves the columns before it empty.
+- `data-rl-state` (`empty`, `error`, `loading`): loading, error or empty on rl-grid-data. Set it with its state() method.
+- `data-rl-step` (`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`): 1 to 9 on a child of rl-sequence: its turn.
 - `data-rl-stroke` (`bold`, `thin`): thin or bold on rl-icon: a line of 1 or 2 units instead of 1.5.
 - `data-rl-surface` (`glass`): glass on rl-surface: a translucent panel.
 - `data-rl-tabs`: On a ul of links to ids: the behavior module turns it into tabs.
 - `data-rl-theme` (`dark`, `light`): light or dark on html or any element: forces the color scheme of that subtree.
 - `data-rl-theme-toggle`: On a button with role="switch": the behavior module changes the page between light and dark and keeps the choice in localStorage, under ristrel-theme.
+- `data-rl-tilt` (`down`, `up`): up or down on rl-marquee: the line is a little inclined.
+- `data-rl-tint` (`1`, `2`, `3`, `4`): 1 to 4: one of the four fills as the ground of a block, with text that reads on it.
 - `data-rl-toggle`: On a button with aria-controls: the behavior module shows and hides that region and sets aria-expanded.
 - `data-rl-tone` (`accent`, `alert`, `ok`, `warn`): accent or alert on rl-badge, rl-button and rl-notice: the color of the message. ok and warn tint a chip, a badge, a notice, a toast or an rl-delta.
 - `data-rl-transition` (`fast`, `slow`): On an element whose color, shadow or place changes: the change takes 200 ms. fast is 120 ms and slow is 450 ms. In ristrel-motion.min.css.
 - `data-rl-validate`: On a form: the behavior module shows the messages of its fields.
 - `data-rl-value` (`0`, `0.5`, `1`, `1.5`, `2`, `2.5`, `3`, `3.5`, `4`, `4.5`, `5`): 0 to 5 on rl-rating: the number of filled stars.
+- `data-rl-waiting`: Set by initSequence on a sequence that has not been seen yet. Do not write it.
 - `data-rl-weights` (`1-2`, `1-3`, `11-10`, `2-1`, `3-1`): On rl-grid: 1-2, 2-1, 1-3, 3-1 or 11-10, two unequal columns once its container is at least 40rem wide. One column below.
+- `data-rl-when` (`empty`, `error`, `loading`): empty, loading or error on a paragraph inside rl-grid-data, or empty in rl-command: when it is shown.
 - `data-rl-wide` (`2`, `3`, `4`, `5`, `6`): On rl-grid: 2 to 6, the number of columns it aims at when its container is at least 60rem wide. It overrides data-rl-columns there.
 - `data-rl-width` (`narrow`, `wide`): wide or narrow on rl-page or rl-band: another page width.
+- `data-rl-words`: On an li of rl-options in a command palette: more words that find it.
 
 ## Looks
 
-Set on `html` with `data-rl-look`: `bold-agency` (Bold agency), `editorial` (Editorial), `sober-consulting` (Sober consulting), `dark-dev` (Dark dev), `clean-saas` (Clean SaaS), `dark-security` (Dark security), `warm-craft` (Warm craft), `playful` (Playful). Dark mode follows the system, or `data-rl-theme="dark"` forces it on a subtree.
+Set on `html` with `data-rl-look`: `bold-agency` (Bold agency), `editorial` (Editorial), `sober-consulting` (Sober consulting), `dark-dev` (Dark dev), `clean-saas` (Clean SaaS), `dark-security` (Dark security), `warm-craft` (Warm craft), `playful` (Playful), `brutalist` (Brutalist), `editorial-mag` (Editorial mag), `kinetic` (Kinetic), `mono` (Mono), `glass-aurora` (Glass aurora). Dark mode follows the system, or `data-rl-theme="dark"` forces it on a subtree.
 
 ## Custom properties
 
@@ -412,6 +545,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-band-bg`: Background of a band with data-rl-fill="plane"; default is the plane color
 - `--rl-band-gap`: Space between the children of rl-band
 - `--rl-band-padding`: Vertical padding of rl-band
+- `--rl-bento-row`: Least height of a row of a bento
 - `--rl-body-leading`: Body line height
 - `--rl-body-size`: Body text size
 - `--rl-body-weight`: Body text weight
@@ -508,6 +642,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-color-teal-950`: 950 of color teal
 - `--rl-container-border`: Rules and outlines of containers
 - `--rl-control-button`: Button of control
+- `--rl-cut-size`: Height of the cut at the foot of a band
 - `--rl-dialog-backdrop`: Layer behind the dialog
 - `--rl-dialog-bg`: Dialog fill
 - `--rl-dialog-border`: Dialog outline
@@ -558,6 +693,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-grid-column-gap`: Space between grid columns
 - `--rl-grid-column-min`: Narrowest grid column
 - `--rl-grid-columns`: Most columns of a grid with data-rl-columns; set by the attribute
+- `--rl-grid-height`: Height at which a data table starts to scroll under its header
 - `--rl-grid-row-gap`: Space between grid rows
 - `--rl-ground`: Page color
 - `--rl-group-min`: Narrowest width of a group (field and button), so a search or a subscription is not a small box in a wide band
@@ -583,6 +719,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-hover-grow`: Scale of a block with data-rl-hover="grow" under the pointer
 - `--rl-hover-lift`: How far a block with data-rl-hover="lift" moves; negative is up
 - `--rl-hover-zoom`: Scale of the picture of a card or tile on hover
+- `--rl-hscroll-item`: Width of an item of a sideways section
 - `--rl-icon-button-size`: Width and height of a button that holds only an icon
 - `--rl-icon-link-gap`: Space between the icon and the text of a link
 - `--rl-icon-link-size`: Size of the icon in a link
@@ -613,6 +750,8 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-input-ring-offset`: Offset of input ring
 - `--rl-input-ring-width`: Width of input ring
 - `--rl-item-media`: Width of the picture of an rl-item
+- `--rl-kanban-column`: Least width of a column of a board
+- `--rl-kanban-height`: Least height of a column of a board
 - `--rl-kbd-bg`: Fill of a key name
 - `--rl-kbd-border`: Frame of a key name
 - `--rl-kbd-radius`: Corner radius of kbd
@@ -624,9 +763,16 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-link-color`: Links
 - `--rl-link-hover-thickness`: Underline under the pointer
 - `--rl-link-offset`: Distance of the link underline
+- `--rl-marquee-duration`: Time of one turn of a marquee
+- `--rl-masonry-column`: Least width of a column of a masonry
 - `--rl-media-fit`: How the picture fills a media box; default is cover
 - `--rl-media-min`: Minimum height of a media box
 - `--rl-media-position`: Which part of the picture stays in view when it is cropped
+- `--rl-mega-leading`: Line height of very large type
+- `--rl-mega-ratio`: Width of one character of the face in em, for data-rl-fit; a condensed face takes less
+- `--rl-mega-size`: Size of very large type without data-rl-fit
+- `--rl-mega-tracking`: Space between the letters of very large type
+- `--rl-mega-weight`: Weight of very large type
 - `--rl-message-size`: Help and error text size
 - `--rl-metric-size`: Size of metric
 - `--rl-motion-duration`: Time of a hover effect and of a change with data-rl-transition
@@ -658,6 +804,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-ok-ink`: Ink of ok
 - `--rl-on-accent`: Accent of on
 - `--rl-on-media-accent`: Accent color inside a layer over a picture; the default is the accent mixed toward the scrim so that links and solid buttons keep their contrast
+- `--rl-outline-width`: Width of the line of outlined text
 - `--rl-overlay-align`: Vertical place of the layer over a picture: start, center or end
 - `--rl-overlay-padding`: Vertical padding of the layer over a picture; the sides follow the page column
 - `--rl-page-bg`: Background of the body and themed regions
@@ -665,6 +812,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-page-padding-block`: Space above and below the page
 - `--rl-page-padding-inline`: Space beside the page
 - `--rl-page-width`: Widest page content
+- `--rl-parallax-step`: Distance of one level of depth of a parallax
 - `--rl-pill-bg`: Background of rl-pill
 - `--rl-pill-bg-hover`: Background of a link or button rl-pill under the pointer
 - `--rl-pill-bg-selected`: Fill of a pressed or current rl-pill
@@ -676,6 +824,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-pill-radius`: Corner radius of rl-pill
 - `--rl-pill-size`: Font size of rl-pill
 - `--rl-pill-weight`: Font weight of rl-pill
+- `--rl-pin-top`: Distance from the top of the window where a pinned block stays
 - `--rl-placeholder-tint`: How much of the accent color the placeholder takes, as a percentage
 - `--rl-plan-shadow`: Shadow of plan
 - `--rl-plan-shadow-featured`: Featured of plan shadow
@@ -711,6 +860,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-raised`: Surface above the page: current navigation item and code
 - `--rl-raised-2`: 2 of raised
 - `--rl-raised-bg`: Fill of floating surfaces
+- `--rl-range-fill`: Track of a slider up to the handle, with data-rl-filled
 - `--rl-range-height`: Height of the range control
 - `--rl-range-radius`: Corner of the handle
 - `--rl-range-thumb`: Handle of a range
@@ -724,6 +874,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-row-gap`: Space in a row
 - `--rl-rule-color`: Color of an rl-rule; default is the line color
 - `--rl-rule-width`: Thickness of an rl-rule; default is the thin edge
+- `--rl-scene-step`: Least height of each step of a scene
 - `--rl-schedule-time`: Width of the time column of schedule
 - `--rl-scrim-strength`: Opacity of the scrim over a picture; the text contrast guarantee holds at the default
 - `--rl-scroll-cover`: Color that hides the scroll shadow of a table region at its end
@@ -737,6 +888,7 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-section-title`: Size of the title of a band or a split
 - `--rl-select-list-padding`: Padding of a list select
 - `--rl-selected-fg`: Text on a solid fill
+- `--rl-sequence-step`: Time between two steps of a sequence
 - `--rl-shade`: Shade of 
 - `--rl-shell-height`: Height of shell
 - `--rl-shell-side`: Side column width of shell
@@ -756,6 +908,9 @@ Set on any ancestor of the element to change it. Do not set them on `:root` unle
 - `--rl-split-height`: Minimum height of the picture of a split
 - `--rl-split-min`: Narrowest column of a split before it stacks
 - `--rl-split-padding`: Padding of the text block of a split
+- `--rl-split-pane-height`: Height of a split pane
+- `--rl-split-pane-size`: Width of the first pane before it is moved
+- `--rl-stack-card-height`: Least height of a stacked card
 - `--rl-stack-gap`: Space in a vertical list
 - `--rl-strong-border`: Heavy rules: table head, menu row mark
 - `--rl-surface-bg`: Background of rl-surface, also the solid fallback of glass

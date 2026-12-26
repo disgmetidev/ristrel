@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Content</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Content</h1>
+  <h2>Titles</h2>
+  <div class="rl-stack">
+    <h3>A title of level three</h3>
+    <h4>A title of level four</h4>
+    <h5>A title of level five</h5>
+    <h6>A title of level six</h6>
+  </div>
+  <h2>Quote</h2>
+  <blockquote><p>The table stays where it was. We only turned it to the window.</p></blockquote>
+  <hr>
+  <h2>Meter</h2>
+  <div class="rl-stack">
+    <p id="disk">Disk: 62 of 100 GB</p>
+    <meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="20" value="62" aria-labelledby="disk">62 of 100 GB</meter>
+    <p id="mail">Mail: 81 of 100 GB, nearly full</p>
+    <meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="20" value="81" aria-labelledby="mail">81 of 100 GB</meter>
+    <p id="backup">Backup: 96 of 100 GB, full</p>
+    <meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="20" value="96" aria-labelledby="backup">96 of 100 GB</meter>
+  </div>
+  <h2>Slider</h2>
+  <div class="rl-field">
+    <label class="rl-label" for="volume">Volume</label>
+    <input class="rl-range" data-rl-filled id="volume" type="range" min="0" max="100" value="40">
+  </div>
+</main>
+</body>
+</html>

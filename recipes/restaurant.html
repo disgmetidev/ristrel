@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#menu-title">Skip to the menu</a>
@@ -75,6 +75,7 @@
     </div>
   </section>
 
+  <!-- data-rl-order moves a block only for the eye. The keyboard and a screen reader keep the order of the markup. -->
   <section class="rl-split" id="hours" data-rl-order="reverse" aria-labelledby="hours-title" data-rl-sample>
     <img src="../photos/rest-room.webp" srcset="../photos/rest-room-640.webp 640w, ../photos/rest-room.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="642" alt="The bar of a restaurant at night with framed pictures and lamps" loading="lazy">
     <div class="rl-stack">
@@ -91,7 +92,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

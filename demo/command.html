@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command palette</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Command palette</h1>
+  <p>Press <kbd class="rl-kbd">Ctrl</kbd> <kbd class="rl-kbd">K</kbd>, or the button.</p>
+  <div class="rl-row"><button class="rl-button" type="button" command="show-modal" commandfor="commands">Open the palette</button></div>
+  <p id="result" role="status"></p>
+  <dialog class="rl-dialog rl-command" id="commands" aria-label="Commands" data-rl-shortcut="mod+k">
+    <input class="rl-input" type="text" aria-label="Search a command" placeholder="Search a command">
+    <ul class="rl-options">
+      <li><button type="button" value="new">New invoice</button></li>
+      <li data-rl-words="customer person"><button type="button" value="client">New client</button></li>
+      <li><button type="button" value="export">Export the month</button></li>
+      <li><button type="button" value="theme">Change the theme</button></li>
+      <li><button type="button" value="help">Open the help</button></li>
+    </ul>
+    <p data-rl-when="empty" hidden>No command has that name.</p>
+  </dialog>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  init(document);
+  document.getElementById('commands').addEventListener('rl:select', ({ detail }) => {
+    document.getElementById('result').textContent = `Ran: ${detail.value}`;
+  });
+</script>
+</body>
+</html>

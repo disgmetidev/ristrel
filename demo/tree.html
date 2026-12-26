@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Tree</h1>
+  <ul class="rl-tree" aria-label="Files">
+    <li><details open><summary>Clients</summary>
+      <ul>
+        <li><details><summary>Bakery</summary><ul><li id="brief"><a href="#brief">Brief</a></li><li id="labels"><a href="#labels">Labels</a></li></ul></details></li>
+        <li id="harbor"><a href="#harbor">Harbor</a></li>
+      </ul></details></li>
+    <li><details><summary>Templates</summary><ul><li id="invoice"><a href="#invoice">Invoice</a></li></ul></details></li>
+    <li id="notes"><a href="#notes" aria-current="page">Notes</a></li>
+  </ul>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

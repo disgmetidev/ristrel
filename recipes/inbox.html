@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-rl-look="mono">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter: inbox recipe</title>
+  <meta name="description" content="A support inbox: a tree of folders beside a table that sorts, filters and splits in pages, a state for each message and a search for the person who answers.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#inbox-title">Skip to the messages</a>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#inbox-title">Counter</a>
+  <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V13M10 13.5V11.21a.5 .5 0 0 1 .15-.36l6.79-6.79a1.5 1.5 0 0 1 2.12 0l.88 .88a1.5 1.5 0 0 1 0 2.12l-6.79 6.79a.5 .5 0 0 1-.36 .15H10.5a.5 .5 0 0 1-.5-.5z"/></svg>New message</button></div>
+</header>
+<main class="rl-band" data-rl-size="tight" data-sim="app" data-rl-sample>
+  <div class="rl-split-pane" data-rl-bleed>
+    <nav class="rl-p-4" aria-label="Folders">
+      <ul class="rl-tree" id="folders" aria-label="Folders">
+        <li data-value=""><button type="button" aria-current="true">Everything</button></li>
+        <li data-value="Orders"><details open><summary>Orders</summary><ul>
+          <li data-value="Orders:Open"><button type="button">Open orders</button></li>
+          <li data-value="Orders:Waiting"><button type="button">Waiting orders</button></li>
+        </ul></details></li>
+        <li data-value="Invoices"><button type="button">Invoices</button></li>
+        <li data-value="Refunds"><details><summary>Refunds</summary><ul>
+          <li data-value="Refunds:Open"><button type="button">Open refunds</button></li>
+          <li data-value="Refunds:Closed"><button type="button">Closed refunds</button></li>
+        </ul></details></li>
+      </ul>
+    </nav>
+    <div role="separator" aria-label="Width of the folders" aria-valuenow="22" aria-valuemin="15" aria-valuemax="50"></div>
+    <div class="rl-stack rl-p-4">
+      <h1 id="inbox-title">Inbox</h1>
+      <div class="rl-toolbar">
+        <div class="rl-row" role="group" aria-label="State">
+          <button class="rl-pill" type="button" aria-pressed="true" value="" data-rl-filter-for="messages">All</button>
+          <button class="rl-pill" type="button" aria-pressed="false" value="Open" data-rl-filter-for="messages">Open</button>
+          <button class="rl-pill" type="button" aria-pressed="false" value="Waiting" data-rl-filter-for="messages">Waiting</button>
+          <button class="rl-pill" type="button" aria-pressed="false" value="Closed" data-rl-filter-for="messages">Closed</button>
+        </div>
+        <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" type="search" id="search" data-rl-filter-for="messages"></div>
+      </div>
+      <form class="rl-row" id="give" action="#" data-rl-align="end">
+        <div class="rl-field"><label class="rl-label" for="answers">Who answers</label><div class="rl-combobox"><select class="rl-input" id="answers" name="answers"><option value="">Choose a person</option><option>Ana Soto</option><option>Luis Prada</option><option>Noa Weiss</option><option>Paula Quiroga</option><option>Raul Neri</option></select></div></div>
+        <button class="rl-button" type="submit">Give the chosen messages</button>
+        <p id="chosen" role="status">None chosen</p>
+      </form>
+      <div class="rl-grid-data" id="messages" data-rl-page-size="8" data-rl-resizable>
+        <div role="region" aria-labelledby="caption" tabindex="0">
+          <table class="rl-table">
+            <caption id="caption">Messages</caption>
+            <thead><tr><th><input type="checkbox" aria-label="Choose every message of this page"></th><th scope="col" data-rl-sort>From</th><th scope="col" data-rl-sort>About</th><th scope="col" data-rl-sort>Folder</th><th scope="col" data-rl-sort>State</th><th scope="col" data-rl-sort>Date</th></tr></thead>
+            <tbody>
+            <tr><td><input type="checkbox" value="m1" aria-label="Choose the message of Ana Pereira"></td><th scope="row">Ana Pereira</th><td>My order came without the lid</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-12T09:20">12 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m2" aria-label="Choose the message of Luis Ferrer"></td><th scope="row">Luis Ferrer</th><td>Invoice for February</td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-12T08:05">12 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m3" aria-label="Choose the message of Paula Gomez"></td><th scope="row">Paula Gomez</th><td>Can I change the address?</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-11T17:41">11 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m4" aria-label="Choose the message of Diego Silva"></td><th scope="row">Diego Silva</th><td>Refund of the blue lamp</td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-11T12:10">11 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m5" aria-label="Choose the message of Marta Rios"></td><th scope="row">Marta Rios</th><td>Two of the plates are broken</td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-10T19:32">10 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m6" aria-label="Choose the message of Tomas Vega"></td><th scope="row">Tomas Vega</th><td>Thank you</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-10T10:00">10 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m7" aria-label="Choose the message of Sofia Luna"></td><th scope="row">Sofia Luna</th><td>A copy of an old invoice</td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-09T16:25">9 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m8" aria-label="Choose the message of Bruno Paz"></td><th scope="row">Bruno Paz</th><td>Do you open on Sunday?</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-09T09:14">9 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m9" aria-label="Choose the message of Elena Mora"></td><th scope="row">Elena Mora</th><td>The parcel is at the wrong shop</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-08T13:50">8 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m10" aria-label="Choose the message of Hugo Sanz"></td><th scope="row">Hugo Sanz</th><td>Change the name on the invoice</td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-07T11:35">7 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m11" aria-label="Choose the message of Irene Costa"></td><th scope="row">Irene Costa</th><td>The lamp works again</td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-06T18:02">6 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m12" aria-label="Choose the message of Jon Ibarra"></td><th scope="row">Jon Ibarra</th><td>Where is my order?</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-05T08:48">5 March</time></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-rl-when="empty">No message is in that folder with those words.</p>
+      </div>
+    </div>
+  </div>
+</main>
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/apps.js';
+
+  // The messages stay in memory. A folder puts its own rows in the table, and the table does the rest.
+  const by = (id) => document.getElementById(id);
+  const grid = by('messages');
+  const body = grid.querySelector('tbody');
+  const rows = [...body.rows];
+  initApps(document);
+  init();
+  const queue = toastQueue();
+  by('folders').addEventListener('rl:select', ({ detail }) => {
+    const [folder, state] = detail.value.split(':');
+    body.replaceChildren(...rows.filter((row) => (!folder || row.cells[3].textContent === folder) && (!state || row.cells[4].textContent === state)));
+    grid.refresh();
+  });
+  grid.addEventListener('rl:change', ({ detail }) => { by('chosen').textContent = detail.selected.length ? `${detail.selected.length} chosen` : 'None chosen'; });
+  by('give').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const name = by('answers').value;
+    const { length } = grid.selected();
+    queue.add(name && length ? `${length} for ${name}` : 'Choose the messages and a person first', { tone: name && length ? 'ok' : 'warn' });
+  });
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-rl-look="glass-aurora">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden: task board recipe</title>
+  <meta name="description" content="A board of tasks that move by dragging, with the keyboard or from a menu, a command palette and a panel with the chosen card. Its state is in memory.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#board-title">Skip to the board</a>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#board-title">Garden</a>
+  <div class="rl-row" data-sim="app"><button class="rl-button" data-rl-emphasis="solid" type="button" command="show-modal" commandfor="commands"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11a6.99 6.99 0 0 1-14 0a6.99 6.99 0 0 1 14 0zM16 16l4 4"/></svg>Commands <kbd class="rl-kbd">Ctrl K</kbd></button></div>
+</header>
+<main class="rl-band" data-rl-size="tight" data-sim="app" data-rl-sample>
+  <div class="rl-split-pane" data-rl-bleed>
+    <div class="rl-stack rl-gap-6 rl-p-4">
+    <nav class="rl-nav" aria-label="Main"><ul class="rl-stack"><li><a href="#" aria-current="page"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 8.5v7M12 8.5v3M16 8.5v5"/></svg>Board</a></li><li><a href="#"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7"/></svg>Calendar</a></li><li><a href="#"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3h9a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM3 8H5M3 16H5M15 9.5a2.49 2.49 0 0 1-5 0a2.49 2.49 0 0 1 5 0zM9 16h7"/></svg>Team</a></li><li><a href="#"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.44 5.49l.23-1.56a1 1 0 0 1 .99-.85h.68a1 1 0 0 1 .99 .85l.23 1.56l1.94 .8l1.27-.94a1 1 0 0 1 1.3 .1l.48 .48a1 1 0 0 1 .1 1.3L17.71 8.5l.8 1.94l1.56 .23a1 1 0 0 1 .85 .99v.68a1 1 0 0 1-.85 .99l-1.56 .23l-.8 1.94l.94 1.27a1 1 0 0 1-.1 1.3l-.48 .48a1 1 0 0 1-1.3 .1l-1.27-.94l-1.94 .8l-.23 1.56a1 1 0 0 1-.99 .85h-.68a1 1 0 0 1-.99-.85l-.23-1.56l-1.94-.8l-1.27 .94a1 1 0 0 1-1.3-.1l-.48-.48a1 1 0 0 1-.1-1.3l.94-1.27l-.8-1.94l-1.56-.23a1 1 0 0 1-.85-.99v-.68a1 1 0 0 1 .85-.99l1.56-.23l.8-1.94L5.35 7.23a1 1 0 0 1 .1-1.3l.48-.48a1 1 0 0 1 1.3-.1L8.5 6.29zM14.8 12a2.79 2.79 0 0 1-5.6 0a2.79 2.79 0 0 1 5.6 0z"/></svg>Settings</a></li></ul></nav>
+    <form class="rl-stack" id="editor" action="#" aria-labelledby="editor-title">
+      <h2 id="editor-title">Card</h2>
+      <div class="rl-field"><label class="rl-label" for="card">Open</label><div class="rl-combobox"><select class="rl-input" id="card" name="card"><option value="c1">Read the home page aloud</option><option value="c2">Pictures for the menu</option><option value="c3">Contact form</option><option value="c4">Prices for groups</option><option value="c5">Opening hours in the footer</option><option value="c6">Map of the garden</option><option value="c7">Email after a booking</option><option value="c8">Logo and colors</option><option value="c9">List of dishes</option></select></div></div>
+      <div class="rl-field"><label class="rl-label" for="title">Title</label><input class="rl-input" id="title" name="title" value="Read the home page aloud" required></div>
+      <div class="rl-field"><label class="rl-label" for="person">Person</label><select class="rl-input" id="person" name="person"><option>Ana</option><option>Luis</option><option>Paula</option></select></div>
+      <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Save the card</button></div>
+    </form>
+    </div>
+    <div role="separator" aria-label="Width of the card" aria-valuenow="22" aria-valuemin="16" aria-valuemax="60"></div>
+    <div class="rl-stack rl-p-4">
+      <h1 class="rl-text-lg" id="board-title">Restaurant site, this week</h1>
+      <div class="rl-kanban" id="board" role="group" aria-labelledby="board-title" tabindex="0">
+        <section class="rl-kanban-column" id="todo" aria-labelledby="todo-title"><h2 id="todo-title">To do <span class="rl-kanban-count"></span></h2><ul>
+          <li id="c1"><strong>Read the home page aloud</strong><span class="rl-muted">Ana</span></li>
+          <li id="c2"><strong>Pictures for the menu</strong><span class="rl-muted">Luis</span></li>
+          <li id="c3"><strong>Contact form</strong><span class="rl-muted">Paula</span></li>
+          <li id="c4"><strong>Prices for groups</strong><span class="rl-muted">Ana</span></li>
+        </ul></section>
+        <section class="rl-kanban-column" id="doing" aria-labelledby="doing-title"><h2 id="doing-title">Doing <span class="rl-kanban-count"></span></h2><ul>
+          <li id="c5"><strong>Opening hours in the footer</strong><span class="rl-muted">Luis</span></li>
+          <li id="c6"><strong>Map of the garden</strong><span class="rl-muted">Paula</span></li>
+        </ul></section>
+        <section class="rl-kanban-column" id="review" aria-labelledby="review-title"><h2 id="review-title">In review <span class="rl-kanban-count"></span></h2><ul>
+          <li id="c7"><strong>Email after a booking</strong><span class="rl-muted">Ana</span></li>
+        </ul></section>
+        <section class="rl-kanban-column" id="done" aria-labelledby="done-title"><h2 id="done-title">Done <span class="rl-kanban-count"></span></h2><ul>
+          <li id="c8"><strong>Logo and colors</strong><span class="rl-muted">Luis</span></li>
+          <li id="c9"><strong>List of dishes</strong><span class="rl-muted">Ana</span></li>
+        </ul></section>
+      </div>
+    </div>
+  </div>
+  <dialog class="rl-dialog rl-command" id="commands" aria-label="Commands for the open card" data-rl-shortcut="mod+k">
+    <input class="rl-input" type="text" aria-label="Search a command" placeholder="Move the open card to">
+    <ul class="rl-options">
+      <li><button type="button" value="move:todo">Move to To do</button></li>
+      <li><button type="button" value="move:doing">Move to Doing</button></li>
+      <li><button type="button" value="move:review">Move to In review</button></li>
+      <li><button type="button" value="move:done">Move to Done</button></li>
+      <li data-rl-words="give person"><button type="button" value="give:Paula">Give it to Paula</button></li>
+      <li data-rl-words="add create"><button type="button" value="new">New card</button></li>
+    </ul>
+    <p data-rl-when="empty" hidden>No command has that name.</p>
+  </dialog>
+</main>
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/apps.js';
+
+  // The state is the page itself: it starts again when the page is loaded.
+  const by = (id) => document.getElementById(id);
+  const [board, select, title, person] = ['board', 'card', 'title', 'person'].map(by);
+  const card = () => by(select.value);
+  const show = () => { title.value = card().querySelector('strong').textContent; person.value = card().querySelector('.rl-muted').textContent; };
+  const choose = (id) => { select.value = id; select.dispatchEvent(new Event('change', { bubbles: true })); };
+  const save = () => {
+    card().querySelector('strong').textContent = title.value;
+    card().querySelector('.rl-muted').textContent = person.value;
+    select.selectedOptions[0].textContent = title.value;
+    choose(select.value);
+    board.refresh();
+  };
+  initApps(document);
+  init();
+  const queue = toastQueue();
+  select.addEventListener('change', show);
+  by('editor').addEventListener('submit', (event) => { event.preventDefault(); save(); queue.add('Card saved', { tone: 'ok' }); });
+
+  let next = 10;
+  by('commands').addEventListener('rl:select', ({ detail }) => {
+    const [action, value] = detail.value.split(':');
+    if (action === 'move') { board.move(select.value, value); queue.add(`${title.value}: moved`); }
+    if (action === 'give') { person.value = value; save(); queue.add(`${title.value}: given to ${value}`); }
+    if (action === 'new') {
+      const item = card().cloneNode(false);
+      item.id = `c${next++}`;
+      item.innerHTML = '<strong>New card</strong><span class="rl-muted">Ana</span>';
+      by('todo').querySelector('ul').prepend(item);
+      select.add(new Option('New card', item.id));
+      board.refresh();
+      choose(item.id);
+    }
+  });
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

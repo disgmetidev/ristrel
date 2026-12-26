@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combobox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Combobox</h1>
+  <form class="rl-form" action="#" method="get">
+    <div class="rl-field">
+      <label class="rl-label" for="city">City</label>
+      <div class="rl-combobox">
+        <select class="rl-input" id="city" name="city">
+          <option value="">Choose a city</option>
+          <option>Asuncion</option><option>Bogota</option><option value="cordoba">Córdoba</option><option>Lima</option><option value="medellin">Medellín</option><option>Montevideo</option><option>Quito</option><option disabled>Santiago</option><option>Valparaiso</option>
+        </select>
+      </div>
+      <span class="rl-help">Type to search. Accents do not matter.</span>
+    </div>
+    <div class="rl-field">
+      <label class="rl-label" for="team">Team</label>
+      <div class="rl-multiselect">
+        <select class="rl-input" id="team" name="team" multiple>
+          <option selected>Ada Ruiz</option><option>Bruno Paz</option><option selected>Carla Vega</option><option>Diego Sosa</option><option>Elena Mora</option>
+        </select>
+      </div>
+    </div>
+    <button class="rl-button" data-rl-emphasis="solid">Save</button>
+  </form>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

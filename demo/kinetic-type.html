@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kinetic type</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main id="main">
+  <section class="rl-band">
+    <h1 class="rl-mega" data-rl-split="letters">Loud and<br>clear</h1>
+    <p class="rl-lead" data-rl-split="words">Each word comes in after the one before it, and the text is whole for a screen reader.</p>
+  </section>
+  <section class="rl-band" data-rl-fill="plane">
+    <h2>Numbers</h2>
+    <ul class="rl-grid" data-rl-cols="1 sm:3">
+      <li class="rl-metric"><span class="rl-metric-label">Posters printed</span><span class="rl-metric-value" data-rl-count>12,480</span></li>
+      <li class="rl-metric"><span class="rl-metric-label">Average score</span><span class="rl-metric-value" data-rl-count>4.8</span></li>
+      <li class="rl-metric"><span class="rl-metric-label">Sent on time</span><span class="rl-metric-value" data-rl-count>97%</span></li>
+    </ul>
+  </section>
+  <section class="rl-band" data-rl-cursor><h2>Pointer</h2><p>With a mouse, a ring follows it in this section.</p></section>
+</main>
+<script type="module">
+  import { initMotion } from '../lib/behavior/motion.js';
+
+  initMotion(document);
+</script>
+</body>
+</html>

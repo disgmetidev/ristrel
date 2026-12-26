@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date picker</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Date picker</h1>
+  <div class="rl-field">
+    <label class="rl-label" for="day">Delivery</label>
+    <div class="rl-datepicker"><input class="rl-input" type="date" id="day" name="day" value="2026-03-12" min="2026-03-05" max="2026-05-20"></div>
+  </div>
+  <fieldset class="rl-field">
+    <legend class="rl-label">Stay</legend>
+    <div class="rl-datepicker">
+      <input class="rl-input" type="date" name="from" aria-label="Arrival" value="2026-06-10">
+      <input class="rl-input" type="date" name="to" aria-label="Departure" value="2026-06-14">
+    </div>
+  </fieldset>
+  <h2 id="inline">In the page</h2>
+  <div class="rl-datepicker" data-rl-mode="inline"><input class="rl-input" type="date" aria-labelledby="inline" value="2026-02-02"></div>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

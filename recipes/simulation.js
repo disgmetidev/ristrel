@@ -1,7 +1,7 @@
 // Scaffolding of the demonstration, not part of Ristrel: it makes the recipes feel alive and says that nothing is real.
 // A page of your own does not need this file, the data-sim-* attributes or the notice at the top of the recipes.
 // The motion is in motion.js. This file is what answers a click, a key or a form.
-import { toast } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/toast.js';
+import { toast } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/toast.js';
 import { move } from './motion.js';
 
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -27,7 +27,8 @@ document.addEventListener('click', (event) => {
     search?.focus();
     return;
   }
-  const own = button.matches('[data-rl-theme-toggle], [data-rl-scroll], [data-rl-dismiss], [data-rl-toggle], .rl-carousel-dots > button') || button.hasAttribute('command') || button.hasAttribute('popovertarget') || button.hasAttribute('aria-pressed') || button.dataset.sim || button.type === 'submit' || button.closest('form[method="dialog"]') || button.closest('[data-rl-validate]');
+  // In an application the page has a script of its own, and its buttons do something.
+  const own = button.closest('[data-sim="app"], .rl-toast-queue') || button.matches('[data-rl-theme-toggle], [data-rl-scroll], [data-rl-dismiss], [data-rl-toggle], .rl-carousel-dots > button') || button.hasAttribute('command') || button.hasAttribute('popovertarget') || button.hasAttribute('aria-pressed') || button.dataset.sim || button.type === 'submit' || button.closest('form[method="dialog"]') || button.closest('[data-rl-validate]');
   if (!own) simulated();
 });
 document.addEventListener('submit', (event) => {
