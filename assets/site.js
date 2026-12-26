@@ -19,6 +19,30 @@ function showLook(chip, announce = true) {
 for (const chip of chips) chip.addEventListener('click', () => showLook(chip));
 if (chips.length) showLook(chips[0], false);
 
+// The film: the player takes the place of its cover, so nothing is asked of YouTube before that. A modified click follows the link.
+let stop = () => {};
+for (const cover of all('a[data-film]')) {
+  cover.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    const player = Object.assign(document.createElement('iframe'), {
+      src: `https://www.youtube-nocookie.com/embed/${cover.dataset.film}?autoplay=1&rel=0&playsinline=1`,
+      title: 'The Ristrel film', allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerPolicy: 'strict-origin-when-cross-origin',
+    });
+    player.dataset.film = cover.dataset.film;
+    const box = document.createElement('div');
+    // The player stays when the window crosses 64rem, for instance when a tablet is turned.
+    box.className = cover.className.replace(/ rl-hide-\S+/, '');
+    for (const name of ['data-rl-ratio', 'data-rl-span']) box.setAttribute(name, cover.getAttribute(name));
+    box.append(player);
+    cover.replaceWith(box);
+    // One film at a time: the cover of the other one comes back.
+    stop();
+    stop = () => box.replaceWith(cover);
+    player.focus();
+  });
+}
+
 // The filters of the galleries.
 for (const group of all('[data-filters]')) {
   group.addEventListener('click', (event) => {
