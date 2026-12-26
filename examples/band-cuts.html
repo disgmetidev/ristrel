@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cut bands</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <!-- The cut is the lower edge of a band. The next band goes under it, so both need a color of their own for the edge to be seen. -->
+  <section class="rl-band" data-rl-cut="diagonal" data-rl-tint="4"><h1>Diagonal</h1><p>data-rl-tint="4". diagonal-down turns it around.</p></section>
+  <section class="rl-band" data-rl-cut="curve" data-rl-fill="accent"><h2>Curve</h2><p>data-rl-fill="accent".</p></section>
+  <section class="rl-band" data-rl-cut="teeth" data-rl-tint="2"><h2>Teeth</h2><p>data-rl-tint="2".</p></section>
+  <section class="rl-band" data-rl-fill="plane"><h2>The last one</h2><p>data-rl-fill="plane", without a cut.</p></section>
+</main>
+</body>
+</html>

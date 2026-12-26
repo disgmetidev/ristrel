@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form in steps</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">New server</h1>
+  <form class="rl-stepper" action="#" method="get">
+    <ol class="rl-steps"><li>Name</li><li>Contact</li><li>Review</li></ol>
+    <fieldset class="rl-step">
+      <legend>Name</legend>
+      <!-- The message of the browser goes in the rl-error that the field names with aria-describedby. -->
+      <div class="rl-field"><label class="rl-label" for="name">Name of the server</label><input class="rl-input" id="name" name="name" required aria-describedby="name-error"><span class="rl-error" id="name-error"></span></div>
+    </fieldset>
+    <fieldset class="rl-step">
+      <legend>Contact</legend>
+      <div class="rl-field"><label class="rl-label" for="mail">Email for the alerts</label><input class="rl-input" id="mail" name="mail" type="email" autocomplete="off" required aria-describedby="mail-error"><span class="rl-error" id="mail-error"></span></div>
+    </fieldset>
+    <fieldset class="rl-step">
+      <legend>Review</legend>
+      <div class="rl-field"><label class="rl-label" for="note">Note</label><textarea class="rl-input" id="note" name="note"></textarea></div>
+    </fieldset>
+    <!-- Back and Next are hidden in the markup: without the module the form is whole and only the last button works. -->
+    <div class="rl-row">
+      <button class="rl-button" type="button" data-rl-go="prev" hidden>Back</button>
+      <button class="rl-button" type="button" data-rl-emphasis="solid" data-rl-go="next" hidden>Next</button>
+      <button class="rl-button" data-rl-emphasis="solid">Create the server</button>
+    </div>
+  </form>
+  <p id="sent" role="status"></p>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  // In a page of your own the form is sent. Here nothing leaves the page.
+  document.querySelector('.rl-stepper').addEventListener('submit', (event) => {
+    if (event.defaultPrevented) return;
+    event.preventDefault();
+    document.getElementById('sent').textContent = `${event.target.elements.name.value} is ready.`;
+  });
+</script>
+</body>
+</html>

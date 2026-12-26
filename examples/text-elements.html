@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titles, quote, rule and meter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <!-- Plain elements: the style comes from the tag. Only the meter has a class. -->
+  <h1 class="rl-text-lg">Report of March</h1>
+  <h2>Hall north</h2>
+  <div class="rl-stack">
+    <h3>A title of level three</h3>
+    <h4>A title of level four</h4>
+    <h5>A title of level five</h5>
+    <h6>A title of level six</h6>
+    <blockquote><p>We turned off one machine and nobody noticed. That was the plan.</p></blockquote>
+    <hr>
+    <!-- low, high and optimum decide the color. The text beside each one says the same with words. -->
+    <p id="disk-a">Disk A: 62 of 100 GB</p>
+    <meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="20" value="62" aria-labelledby="disk-a">62 of 100 GB</meter>
+    <p id="disk-b">Disk B: 81 of 100 GB, nearly full</p>
+    <meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="20" value="81" aria-labelledby="disk-b">81 of 100 GB</meter>
+    <p id="disk-c">Disk C: 96 of 100 GB, full</p>
+    <meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="20" value="96" aria-labelledby="disk-c">96 of 100 GB</meter>
+  </div>
+</main>
+</body>
+</html>

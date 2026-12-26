@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Files</h1>
+  <!-- A branch is a details with a summary and a list. A leaf is a button, or a link when it goes to a page. -->
+  <ul class="rl-tree" id="files" aria-label="Files">
+    <li><details open><summary>site</summary><ul>
+      <li><details><summary>images</summary><ul>
+        <li data-value="site/images/cover.webp"><button type="button">cover.webp</button></li>
+        <li data-value="site/images/team.webp"><button type="button">team.webp</button></li>
+      </ul></details></li>
+      <li data-value="site/index.html"><button type="button" aria-current="true">index.html</button></li>
+      <li data-value="site/prices.html"><button type="button">prices.html</button></li>
+    </ul></details></li>
+    <li><details><summary>backups</summary><ul><li data-value="backups/monday.zip"><button type="button">monday.zip</button></li></ul></details></li>
+  </ul>
+  <p id="chosen" role="status">site/index.html</p>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  // detail.value is the data-value of the item, or its text when it has none.
+  document.getElementById('files').addEventListener('rl:select', ({ detail }) => {
+    document.getElementById('chosen').textContent = detail.value;
+  });
+</script>
+</body>
+</html>

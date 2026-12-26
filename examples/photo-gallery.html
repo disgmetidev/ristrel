@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery with a dialog</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">The hall in four photos</h1>
+  <!-- rl-stretched makes the whole card open the photo, with one stop for Tab. The photo in the card is decoration: the button has the name. -->
+  <ul class="rl-grid" data-rl-cols="2 md:4">
+    <li class="rl-card rl-stretch"><div class="rl-ratio" data-rl-ratio="1x1"><img src="https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="276" alt="" loading="lazy" decoding="async"></div><div class="rl-stack"><button class="rl-button rl-stretched" data-rl-size="small" type="button" data-rl-justify="start" command="show-modal" commandfor="photo-aisle">Aisle</button></div></li>
+    <li class="rl-card rl-stretch"><div class="rl-ratio" data-rl-ratio="1x1"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="320" alt="" loading="lazy" decoding="async"></div><div class="rl-stack"><button class="rl-button rl-stretched" data-rl-size="small" type="button" data-rl-justify="start" command="show-modal" commandfor="photo-patch">Patch panel</button></div></li>
+    <li class="rl-card rl-stretch"><div class="rl-ratio" data-rl-ratio="1x1"><img src="https://images.unsplash.com/photo-1782094673136-5198a372980c?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="320" alt="" loading="lazy" decoding="async"></div><div class="rl-stack"><button class="rl-button rl-stretched" data-rl-size="small" type="button" data-rl-justify="start" command="show-modal" commandfor="photo-fans">Fans</button></div></li>
+    <li class="rl-card rl-stretch"><div class="rl-ratio" data-rl-ratio="1x1"><img src="https://images.unsplash.com/photo-1580106815433-a5b1d1d53d85?auto=format&amp;fit=crop&amp;w=480&amp;q=70" width="480" height="320" alt="" loading="lazy" decoding="async"></div><div class="rl-stack"><button class="rl-button rl-stretched" data-rl-size="small" type="button" data-rl-justify="start" command="show-modal" commandfor="photo-hallway">Hallway</button></div></li>
+  </ul>
+  <!-- A native dialog: Escape closes it and the focus goes back to the button that opened it. -->
+  <dialog class="rl-dialog" data-rl-size="large" id="photo-aisle" aria-labelledby="title-aisle">
+    <div class="rl-stack">
+      <div class="rl-row" data-rl-justify="between"><h2 class="rl-text-lg" id="title-aisle">Aisle</h2><button class="rl-close" type="button" command="close" commandfor="photo-aisle" aria-label="Close"></button></div>
+      <div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1584169417032-d34e8d805e8b?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" width="1200" height="690" alt="Server room aisle with metal equipment racks" loading="lazy" decoding="async"></div>
+    </div>
+  </dialog>
+  <dialog class="rl-dialog" data-rl-size="large" id="photo-patch" aria-labelledby="title-patch">
+    <div class="rl-stack">
+      <div class="rl-row" data-rl-justify="between"><h2 class="rl-text-lg" id="title-patch">Patch panel</h2><button class="rl-close" type="button" command="close" commandfor="photo-patch" aria-label="Close"></button></div>
+      <div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" width="1200" height="800" alt="Blue and grey network cables in a numbered patch panel" loading="lazy" decoding="async"></div>
+    </div>
+  </dialog>
+  <dialog class="rl-dialog" data-rl-size="large" id="photo-fans" aria-labelledby="title-fans">
+    <div class="rl-stack">
+      <div class="rl-row" data-rl-justify="between"><h2 class="rl-text-lg" id="title-fans">Fans</h2><button class="rl-close" type="button" command="close" commandfor="photo-fans" aria-label="Close"></button></div>
+      <div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1782094673136-5198a372980c?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" width="1200" height="800" alt="Close-up of server cooling fans" loading="lazy" decoding="async"></div>
+    </div>
+  </dialog>
+  <dialog class="rl-dialog" data-rl-size="large" id="photo-hallway" aria-labelledby="title-hallway">
+    <div class="rl-stack">
+      <div class="rl-row" data-rl-justify="between"><h2 class="rl-text-lg" id="title-hallway">Hallway</h2><button class="rl-close" type="button" command="close" commandfor="photo-hallway" aria-label="Close"></button></div>
+      <div class="rl-ratio" data-rl-ratio="3x2"><img src="https://images.unsplash.com/photo-1580106815433-a5b1d1d53d85?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" width="1200" height="800" alt="Long hallway with glass doors" loading="lazy" decoding="async"></div>
+    </div>
+  </dialog>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+
+  // Only for browsers without the command attribute. The others need no script here.
+  init(document);
+</script>
+</body>
+</html>

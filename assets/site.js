@@ -61,7 +61,15 @@ function paintFrames() {
     try { frame.contentDocument.documentElement.dataset.rlTheme = isDark() ? 'dark' : 'light'; } catch {}
   }
 }
-for (const frame of frames) frame.addEventListener('load', paintFrames);
+// On the Examples page a frame takes the height of what it holds, within limits, or the one its card gives in rem.
+const rem = parseFloat(getComputedStyle(root).fontSize);
+function fit(frame) {
+  try { frame.style.blockSize = `${Math.min(48, Math.max(14, frame.contentDocument.documentElement.scrollHeight / rem + 0.25))}rem`; } catch {}
+}
+for (const frame of frames) {
+  if (frame.dataset.height) frame.style.blockSize = `${frame.dataset.height}rem`;
+  frame.addEventListener('load', () => { paintFrames(); if ('fit' in frame.dataset) fit(frame); });
+}
 // The button is data-rl-theme-toggle of the behavior module, which keeps the choice. The frames follow it.
 new MutationObserver(paintFrames).observe(root, { attributeFilter: ['data-rl-theme'] });
 system.addEventListener('change', paintFrames);

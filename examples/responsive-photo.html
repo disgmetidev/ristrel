@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo in three widths</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">srcset and sizes</h1>
+  <!-- srcset lists the files with their real width. sizes says how wide the photo is drawn, so the browser can choose before the
+       stylesheet arrives. Read it from the layout: here the photo takes the window less the margins, and never more than 60rem. -->
+  <img src="https://images.unsplash.com/photo-1715026323215-a2dbb71272f6?auto=format&amp;fit=crop&amp;w=960&amp;q=70"
+    srcset="https://images.unsplash.com/photo-1715026323215-a2dbb71272f6?auto=format&amp;fit=crop&amp;w=480&amp;q=70 480w,
+            https://images.unsplash.com/photo-1715026323215-a2dbb71272f6?auto=format&amp;fit=crop&amp;w=960&amp;q=70 960w,
+            https://images.unsplash.com/photo-1715026323215-a2dbb71272f6?auto=format&amp;fit=crop&amp;w=1440&amp;q=70 1440w"
+    sizes="(min-width: 64rem) 60rem, calc(100vw - 2rem)" width="960" height="540" alt="Aerial view of a large industrial building" loading="lazy" decoding="async">
+  <p id="which" role="status">The browser is choosing.</p>
+</main>
+<script type="module">
+  // Only for this example: says which of the three the browser took.
+  const photo = document.querySelector('img');
+  const say = () => { document.getElementById('which').textContent = photo.naturalWidth ? `Loaded: ${new URL(photo.currentSrc).searchParams.get('w')} px wide` : 'The photo did not load.'; };
+  photo.addEventListener('load', say);
+  photo.addEventListener('error', say);
+  if (photo.complete) say();
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multiselect</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <form class="rl-form" action="#" method="get">
+    <h1 class="rl-text-lg">Who gets the alerts</h1>
+    <div class="rl-field">
+      <label class="rl-label" for="people">People</label>
+      <!-- A select with multiple. The options that are already selected show as chosen from the start. -->
+      <div class="rl-multiselect">
+        <select class="rl-input" id="people" name="people" multiple>
+          <option selected>Ada Ruiz</option><option>Bruno Paz</option><option selected>Carla Vega</option><option>Diego Sosa</option><option>Elena Mora</option>
+        </select>
+      </div>
+      <span class="rl-help" id="count" role="status">2 chosen</span>
+    </div>
+  </form>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  // rl:change carries every chosen value.
+  document.querySelector('.rl-multiselect').addEventListener('rl:change', ({ detail }) => {
+    document.getElementById('count').textContent = `${detail.values.length} chosen`;
+  });
+</script>
+</body>
+</html>

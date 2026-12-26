@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combobox</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <form class="rl-form" action="#" method="get">
+    <h1 class="rl-text-lg">Where the server runs</h1>
+    <div class="rl-field">
+      <label class="rl-label" for="region">Region</label>
+      <!-- The select keeps the value and is what the form sends. Without the module it is a plain select. -->
+      <div class="rl-combobox">
+        <select class="rl-input" id="region" name="region">
+          <option value="">Choose a region</option>
+          <option>Amsterdam</option><option>Bogotá</option><option>Frankfurt</option><option>Madrid</option><option>Montréal</option><option>Oslo</option><option>São Paulo</option><option disabled>Singapore</option><option>Warsaw</option>
+        </select>
+      </div>
+      <span class="rl-help">Type "sao" to find São Paulo: accents do not matter.</span>
+    </div>
+  </form>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

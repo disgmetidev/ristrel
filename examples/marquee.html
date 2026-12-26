@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marquee</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <section class="rl-band" data-rl-size="tight"><h1 class="rl-text-lg">What the hall has</h1></section>
+  <div class="rl-marquee" data-rl-tilt="up">
+    <!-- Two lists with the same words, so the line has no end. The second one is for the eye only. -->
+    <div class="rl-marquee-track">
+      <ul><li>Two power lines</li><li>Free cooling</li><li>Guards at night</li><li>Fibre from three sides</li></ul>
+      <ul aria-hidden="true"><li>Two power lines</li><li>Free cooling</li><li>Guards at night</li><li>Fibre from three sides</li></ul>
+    </div>
+    <!-- Not optional: something that moves for more than five seconds needs a way to stop it.
+         Without this label "ristrel check" gives the warning marquee-without-pause. -->
+    <label class="rl-marquee-pause"><input type="checkbox"> Pause</label>
+  </div>
+  <section class="rl-band" data-rl-size="tight"><p>It also stops under the pointer and while the checkbox has the focus.</p></section>
+</main>
+</body>
+</html>

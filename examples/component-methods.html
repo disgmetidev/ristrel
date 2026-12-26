@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methods of the components</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">From a script</h1>
+  <!-- data-call belongs to this example: id, method and argument. The script under it is all there is. -->
+  <div class="rl-row">
+    <button class="rl-button" type="button" data-call="note show">Dialog: show</button>
+    <button class="rl-button" type="button" data-call="note hide">hide</button>
+    <button class="rl-button" type="button" data-call="note toggle">toggle</button>
+  </div>
+  <div class="rl-row">
+    <button class="rl-button" type="button" data-call="hours show">Popover: show</button>
+    <button class="rl-button" type="button" data-call="hours hide">hide</button>
+    <button class="rl-button" type="button" data-call="hours toggle">toggle</button>
+  </div>
+  <div class="rl-row">
+    <button class="rl-button" type="button" data-call="more show">Details: show</button>
+    <button class="rl-button" type="button" data-call="more hide">hide</button>
+    <button class="rl-button" type="button" data-call="more toggle">toggle</button>
+  </div>
+  <details class="rl-accordion" id="more"><summary>What is in the rack</summary><p>Two power strips and a shelf.</p></details>
+  <!-- popover="manual": it does not close when another button is pressed. -->
+  <div class="rl-popover" id="hours" popover="manual"><p>Open day and night.</p><button class="rl-button" type="button" data-call="hours hide">Close</button></div>
+  <!-- show() is the native one of dialog and leaves the page usable. toggle() opens it as a modal. -->
+  <dialog class="rl-dialog" id="note" aria-label="Note"><p>The visit is on Tuesday.</p><button class="rl-button" type="button" data-call="note hide">Close</button></dialog>
+
+  <div class="rl-stack">
+    <div class="rl-row">
+      <button class="rl-button" type="button" data-call="halls select river">Tabs: select "river"</button>
+      <button class="rl-button" type="button" data-call="halls select 0">select 0</button>
+    </div>
+    <ul class="rl-row" id="halls" data-rl-tabs aria-label="Halls"><li><a class="rl-button" href="#north">North</a></li><li><a class="rl-button" href="#river">River</a></li></ul>
+    <section id="north"><h2 class="rl-text-lg">North</h2><p>120 racks.</p></section>
+    <section id="river"><h2 class="rl-text-lg">River</h2><p>80 racks.</p></section>
+  </div>
+
+  <div class="rl-stack">
+    <div class="rl-row">
+      <button class="rl-button" type="button" data-call="slides previous">Carousel: previous</button>
+      <button class="rl-button" type="button" data-call="slides next">next</button>
+    </div>
+    <section class="rl-carousel" id="slides" aria-label="Plans" aria-roledescription="carousel">
+      <ul class="rl-carousel-track" tabindex="0" aria-label="Slides">
+        <li class="rl-card"><div class="rl-stack"><h2 class="rl-text-lg">Quarter</h2><p>10 units.</p></div></li>
+        <li class="rl-card"><div class="rl-stack"><h2 class="rl-text-lg">Half</h2><p>21 units.</p></div></li>
+        <li class="rl-card"><div class="rl-stack"><h2 class="rl-text-lg">Whole</h2><p>42 units.</p></div></li>
+      </ul>
+      <div class="rl-carousel-bar"><div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div></div>
+    </section>
+  </div>
+
+  <div class="rl-row">
+    <button class="rl-button" type="button" id="say">Show a toast</button>
+    <button class="rl-button" type="button" id="unsay">Close it</button>
+  </div>
+</main>
+<script type="module">
+  import { init, toast } from '../lib/behavior/index.js';
+
+  init(document);
+  for (const button of document.querySelectorAll('[data-call]')) {
+    button.addEventListener('click', () => {
+      const [id, method, argument] = button.dataset.call.split(' ');
+      // select() takes the id of a panel or its position.
+      document.getElementById(id)[method](argument && (Number.isNaN(Number(argument)) ? argument : Number(argument)));
+    });
+  }
+  // toast() returns the message, with its close().
+  let message;
+  document.getElementById('say').addEventListener('click', () => { message = toast('Saved', { ms: 10000, tone: 'ok' }); });
+  document.getElementById('unsay').addEventListener('click', () => message?.close());
+</script>
+</body>
+</html>

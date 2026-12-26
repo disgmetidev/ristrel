@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprite and inline</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Two ways, one class</h1>
+  <!-- rl-icon gives the size, the line and the color in both cases. -->
+  <div class="rl-grid" data-rl-cols="2">
+    <figure>
+      <!-- Inline: the drawing is in the page. No request, and it repeats in each use. -->
+      <svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 14L5.54 6.37a2 2 0 0 1 1.9-1.37h9.12a2 2 0 0 1 1.9 1.37L21 14M5 12.5H19a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V14.5a2 2 0 0 1 2-2zM7.5 15.75a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM14 15.75h3"/></svg>
+      <figcaption>Inline</figcaption>
+    </figure>
+    <figure>
+      <!-- Sprite: one file with every icon, kept by the browser. It has to be on your own site: a browser does not read it from another one. -->
+      <svg class="rl-icon" data-rl-size="32" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#hard-drive"/></svg>
+      <figcaption>Sprite</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

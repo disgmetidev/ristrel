@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photos that load when they are near</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">North hall, in order</h1>
+  <!-- loading="lazy" leaves a photo for when it is near the window. width and height give its shape before it arrives, so the text
+       under it does not jump. In a page of your own leave loading="lazy" out of a photo that is in view from the start. -->
+  <figure><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800&amp;q=70" width="800" height="449" alt="Network cabling in a rack" loading="lazy" decoding="async"><figcaption>This one is near, so it loads at once.</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&amp;fit=crop&amp;w=800&amp;q=70" width="800" height="533" alt="Blue and grey network cables in a numbered patch panel" loading="lazy" decoding="async"><figcaption>This one waits.</figcaption></figure>
+  <figure><img src="https://images.unsplash.com/photo-1551703599-6b3e8379aa8c?auto=format&amp;fit=crop&amp;w=800&amp;q=70" width="800" height="532" alt="Green fibre cables plugged into a network switch" loading="lazy" decoding="async"><figcaption>And this one.</figcaption></figure>
+</main>
+</body>
+</html>

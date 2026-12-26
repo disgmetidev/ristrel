@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date range</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Usage report</h1>
+  <fieldset class="rl-field">
+    <legend class="rl-label">Period</legend>
+    <!-- Two date inputs in one rl-datepicker make a range. Each one has its own name. -->
+    <div class="rl-datepicker">
+      <input class="rl-input" type="date" name="from" aria-label="First day" value="2026-06-10">
+      <input class="rl-input" type="date" name="to" aria-label="Last day" value="2026-06-14">
+    </div>
+  </fieldset>
+  <p id="period" role="status">2026-06-10 to 2026-06-14</p>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  document.querySelector('.rl-datepicker').addEventListener('rl:change', ({ detail }) => {
+    document.getElementById('period').textContent = `${detail.start} to ${detail.end || 'choose the last day'}`;
+  });
+</script>
+</body>
+</html>

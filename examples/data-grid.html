@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data grid</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Servers</h1>
+  <!-- data-rl-page-size: rows in each page. data-rl-resizable: a handle at the end of each header. -->
+  <div class="rl-grid-data" id="servers" data-rl-page-size="4" data-rl-resizable>
+    <div role="region" aria-label="Servers" tabindex="0">
+      <table class="rl-table">
+        <!-- A cell sorts by its text, or by the value of a data or a time inside it. -->
+        <thead><tr><th scope="col" data-rl-sort>Name</th><th scope="col" data-rl-sort>Region</th><th scope="col" data-rl-sort data-rl-align="end">Memory</th><th scope="col" data-rl-sort>Started</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">atlas</th><td>Frankfurt</td><td data-rl-align="end"><data value="16">16 GB</data></td><td><time datetime="2026-03-14">14 March</time></td></tr>
+          <tr><th scope="row">birch</th><td>Oslo</td><td data-rl-align="end"><data value="8">8 GB</data></td><td><time datetime="2026-01-28">28 January</time></td></tr>
+          <tr><th scope="row">cobalt</th><td>Madrid</td><td data-rl-align="end"><data value="64">64 GB</data></td><td><time datetime="2026-02-11">11 February</time></td></tr>
+          <tr><th scope="row">delta</th><td>Frankfurt</td><td data-rl-align="end"><data value="4">4 GB</data></td><td><time datetime="2026-03-02">2 March</time></td></tr>
+          <tr><th scope="row">ember</th><td>Warsaw</td><td data-rl-align="end"><data value="32">32 GB</data></td><td><time datetime="2026-02-26">26 February</time></td></tr>
+          <tr><th scope="row">fjord</th><td>Oslo</td><td data-rl-align="end"><data value="16">16 GB</data></td><td><time datetime="2026-03-11">11 March</time></td></tr>
+          <tr><th scope="row">grove</th><td>Madrid</td><td data-rl-align="end"><data value="8">8 GB</data></td><td><time datetime="2026-01-15">15 January</time></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <!-- Shown when there are no rows. The buttons below take the rows out and put them back. -->
+    <p data-rl-when="empty">There are no servers yet.</p>
+  </div>
+  <div class="rl-row">
+    <button class="rl-button" type="button" id="clear">Remove the rows</button>
+    <button class="rl-button" type="button" id="restore">Put them back</button>
+  </div>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  const grid = document.getElementById('servers');
+  const body = grid.querySelector('tbody');
+  const rows = [...body.rows];
+  // refresh() reads the rows again after the tbody changes. state('empty') shows the paragraph.
+  document.getElementById('clear').addEventListener('click', () => { body.replaceChildren(); grid.refresh(); grid.state('empty'); });
+  document.getElementById('restore').addEventListener('click', () => { body.replaceChildren(...rows); grid.state(); });
+</script>
+</body>
+</html>

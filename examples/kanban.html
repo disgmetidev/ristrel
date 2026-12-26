@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kanban board</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Move to the new hall</h1>
+  <div class="rl-kanban" role="group" aria-label="Tasks" tabindex="0">
+    <!-- Each column and each card has an id: they are what rl:move sends. The module writes the counts and the Move buttons. -->
+    <section class="rl-kanban-column" id="todo" aria-labelledby="todo-title">
+      <h2 id="todo-title">To do <span class="rl-kanban-count"></span></h2>
+      <ul>
+        <li id="racks"><strong>Order the racks</strong><span class="rl-muted">Twelve, 42 units</span></li>
+        <li id="cables"><strong>Label the cables</strong><span class="rl-muted">Rows A to D</span></li>
+        <li id="notice"><strong>Tell the clients</strong><span class="rl-muted">Before Friday</span></li>
+      </ul>
+    </section>
+    <section class="rl-kanban-column" id="doing" aria-labelledby="doing-title">
+      <h2 id="doing-title">Doing <span class="rl-kanban-count"></span></h2>
+      <ul><li id="power"><strong>Test the power</strong><span class="rl-muted">Both lines</span></li></ul>
+    </section>
+    <section class="rl-kanban-column" id="done" aria-labelledby="done-title">
+      <h2 id="done-title">Done <span class="rl-kanban-count"></span></h2>
+      <ul><li id="permit"><strong>Get the permit</strong><span class="rl-muted">Approved</span></li></ul>
+    </section>
+  </div>
+  <p id="moved" role="status">Nothing moved yet.</p>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  // rl:move comes before the card moves. preventDefault() leaves it where it was.
+  document.querySelector('.rl-kanban').addEventListener('rl:move', ({ detail }) => {
+    document.getElementById('moved').textContent = `${detail.id}: ${detail.from} to ${detail.to}`;
+  });
+</script>
+</body>
+</html>

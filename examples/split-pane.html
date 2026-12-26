@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split pane</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main data-rl-sample>
+  <section class="rl-band" data-rl-size="tight">
+    <h1 class="rl-text-lg">In the column of the page</h1>
+    <!-- aria-valuenow is the share of the first pane, from 0 to 100. aria-valuemin and aria-valuemax are its limits. -->
+    <div class="rl-split-pane">
+      <div class="rl-p-4"><h2 class="rl-text-lg">Messages</h2><p>Drag the line, or move it with the arrow keys. Enter closes this side and brings it back.</p></div>
+      <div role="separator" aria-label="Width of the messages" aria-valuenow="35" aria-valuemin="20" aria-valuemax="70"></div>
+      <div class="rl-p-4"><h2 class="rl-text-lg">Message</h2><p>It takes what is left.</p></div>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-size="tight" data-rl-fill="plane">
+    <h2 class="rl-text-lg">From edge to edge</h2>
+    <!-- data-rl-bleed works on any child of a band, so the panes reach both edges of the window. -->
+    <div class="rl-split-pane" data-rl-bleed>
+      <div class="rl-p-4"><h3>Folders</h3><p>For an application that takes the whole window.</p></div>
+      <div role="separator" aria-label="Width of the folders" aria-valuenow="25" aria-valuemin="15" aria-valuemax="50"></div>
+      <div class="rl-p-4"><h3>Folder</h3><p>On a narrow window one pane is under the other and the line is not there.</p></div>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

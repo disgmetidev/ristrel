@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Icon stroke</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">data-rl-stroke</h1>
+  <div class="rl-grid" data-rl-cols="3">
+    <figure><svg class="rl-icon" data-rl-size="32" data-rl-stroke="thin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.8 15.5a4 4 0 0 1 .2-8a5.5 5.5 0 0 1 10.3 1a3.5 3.5 0 0 1 .2 7M12 20.5V12M9 15l3-3l3 3"/></svg><figcaption>thin, 1</figcaption></figure>
+    <!-- Without the attribute the line is the normal one. -->
+    <figure><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.8 15.5a4 4 0 0 1 .2-8a5.5 5.5 0 0 1 10.3 1a3.5 3.5 0 0 1 .2 7M12 20.5V12M9 15l3-3l3 3"/></svg><figcaption>normal, 1.5</figcaption></figure>
+    <figure><svg class="rl-icon" data-rl-size="32" data-rl-stroke="bold" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.8 15.5a4 4 0 0 1 .2-8a5.5 5.5 0 0 1 10.3 1a3.5 3.5 0 0 1 .2 7M12 20.5V12M9 15l3-3l3 3"/></svg><figcaption>bold, 2</figcaption></figure>
+  </div>
+  <p>Version 0.10.0 changed the normal line from 2 to 1.5. To go back in the whole page, write <code>:root { --rl-icon-stroke: 2; }</code> in your stylesheet.</p>
+</main>
+</body>
+</html>

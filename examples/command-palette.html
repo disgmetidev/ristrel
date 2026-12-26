@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command palette</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" data-rl-sample>
+  <h1 class="rl-text-lg">Commands</h1>
+  <p>Press <kbd class="rl-kbd">Ctrl</kbd> <kbd class="rl-kbd">K</kbd>, or <kbd class="rl-kbd">Cmd</kbd> <kbd class="rl-kbd">K</kbd> on a Mac.</p>
+  <div class="rl-row"><button class="rl-button" type="button" command="show-modal" commandfor="commands"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11a6.99 6.99 0 0 1-14 0a6.99 6.99 0 0 1 14 0zM16 16l4 4"/></svg> Open the palette</button></div>
+  <p id="ran" role="status">No command yet.</p>
+  <dialog class="rl-dialog rl-command" id="commands" aria-label="Commands" data-rl-shortcut="mod+k">
+    <input class="rl-input" type="text" aria-label="Search a command" placeholder="Search a command">
+    <ul class="rl-options">
+      <!-- The value is what rl:select sends. "group:action" is a convention of this example, not of the library. -->
+      <li><button type="button" value="server:create">New server</button></li>
+      <!-- data-rl-words holds the words a person may type that are not in the label. -->
+      <li data-rl-words="reboot reset"><button type="button" value="server:restart">Restart the server</button></li>
+      <li data-rl-words="copy snapshot"><button type="button" value="backup:run">Run a backup</button></li>
+      <li data-rl-words="money card"><button type="button" value="page:invoices">Open the invoices</button></li>
+      <li><button type="button" value="page:help">Help</button></li>
+    </ul>
+    <p data-rl-when="empty" hidden>No command has that name.</p>
+  </dialog>
+</main>
+<script type="module">
+  import { init } from '../lib/behavior/index.js';
+  import { initApps } from '../lib/behavior/apps.js';
+
+  initApps(document);
+  init(document);
+  document.getElementById('commands').addEventListener('rl:select', ({ detail }) => {
+    const [group, action] = detail.value.split(':');
+    document.getElementById('ran').textContent = `${group}: ${action}`;
+  });
+</script>
+</body>
+</html>
