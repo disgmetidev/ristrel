@@ -774,3 +774,57 @@ attributes, 287 custom properties), a typo in one gives no error, and the docume
 - D164. The core goes to 0.10.0 and the icons to 0.3.0: the look of `rl-icon` changes, and nothing is removed from the core.
 - D165. The extension asks for the form of an icon by default. Before, it chose by language, and three of the forms were only found in the settings.
 - D166. The size and stroke of the Icons page are over the grid and change every icon. The Solid button shows only the icons that have the variant.
+
+## D167 to D201: composition, motion and applications (0.11.0)
+
+The pictures named here are in `docs/internal/refs/`. Each gave a direction of composition; no color, text, logo or brand was taken from them.
+
+### Composition
+
+- D167. Four optional files and not one: `stage`, `motion-scroll`, `apps` and `content`. A page loads the part it uses. The core did not grow: 7,136 to 7,119 B.
+- D168. `rl-stage` has named templates (`poster`, `split`, `corner`, `stairs`) with a size, and cells by hand with `data-rl-cols="12"`, spans, starts and rows. From agencia-01: a title at the scale of the page, with shapes under it. A free string of areas needs `attr()` with a type, which Firefox and Safari do not have, so the templates are a closed list.
+- D169. `data-rl-layer` stops at 5 and `data-rl-offset` moves in steps of the space token. From agencia-01: the overlap. The text stays in the order of the document, and the example says so.
+- D170. `data-rl-cut` cuts the edge of the band with `clip-path` or a mask and adds the height of the cut to the padding, so no text or focus ring is inside the part that is cut. From agencia-02: the diagonal edge.
+- D171. `rl-bento` takes a span in each child and `rl-masonry` uses columns. From agencia-02: blocks of uneven size. Masonry reads down each column; its page says it.
+- D172. `rl-marquee` needs its pause button in the markup, and `ristrel check` warns when it is missing. From agencia-01: the inclined tape. With reduced motion it is a list in rows.
+- D173. `data-rl-fit` takes the number of characters of the longest line. CSS cannot measure a line, and a script would move the title after the first paint.
+- D174. The case study is a layout and a recipe of its own, `studio-case.html`, linked from Studio. From agencia-02: a grid of jobs that leads to one.
+
+### Looks
+
+- D175. The five looks take a character from looks-01 and nothing else: thick lines and no radius (`brutalist`), a serif of contrast (`editorial-mag`), a condensed face (`kinetic`), one accent on grays (`mono`), light over a tinted ground (`glass-aurora`). The colors come from the contrast script.
+- D176. No look loads a font. `--rl-font-display`, `--rl-font-body` and `--rl-font-mono` take the one the page declares.
+- D177. `themes` goes to a cap of 4,230 B and one look to 650: five looks more, and each one is kept apart from the others by the same distance as before.
+- D178. The link inside a notice is one of the pairs of the contrast script. It was not, and `mono` had it at 4.39:1. Its accent went from `#0b4fd6` to `#0a47c4`.
+
+### Motion
+
+- D179. Everything of `data-rl-motion` is inside `@supports` and `prefers-reduced-motion: no-preference`. Without either the block is shown and still. From motion-01: its four moments are `clip`, `parallax`, `pin` and `progress`.
+- D180. A sequence is in `behavior/motion.js`. CSS alone has no way to start several blocks once, when their scene is seen, without hiding them where the script does not run.
+- D181. Text split by `data-rl-split` keeps its text for a reader and goes back to one piece of text when the entry ends.
+- D182. The ring that follows the pointer is off unless `data-rl-cursor` is there, and only with a mouse.
+- D183. No canvas, WebGL, 3D or video. `docs/site/external-canvas.md` describes the container and what it owes to the keyboard and to a reader, and names no library.
+
+### Applications
+
+- D184. The parts are made from native elements: a `select` for the combobox, `input type="date"` for the calendar, a table, lists and `details`, a `form`. Without the script they are those elements.
+- D185. `apps.js` is apart from `index.js`, so `init` does not weigh more for a page with no application parts. Its cap is in the tests.
+- D186. The command palette is a `dialog` with a listbox. From app-01: a palette over a board.
+- D187. A card moves by dragging, with the keyboard and from a menu in the card. The menu is written by the module, so no board can be without it. From app-01.
+- D188. The tree is nested lists with `details`. The module gives them the tree pattern, with `treeitem` on the link or the name of the branch and not on the `li`, so the name that is read is the one of the item and not of all that it holds. From app-02: the side tree.
+- D189. No virtual scrolling: a row out of the page cannot be found or counted. Pages, and a limit measured by `benchmarks/compare/rows.js`. From app-02: the fixed heading and the pill filters.
+- D190. `rl-split-pane` has `role="separator"` with its value, the arrows, Home and End. From app-02.
+- D191. Methods are added to the elements by `init` and do not replace one that is native: a `dialog` keeps its `close`.
+- D192. The small controls are 44 px with a coarse pointer, in the `content` file. With only the core they stay at 36.
+
+### Site and tools
+
+- D193. The site has `docs/` and `changelog/` index pages, `favicon.ico`, canonical, `og:url` and `theme-color`, held by `web/tests/head.test.js`.
+- D194. The header of the site wrapped at 1024 px. The gap between its links is two steps smaller; no style was written.
+- D195. `recipes/motion.js` was never copied to the site, so in the published site no recipe answered to its buttons. The build copies it and a test asks for it.
+- D196. The snippets of the extension for components and recipes are generated from the documentation, so they cannot fall behind.
+- D197. `SURFACE.md` read only the modules of `index.js`. It reads every module now, and the exported functions of the three entries.
+- D198. Caps raised in `tests/unit.test.js`: behavior 8,400 B (methods), primitives 1,700 (three ratios). In the site: the script of the builder 6.5 KB (five looks more), the page of the old generator 128 kB.
+- D199. The form in steps reads the box of the legend before it gives it the focus: Firefox does not focus a legend that was just shown and has no box yet.
+- D200. The message queue keeps in two variables whether the pointer and the focus are in it, and does not ask `:hover`. Firefox 132 still matches `:hover` during `pointerleave`, and Firefox and WebKit do not send `focusout` when the focused button is removed. In both cases the messages stayed for ever.
+- D201. Without week data in `Intl.Locale` (Firefox 132) the calendar starts on Monday. No table of countries is added for it.

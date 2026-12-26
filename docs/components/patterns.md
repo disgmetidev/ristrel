@@ -49,7 +49,7 @@ Use `all.css` alone when you want every file; it already contains the patterns.
 
 - `data-rl-collapse` on `rl-header`: `small` (under 36rem) or `large` (under 64rem). Without it the navigation collapses under 48rem. It is an attribute, not a variable, because a media condition cannot read a custom property.
 - `data-rl-hover` on `rl-card`: `lift` raises the card, `zoom` scales the picture. Nothing moves with reduced motion, or without a pointer that hovers.
-- `data-rl-order="reverse"` on `rl-split`: the picture goes last.
+- `data-rl-order="reverse"` on `rl-split`: the picture goes last, only for the eye. In the markup the picture is still first, so a screen reader reads it before the text. Do not use it when both sides have controls.
 - `data-rl-justify` on the `rl-overlay` of an `rl-hero`: `start`, `center` or `end` places the text and its button horizontally.
 
 ## States

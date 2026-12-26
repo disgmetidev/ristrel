@@ -19,7 +19,7 @@ function expand(body) {
     for (const option of match[1].split(',')) variants.push(variants[i].replace(match[0], option.trim()));
     variants[i] = null;
   }
-  return variants.filter((text) => text !== null).map((text) => text.replace(/\$\{\d+:([^}]*)\}/g, '$1').replace(/\$\d+/g, ''));
+  return variants.filter((text) => text !== null).map((text) => text.replace(/(?<!\\)\$\{\d+:([^}]*)\}/g, '$1').replace(/(?<!\\)\$\d+/g, '').replace(/\\([\\$}])/g, '$1'));
 }
 
 test('every snippet uses only names that Ristrel has', () => {
@@ -28,6 +28,22 @@ test('every snippet uses only names that Ristrel has', () => {
       const problems = diagnose(occurrences(text, ['class']), index, null, 'warning');
       assert.deepEqual(problems.map((p) => p.message), [], name);
     }
+  }
+});
+
+test('the snippets made from the documentation and the recipes are up to date', async () => {
+  const { renderSnippets } = await import('../scripts/generate-data.mjs');
+  assert.equal(readFileSync(path.join(__dirname, '..', 'snippets', 'ristrel.json'), 'utf8'), renderSnippets(), 'run npm run vscode:data');
+});
+
+test('the page of a recipe is whole, with no part of the demonstration and no picture of the repository', () => {
+  const pages = Object.values(snippets).filter((s) => s.prefix.startsWith('rl:recipe-'));
+  assert.equal(pages.length, 6);
+  for (const { prefix, body } of pages) {
+    const [text] = expand(body.join('\n'));
+    assert.match(text, /^<!doctype html>[\s\S]*<h1[\s\S]*<\/html>$/, prefix);
+    assert.doesNotMatch(text, /data-sim|simulation|theme\.js|photos\/|data-rl-sample| style=|<style/i, prefix);
+    assert.equal((text.match(/<div\b/g) ?? []).length, (text.match(/<\/div>/g) ?? []).length, prefix);
   }
 });
 
@@ -47,7 +63,8 @@ test('no snippet prefix equals a class name', () => {
 test('there is a snippet for each class that has an example page of its own', () => {
   const covered = new Set(Object.values(snippets).flatMap((s) => [...s.body.join('\n').matchAll(/rl-[a-z-]+/g)].map((m) => m[0])));
   const all = ['header', 'band', 'hero', 'split', 'columns', 'span', 'card', 'plan', 'footer', 'modal', 'side-panel', 'menu', 'tooltip', 'carousel', 'steps', 'button-group', 'spy', 'toggle', 'pagination', 'progress', 'toast', 'empty', 'switch'].map((name) => `rl:${name}`);
-  for (const name of [...all, 'rl:page', 'rl:form', 'rl:field', 'rl:button', 'rl:dialog', 'rl:popover', 'rl:tabs', 'rl:accordion', 'rl:notice', 'rl:table', 'rl:trail', 'rl:skip', 'rl:grid', 'rl:sidebar', 'rl:code', 'rl:float']) {
+  const apps = ['stage', 'marquee', 'case', 'motion', 'scene', 'sequence', 'command', 'combobox', 'datepicker', 'data-table', 'kanban', 'tree', 'split-pane', 'stepper', 'mega', 'cut', 'bento', 'masonry', 'stack-cards', 'hscroll', 'mask', 'toast-queue', 'multiselect', 'apps', 'read-line'].map((name) => `rl:${name}`);
+  for (const name of [...all, ...apps, 'rl:page', 'rl:form', 'rl:field', 'rl:button', 'rl:dialog', 'rl:popover', 'rl:tabs', 'rl:accordion', 'rl:notice', 'rl:table', 'rl:trail', 'rl:skip', 'rl:grid', 'rl:sidebar', 'rl:code', 'rl:float']) {
     assert.ok(Object.values(snippets).some((s) => s.prefix === name), name);
   }
   assert.ok(existsSync(path.join(__dirname, '..', 'snippets', 'ristrel.json')));

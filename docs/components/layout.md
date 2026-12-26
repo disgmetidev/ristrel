@@ -35,7 +35,7 @@ Set on any ancestor: `--rl-page-*`, `--rl-stack-*`, `--rl-row-*`, `--rl-grid-*`,
 
 ## Accessibility
 
-Order follows the source. Only `data-rl-order` moves an item, and only for the eye.
+Order follows the source. `data-rl-order` moves an item only for the eye: the keyboard and a screen reader keep the order of the markup. Use it for a picture beside its text. Do not use it between blocks with links or fields, or the focus jumps back and forth (WCAG 1.3.2 and 2.4.3).
 
 ## Keyboard
 

@@ -122,6 +122,74 @@ const SAMPLES = {
 <label class="rl-field"><span class="rl-label">Your name</span><input class="rl-input" type="text" placeholder="Who is coming?" autocomplete="off"></label></div>
 <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Save my spot</button><button class="rl-button" type="button">Tell a friend</button></p>`,
   },
+  brutalist: {
+    shows: 'The poster of a print fair: a title in one block, the tables as a list of facts and a box to book one.',
+    html: () => `<h4 class="rl-display">${sample('Ink Yard')} 26</h4>
+<p class="rl-lead">Sixty tables of printed matter in a tram depot. Two days, no stage, one coffee cart.</p>
+<ul class="rl-grid" data-rl-columns="3" data-tx-narrow="10">
+<li class="rl-surface rl-stack rl-gap-2"><h5>Saturday</h5><p>10 to 20</p></li>
+<li class="rl-surface rl-stack rl-gap-2"><h5>Sunday</h5><p>10 to 17</p></li>
+<li class="rl-surface rl-stack rl-gap-2"><h5>Table</h5><p>40 EUR, both days</p></li>
+</ul>
+<p class="rl-notice">Eleven tables are left.</p>
+<label class="rl-field"><span class="rl-label">Name of the press</span><input class="rl-input" type="text" placeholder="As it goes on the map" autocomplete="off"></label>
+<p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Book a table</button><button class="rl-button" type="button">See the map</button></p>`,
+  },
+  'editorial-mag': {
+    shows: 'The opening of a feature in a magazine: a large title, a picture and the first lines of three stories.',
+    html: () => `<p class="tx-meta">Number 31, the house issue</p>
+<h4 class="rl-display">Rooms that wait for someone</h4>
+<div class="tx-wide"><div class="rl-placeholder" role="img" aria-label="Placeholder for the house, seen from the beach"></div></div>
+<p class="rl-lead">Four families kept a house by the sea and nobody has slept in it since 1987. ${sample('Oriana Vidal')} asked them why.</p>
+<ul class="rl-grid" data-rl-columns="3" data-tx-narrow="10">
+<li class="rl-stack rl-gap-2"><h5>The keeper of the keys</h5><p>She opens the shutters every Friday.</p></li>
+<li class="rl-stack rl-gap-2"><h5>A table for eleven</h5><p>It came in through the roof, and it will leave the same way.</p></li>
+<li class="rl-stack rl-gap-2"><h5>Salt in the walls</h5><p>What the sea takes from a house in a winter.</p></li>
+</ul>
+<p class="rl-notice">Subscribers read the whole number from Monday.</p>
+<label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" placeholder="you@post.example" autocomplete="off"></label>
+<p><button class="rl-button" data-rl-emphasis="solid" type="button">Subscribe</button></p>`,
+  },
+  kinetic: {
+    shows: 'The page of a dance festival: one very large title, three nights and a button.',
+    html: () => `<h4 class="rl-display">Move first, ask later</h4>
+<p class="rl-lead">${sample('Suelo')} is three nights of dance on a floor that anyone can walk on to.</p>
+<ul class="rl-grid" data-rl-columns="3" data-tx-narrow="10">
+<li class="rl-stack rl-gap-2"><h5>Friday</h5><p>${sample('Compañía Norte')}, then the floor is yours.</p></li>
+<li class="rl-stack rl-gap-2"><h5>Saturday</h5><p>Two hours for six dancers and one drummer.</p></li>
+<li class="rl-stack rl-gap-2"><h5>Sunday</h5><p>A class in the morning. No level asked.</p></li>
+</ul>
+<p class="rl-notice">Flat shoes only.</p>
+<label class="rl-field"><span class="rl-label">Tickets</span><input class="rl-input" type="text" inputmode="numeric" placeholder="How many" autocomplete="off"></label>
+<p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Get in</button><button class="rl-button" type="button">Who is dancing</button></p>`,
+  },
+  mono: {
+    shows: 'The page of an object in the shop of a design studio: what it is, its measures and how to order it.',
+    html: () => `<h4>${sample('Lamp 04')}</h4>
+<p class="rl-lead">One sheet of folded steel and a bulb. It stands on either side.</p>
+<div role="region" aria-label="Measures of the lamp" tabindex="0"><table class="rl-table"><caption>Measures</caption>
+<thead><tr><th scope="col">Part</th><th scope="col">Material</th><th scope="col" class="tx-num">Size, mm</th></tr></thead>
+<tbody><tr><th scope="row">Body</th><td>Steel, 1.5 mm</td><td class="tx-num">180 x 320</td></tr>
+<tr><th scope="row">Cable</th><td>Cotton</td><td class="tx-num">2,000</td></tr>
+<tr><th scope="row">Bulb</th><td>E14, not included</td><td class="tx-num">45</td></tr></tbody></table></div>
+<p>Read <a href="#tx-mono">how to change the cable</a>.</p>
+<p class="rl-notice">Folded to order. It leaves the workshop in three weeks.</p>
+<label class="rl-field"><span class="rl-label">City</span><input class="rl-input" type="text" placeholder="Where it goes" autocomplete="off"></label>
+<p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Order, 140 EUR</button><button class="rl-button" type="button">Download the drawing</button></p>`,
+  },
+  'glass-aurora': {
+    shows: 'The first screen of an app that plays sound for sleep: what is playing, three sounds and a timer.',
+    html: () => `<h4>Rain on a tin roof</h4>
+<p class="rl-lead">${sample('Nana')} plays it for forty minutes and goes quiet with you.</p>
+<ul class="rl-grid" data-rl-columns="3" data-tx-narrow="10">
+<li class="rl-surface rl-stack rl-gap-2"><h5>Harbour</h5><p>Ropes, water and one bell.</p></li>
+<li class="rl-surface rl-stack rl-gap-2"><h5>Night train</h5><p>It never arrives.</p></li>
+<li class="rl-surface rl-stack rl-gap-2"><h5>Snow</h5><p>Almost nothing at all.</p></li>
+</ul>
+<div class="rl-surface rl-stack"><p class="rl-notice">The screen turns off in two minutes.</p>
+<label class="rl-field"><span class="rl-label">Stop after, minutes</span><input class="rl-input" type="text" inputmode="numeric" placeholder="40" autocomplete="off"></label></div>
+<p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Play</button><button class="rl-button" type="button">Set a timer</button></p>`,
+  },
 };
 
 const FONT_KEYS = (theme) => (/monospace/.test(theme.font?.heading ?? '') ? 'mono' : /Arial Black/.test(theme.font?.heading ?? '') ? 'display' : /Charter|Iowan/.test(theme.font?.heading ?? '') ? 'serif' : 'system');

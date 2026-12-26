@@ -80,7 +80,7 @@ ${codeBlock(link, 'The only stylesheet of the page', 'html wrap')}
 <div class="rl-row" data-rl-justify="between"><h2 id="recipes">Start from a page like yours</h2><a class="rl-icon-link" href="${BASE}recipes/">${icon('gallery')}All ${recipes.length} recipes</a></div>
 <div class="rl-grid" data-rl-cols="1 sm:2 lg:3">${['agency', 'saas', 'restaurant', 'news', 'conference', 'dashboard'].map((name) => thumbnail(recipes.find((r) => r.name === `${name}.html`))).join('')}</div>
 </section>
-<section class="rl-band" aria-labelledby="themes"><div class="rl-stack rl-gap-2"><h2 id="themes">Same HTML, nine looks</h2>
+<section class="rl-band" aria-labelledby="themes"><div class="rl-stack rl-gap-2"><h2 id="themes">Same HTML, ${choices.length} looks</h2>
 <p>Each look is one attribute on a container. Pick one; each shows a different screen.</p></div>
 <div class="live-chips rl-toolbar" role="group" aria-label="Look"><div class="rl-row">${choices.map(([slug, name]) => `<button type="button" class="rl-pill" data-look="${slug || 'default'}" aria-pressed="${!slug}">${escape(name)}</button>`).join('')}</div></div>
 <div class="looks rl-stack">${choices.map(panel).join('\n')}</div>

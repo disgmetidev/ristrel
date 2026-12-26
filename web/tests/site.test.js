@@ -138,12 +138,12 @@ describe('site in the browser', () => {
     assert.deepEqual(wide, []);
   });
 
-  test('each page stays under 120 kB without its lazy captures and frames', async () => {
+  test('each page stays under 128 kB without its lazy captures and frames', async () => {
     for (const file of ['index.html', 'components/button.html', 'design-system/variables.html']) {
       await open(file, { javaScriptEnabled: false }, async (page) => {
         const bytes = await page.evaluate(() => performance.getEntriesByType('navigation').concat(performance.getEntriesByType('resource'))
           .filter((entry) => !['iframe', 'img'].includes(entry.initiatorType)).reduce((sum, entry) => sum + entry.decodedBodySize, 0));
-        assert.ok(bytes <= 120 * 1024, `${file}: ${bytes}`);
+        assert.ok(bytes <= 128 * 1024, `${file}: ${bytes}`);
       });
     }
   });

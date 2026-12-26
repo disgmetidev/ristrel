@@ -2034,5 +2034,121 @@
   "--rl-enter-duration": [
     "component",
     "Time of the entry of a block with data-rl-enter"
+  ],
+  "--rl-font-display": [
+    "primitive",
+    "Face of titles, very large type and marquees; --rl-font-heading takes it"
+  ],
+  "--rl-font-mono": [
+    "primitive",
+    "Face of code and keys; --rl-font-code takes it"
+  ],
+  "--rl-tint-1": [
+    "primitive",
+    "First fill for shapes and blocks"
+  ],
+  "--rl-tint-2": [
+    "primitive",
+    "Second fill for shapes and blocks"
+  ],
+  "--rl-tint-3": [
+    "primitive",
+    "Third fill for shapes and blocks"
+  ],
+  "--rl-tint-4": [
+    "primitive",
+    "Fourth fill for shapes and blocks"
+  ],
+  "--rl-on-tint": [
+    "primitive",
+    "Text on any of the four fills"
+  ],
+  "--rl-cut-size": [
+    "component",
+    "Height of the cut at the foot of a band"
+  ],
+  "--rl-mega-size": [
+    "component",
+    "Size of very large type without data-rl-fit"
+  ],
+  "--rl-mega-weight": [
+    "component",
+    "Weight of very large type"
+  ],
+  "--rl-mega-leading": [
+    "component",
+    "Line height of very large type"
+  ],
+  "--rl-mega-tracking": [
+    "component",
+    "Space between the letters of very large type"
+  ],
+  "--rl-mega-ratio": [
+    "component",
+    "Width of one character of the face in em, for data-rl-fit; a condensed face takes less"
+  ],
+  "--rl-outline-width": [
+    "component",
+    "Width of the line of outlined text"
+  ],
+  "--rl-marquee-duration": [
+    "component",
+    "Time of one turn of a marquee"
+  ],
+  "--rl-bento-row": [
+    "component",
+    "Least height of a row of a bento"
+  ],
+  "--rl-masonry-column": [
+    "component",
+    "Least width of a column of a masonry"
+  ],
+  "--rl-stack-card-height": [
+    "component",
+    "Least height of a stacked card"
+  ],
+  "--rl-hscroll-item": [
+    "component",
+    "Width of an item of a sideways section"
+  ],
+  "--rl-pin-top": [
+    "component",
+    "Distance from the top of the window where a pinned block stays"
+  ],
+  "--rl-scene-step": [
+    "component",
+    "Least height of each step of a scene"
+  ],
+  "--rl-sequence-step": [
+    "component",
+    "Time between two steps of a sequence"
+  ],
+  "--rl-parallax-step": [
+    "component",
+    "Distance of one level of depth of a parallax"
+  ],
+  "--rl-range-fill": [
+    "component",
+    "Track of a slider up to the handle, with data-rl-filled"
+  ],
+  "--rl-grid-height": [
+    "component",
+    "Height at which a data table starts to scroll under its header"
+  ],
+  "--rl-kanban-column": [
+    "component",
+    "Least width of a column of a board"
+  ],
+  "--rl-kanban-height": [
+    "component",
+    "Least height of a column of a board"
+  ],
+  "--rl-split-pane-size": [
+    "component",
+    "Width of the first pane before it is moved"
+  ],
+  "--rl-split-pane-height": [
+    "component",
+    "Height of a split pane"
   ]
 }

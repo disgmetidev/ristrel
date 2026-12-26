@@ -87,8 +87,13 @@ export function categorized(tokens) {
   return list;
 }
 
+// rl-md-p-4 is rl-p-4 from 48rem of window up: every utility has one name for each size. They come after the plain ones, smallest first.
+const RESPONSIVE = /^rl-(sm|md|lg)-(.+)$/;
+const mediaOf = (name) => MEDIA[name] ?? (RESPONSIVE.test(name) ? `(min-width: ${SIZES[name.match(RESPONSIVE)[1]]})` : null);
 export function utilities(tokens) {
-  return new Map([...categorized(tokens)].map(([name, { declaration }]) => [name, declaration]));
+  const plain = [...categorized(tokens)].map(([name, { declaration }]) => [name, declaration]);
+  const sized = Object.keys(SIZES).flatMap((size) => plain.filter(([name]) => !MEDIA[name]).map(([name, declaration]) => [name.replace('rl-', `rl-${size}-`), declaration]));
+  return new Map([...plain, ...sized]);
 }
 
 export function usedClasses(text, tokens) {
@@ -98,7 +103,7 @@ export function usedClasses(text, tokens) {
 
 export function utilityCss(tokens, names) {
   const list = utilities(tokens);
-  const rules = names.map((name) => MEDIA[name] ? `  @media ${MEDIA[name]} { .${name} { ${list.get(name)}; } }` : `  .${name} { ${list.get(name)}; }`);
+  const rules = names.map((name) => mediaOf(name) ? `  @media ${mediaOf(name)} { .${name} { ${list.get(name)}; } }` : `  .${name} { ${list.get(name)}; }`);
   return `@layer rl.utilities {\n${rules.join('\n')}\n}\n`;
 }
 

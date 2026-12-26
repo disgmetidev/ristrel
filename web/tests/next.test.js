@@ -20,6 +20,7 @@ const playwright = await import(process.env.OLD_ENGINES ? 'playwright-old' : 'pl
 const axe = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const dist = mkdtempSync(join(tmpdir(), 'ristrel-next-'));
 const built = build(dist);
+const looksOfThePackage = Object.keys(JSON.parse(read('packages/ristrel/tokens/themes.json'))).length;
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]));
 // Every page of the site; the demo frames hold the library examples, which the library suite checks.
 const pageFiles = walk(dist).map((file) => relative(dist, file).replaceAll('\\', '/')).filter((file) => file.endsWith('.html') && !file.startsWith('demo/') && !(file.startsWith('recipes/') && file !== 'recipes/index.html'));
@@ -115,9 +116,12 @@ describe('every page', () => {
       for (const file of pageFiles) {
         await open(file, { colorScheme: scheme }, async (page) => {
           const edges = await page.$$eval('input.rl-input, select.rl-input, .rl-button:not([data-rl-emphasis]):not([role="tab"]):not([data-rl-tone]):not(.rl-segmented *)', (all) => all.filter((el) => el.checkVisibility()).map((el) => {
-            let surface = el.parentElement;
-            while (getComputedStyle(surface).backgroundColor === 'rgba(0, 0, 0, 0)') surface = surface.parentElement;
-            return { what: el.outerHTML.slice(0, 50), line: getComputedStyle(el).borderTopColor, surface: getComputedStyle(surface).backgroundColor };
+            // A glass surface is mixed with what is under it, down to the first solid one.
+            const read = (css) => { const v = css.match(/[\d.]+/g).map(Number); return [...v.slice(0, 3).map((c) => (css.startsWith('color(') ? c * 255 : c)), v[3] ?? 1]; };
+            const over = [];
+            for (let at = el.parentElement; at; at = at.parentElement) { const c = read(getComputedStyle(at).backgroundColor); if (c[3]) over.push(c); if (c[3] === 1) break; }
+            const surface = over.reverse().reduce((under, c) => under.map((v, i) => v * (1 - c[3]) + c[i] * c[3]), [255, 255, 255]);
+            return { what: el.outerHTML.slice(0, 50), line: getComputedStyle(el).borderTopColor, surface: `rgb(${surface.map(Math.round).join(', ')})` };
           }));
           for (const e of edges) assert.ok(ratio(hex(e.line), hex(e.surface)) >= 3, `${e.what} ${e.line} on ${e.surface}`);
         });
@@ -167,11 +171,12 @@ describe('home', () => {
     assert.equal(await page.locator('main .rl-grid >> nth=0').locator('.rl-stack >> nth=0').locator('[data-rl-emphasis="solid"]').count(), 1);
   }));
 
+  const looks = Object.keys(JSON.parse(readFileSync(new URL('../../packages/ristrel/tokens/themes.json', import.meta.url), 'utf8')));
   for (const scheme of schemes) {
-    test(`nine looks, each with a screen of its own, and the chips show one at a time, ${scheme}`, () => open(PAGES.home, { colorScheme: scheme }, async (page) => {
+    test(`the default and every look, each with a screen, and the chips show one at a time, ${scheme}`, () => open(PAGES.home, { colorScheme: scheme }, async (page) => {
       const panels = await page.$$eval('.looks .look', (all) => all.map((el) => ({ look: el.dataset.rlLook ?? '', body: el.innerHTML })));
-      assert.deepEqual(panels.map((p) => p.look), ['', 'bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful']);
-      assert.equal(new Set(panels.map((p) => p.body)).size, 9);
+      assert.deepEqual(panels.map((p) => p.look), ['', ...looks]);
+      assert.equal(new Set(panels.map((p) => p.body)).size, looks.length + 1);
       const visible = () => page.$$eval('.looks .look', (all) => all.filter((el) => el.offsetParent !== null).map((el) => el.id));
       assert.deepEqual(await visible(), ['look-default']);
       const grounds = new Set();
@@ -184,15 +189,15 @@ describe('home', () => {
         grounds.add(await page.$eval(`#look-${slug}`, (el) => `${getComputedStyle(el).backgroundColor} ${getComputedStyle(el).borderTopLeftRadius} ${getComputedStyle(el).fontFamily}`));
         assert.match(await page.textContent('#said'), /look shown$/);
       }
-      assert.ok(grounds.size >= 7, `${grounds.size} different surfaces`);
+      assert.ok(grounds.size >= looks.length - 1, `${grounds.size} different surfaces`);
     }));
   }
 
-  test('without JavaScript the nine panels are all shown', async () => {
+  test('without JavaScript the panels are all shown', async () => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto(`${origin}${BASE}`);
-    assert.equal(await page.locator('.looks .look').evaluateAll((all) => all.filter((el) => el.offsetParent !== null).length), 9);
+    assert.equal(await page.locator('.looks .look').evaluateAll((all) => all.filter((el) => el.offsetParent !== null).length), looks.length + 1);
     assert.equal(await page.locator('.live-chips').isVisible(), false);
     await context.close();
   });
@@ -485,7 +490,7 @@ describe('behavior', () => {
         }, [picture, expected[colorScheme]]);
         assert.ok(counted.bar > 60, `bar pixels ${counted.bar} ${colorScheme}`);
         assert.ok(counted.ink > 100, `ink pixels ${counted.ink} ${colorScheme}`);
-        const icon = await page.getAttribute('link[rel=icon]', 'href');
+        const icon = await page.getAttribute('link[rel=icon][type]', 'href');
         const response = await page.request.get(`${origin}${icon}`);
         assert.ok(response.ok());
         assert.match(await response.text(), /^<svg/);
@@ -1019,21 +1024,21 @@ describe('theme builder', () => {
     assert.match(page.url(), /name=Other/);
   }));
 
-  test('without JavaScript the page shows the eight themes with their CSS', async () => {
+  test('without JavaScript the page shows every theme with its CSS', async () => {
     const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto(`${origin}${BASE}theme-builder/`);
-    assert.equal(await page.locator('.builder-theme').count(), 8);
-    assert.equal(await page.locator('.builder-theme code').filter({ hasText: 'data-rl-look=' }).count(), 8);
+    assert.equal(await page.locator('.builder-theme').count(), looksOfThePackage);
+    assert.equal(await page.locator('.builder-theme code').filter({ hasText: 'data-rl-look=' }).count(), looksOfThePackage);
     assert.equal(await page.locator('.builder-nojs').isVisible(), true);
     assert.equal(await page.locator('.builder-live').isVisible(), false);
     await context.close();
   });
 
-  test('the script that the page loads stays under 6 KB gzip, color code included', () => {
+  test('the script that the page loads stays under 6.5 KB gzip, color code included', () => {
     const size = (name) => gzipSync(readFileSync(join(dist, 'assets', name)), { level: 9 }).length;
     const total = size('builder-page.js') + size('theme-core.js');
-    assert.ok(total <= 6144, `${total} bytes`);
+    assert.ok(total <= 6656, `${total} bytes`);
   });
 
   test('the previews and the page keep their text readable and stay inside the width at 320 and 390', async () => {
@@ -1198,9 +1203,9 @@ describe('themes page', async () => {
     }));
   }
 
-  test('the field bottom line is 3px in two themes and 1 to 2px in the others', () => open(PAGE, {}, async (page) => {
+  test('the field bottom line is 3px in three themes and 1 to 2px in the others', () => open(PAGE, {}, async (page) => {
     const widths = Object.fromEntries(await Promise.all(slugs.map(async (slug) => [slug, parseFloat(await page.$eval(`${stageOf(slug)} input.rl-input`, (el) => getComputedStyle(el).borderBlockEndWidth))])));
-    for (const slug of slugs) assert.ok(['bold-agency', 'sober-consulting'].includes(slug) ? widths[slug] === 3 : widths[slug] >= 1 && widths[slug] <= 2, `${slug} ${widths[slug]}`);
+    for (const slug of slugs) assert.ok(['bold-agency', 'sober-consulting', 'brutalist'].includes(slug) ? widths[slug] === 3 : widths[slug] >= 1 && widths[slug] <= 2, `${slug} ${widths[slug]}`);
   }));
 
   test('with only the fallback faces of each theme the examples still fit at 320 px', async () => {

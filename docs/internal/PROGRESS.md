@@ -1,3 +1,101 @@
+# Progress: Ristrel 0.11.0, Part 14 (agencies, motion, complex apps)
+
+State: every phase is done and verified on 2026-12-25; what is left is to publish. Nothing committed, pushed or published: in this part the commit is made by the owner with the commands of the final report and of `PUBLISHING.md`.
+To resume, say: "Lee docs/internal/PROGRESS.md y continua la Parte 14 desde lo que figura como pendiente".
+
+- Phase 0, audit: done. The six references are in `docs/internal/refs/` with NOTAS.md; none is missing.
+- Phase 1, composition and looks: done. `ristrel-stage.min.css`, five looks, three ratios, three font tokens.
+- Phase 2, motion: done. `ristrel-motion-scroll.min.css`, `behavior/motion.js`, `docs/site/external-canvas.md`.
+- Phase 3, applications: done. `ristrel-apps.min.css`, `ristrel-content.min.css`, `behavior/apps.js` and its modules, methods.
+- Phase 4, recipes: done. Six and the case study that Studio links to.
+- Phase 5, site, docs and extension: done.
+- Phase 6, verification: results below.
+
+Decisions: D167 to D201 in `docs/internal/DECISIONS.md`, each with the reference it comes from.
+
+### Results
+
+- `npm test` in Edge (Chromium): 1249 tests, 1248 pass, 0 fail, 1 skipped, and the package installed from its tarball.
+- WebKit 27.2, all the browser tests: 759, 721 pass, 0 fail, 38 skipped. WebKit 18.2: 719 pass, 0 fail, 40 skipped.
+- Firefox 162.0.1, all the browser tests before the correction of the message queue: 758, 722 pass, 0 fail, 36 skipped. Firefox 132.0 in the same run: 716 pass, 4 fail, 38 skipped. The four are resolved (D200, D201 and a test that clicked a block still entering).
+- After the correction, the tests of applications, recipes and site in Firefox 162.0.1 and 132.0: 315 in each, 292 pass, 0 fail, 23 skipped. The rest of the files were not repeated in Firefox.
+- A run of WebKit 27.2 next to Firefox stopped answering, its browser gone. Alone it ended in 31 minutes. The cause is not known.
+- Extension: 90 tests pass, 0 fail, and the checks inside a real VS Code pass. `ristrel-0.11.0.vsix`: 27 files, 99.09 KB.
+- `npm pack --dry-run`: core 0.11.0, 117 files, 195.7 kB, 864.1 kB unpacked. Icons 0.3.0 have no change.
+- 19 recipe pages read, 0 problems. 124 pages in the site, no broken links.
+
+### Performance of the recipes with motion
+
+`node benchmarks/compare/motion.js`, results in `benchmarks/results/motion.json`: Studio, its case study, Kinetic and Scrollstory, at 390 and 1280 px, with the processor at full speed and slowed four times. Read from the start to the end with the wheel: cumulative layout shift 0.0001 at most, no task over 50 ms while reading, and one of 62 to 64 ms in the load of Kinetic with the processor slowed.
+
+### Sizes, gzip level 9, bytes
+
+| File | 0.10.0 | 0.11.0 | Change |
+|---|---:|---:|---:|
+| `behavior/apps.js` | - | 393 | new |
+| `behavior/carousel.js` | 1328 | 1371 | +43 |
+| `behavior/collapse.js` | 598 | 672 | +74 |
+| `behavior/combobox.js` | - | 2756 | new |
+| `behavior/command.js` | - | 1703 | new |
+| `behavior/datagrid.js` | - | 3418 | new |
+| `behavior/datepicker.js` | - | 3067 | new |
+| `behavior/dismiss.js` | 596 | 596 | 0 |
+| `behavior/emit.js` | 203 | 368 | +165 |
+| `behavior/events.js` | 690 | 690 | 0 |
+| `behavior/index.js` | 385 | 397 | +12 |
+| `behavior/invokers.js` | 455 | 455 | 0 |
+| `behavior/kanban.js` | - | 2275 | new |
+| `behavior/menu.js` | 852 | 852 | 0 |
+| `behavior/methods.js` | - | 552 | new |
+| `behavior/motion.js` | - | 3432 | new |
+| `behavior/parts.js` | - | 1351 | new |
+| `behavior/scroll.js` | 492 | 492 | 0 |
+| `behavior/splitpane.js` | - | 1362 | new |
+| `behavior/spy.js` | 1319 | 1319 | 0 |
+| `behavior/stepper.js` | - | 1446 | new |
+| `behavior/tabs.js` | 1155 | 1329 | +174 |
+| `behavior/theme.js` | 834 | 897 | +63 |
+| `behavior/toast.js` | 475 | 482 | +7 |
+| `behavior/toastqueue.js` | - | 1320 | new |
+| `behavior/tooltip.js` | 807 | 807 | 0 |
+| `behavior/tree.js` | - | 1978 | new |
+| `behavior/validation.js` | 1277 | 1355 | +78 |
+| `dist/behavior.cjs` | 7501 | 8283 | +782 |
+| `dist/ristrel-all.min.css` | 20776 | 28046 | +7270 |
+| `dist/ristrel-apps.min.css` | - | 2952 | new |
+| `dist/ristrel-columns.min.css` | 933 | 928 | -5 |
+| `dist/ristrel-content.min.css` | - | 950 | new |
+| `dist/ristrel-extras.min.css` | 802 | 795 | -7 |
+| `dist/ristrel-interactive.min.css` | 2344 | 2326 | -18 |
+| `dist/ristrel-labels.min.css` | 1429 | 1429 | 0 |
+| `dist/ristrel-motion-scroll.min.css` | - | 1179 | new |
+| `dist/ristrel-motion.min.css` | 786 | 782 | -4 |
+| `dist/ristrel-overlay.min.css` | 1056 | 1065 | +9 |
+| `dist/ristrel-patterns.min.css` | 3128 | 3114 | -14 |
+| `dist/ristrel-primitives.min.css` | 1529 | 1672 | +143 |
+| `dist/ristrel-screens.min.css` | 3115 | 3101 | -14 |
+| `dist/ristrel-stage.min.css` | - | 3384 | new |
+| `dist/ristrel-surfaces.min.css` | 520 | 520 | 0 |
+| `dist/ristrel-themes.min.css` | 2759 | 4029 | +1270 |
+| `dist/ristrel-utilities.min.css` | 775 | 775 | 0 |
+| `dist/ristrel.min.css` | 7136 | 7119 | -17 |
+
+### Not verified
+
+- Screen readers, physical phones and touch screens, Safari on Apple hardware.
+- The CDN, npmjs.com, the Marketplace and the published site for this version: it is not published.
+- Forced colors outside Chromium.
+- Motion on slow graphics hardware: the processor was slowed, the graphics card was not. Long tasks and layout shift are measured in Chromium only.
+- The looks with the fonts of macOS and Linux.
+- The dragging of cards with a finger. The menu and the keyboard do the same.
+
+### Inventory before Part 14 (do not write again)
+
+- Layout: `rl-page`, `rl-band` (size, fill, width), `rl-stack`, `rl-row`, `rl-grid` with `data-rl-cols`, `data-rl-span`, `data-rl-start`, `data-rl-rows` and `data-rl-order`, `rl-sidebar`, `rl-section`, `rl-split`, `rl-shell`, `rl-docs-layout`, `rl-scroll-row`.
+- Motion: `data-rl-hover`, `-transition`, `-enter` (with stagger on load), `-reveal` (rise, fade, scale on scroll), entry of dialogs, popovers and toasts.
+- Looks: 8 and classic. Behavior: 14 modules, events `rl:open`, `rl:close`, `rl:change`, no methods. `toast()` shows one at a time.
+- Base sizes, gzip level 9: `docs/internal/sizes-0.10.0.json`. Core 7136 B, all 20776 B, so all may reach 28047 B (35 percent).
+
 # Progress: Ristrel 0.9.0 (icons, light and dark, effects, responsive)
 
 State: ready to publish, committed locally and not pushed. To resume, say: "Lee docs/internal/PROGRESS.md: la 0.9.0 esta lista; comprueba lo publicado con scripts/verify-published.js".

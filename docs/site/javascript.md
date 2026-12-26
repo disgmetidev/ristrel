@@ -33,6 +33,7 @@ You can call each one alone, or import it alone: `@disgmetidev/ristrel/behavior/
 | `initTheme(root)` | Makes a button with `data-rl-theme-toggle` change the page between light and dark, and keeps the choice |
 | `initCollapse(root)` | Makes a button with `data-rl-toggle` show and hide the region of its `aria-controls` |
 | `initDismiss(root)` | Makes a button with `data-rl-dismiss` remove the notice, card or surface it is in |
+| `initMethods(root)` | Adds `show`, `hide` and `toggle` to the native elements that open, see Methods |
 | `toast(text, options)` | Shows a short message in a live region and removes it after `options.ms` (4000 by default); `options.tone` is `ok` or `warn`; returns the element |
 
 `stop()` restores the original markup.
@@ -53,8 +54,54 @@ document.addEventListener('rl:close', (event) => {
 });
 ```
 
-There is no method to open or close: the elements have their own. `dialog.showModal()`, `element.showPopover()` and
-`details.open = true` send the same events.
+The components of `apps` also send `rl:change`, and two more: `rl:select` from a command palette and a tree, and `rl:move` from a board. Their details are on the page of each one.
+
+## Methods
+
+After `init`, each element that has a state has its methods on it. The native ones (`dialog.showModal()`, `element.showPopover()`, `details.open = true`) work as before and send the same events.
+
+| Element | Methods |
+|---|---|
+| `dialog.rl-dialog` | `hide(value)`, `toggle()`, beside the native `showModal()` and `close()` |
+| An element with `popover` | `show()`, `hide()`, `toggle()` |
+| `details` | `show()`, `hide()`, `toggle()` |
+| The region of a `data-rl-toggle` | `show()`, `hide()`, `toggle()` |
+| The list with `data-rl-tabs` | `select(tab)`: an index or the `id` of a panel |
+| `rl-carousel` | `select(index)`, `next()`, `previous()` |
+| The button with `data-rl-theme-toggle` | `select('light')`, `select('dark')`, `toggle()` |
+| The element that `toast()` returns | `close()` |
+
+```js
+document.getElementById('filters').toggle();
+document.querySelector('[data-rl-tabs]').select('prices');
+document.querySelector('.rl-carousel').next();
+toast('Saved').close();
+```
+
+`stop()` takes the methods away. The components of an application have their own, on the page of each one.
+
+## Two more modules
+
+They are not in `init`, so a page that does not use them does not load them.
+
+| Module | Function | For |
+|---|---|---|
+| `behavior/apps` | `initApps(root, options)` | [Command palette](command.md), [combobox](combobox.md), [date picker](datepicker.md), [data table](data-table.md), [board](kanban.md), [tree](tree.md), [split pane](split-pane.md), [form in steps](stepper.md) and `toastQueue` for the [message queue](toast-queue.md) |
+| `behavior/motion` | `initMotion(root, options)` | [Motion module](motion-module.md) |
+
+{{weights}}
+
+Every text that `initApps` writes is in English and can be changed with `messages`:
+
+```js
+import { initApps } from '@disgmetidev/ristrel/behavior/apps';
+
+initApps(document, {
+  messages: { calendar: 'Calendario', results: (count) => `${count} resultados` },
+});
+```
+
+The names of the texts are in the types of the module, `AppMessages`.
 
 ## Messages
 

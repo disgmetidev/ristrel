@@ -36,7 +36,7 @@ Example: [primitives.html](../examples/primitives.html).
 - `data-rl-anchor="end"` on a child of `rl-stack`: the child goes to the bottom of the stack when the stack is taller than its content. In an `rl-grid` the items are as tall as the tallest one, so a button with this attribute lines up with the buttons of its neighbours.
 - `data-rl-size="small"` or `"large"` on `rl-avatar`: the small control size (2rem), or one and a half times the large one (4.5rem).
 - `data-rl-orphan="span"` on `rl-grid`: while the window is under 31rem wide, an odd last item takes both columns, so no item stands alone in a row. It assumes a grid that fills the page column with `--rl-grid-column-min: 9rem`, which has two columns at that width; it reads the window, not the grid, so a grid inside a narrower box needs a rule of its own.
-- `data-rl-ratio` on `rl-ratio`: `3x4`, `4x5`, `2x3` and `9x16`, besides the shapes of the main stylesheet.
+- `data-rl-ratio` on `rl-ratio`: `3x2`, `5x4`, `2x1`, `3x4`, `4x5`, `2x3` and `9x16`, besides the shapes of the main stylesheet.
 
 ## States
 

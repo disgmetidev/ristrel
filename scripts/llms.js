@@ -80,6 +80,27 @@ export const EQUIVALENTS = [
   ['A form', '`form.rl-form` of `rl-field`, each with `rl-label`, `rl-input`, `rl-help` and `rl-error`'],
   ['Questions and answers', '`details.rl-accordion` items with the same `name`'],
   ['A tag or a category in a list', '`rl-pill` or `rl-badge`'],
+  ['Blocks in any place, one over the other', '`rl-stage` with `data-rl-areas="md:poster"`, `split`, `corner` or `stairs` and `data-rl-area` on its children; or `data-rl-cols="12"` with `data-rl-span`, `data-rl-start` and `data-rl-row` on each child, and `data-rl-layer` for what is on top'],
+  ['Very large type', '`rl-mega`, with `data-rl-fit` and the number of characters of the longest line to fill the width; `rl-outline-text` on a `span` inside it'],
+  ['A band with a diagonal, a curve or teeth', '`data-rl-cut` on the `rl-band`, and a `data-rl-tint` or a `data-rl-fill` so that the edge is seen'],
+  ['A moving line of words', '`rl-marquee` with an `rl-marquee-track` and its `rl-marquee-pause`: the pause is not optional'],
+  ['A grid of uneven blocks', '`rl-bento` with `data-rl-cell` on each child; `rl-masonry` for items of different height'],
+  ['A section read sideways', '`rl-hscroll` with `role="region"`, an `aria-label` and `tabindex="0"`'],
+  ['A picture with a shape', '`rl-mask` with `data-rl-mask="arch"`, `circle`, `blob`, `pill` or `ring`'],
+  ['A case study', '`rl-case` with a cover, an `rl-facts`, an `rl-case-gallery` and an `rl-case-next`'],
+  ['Motion that follows the scroll', '`data-rl-motion` with `fade`, `rise`, `scale`, `clip`, `slide-left`, `slide-right` or `parallax`; `data-rl-stagger` on a parent. Nothing is hidden where the browser lacks it'],
+  ['A picture that stays while the text passes', '`rl-scene` with a child that has `data-rl-motion="pin"` and an `rl-scene-steps`'],
+  ['A bar with how much has been read', '`<div data-rl-motion="progress" aria-hidden="true"></div>` as the first element of the body'],
+  ['Letters or words that enter one by one, a figure that counts', '`data-rl-split` and `data-rl-count`; need `initMotion` from `behavior/motion.js`'],
+  ['A command palette', '`dialog.rl-dialog.rl-command`; needs `initApps` from `behavior/apps.js`, as the next ones'],
+  ['A list that can be searched, one value or several', '`rl-combobox` or `rl-multiselect` around a native `select`'],
+  ['A date or two with a calendar', '`rl-datepicker` around one or two `input type="date"`'],
+  ['A table that sorts, filters, selects and has pages', '`rl-grid-data` around a native table in its region'],
+  ['A board of cards', '`rl-kanban`: cards move by dragging, with the keyboard and from a menu'],
+  ['A tree of folders or pages', '`rl-tree`, nested lists with `details` for the branches'],
+  ['Two panels with a line that moves', '`rl-split-pane` with two children'],
+  ['A form in steps', '`form.rl-stepper` with a `fieldset.rl-step` for each one'],
+  ['Several messages with an action', '`toastQueue()` from `behavior/apps.js`'],
 ];
 
 const tick = (names) => names.map((name) => `\`${name}\``).join(', ');
@@ -189,6 +210,25 @@ ${recipeLines()}
 ## Events of the behavior module
 
 \`rl:open\`, \`rl:close\` (dialog, popover, details, a region of \`data-rl-toggle\`, a notice with \`data-rl-dismiss\`) and \`rl:change\` (tabs, carousel, \`data-rl-spy\`). They bubble; the values are in \`event.detail\`: \`kind\`, \`returnValue\`, \`index\`, \`id\`.
+
+\`behavior/apps.js\` sends \`rl:select\` (command palette, tree), \`rl:change\` (combobox, date picker, data table, split pane, form in steps) and \`rl:move\` (board).
+
+## Two more modules
+
+\`init\` does not start these. Load them only on a page that uses them, after the stylesheet, from the same version:
+
+\`\`\`html
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/${NAME}@${v.version}/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/${NAME}@${v.version}/behavior/apps.js';
+  import { initMotion } from 'https://cdn.jsdelivr.net/npm/${NAME}@${v.version}/behavior/motion.js';
+  init(document);
+  initApps(document);
+  initMotion(document);
+</script>
+\`\`\`
+
+Methods, on the element: \`show\`, \`hide\` and \`toggle\` (dialog, popover, details, a region of \`data-rl-toggle\`), \`select\` (tabs, carousel, combobox, date picker, tree, form in steps, theme button), \`next\` and \`previous\` (carousel), \`refresh\` and \`sort\` (data table), \`move\` and \`refresh\` (board).
 
 ## Files
 

@@ -2,7 +2,7 @@
 
 Sections of one subject shown one at a time. Without the script every section is visible and the list links to them.
 
-Example: [tabs.html](../examples/tabs.html). Example: [screen.html](../examples/screen.html).
+Example: [tabs.html](../examples/tabs.html). Example: [screen.html](../examples/screen.html). Example: [tabs-overflow.html](../examples/tabs-overflow.html).
 
 ## Anatomy
 
@@ -10,7 +10,7 @@ One wrapper with no gap holding `ul.rl-row[data-rl-tabs]` with links to ids, the
 
 ## Variants
 
-None.
+`data-rl-overflow="scroll"` on the list: the tabs stay in one line that scrolls, and the chosen one is brought into view. Without it they wrap.
 
 ## States
 
@@ -18,7 +18,7 @@ Selected: a 4px `accent` top edge and an outline open into the panel. Others: pl
 
 ## Properties
 
-`data-rl-tabs` on the list. `initTabs(root)` returns a function that restores the markup.
+`data-rl-tabs` on the list. `initTabs(root)` returns a function that restores the markup. On the list, `select(tab)` chooses a tab by its index or by the `id` of its panel.
 
 Set on any ancestor: `--rl-tab-*`, `--rl-tabs-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
 

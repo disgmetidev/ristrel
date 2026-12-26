@@ -10,7 +10,7 @@
     "check": "node scripts/check-screenshots.js"
   },
   "dependencies": {
-    "@disgmetidev/ristrel": "0.10.0",
+    "@disgmetidev/ristrel": "0.11.0",
     "@disgmetidev/ristrel-icons": "0.3.0"
   },
   "devDependencies": {

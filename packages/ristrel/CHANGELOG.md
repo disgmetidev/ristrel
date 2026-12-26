@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.11.0
+
+2026-12-25. Studios and portfolios, motion that follows the scroll, and the parts of an application. No class, attribute, event or export was renamed or removed. Three things that were in the core or in a file already loaded look different; they are under Visual changes.
+
+### Visual changes
+
+- Change: with `ristrel-all.min.css`, `h4`, `h5`, `h6`, `blockquote`, `hr` and `meter` have a style. They kept the one of the browser.
+- Change: with `ristrel-all.min.css` and a finger, the small controls are 44 px high. They were 36.
+- Change: a surface on a band with `data-rl-tint` takes its ground from the tint.
+
+### Added
+
+- New: `ristrel-stage.min.css`. `rl-stage` with templates by size or cells by hand, layers, offsets and bleed; `data-rl-cut` and `data-rl-tint` on a band; `rl-mega`, `rl-outline-text`, `rl-marquee`, `rl-bento`, `rl-masonry`, `rl-stack-cards`, `rl-hscroll`, `rl-mask` and `rl-case`.
+- New: `ristrel-motion-scroll.min.css`. `data-rl-motion` with nine presets, `data-rl-depth`, `data-rl-delay`, `data-rl-stagger`, `rl-scene` and `rl-sequence`. Where the browser has no scroll timelines, everything is shown and nothing moves. All off with reduced motion.
+- New: `ristrel-apps.min.css` with `behavior/apps.js`. `rl-command`, `rl-combobox`, `rl-multiselect`, `rl-datepicker`, `rl-grid-data`, `rl-kanban`, `rl-tree`, `rl-split-pane`, `rl-stepper` and `toastQueue`. Without the module each one is the native element it is made from.
+- New: `ristrel-content.min.css`. The titles, quotes, rules and meters above, `data-rl-filled` on `rl-range` and the larger targets for a finger.
+- New: five looks, `brutalist`, `editorial-mag`, `kinetic`, `mono` and `glass-aurora`, in light and dark.
+- New: `--rl-font-display`, `--rl-font-body` and `--rl-font-mono`, a pair of faces for the page. No look loads a file.
+- New: `3x2`, `5x4` and `2x1` in `data-rl-ratio`.
+- New: `data-rl-overflow="scroll"` on tabs.
+- New: utilities that start at a width, `rl-sm-*`, `rl-md-*` and `rl-lg-*`, written by the command.
+
+### Behavior
+
+- New: methods on the elements after `init`: `show`, `hide` and `toggle` on a dialog, a popover, a `details` and a region of `data-rl-toggle`; `select` on tabs, a carousel and the theme button; `next` and `previous` on a carousel; `close` on what `toast()` returns.
+- New: `behavior/motion.js`. `initSplit`, `initCount`, `initSequence`, `initCursor` and `initTransitions`. It is not part of `init`.
+- New: types for every module, with the events of the application parts.
+
+### Check
+
+- New: `ristrel check` knows the names above, and warns about a marquee with no pause and a sideways section that the keyboard cannot reach.
+
 ## 0.10.0
 
 The controls drawn by the stylesheet use the new icons, and `rl-icon` works the same with the sprite and with inline SVG. No class or attribute was renamed or removed.

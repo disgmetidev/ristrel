@@ -83,7 +83,7 @@ describe('body text', () => {
     test(`${file}: at least 16px at 320, 768, 1280`, () => open(file, {}, async (page) => {
       for (const width of [320, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 });
-        const small = await page.$$eval('p, li, label, legend, input:not([type="checkbox"], [type="radio"]), select, textarea, summary, .rl-button:not([data-rl-size="small"])',
+        const small = await page.$$eval('p, li, label, legend, input:not([type="checkbox"], [type="radio"]), select:not(.rl-visually-hidden), textarea, summary, .rl-button:not([data-rl-size="small"])',
           (all) => all.filter((el) => !el.matches('.rl-help, .rl-error, .rl-float > .rl-label, .rl-menu-button, .rl-theme-button') && parseFloat(getComputedStyle(el).fontSize) < 16).map((el) => el.outerHTML.slice(0, 60)));
         assert.deepEqual(small, [], `${width}`);
       }
@@ -1212,10 +1212,10 @@ describe('optional themes file', () => {
     }
   }));
 
-  test('the eight themes do not look alike: ground, accent and radius are not all the same', () => open('themes.html', {}, async (page) => {
+  test('the themes do not look alike: ground, accent and radius are not all the same', () => open('themes.html', {}, async (page) => {
     const looks = new Set();
     for (const slug of slugs) looks.add([await style(page, section(slug), 'backgroundColor'), await style(page, `${section(slug)} a`, 'color'), await style(page, `${section(slug)} .rl-button`, 'borderTopLeftRadius'), await style(page, `${section(slug)} h2`, 'fontFamily')].join('|'));
-    assert.equal(looks.size, 8);
+    assert.equal(looks.size, slugs.length);
   }));
 
   test('a look inside another look wins, and a data-rl-shape on a button wins over the look', () => open('themes.html', { colorScheme: 'light' }, async (page) => {

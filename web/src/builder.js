@@ -1,4 +1,4 @@
-// The Theme builder page. The markup of the tool and the eight themes of the build, as plain CSS that needs no script.
+// The Theme builder page. The markup of the tool and the themes of the build, as plain CSS that needs no script.
 import { escape } from '../lib/markdown.js';
 import { codeBlock, icon } from './blocks.js';
 import { loadThemes, themeBlock } from '../../scripts/themes.js';
@@ -25,7 +25,7 @@ export function builderPage({ version }) {
   return `<div class="builder-page rl-stack rl-gap-8">
 <header class="builder-head rl-stack"><p class="rl-muted rl-text-sm">Tools</p><h1 class="rl-display">Theme builder</h1>
 <p class="rl-lead">Pick one color. The builder derives the eight color roles in light and in dark, checks every pair at 4.5:1, and writes the CSS and the JSON of the theme, in the format of the optional themes file. Library version ${escape(version)}.</p></header>
-<p class="builder-nojs rl-notice">The builder needs JavaScript. Without it, the eight themes of this build are below as plain CSS.</p>
+<p class="builder-nojs rl-notice">The builder needs JavaScript. Without it, the themes of this build are below as plain CSS.</p>
 <div class="builder-live rl-sidebar">
 <form class="builder-controls rl-stack" id="builder-form" aria-label="Theme settings" onsubmit="return false">
 <div class="rl-field"><label class="rl-label" for="seed-hex">Seed color</label><div class="rl-row seed"><input type="color" id="seed" aria-label="Seed color picker"><input class="rl-input" id="seed-hex" inputmode="text" spellcheck="false" autocomplete="off" maxlength="7"></div></div>

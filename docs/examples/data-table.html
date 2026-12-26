@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data table</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Data table</h1>
+  <div class="rl-toolbar" role="group" aria-label="Filters">
+    <div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" type="search" id="search" data-rl-filter-for="invoices"></div>
+    <div class="rl-row">
+      <button class="rl-pill" type="button" aria-pressed="true" value="" data-rl-filter-for="invoices">All</button>
+      <button class="rl-pill" type="button" aria-pressed="false" value="Open" data-rl-filter-for="invoices">Open</button>
+      <button class="rl-pill" type="button" aria-pressed="false" value="Late" data-rl-filter-for="invoices">Late</button>
+    </div>
+  </div>
+  <div class="rl-grid-data" id="invoices" data-rl-page-size="5" data-rl-resizable>
+    <div role="region" aria-labelledby="caption" tabindex="0">
+      <table class="rl-table">
+        <caption id="caption">Invoices</caption>
+        <thead><tr><th><input type="checkbox" aria-label="Choose every row of this page"></th><th scope="col" data-rl-sort>Client</th><th scope="col" data-rl-sort>State</th><th scope="col" data-rl-sort data-rl-align="end">Amount</th><th scope="col" data-rl-sort>Date</th></tr></thead>
+        <tbody>
+        <tr><td><input type="checkbox" value="1" aria-label="Choose Alvarez Hnos"></td><th scope="row">Alvarez Hnos</th><td>Paid</td><td data-rl-align="end"><data value="12500">$12,500</data></td><td><time datetime="2026-03-14">14 March</time></td></tr>
+        <tr><td><input type="checkbox" value="2" aria-label="Choose Bistro Norte"></td><th scope="row">Bistro Norte</th><td>Open</td><td data-rl-align="end"><data value="980">$980</data></td><td><time datetime="2026-03-02">2 March</time></td></tr>
+        <tr><td><input type="checkbox" value="3" aria-label="Choose Casa Lumen"></td><th scope="row">Casa Lumen</th><td>Late</td><td data-rl-align="end"><data value="4300">$4,300</data></td><td><time datetime="2026-01-28">28 January</time></td></tr>
+        <tr><td><input type="checkbox" value="4" aria-label="Choose Delta Print"></td><th scope="row">Delta Print</th><td>Paid</td><td data-rl-align="end"><data value="760">$760</data></td><td><time datetime="2026-02-11">11 February</time></td></tr>
+        <tr><td><input type="checkbox" value="5" aria-label="Choose Estudio Faro"></td><th scope="row">Estudio Faro</th><td>Open</td><td data-rl-align="end"><data value="2150">$2,150</data></td><td><time datetime="2026-03-09">9 March</time></td></tr>
+        <tr><td><input type="checkbox" value="6" aria-label="Choose Fern Books"></td><th scope="row">Fern Books</th><td>Paid</td><td data-rl-align="end"><data value="18900">$18,900</data></td><td><time datetime="2026-02-26">26 February</time></td></tr>
+        <tr><td><input type="checkbox" value="7" aria-label="Choose Galería Sol"></td><th scope="row">Galería Sol</th><td>Late</td><td data-rl-align="end"><data value="640">$640</data></td><td><time datetime="2026-01-15">15 January</time></td></tr>
+        <tr><td><input type="checkbox" value="8" aria-label="Choose Hotel Riva"></td><th scope="row">Hotel Riva</th><td>Open</td><td data-rl-align="end"><data value="7300">$7,300</data></td><td><time datetime="2026-03-11">11 March</time></td></tr>
+        <tr><td><input type="checkbox" value="9" aria-label="Choose Iris Labs"></td><th scope="row">Iris Labs</th><td>Paid</td><td data-rl-align="end"><data value="5120">$5,120</data></td><td><time datetime="2026-02-03">3 February</time></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p data-rl-when="empty">No invoice has those words.</p>
+    <p data-rl-when="loading">Loading the invoices.</p>
+    <p data-rl-when="error">The invoices did not load. Try again.</p>
+  </div>
+</main>
+<script type="module">
+  import { initApps } from '../../packages/ristrel/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

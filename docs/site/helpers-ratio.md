@@ -14,6 +14,8 @@
 | `4x3` | `4 / 3` |
 | `16x9` | `16 / 9`, the default |
 | `21x9` | `21 / 9` |
+| `3x2`, `5x4`, `2x1` | The same numbers, in `ristrel-primitives.min.css` |
+| `3x4`, `4x5`, `2x3`, `9x16` | Upright, in `ristrel-primitives.min.css` |
 
 Another shape: set the property on the box.
 

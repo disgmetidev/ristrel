@@ -1,10 +1,10 @@
 // Lists every public name from the sources, so SURFACE.md cannot fall behind.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { sources, optionalSources, MODULES } from './build.js';
+import { sources, optionalSources } from './build.js';
 import { properties } from './variables.js';
 import { tokens } from './contrast.js';
-import { utilities, STATIC_UTILITIES } from '../packages/ristrel/cli/utilities.js';
+import { categorized, STATIC_UTILITIES } from '../packages/ristrel/cli/utilities.js';
 
 const read = (path) => readFileSync(new URL(`../packages/ristrel/${path}`, import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 // The script reads data-rl-message as dataset.rlMessage, so the literal name never appears in it.
@@ -13,15 +13,16 @@ const unique = (text, pattern) => [...new Set([...text.matchAll(pattern)].map((m
 
 export function surfaceGroups() {
   const css = [...sources, ...optionalSources].map(read).join('\n');
-  const behavior = ['index', ...MODULES].map((name) => read(`behavior/${name}.js`)).join('\n');
+  const behavior = readdirSync(new URL('../packages/ristrel/behavior/', import.meta.url)).filter((file) => file.endsWith('.js')).map((file) => read(`behavior/${file}`)).join('\n');
+  const exported = (file) => [...read(`behavior/${file}.js`).matchAll(/^export (?:(?:async )?function|const) (\w+)|^export \{ ([^}]*) \}/gm)].flatMap((m) => (m[1] ? [m[1]] : m[2].split(', ')));
   const classes = unique(css.match(/[^{};]+(?=\{)/g).join(' '), /\.(rl-[a-z-]+)/g);
   return {
     'Component and layout classes': classes,
-    'Utility classes': [...utilities(tokens()).keys()],
+    'Utility classes': [...categorized(tokens()).keys()],
     'Data attributes': [...new Set([...unique(`${css}\n${behavior}`, /(data-rl-[a-z]+(?:-[a-z]+)*)/g), ...datasetNames(behavior)])].sort(),
     'Custom properties': properties().map(({ name }) => name).sort(),
-    'Exported functions': ['init', ...read('behavior/index.js').match(/^export \{ (.*) \};$/m)[1].split(', ')].sort(),
-    'CLI commands': ['ristrel utilities'],
+    'Exported functions': [...new Set(['index', 'apps', 'motion'].flatMap(exported))].sort(),
+    'CLI commands': ['ristrel check', 'ristrel utilities'],
   };
 }
 

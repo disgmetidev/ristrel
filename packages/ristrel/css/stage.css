@@ -1,0 +1,214 @@
+/* Optional stage: free composition, very large type, cut bands, shapes, irregular grids, marquee and case study. A separate file. The core stylesheet does not contain it. */
+@layer rl.tokens {
+  /* Four colors for shapes and blocks. The text on any of them is --rl-on-tint, in light and in dark. */
+  :root { --rl-tint-1: #ff8f70; --rl-tint-2: #b9a4ff; --rl-tint-3: #4fd1a1; --rl-tint-4: #ffd23f; --rl-on-tint: #101014; }
+}
+
+@layer rl.layout {
+  /* Twelve columns and rows as tall as what is in them. With data-rl-cols="12" each child says its columns; with data-rl-areas a template places them. */
+  .rl-stage { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--rl-space-4); align-items: start; isolation: isolate; }
+  .rl-stage > * { min-inline-size: 0; }
+  .rl-stage[data-rl-areas] > * { grid-column: 1 / -1; }
+  .rl-stage[data-rl-align="end"] { align-items: end; }
+  .rl-stage[data-rl-align="center"] { align-items: center; }
+  .rl-stage[data-rl-size="screen"] { min-block-size: min(100svh, 60rem); }
+
+  /* An item over another: a higher layer covers a lower one. */
+  [data-rl-layer] { position: relative; }
+  [data-rl-layer="1"] { z-index: 1; }
+  [data-rl-layer="2"] { z-index: 2; }
+  [data-rl-layer="3"] { z-index: 3; }
+  [data-rl-layer="4"] { z-index: 4; }
+  [data-rl-layer="5"] { z-index: 5; }
+  /* Moves an item from its place by a step of the space scale, without moving the others. */
+  [data-rl-offset] { position: relative; inset: var(--_y, auto) auto auto var(--_x, auto); }
+  [data-rl-offset]:dir(rtl) { inset: var(--_y, auto) var(--_x, auto) auto auto; }
+  [data-rl-offset~="end-4"] { --_x: var(--rl-space-4); }
+  [data-rl-offset~="end-8"] { --_x: var(--rl-space-8); }
+  [data-rl-offset~="end-24"] { --_x: var(--rl-space-24); }
+  [data-rl-offset~="start-4"] { --_x: calc(-1 * var(--rl-space-4)); }
+  [data-rl-offset~="start-8"] { --_x: calc(-1 * var(--rl-space-8)); }
+  [data-rl-offset~="start-24"] { --_x: calc(-1 * var(--rl-space-24)); }
+  [data-rl-offset~="down-4"] { --_y: var(--rl-space-4); }
+  [data-rl-offset~="down-8"] { --_y: var(--rl-space-8); }
+  [data-rl-offset~="down-24"] { --_y: var(--rl-space-24); }
+  [data-rl-offset~="up-4"] { --_y: calc(-1 * var(--rl-space-4)); }
+  [data-rl-offset~="up-8"] { --_y: calc(-1 * var(--rl-space-8)); }
+  [data-rl-offset~="up-24"] { --_y: calc(-1 * var(--rl-space-24)); }
+
+  /* From the column of the band to the edge of the window, on both sides or on one. */
+  [data-rl-bleed] { --_bleed: calc((100cqi - 100vw) / 2); margin-inline: var(--_bleed); max-inline-size: none; }
+  [data-rl-bleed="start"] { margin-inline-end: 0; }
+  [data-rl-bleed="end"] { margin-inline-start: 0; }
+  :is(.rl-band, .rl-page):has([data-rl-bleed], [data-rl-tilt], [data-rl-offset]) { overflow-x: clip; }
+
+  /* The lower edge of a band. The next band goes under it, so its color fills what is cut. */
+  .rl-band[data-rl-cut] { --_cut: var(--rl-cut-size, clamp(2.5rem, 8vw, 8rem)); position: relative; z-index: 4; margin-block-end: calc(-1 * var(--_cut)); padding-block-end: calc(var(--rl-band-padding, var(--rl-space-band)) + var(--_cut)); }
+  /* Cut bands in a row: each one is over the next. */
+  [data-rl-cut] + .rl-band[data-rl-cut] { z-index: 3; }
+  [data-rl-cut] + [data-rl-cut] + .rl-band[data-rl-cut] { z-index: 2; }
+  [data-rl-cut] + [data-rl-cut] + [data-rl-cut] + .rl-band[data-rl-cut] { z-index: 1; }
+  .rl-band[data-rl-cut] + * { padding-block-start: calc(var(--rl-band-padding, var(--rl-space-band)) + var(--_next, var(--rl-cut-size, clamp(2.5rem, 8vw, 8rem)))); }
+  .rl-band[data-rl-cut="diagonal"] { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--_cut)), 0 100%); }
+  .rl-band[data-rl-cut="diagonal"]:dir(rtl), .rl-band[data-rl-cut="diagonal-down"] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--_cut))); }
+  .rl-band[data-rl-cut="curve"] { mask: radial-gradient(55% 100% at 50% 0, #000 99%, transparent) bottom / 100% var(--_cut) no-repeat, linear-gradient(#000 0 0) top / 100% calc(100% - var(--_cut) + 1px) no-repeat; }
+  .rl-band[data-rl-cut="teeth"] + * { --_next: 1.5rem; }
+  .rl-band[data-rl-cut="teeth"] { --_cut: 1.5rem; mask: conic-gradient(from -45deg at bottom, transparent, #000 1deg 89deg, transparent 90deg) bottom / calc(2 * var(--_cut)) 100%; }
+}
+
+@layer rl.layout {
+  /* Templates for a stage: poster is a title over a picture, corner puts the text at the foot, split is five and seven columns, stairs goes down in steps.
+     A size is the width of the container, as in the columns: md from 40rem, lg from 60rem. Under it the parts are one under the other. */
+  .rl-stage[data-rl-areas] { grid-template-areas: var(--_areas, none); }
+  .rl-stage > [data-rl-area] { grid-area: var(--_place, auto / 1 / auto / -1); }
+  .rl-stage > [data-rl-area="title"] { --_place: var(--_t); }
+  .rl-stage > [data-rl-area="media"] { --_place: var(--_m); margin-block-start: var(--_over, 0); }
+  .rl-stage > [data-rl-area="text"] { --_place: var(--_x); }
+  .rl-stage > [data-rl-area="aside"] { --_place: var(--_a); }
+  /* Any cell: data-rl-start and data-rl-span with data-rl-cols="12", and here the row and how many rows. */
+  .rl-stage > [data-rl-row], .rl-stage > [data-rl-rows] { grid-row: var(--_row, auto) / span var(--_rows, 1); }
+    .rl-stage > [data-rl-row~="1"] { --_row: 1; }
+    .rl-stage > [data-rl-row~="2"] { --_row: 2; }
+    .rl-stage > [data-rl-row~="3"] { --_row: 3; }
+    .rl-stage > [data-rl-row~="4"] { --_row: 4; }
+    .rl-stage > [data-rl-row~="5"] { --_row: 5; }
+    .rl-stage > [data-rl-row~="6"] { --_row: 6; }
+    .rl-stage > [data-rl-rows~="2"] { --_rows: 2; }
+    .rl-stage > [data-rl-rows~="3"] { --_rows: 3; }
+    .rl-stage > [data-rl-rows~="4"] { --_rows: 4; }
+    .rl-stage[data-rl-areas~="poster"] { --_areas: "t t t t t t t t t . . ." ". . . . m m m m m m m m" "x x x x x . a a a a a a"; --_over: -6cqi; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="corner"] { --_areas: "m m m m m m m m m m m m" "t t t t t t t x x x x x" "a a a a . . . x x x x x"; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="split"] { --_areas: "t t t t t m m m m m m m" "x x x x . m m m m m m m" "a a a a . m m m m m m m"; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="stairs"] { --_areas: "t t t t t t t . . . . ." ". . . m m m m m m . . ." ". . . . . . . x x x x x" ". . . . . . . a a a a a"; --_t: t; --_m: m; --_x: x; --_a: a; }
+  @container (min-width: 40rem) {
+    .rl-stage > [data-rl-row~="md:1"] { --_row: 1; }
+    .rl-stage > [data-rl-row~="md:2"] { --_row: 2; }
+    .rl-stage > [data-rl-row~="md:3"] { --_row: 3; }
+    .rl-stage > [data-rl-row~="md:4"] { --_row: 4; }
+    .rl-stage > [data-rl-row~="md:5"] { --_row: 5; }
+    .rl-stage > [data-rl-row~="md:6"] { --_row: 6; }
+    .rl-stage > [data-rl-rows~="md:2"] { --_rows: 2; }
+    .rl-stage > [data-rl-rows~="md:3"] { --_rows: 3; }
+    .rl-stage > [data-rl-rows~="md:4"] { --_rows: 4; }
+    .rl-stage[data-rl-areas~="md:poster"] { --_areas: "t t t t t t t t t . . ." ". . . . m m m m m m m m" "x x x x x . a a a a a a"; --_over: -6cqi; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="md:corner"] { --_areas: "m m m m m m m m m m m m" "t t t t t t t x x x x x" "a a a a . . . x x x x x"; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="md:split"] { --_areas: "t t t t t m m m m m m m" "x x x x . m m m m m m m" "a a a a . m m m m m m m"; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="md:stairs"] { --_areas: "t t t t t t t . . . . ." ". . . m m m m m m . . ." ". . . . . . . x x x x x" ". . . . . . . a a a a a"; --_t: t; --_m: m; --_x: x; --_a: a; }
+  }
+  @container (min-width: 60rem) {
+    .rl-stage > [data-rl-row~="lg:1"] { --_row: 1; }
+    .rl-stage > [data-rl-row~="lg:2"] { --_row: 2; }
+    .rl-stage > [data-rl-row~="lg:3"] { --_row: 3; }
+    .rl-stage > [data-rl-row~="lg:4"] { --_row: 4; }
+    .rl-stage > [data-rl-row~="lg:5"] { --_row: 5; }
+    .rl-stage > [data-rl-row~="lg:6"] { --_row: 6; }
+    .rl-stage > [data-rl-rows~="lg:2"] { --_rows: 2; }
+    .rl-stage > [data-rl-rows~="lg:3"] { --_rows: 3; }
+    .rl-stage > [data-rl-rows~="lg:4"] { --_rows: 4; }
+    .rl-stage[data-rl-areas~="lg:poster"] { --_areas: "t t t t t t t t t . . ." ". . . . m m m m m m m m" "x x x x x . a a a a a a"; --_over: -6cqi; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="lg:corner"] { --_areas: "m m m m m m m m m m m m" "t t t t t t t x x x x x" "a a a a . . . x x x x x"; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="lg:split"] { --_areas: "t t t t t m m m m m m m" "x x x x . m m m m m m m" "a a a a . m m m m m m m"; --_t: t; --_m: m; --_x: x; --_a: a; }
+    .rl-stage[data-rl-areas~="lg:stairs"] { --_areas: "t t t t t t t . . . . ." ". . . m m m m m m . . ." ". . . . . . . x x x x x" ". . . . . . . a a a a a"; --_t: t; --_m: m; --_x: x; --_a: a; }
+  }
+}
+
+@layer rl.components {
+  /* One of the four tints as the ground of a block. Text, links and controls on it take the ink that reads on all of them. */
+  [data-rl-tint="1"] { --_tint: var(--rl-tint-1); }
+  [data-rl-tint="2"] { --_tint: var(--rl-tint-2); }
+  [data-rl-tint="3"] { --_tint: var(--rl-tint-3); }
+  [data-rl-tint="4"] { --_tint: var(--rl-tint-4); }
+  [data-rl-tint] { --rl-ink: var(--rl-on-tint); --rl-ink-soft: var(--rl-on-tint); --rl-accent: var(--rl-on-tint); --rl-link-color: var(--rl-on-tint); --rl-on-accent: var(--_tint); --rl-line: var(--rl-on-tint); --rl-field-edge: var(--rl-on-tint); --rl-focus-color: var(--rl-on-tint); --rl-plane: color-mix(in srgb, var(--rl-on-tint) 14%, var(--_tint)); --rl-raised: color-mix(in srgb, var(--_tint) 30%, #fff); --rl-raised-2: var(--rl-raised); --rl-button-glow: none; color: var(--rl-on-tint); background: var(--_tint); }
+
+  /* Type as wide as the page. data-rl-fit takes the number of characters of the longest line and fills the width with it. */
+  .rl-mega { margin: 0; font-family: var(--rl-font-heading); font-size: var(--rl-mega-size, clamp(3.25rem, 17cqi, 17rem)); font-weight: var(--rl-mega-weight, 800); line-height: var(--rl-mega-leading, 0.86); letter-spacing: var(--rl-mega-tracking, -0.05em); text-wrap: balance; overflow-wrap: normal; max-inline-size: none; }
+  .rl-mega[data-rl-fit] { font-size: calc(100cqi / (var(--_n) * var(--rl-mega-ratio, 0.6))); white-space: nowrap; }
+  .rl-mega[data-rl-fit="4"] { --_n: 4; }
+  .rl-mega[data-rl-fit="5"] { --_n: 5; }
+  .rl-mega[data-rl-fit="6"] { --_n: 6; }
+  .rl-mega[data-rl-fit="7"] { --_n: 7; }
+  .rl-mega[data-rl-fit="8"] { --_n: 8; }
+  .rl-mega[data-rl-fit="9"] { --_n: 9; }
+  .rl-mega[data-rl-fit="10"] { --_n: 10; }
+  .rl-mega[data-rl-fit="11"] { --_n: 11; }
+  .rl-mega[data-rl-fit="12"] { --_n: 12; }
+  .rl-mega[data-rl-fit="13"] { --_n: 13; }
+  .rl-mega[data-rl-fit="14"] { --_n: 14; }
+  .rl-mega[data-rl-fit="15"] { --_n: 15; }
+  .rl-mega[data-rl-fit="16"] { --_n: 16; }
+  /* Only the line of the letters, where the browser can draw it. */
+  @supports (-webkit-text-stroke: 1px red) {
+    .rl-outline-text { color: transparent; -webkit-text-stroke: var(--rl-outline-width, max(1.5px, 0.015em)) var(--rl-ink); }
+    @media (forced-colors: active) { .rl-outline-text { color: CanvasText; -webkit-text-stroke: 0; } }
+  }
+
+  /* A line of words that does not end: the same words twice in the track, the second time with aria-hidden. It stops under the pointer, with focus and with its checkbox. */
+  .rl-marquee { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: end; gap: var(--rl-space-3); overflow-x: clip; padding-block: var(--_room, 0); }
+  .rl-marquee[data-rl-tilt] { --_room: 3vw; }
+  [data-rl-tilt="up"] { --_tilt: -3deg; }
+  [data-rl-tilt="down"] { --_tilt: 3deg; }
+  .rl-marquee-track { justify-self: start; display: flex; inline-size: 100%; padding-block: var(--rl-space-3); color: var(--rl-ground); background: var(--rl-ink); font-family: var(--rl-font-heading); font-size: clamp(1.5rem, 1rem + 3vw, 3.5rem); font-weight: var(--rl-weight-heavy); line-height: 1.2; }
+  .rl-marquee-track > * { flex: 1; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 0 1em; margin: 0; padding: 0 0.5em; list-style: none; max-inline-size: none; }
+  .rl-marquee-track > [aria-hidden="true"], .rl-marquee-pause { display: none; }
+  .rl-marquee-pause { align-items: center; gap: var(--rl-space-2); min-block-size: var(--rl-control-small); margin-inline: var(--rl-gutter); padding-inline: var(--rl-space-3); border: var(--rl-edge-thin) solid var(--rl-field-edge); border-radius: var(--rl-radius-chip); cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    .rl-marquee-pause { display: inline-flex; }
+    .rl-marquee-track { inline-size: max-content; transform-origin: 50vw 50%; animation: rl-marquee var(--rl-marquee-duration, 30s) linear infinite; }
+    .rl-marquee-track > *, .rl-marquee-track > [aria-hidden="true"] { flex: none; display: flex; flex-wrap: nowrap; min-inline-size: 110vw; }
+    .rl-marquee-track:dir(rtl) { --_end: 50%; transform-origin: calc(100% - 50vw) 50%; }
+    .rl-marquee:is(:has(:checked), :focus-within) > .rl-marquee-track, .rl-marquee-track:hover { animation-play-state: paused; }
+  }
+
+  /* A picture, a placeholder or an empty block cut to a shape. */
+  .rl-mask { display: block; inline-size: 100%; block-size: auto; min-block-size: 0; aspect-ratio: 1; object-fit: cover; clip-path: circle(); }
+  /* A loose shape of a stage can be under a title. In the dark it takes less than half of its color, so light type reads over it. */
+  :not([data-rl-tint]) > .rl-stage > .rl-mask[data-rl-tint]:empty { background: light-dark(var(--_tint), color-mix(in srgb, var(--_tint) 45%, #000)); }
+  .rl-mask[data-rl-mask="circle"] { clip-path: circle(); }
+  .rl-mask[data-rl-mask="arch"] { aspect-ratio: 4 / 5; clip-path: inset(0 round 999px 999px 0 0); }
+  .rl-mask[data-rl-mask="pill"] { aspect-ratio: 5 / 2; clip-path: inset(0 round 999px); }
+  .rl-mask[data-rl-mask="blob"] { clip-path: inset(0 round 58% 42% 37% 63% / 47% 58% 42% 53%); }
+  .rl-mask[data-rl-mask="ring"] { mask: radial-gradient(closest-side, transparent 69%, #000 70%); }
+
+  /* Blocks of different sizes in one grid: large is two rows, wide and small share the others. */
+  .rl-bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(var(--rl-bento-row, 15rem), auto); grid-auto-flow: dense; gap: var(--rl-space-4); margin: 0; padding: 0; list-style: none; }
+  .rl-bento > * { --_span: 12; grid-column: span var(--_span); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; gap: var(--rl-space-2); padding: var(--rl-space-6); overflow: hidden; border-radius: var(--rl-radius-card); }
+  .rl-bento > :not([data-rl-tint]) { background: var(--rl-raised); border: var(--rl-edge-thin) solid var(--rl-line); }
+  /* A shape stands at the top corner, behind the text. */
+  .rl-bento > * > .rl-mask[aria-hidden="true"] { position: absolute; z-index: -1; inset-block-start: var(--rl-space-6); inset-inline-end: var(--rl-space-6); inline-size: auto; block-size: 45%; }
+  @container (min-width: 40rem) { .rl-bento > * { --_span: 6; } .rl-bento > :is([data-rl-cell="large"], [data-rl-cell="full"]) { --_span: 12; } }
+  @container (min-width: 60rem) {
+    .rl-bento > [data-rl-cell="large"] { --_span: 5; grid-row: span 2; }
+    .rl-bento > [data-rl-cell="wide"] { --_span: 4; }
+    .rl-bento > [data-rl-cell="small"] { --_span: 3; }
+  }
+
+  /* Columns of items with their own height. The order goes down each column. */
+  .rl-masonry { columns: var(--rl-masonry-column, 16rem); column-gap: var(--rl-space-4); margin: 0; padding: 0; list-style: none; }
+  .rl-masonry > * { break-inside: avoid; margin-block-end: var(--rl-space-4); }
+
+  /* Cards that stay at the top while the next one covers them. With focus in one of them, or with reduced motion, they are a plain list. */
+  .rl-stack-cards { display: grid; gap: var(--rl-space-6); margin: 0; padding: 0; list-style: none; }
+  .rl-stack-cards > * { min-block-size: var(--rl-stack-card-height, 55svh); }
+  @media (prefers-reduced-motion: no-preference) {
+    .rl-stack-cards:not(:has(:focus-visible)) > * { position: sticky; inset-block-start: calc(1rem + var(--_i, 0) * 0.75rem); }
+    .rl-stack-cards > :nth-child(2) { --_i: 1; }
+    .rl-stack-cards > :nth-child(3) { --_i: 2; }
+    .rl-stack-cards > :nth-child(4) { --_i: 3; }
+    .rl-stack-cards > :nth-child(n + 5) { --_i: 4; }
+  }
+
+  /* A section that is read sideways. It needs tabindex="0", role="region" and a name, so the arrow keys move it. */
+  .rl-hscroll { display: grid; grid-auto-flow: column; grid-auto-columns: min(86cqi, var(--rl-hscroll-item, 34rem)); gap: var(--rl-space-6); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 0 0 var(--rl-space-4); margin: 0; list-style: none; }
+  .rl-hscroll > * { min-inline-size: 0; scroll-snap-align: start; }
+
+  /* A case study: cover, facts, pictures and the next project. */
+  .rl-case { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-12); }
+  .rl-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: var(--rl-space-4) var(--rl-space-6); margin: 0; padding-block: var(--rl-space-6); border-block: var(--rl-edge-thin) solid var(--rl-line); }
+  .rl-facts dt { color: var(--rl-ink-soft); font-size: var(--rl-text-sm); }
+  .rl-facts dd { margin: 0; font-weight: var(--rl-weight-strong); }
+  .rl-case-gallery { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--rl-space-4); margin: 0; padding: 0; list-style: none; }
+  @container (min-width: 40rem) { .rl-case-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rl-case-gallery > :nth-child(3n + 1) { grid-column: 1 / -1; } }
+  .rl-case-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--rl-space-3); padding-block: var(--rl-space-8); border-block-start: var(--rl-edge-base) solid var(--rl-ink); color: var(--rl-ink); font-family: var(--rl-font-heading); font-size: var(--rl-text-section); font-weight: var(--rl-weight-heavy); line-height: 1.1; text-decoration: none; }
+  .rl-case-next:hover { text-decoration: underline; }
+}
+@keyframes rl-marquee { from { transform: rotate(var(--_tilt, 0deg)); } to { transform: rotate(var(--_tilt, 0deg)) translateX(var(--_end, -50%)); } }

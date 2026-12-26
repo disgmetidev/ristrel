@@ -1,0 +1,64 @@
+{
+  "modules": [
+    {
+      "name": "index",
+      "raw": 14831,
+      "gzip": 5152
+    },
+    {
+      "name": "motion",
+      "raw": 5003,
+      "gzip": 2241
+    },
+    {
+      "name": "apps",
+      "raw": 32031,
+      "gzip": 11162
+    },
+    {
+      "name": "command",
+      "raw": 4200,
+      "gzip": 1890
+    },
+    {
+      "name": "combobox",
+      "raw": 6164,
+      "gzip": 2621
+    },
+    {
+      "name": "datepicker",
+      "raw": 5413,
+      "gzip": 2580
+    },
+    {
+      "name": "datagrid",
+      "raw": 6628,
+      "gzip": 2938
+    },
+    {
+      "name": "kanban",
+      "raw": 4651,
+      "gzip": 2114
+    },
+    {
+      "name": "tree",
+      "raw": 3728,
+      "gzip": 1715
+    },
+    {
+      "name": "splitpane",
+      "raw": 2443,
+      "gzip": 1152
+    },
+    {
+      "name": "stepper",
+      "raw": 3294,
+      "gzip": 1489
+    },
+    {
+      "name": "toastqueue",
+      "raw": 2252,
+      "gzip": 1159
+    }
+  ]
+}

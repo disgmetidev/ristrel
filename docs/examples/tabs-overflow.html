@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs that scroll</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Tabs that scroll</h1>
+  <ul class="rl-row" data-rl-tabs data-rl-overflow="scroll" aria-label="Months"><li><a class="rl-button" href="#m0">January</a></li><li><a class="rl-button" href="#m1">February</a></li><li><a class="rl-button" href="#m2">March</a></li><li><a class="rl-button" href="#m3">April</a></li><li><a class="rl-button" href="#m4">May</a></li><li><a class="rl-button" href="#m5">June</a></li><li><a class="rl-button" href="#m6">July</a></li><li><a class="rl-button" href="#m7">August</a></li><li><a class="rl-button" href="#m8">September</a></li><li><a class="rl-button" href="#m9">October</a></li><li><a class="rl-button" href="#m10">November</a></li><li><a class="rl-button" href="#m11">December</a></li></ul>
+  <section id="m0"><h2>January</h2><p>What happened in January.</p></section>
+  <section id="m1"><h2>February</h2><p>What happened in February.</p></section>
+  <section id="m2"><h2>March</h2><p>What happened in March.</p></section>
+  <section id="m3"><h2>April</h2><p>What happened in April.</p></section>
+  <section id="m4"><h2>May</h2><p>What happened in May.</p></section>
+  <section id="m5"><h2>June</h2><p>What happened in June.</p></section>
+  <section id="m6"><h2>July</h2><p>What happened in July.</p></section>
+  <section id="m7"><h2>August</h2><p>What happened in August.</p></section>
+  <section id="m8"><h2>September</h2><p>What happened in September.</p></section>
+  <section id="m9"><h2>October</h2><p>What happened in October.</p></section>
+  <section id="m10"><h2>November</h2><p>What happened in November.</p></section>
+  <section id="m11"><h2>December</h2><p>What happened in December.</p></section>
+</main>
+<script type="module">
+  import { init } from '../../packages/ristrel/behavior/index.js';
+
+  init(document);
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@
     .rl-media[data-rl-scrim="side"]:dir(rtl)::after { background: linear-gradient(to left, var(--_scrim) 55%, rgb(0 0 0 / 0) 90%); }
     .rl-media[data-rl-scrim="side"] > .rl-overlay > * { max-inline-size: 30rem; }
   }
-  .rl-media[data-rl-scrim] > .rl-overlay { color: var(--rl-ink); --rl-accent: var(--rl-on-media-accent, var(--_accent)); --rl-button-fg-selected: var(--_on); }
+  .rl-media[data-rl-scrim] > .rl-overlay { color: var(--rl-ink); --rl-accent: var(--rl-on-media-accent, var(--_accent)); --rl-link-color: var(--rl-accent); --rl-button-fg-selected: var(--_on); }
   @media (forced-colors: active) {
     .rl-media[data-rl-scrim]::after { display: none; }
     .rl-media > .rl-overlay { background: Canvas; color: CanvasText; }

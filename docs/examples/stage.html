@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stage</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main id="main">
+  <section class="rl-band">
+    <div class="rl-stage" data-rl-areas="md:poster">
+      <h1 class="rl-mega" data-rl-area="title" data-rl-layer="2">Tall <br><span class="rl-outline-text">order</span></h1>
+      <div class="rl-ratio" data-rl-area="media" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder for the cover picture"></div></div>
+      <div class="rl-stack" data-rl-area="text">
+        <p>The title is over the picture because both have a place in the same twelve columns.</p>
+      </div>
+      <p data-rl-area="aside" class="rl-muted">Three attributes, no stylesheet of your own.</p>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-tint="4" data-rl-cut="diagonal">
+    <h2>Any cell, by hand</h2>
+    <div class="rl-stage" data-rl-cols="12">
+      <div class="rl-placeholder rl-mask" data-rl-mask="arch" data-rl-span="12 md:4" data-rl-start="md:1" data-rl-row="md:1" role="img" aria-label="Placeholder cut as an arch"></div>
+      <div class="rl-surface" data-rl-span="12 md:5" data-rl-start="md:4" data-rl-row="md:1" data-rl-layer="2" data-rl-offset="down-8"><h3>Second layer</h3><p>It covers the column under it and moves down by one step of the spacing scale.</p></div>
+      <div class="rl-mask" data-rl-mask="ring" data-rl-tint="1" data-rl-span="12 md:3" data-rl-start="md:10" data-rl-row="md:1" aria-hidden="true"></div>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-cut="curve" data-rl-fill="accent">
+    <p class="rl-mega" data-rl-fit="9">Full width</p>
+    <p>The number in <code>data-rl-fit</code> is the characters of the longest line.</p>
+  </section>
+  <section class="rl-band" data-rl-cut="teeth" data-rl-fill="plane">
+    <h2>Shapes</h2>
+    <div class="rl-grid" data-rl-cols="2 md:5">
+      <div class="rl-placeholder rl-mask" role="img" aria-label="Placeholder cut as a circle"></div>
+      <div class="rl-placeholder rl-mask" data-rl-mask="arch" role="img" aria-label="Placeholder cut as an arch"></div>
+      <div class="rl-placeholder rl-mask" data-rl-mask="blob" role="img" aria-label="Placeholder cut as an uneven round shape"></div>
+      <div class="rl-placeholder rl-mask" data-rl-mask="pill" role="img" aria-label="Placeholder cut as a pill"></div>
+      <div class="rl-placeholder rl-mask" data-rl-mask="ring" role="img" aria-label="Placeholder cut as a ring"></div>
+    </div>
+  </section>
+  <section class="rl-band">
+    <h2>Bento</h2>
+    <ul class="rl-bento">
+      <li data-rl-cell="large" data-rl-tint="1"><div class="rl-mask" data-rl-tint="4" aria-hidden="true"></div><h3>Large</h3><p>Two rows.</p></li>
+      <li data-rl-cell="wide" data-rl-tint="2"><h3>Wide</h3><p>Four of twelve columns.</p></li>
+      <li data-rl-cell="small"><h3>Small</h3><p>Three.</p></li>
+      <li data-rl-cell="small"><h3>Small</h3><p>Three.</p></li>
+      <li data-rl-cell="wide" data-rl-tint="3"><h3>Wide</h3><p>Four.</p></li>
+      <li data-rl-cell="full"><h3>Full</h3><p>The whole line.</p></li>
+    </ul>
+  </section>
+  <section class="rl-band" data-rl-fill="plane">
+    <h2 id="sideways">Sideways</h2>
+    <div class="rl-hscroll" role="region" aria-labelledby="sideways" tabindex="0">
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder one"></div></div><div class="rl-stack"><h3>One</h3><p>Scroll, or use the arrow keys.</p></div></article>
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder two"></div></div><div class="rl-stack"><h3>Two</h3><p>The next one is always in sight.</p></div></article>
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder three"></div></div><div class="rl-stack"><h3>Three</h3><p>It stops at the start of an item.</p></div></article>
+    </div>
+  </section>
+  <section class="rl-band">
+    <h2>Stacked cards</h2>
+    <ol class="rl-stack-cards">
+      <li class="rl-surface" data-rl-tint="1"><h3>First</h3><p>Stays while the second one comes over it.</p></li>
+      <li class="rl-surface" data-rl-tint="2"><h3>Second</h3><p>A little lower than the first.</p></li>
+      <li class="rl-surface" data-rl-tint="3"><h3>Third</h3><p>With the keyboard in one of them, they are a plain list.</p></li>
+    </ol>
+  </section>
+  <section class="rl-band" data-rl-fill="plane">
+    <h2>Masonry</h2>
+    <ul class="rl-masonry">
+      <li><div class="rl-ratio" data-rl-ratio="3x4"><div class="rl-placeholder" role="img" aria-label="Placeholder, upright"></div></div></li>
+      <li><div class="rl-ratio" data-rl-ratio="3x2"><div class="rl-placeholder" role="img" aria-label="Placeholder, wide"></div></div></li>
+      <li><div class="rl-ratio" data-rl-ratio="1x1"><div class="rl-placeholder" role="img" aria-label="Placeholder, square"></div></div></li>
+      <li><div class="rl-ratio" data-rl-ratio="4x5"><div class="rl-placeholder" role="img" aria-label="Placeholder, nearly square"></div></div></li>
+      <li><div class="rl-ratio" data-rl-ratio="2x1"><div class="rl-placeholder" role="img" aria-label="Placeholder, very wide"></div></div></li>
+      <li><div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder, a little wide"></div></div></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

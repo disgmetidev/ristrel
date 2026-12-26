@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-rl-look="brutalist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low Tide, a case study: studio recipe</title>
+  <meta name="description" content="A case study of the studio recipe: the cover, the facts of the job, a picture that stays while the text passes, a gallery and a link to the next project.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#idea">Skip to the idea</a>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="studio.html">Corner Shop</a>
+  <nav class="rl-nav" id="menu" popover data-rl-side="end" data-rl-spy aria-label="Main">
+    <button class="rl-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu"></button>
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="true">Low Tide</a></li>
+      <li><a href="#idea">The idea</a></li>
+      <li><a href="#pictures">Pictures</a></li>
+      <li><a href="#after">After</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="studio.html#contact">Write to us</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+
+<main class="rl-band" data-rl-size="small" id="top">
+  <article class="rl-case" data-rl-sample>
+    <header class="rl-stack">
+      <nav aria-label="Breadcrumb"><ol class="rl-row rl-trail"><li><a href="studio.html">Studio</a></li><li><a href="studio.html#work">Work</a></li><li><a href="#top" aria-current="page">Low Tide</a></li></ol></nav>
+      <h1 class="rl-mega">Low Tide</h1>
+      <p class="rl-lead">Headphones for people who live beside something loud.</p>
+    </header>
+    <div class="rl-ratio" data-rl-ratio="21x9" data-rl-bleed><img src="../photos/agency-sound.webp" srcset="../photos/agency-sound-640.webp 640w, ../photos/agency-sound.webp 1200w" sizes="100vw" width="1200" height="800" alt="Black headphones on a ledge in front of painted bricks" fetchpriority="high"></div>
+    <dl class="rl-facts">
+      <div><dt>Client</dt><dd>Low Tide Audio</dd></div>
+      <div><dt>Year</dt><dd>2026</dd></div>
+      <div><dt>Work</dt><dd>Name, box, website</dd></div>
+      <div><dt>Time</dt><dd>Eleven weeks</dd></div>
+    </dl>
+    <section class="rl-stack" id="idea" aria-labelledby="idea-title">
+      <h2 id="idea-title">The idea</h2>
+      <div class="rl-scene">
+        <div data-rl-motion="pin"><div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for the open box, seen from above"></div></div></div>
+        <ol class="rl-scene-steps">
+          <li class="rl-stack"><h3>A box that is quiet to open</h3><p>The old one had tape, foam and a plastic tray. The new one is a single sheet of card that folds, and it does not squeak.</p></li>
+          <li class="rl-stack"><h3>A name you can say on the phone</h3><p>The first name was seven letters without a vowel. Low Tide is what the street sounds like at five in the morning.</p></li>
+          <li class="rl-stack"><h3>One color for each model</h3><p>The shop puts the boxes in a line, and the color tells them apart from the door.</p></li>
+        </ol>
+      </div>
+    </section>
+    <section class="rl-stack" id="pictures" aria-labelledby="pictures-title">
+      <h2 id="pictures-title">Pictures</h2>
+      <div class="rl-case-gallery">
+        <div class="rl-ratio" data-rl-ratio="2x1"><img src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 48rem) 50vw, 100vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint, where the colors were tested" loading="lazy"></div>
+        <div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for the three boxes in a line"></div></div>
+        <div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for the folded card, flat"></div></div>
+      </div>
+    </section>
+    <section class="rl-stack" id="after" aria-labelledby="after-title">
+      <h2 id="after-title">After</h2>
+      <blockquote class="rl-lead"><p>People keep the box. We did not ask them to.</p><footer>Marta Leal, Low Tide</footer></blockquote>
+    </section>
+    <a class="rl-case-next" href="studio.html#work"><span>Next project</span><strong>Copper Row</strong></a>
+  </article>
+</main>
+<footer class="rl-band" data-rl-size="tight" data-rl-sample>
+  <div class="rl-row" data-rl-justify="between">
+    <p><strong class="rl-brand">Corner Shop</strong> <span class="rl-muted">Two streets from the port</span></p>
+    <nav aria-label="Footer"><ul class="rl-row rl-gap-6"><li><a href="#">Instagram</a></li><li><a href="#">Prices</a></li><li><a href="#">Privacy</a></li></ul></nav>
+  </div>
+</footer>
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+  init();
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

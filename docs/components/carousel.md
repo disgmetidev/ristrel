@@ -32,6 +32,8 @@ The dot of the first slide in view has `aria-current="true"`. A button at the en
 
 ## Properties
 
+Methods, on the carousel: `select(index)`, `next()` and `previous()`.
+
 Set on any ancestor: `--rl-carousel-*`. Defaults and effects in [VARIABLES.md](../VARIABLES.md).
 
 ## Tokens

@@ -22,13 +22,25 @@ Write the `width` and `height` attributes with the real size of the file. The br
 
 To crop an image to a shape, put it in `rl-ratio`. See [Ratio](helpers-ratio.md). To change how a picture fills a box of its own, use the [Object fit](utilities-object-fit.md) utilities.
 
+## A picture that does not exist yet
+
+`rl-placeholder` draws a quiet block with the colors of the look. It has no height of its own: put it in a box that has one, such as `rl-ratio`, `rl-media`, `rl-mask` or the picture side of an `rl-split`. Give it `role="img"` and an `aria-label` with what the picture will show, and change it for the `img` when you have the file.
+
+```html
+<div class="rl-ratio" data-rl-ratio="3x2">
+  <div class="rl-placeholder" role="img" aria-label="Placeholder for the workshop, seen from the door"></div>
+</div>
+```
+
+`--rl-placeholder-tint` is how much of the accent it takes. It is in `ristrel-patterns.min.css`.
+
 ## Alternative text
 
 Every `img` has an `alt`. Describe what the picture adds to the page. An empty `alt=""` tells assistive technology that the picture is decoration.
 
 ## Limits
 
-There is no styling for `picture`, for the sources of `picture` or for image galleries. `svg` is not resized by the base styles; give it a size of its own.
+There is no styling for `picture` or for its sources. For a gallery see `rl-masonry` and `rl-bento` in [Stage](stage.md). `svg` is not resized by the base styles; give it a size of its own.
 
 ## Related
 

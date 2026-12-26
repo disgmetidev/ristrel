@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Board</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Board</h1>
+  <div class="rl-kanban" role="group" aria-label="Tasks of the week" tabindex="0">
+    <section class="rl-kanban-column" id="todo" aria-labelledby="todo-title">
+      <h2 id="todo-title">To do <span class="rl-kanban-count"></span></h2>
+      <ul>
+        <li id="t1"><strong>Write the brief</strong><span class="rl-muted">For the bakery</span></li>
+        <li id="t2"><strong>Order the paper</strong><span class="rl-muted">Two sizes</span></li>
+        <li id="t3"><strong>Call the printer</strong><span class="rl-muted">Before Friday</span></li>
+      </ul>
+    </section>
+    <section class="rl-kanban-column" id="doing" aria-labelledby="doing-title">
+      <h2 id="doing-title">Doing <span class="rl-kanban-count"></span></h2>
+      <ul>
+        <li id="t4"><strong>Draw the labels</strong><span class="rl-muted">Twelve of them</span></li>
+      </ul>
+    </section>
+    <section class="rl-kanban-column" id="done" aria-labelledby="done-title">
+      <h2 id="done-title">Done <span class="rl-kanban-count"></span></h2>
+      <ul>
+        <li id="t5"><strong>Choose the typeface</strong><span class="rl-muted">Approved</span></li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script type="module">
+  import { initApps } from '../../packages/ristrel/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

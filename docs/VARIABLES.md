@@ -5,10 +5,10 @@ The number of properties does not measure quality.
 
 | Level | Count | How to set it |
 |---|---:|---|
-| Primitive: palette and scales | 55 | On `:root` |
+| Primitive: palette and scales | 62 | On `:root` |
 | Semantic: roles shared by components | 30 | Base colors on `:root`; the rest on any element |
-| Component: one component, one state | 424 | On any element; applies to its subtree |
-| Total | 509 | |
+| Component: one component, one state | 446 | On any element; applies to its subtree |
+| Total | 538 | |
 
 Semantic and component hooks are not declared by the library, so a value set on an ancestor reaches the
 component. Properties that start with `--_` are private.
@@ -72,6 +72,13 @@ component. Properties that start with `--_` are private.
 | `--rl-shadow-3` | `0 28px 56px -20px color-mix(in srgb, var(--rl-shade) 45%, transparent)` | Shadow of data-rl-elevation="3": a floating panel |
 | `--rl-text-section` | `clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem)` | Size of the title of a band or a split |
 | `--rl-gutter` | `clamp(var(--rl-space-4), min(8cqi - var(--rl-space-6), var(--rl-space-8) - (100cqi - var(--rl-measure-page)) / 2), var(--rl-space-8))` | Side margin of a page, a band, a header and a split: 1rem on a phone, up to 2rem by the width of the container |
+| `--rl-font-display` | `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif` | Face of titles, very large type and marquees; --rl-font-heading takes it |
+| `--rl-font-mono` | `ui-monospace, 'SF Mono', Consolas, Menlo, monospace` | Face of code and keys; --rl-font-code takes it |
+| `--rl-tint-1` | `#ff8f70` | First fill for shapes and blocks |
+| `--rl-tint-2` | `#b9a4ff` | Second fill for shapes and blocks |
+| `--rl-tint-3` | `#4fd1a1` | Third fill for shapes and blocks |
+| `--rl-tint-4` | `#ffd23f` | Fourth fill for shapes and blocks |
+| `--rl-on-tint` | `#101014` | Text on any of the four fills |
 
 ## Semantic
 
@@ -206,7 +213,7 @@ component. Properties that start with `--_` are private.
 | `--rl-choice-height` | `var(--rl-control-small)` | Smallest choice row |
 | `--rl-choice-size` | `1.25rem` | Checkbox and radio size |
 | `--rl-dialog-width` | `22rem` | Widest dialog |
-| `--rl-dialog-padding` | `var(--rl-space-6)` | Dialog padding |
+| `--rl-dialog-padding` | `0` | Dialog padding |
 | `--rl-dialog-fg` | `var(--rl-text-color, var(--rl-ink))` | Dialog text |
 | `--rl-dialog-bg` | `var(--rl-raised-bg, var(--rl-raised-2))` | Dialog fill |
 | `--rl-dialog-border-width` | `var(--rl-edge-thin)` | Dialog outline width |
@@ -376,7 +383,7 @@ component. Properties that start with `--_` are private.
 | `--rl-quote-size` | `var(--rl-text-lead)` | Font size of an rl-quote; default is the lead size |
 | `--rl-rule-width` | `var(--rl-edge-thin)` | Thickness of an rl-rule; default is the thin edge |
 | `--rl-rule-color` | `var(--rl-line)` | Color of an rl-rule; default is the line color |
-| `--rl-avatar-size` | `var(--_step, var(--rl-control-large))` | Width and height of an rl-avatar; default is the large control size, 3rem |
+| `--rl-avatar-size` | `2.25rem` | Width and height of an rl-avatar; default is the large control size, 3rem |
 | `--rl-avatar-bg` | `var(--rl-plane)` | Background of an rl-avatar, seen behind initials; default is the plane color |
 | `--rl-header-layer` | `10` | Stacking order of the sticky header |
 | `--rl-header-gap` | `var(--rl-space-4)` | Space between brand, navigation and actions of the header |
@@ -536,3 +543,25 @@ component. Properties that start with `--_` are private.
 | `--rl-hover-lift` | `-0.25rem` | How far a block with data-rl-hover="lift" moves; negative is up |
 | `--rl-hover-grow` | `1.03` | Scale of a block with data-rl-hover="grow" under the pointer |
 | `--rl-enter-duration` | `500ms` | Time of the entry of a block with data-rl-enter |
+| `--rl-cut-size` | `clamp(2.5rem, 8vw, 8rem)` | Height of the cut at the foot of a band |
+| `--rl-mega-size` | `clamp(3.25rem, 17cqi, 17rem)` | Size of very large type without data-rl-fit |
+| `--rl-mega-weight` | `800` | Weight of very large type |
+| `--rl-mega-leading` | `0.86` | Line height of very large type |
+| `--rl-mega-tracking` | `-0.05em` | Space between the letters of very large type |
+| `--rl-mega-ratio` | `0.6` | Width of one character of the face in em, for data-rl-fit; a condensed face takes less |
+| `--rl-outline-width` | `max(1.5px, 0.015em)` | Width of the line of outlined text |
+| `--rl-marquee-duration` | `30s` | Time of one turn of a marquee |
+| `--rl-bento-row` | `15rem` | Least height of a row of a bento |
+| `--rl-masonry-column` | `16rem` | Least width of a column of a masonry |
+| `--rl-stack-card-height` | `55svh` | Least height of a stacked card |
+| `--rl-hscroll-item` | `34rem` | Width of an item of a sideways section |
+| `--rl-pin-top` | `var(--rl-space-6)` | Distance from the top of the window where a pinned block stays |
+| `--rl-scene-step` | `70svh` | Least height of each step of a scene |
+| `--rl-sequence-step` | `180ms` | Time between two steps of a sequence |
+| `--rl-parallax-step` | `1.5rem` | Distance of one level of depth of a parallax |
+| `--rl-range-fill` | `var(--rl-accent)` | Track of a slider up to the handle, with data-rl-filled |
+| `--rl-grid-height` | `32rem` | Height at which a data table starts to scroll under its header |
+| `--rl-kanban-column` | `13rem` | Least width of a column of a board |
+| `--rl-kanban-height` | `24rem` | Least height of a column of a board |
+| `--rl-split-pane-size` | `17rem` | Width of the first pane before it is moved |
+| `--rl-split-pane-height` | `30rem` | Height of a split pane |

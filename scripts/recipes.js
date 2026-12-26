@@ -20,6 +20,13 @@ export const KINDS = {
   'courses.html': 'Online courses: a catalog, lessons with a progress bar, plans',
   'conference.html': 'A conference or event: a schedule in tabs, a venue, tickets and registration',
   'settings.html': 'Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog',
+  'studio.html': 'A design studio with its own identity: very large type over shapes, a cut band, projects in a bento, work read sideways, stacked cards',
+  'studio-case.html': 'A case study: a cover, the facts of the job, a pinned picture, a gallery and the next project',
+  'kinetic.html': 'An event or a launch told with type: letters that enter one by one, lines that cross with the scroll, a marquee with its pause',
+  'scrollstory.html': 'A story read by scrolling: parallax, a pinned picture and a bar of reading progress',
+  'taskboard.html': 'A task manager: a board of cards, a command palette and a panel that can be resized',
+  'inbox.html': 'An inbox or a list of orders: folders in a tree, a data table with filters and pages, a searchable list of people',
+  'booking-admin.html': 'The office side of a booking site: a calendar, a table of bookings and a form in steps',
 };
 
 export function recipeList() {

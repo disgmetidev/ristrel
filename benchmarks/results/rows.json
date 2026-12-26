@@ -1,0 +1,166 @@
+{
+  "browser": "Edge 159.0.4402.78",
+  "processor": "AMD Ryzen 9 5900XT 16-Core Processor",
+  "results": [
+    {
+      "rate": 1,
+      "pages": false,
+      "count": 500,
+      "start": 16,
+      "sort": 25,
+      "filter": 10
+    },
+    {
+      "rate": 1,
+      "pages": false,
+      "count": 1000,
+      "start": 20,
+      "sort": 50,
+      "filter": 19
+    },
+    {
+      "rate": 1,
+      "pages": false,
+      "count": 2000,
+      "start": 37,
+      "sort": 118,
+      "filter": 39
+    },
+    {
+      "rate": 1,
+      "pages": false,
+      "count": 5000,
+      "start": 97,
+      "sort": 424,
+      "filter": 153
+    },
+    {
+      "rate": 1,
+      "pages": false,
+      "count": 10000,
+      "start": 189,
+      "sort": 1289,
+      "filter": 494
+    },
+    {
+      "rate": 1,
+      "pages": true,
+      "count": 500,
+      "start": 10,
+      "sort": 7,
+      "filter": 5
+    },
+    {
+      "rate": 1,
+      "pages": true,
+      "count": 1000,
+      "start": 17,
+      "sort": 15,
+      "filter": 7
+    },
+    {
+      "rate": 1,
+      "pages": true,
+      "count": 2000,
+      "start": 42,
+      "sort": 41,
+      "filter": 9
+    },
+    {
+      "rate": 1,
+      "pages": true,
+      "count": 5000,
+      "start": 176,
+      "sort": 215,
+      "filter": 21
+    },
+    {
+      "rate": 1,
+      "pages": true,
+      "count": 10000,
+      "start": 607,
+      "sort": 959,
+      "filter": 45
+    },
+    {
+      "rate": 4,
+      "pages": false,
+      "count": 500,
+      "start": 60,
+      "sort": 150,
+      "filter": 55
+    },
+    {
+      "rate": 4,
+      "pages": false,
+      "count": 1000,
+      "start": 107,
+      "sort": 297,
+      "filter": 111
+    },
+    {
+      "rate": 4,
+      "pages": false,
+      "count": 2000,
+      "start": 216,
+      "sort": 719,
+      "filter": 223
+    },
+    {
+      "rate": 4,
+      "pages": false,
+      "count": 5000,
+      "start": 527,
+      "sort": 2573,
+      "filter": 853
+    },
+    {
+      "rate": 4,
+      "pages": false,
+      "count": 10000,
+      "start": 1228,
+      "sort": 7026,
+      "filter": 2758
+    },
+    {
+      "rate": 4,
+      "pages": true,
+      "count": 500,
+      "start": 37,
+      "sort": 43,
+      "filter": 27
+    },
+    {
+      "rate": 4,
+      "pages": true,
+      "count": 1000,
+      "start": 81,
+      "sort": 83,
+      "filter": 39
+    },
+    {
+      "rate": 4,
+      "pages": true,
+      "count": 2000,
+      "start": 227,
+      "sort": 243,
+      "filter": 54
+    },
+    {
+      "rate": 4,
+      "pages": true,
+      "count": 5000,
+      "start": 967,
+      "sort": 1302,
+      "filter": 125
+    },
+    {
+      "rate": 4,
+      "pages": true,
+      "count": 10000,
+      "start": 3295,
+      "sort": 5081,
+      "filter": 233
+    }
+  ]
+}

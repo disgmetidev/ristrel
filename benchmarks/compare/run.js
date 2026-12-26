@@ -5,6 +5,7 @@ import { gzipSync, brotliCompressSync, constants } from 'node:zlib';
 import { chromium } from 'playwright-core';
 import { serve } from '../../scripts/serve.js';
 import { buildSubsets, candidateCosts } from './subset.js';
+import { moduleWeights } from './modules.js';
 import { properties } from '../../scripts/variables.js';
 
 const require = createRequire(import.meta.url);
@@ -46,6 +47,7 @@ libraries.bootstrapSubset = {
 
 // The subset page is the full page with the two asset URLs swapped, so the markup cannot differ.
 await buildSubsets();
+await moduleWeights();
 writeFileSync(new URL(libraries.bootstrapSubset.page, repo), text(libraries.bootstrap.page)
   .replace('../../node_modules/bootstrap/dist/css/bootstrap.min.css', 'bootstrap-subset.css')
   .replace('../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', 'bootstrap-subset.js'));

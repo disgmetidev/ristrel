@@ -35,6 +35,7 @@ export function markdown(source, link = (href) => href, shift = 0, code = codeBl
   const headings = [];
   let heading = 'Table';
   let tables = 0;
+  const blocks = new Map();
   const id = (text) => {
     const base = slug(text);
     const n = ids.get(base) ?? 0;
@@ -51,7 +52,11 @@ export function markdown(source, link = (href) => href, shift = 0, code = codeBl
       const language = line.slice(3).trim();
       for (i += 1; i < lines.length && !lines[i].startsWith('```'); i += 1) body.push(lines[i]);
       i += 1;
-      out.push(code(body.join('\n'), code === codeBlock ? `Code, ${heading}` : heading, language));
+      // Two blocks under one title need two names: each one is a region of the page.
+      const n = (blocks.get(heading) ?? 0) + 1;
+      blocks.set(heading, n);
+      const name = n > 1 ? `${heading}, ${n}` : heading;
+      out.push(code(body.join('\n'), code === codeBlock ? `Code, ${name}` : name, language));
       continue;
     }
     const title = line.match(/^(#{1,4}) (.+)$/);

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scroll motion</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<div data-rl-motion="progress" aria-hidden="true"></div>
+<main id="main">
+  <section class="rl-band rl-sequence">
+    <h1 class="rl-mega" data-rl-step="1">Scroll</h1>
+    <p class="rl-lead" data-rl-step="2">This scene enters in the order of its steps.</p>
+    <p data-rl-step="3"><a class="rl-button" data-rl-emphasis="solid" href="#presets">See the presets</a></p>
+  </section>
+  <section class="rl-band" data-rl-fill="plane" id="presets">
+    <h2>Presets</h2>
+    <div class="rl-grid" data-rl-cols="1 sm:2 lg:3">
+      <div class="rl-surface" data-rl-motion="fade"><h3>Fade</h3><p>Only its opacity.</p></div>
+      <div class="rl-surface" data-rl-motion="rise" data-rl-delay="1"><h3>Rise</h3><p>From below.</p></div>
+      <div class="rl-surface" data-rl-motion="scale" data-rl-delay="2"><h3>Scale</h3><p>From a little smaller.</p></div>
+      <div class="rl-surface" data-rl-motion="clip"><h3>Clip</h3><p>Uncovered from the top.</p></div>
+      <div class="rl-surface" data-rl-motion="slide-left"><h3>Slide left</h3><p>Towards the left.</p></div>
+      <div class="rl-surface" data-rl-motion="slide-right"><h3>Slide right</h3><p>Towards the right.</p></div>
+    </div>
+  </section>
+  <section class="rl-band">
+    <h2>Stagger</h2>
+    <ul class="rl-grid" data-rl-cols="1 sm:2 lg:4" data-rl-stagger="rise">
+      <li class="rl-surface"><h3>One</h3></li><li class="rl-surface"><h3>Two</h3></li><li class="rl-surface"><h3>Three</h3></li><li class="rl-surface"><h3>Four</h3></li>
+    </ul>
+  </section>
+  <section class="rl-band" data-rl-fill="plane">
+    <h2>Pin</h2>
+    <div class="rl-scene">
+      <div data-rl-motion="pin"><div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder that stays while the text passes"></div></div></div>
+      <ol class="rl-scene-steps">
+        <li class="rl-stack"><h3>First</h3><p>The picture stays in its place.</p></li>
+        <li class="rl-stack"><h3>Second</h3><p>The text moves with the page.</p></li>
+        <li class="rl-stack"><h3>Third</h3><p>When the text ends, the picture leaves with it.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="rl-band">
+    <h2>Parallax</h2>
+    <div class="rl-stage" data-rl-areas="split">
+      <div class="rl-ratio" data-rl-area="media" data-rl-ratio="3x2" data-rl-motion="parallax" data-rl-depth="3"><div class="rl-placeholder" role="img" aria-label="Placeholder that moves slower than the page"></div></div>
+      <div class="rl-surface" data-rl-area="title" data-rl-layer="2"><h3>Depth 1 to 5</h3><p>A higher number moves more.</p></div>
+    </div>
+  </section>
+  <section class="rl-band" data-rl-fill="plane"><h2>The end</h2><p>Every block is whole before the page ends.</p></section>
+</main>
+</body>
+</html>

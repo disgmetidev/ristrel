@@ -20,7 +20,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -34,7 +34,7 @@ The snippet `rl-starter` inserts this page, with the version of the package the 
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -77,12 +77,16 @@ Type `rl:` in an HTML-like file (the languages of the `ristrel.languages` settin
 
 | For | Snippets |
 |---|---|
-| A page | `rl-starter`, `rl:page`, `rl:header`, `rl:hero`, `rl:band`, `rl:split`, `rl:footer`, `rl:skip` |
+| A whole page | `rl:recipe-studio`, `rl:recipe-kinetic`, `rl:recipe-scrollstory`, `rl:recipe-taskboard`, `rl:recipe-inbox`, `rl:recipe-booking-admin` |
+| Parts of a page | `rl-starter`, `rl:page`, `rl:header`, `rl:hero`, `rl:band`, `rl:split`, `rl:footer`, `rl:skip` |
 | Layout | `rl:columns`, `rl:span`, `rl:grid`, `rl:sidebar`, `rl:ratio` |
 | Forms | `rl:form`, `rl:field`, `rl:choice`, `rl:switch`, `rl:group`, `rl:float` |
 | Over the page | `rl:modal`, `rl:side-panel`, `rl:dialog`, `rl:menu`, `rl:popover`, `rl:tooltip`, `rl:toast` |
 | Content | `rl:card`, `rl:plan`, `rl:table`, `rl:carousel`, `rl:accordion`, `rl:tabs`, `rl:code`, `rl:empty`, `rl:notice` |
 | Places and progress | `rl:trail`, `rl:pagination`, `rl:steps`, `rl:progress`, `rl:spy`, `rl:toggle` |
+| Studio and portfolio | `rl:stage`, `rl:stage-cells`, `rl:mega`, `rl:cut`, `rl:mask`, `rl:marquee`, `rl:bento`, `rl:masonry`, `rl:stack-cards`, `rl:hscroll`, `rl:case` |
+| Motion | `rl:motion`, `rl:scene`, `rl:sequence`, `rl:read-line`, `rl:split-text` |
+| Application | `rl:command`, `rl:combobox`, `rl:multiselect`, `rl:datepicker`, `rl:date-range`, `rl:data-table`, `rl:kanban`, `rl:tree`, `rl:split-pane`, `rl:stepper`, `rl:toast-queue`, `rl:apps` |
 | Controls | `rl:button`, `rl:button-group`, `rl:icon`, `rl:icon-inline`, `rl:icon-named`, `rl:icon-module`, `rl:icon-button`, `rl:stretch`, `rl:behavior` |
 
 They come first in the list, ahead of Emmet abbreviations. Each snippet is checked against the package by the tests of this extension, so it uses only names that exist.

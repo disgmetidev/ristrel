@@ -1,11 +1,11 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.10.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.11.0.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
 ```
 
 ## A complete page
@@ -19,7 +19,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -44,7 +44,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
 ## Read first
 
 - [Full vocabulary for AIs](https://disgmetidev.github.io/ristrel/llms-full.txt): every class, attribute, value, custom property and file, with the rules.
-- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 12 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
+- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 19 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
 - [Patterns](https://disgmetidev.github.io/ristrel/components/patterns.html): the header, hero, card, catalog, tiles, toolbar, split, features, footer and placeholder.
 - [Installation](https://disgmetidev.github.io/ristrel/docs/installation.html): the files of the package and how to load them.
 - [Layout guide](https://disgmetidev.github.io/ristrel/docs/layout-guide.html): which piece to use, the widths and breakpoints read from the CSS, and how to adapt a component to its container.
@@ -60,16 +60,23 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 
 - [Halftone: agency recipe](https://disgmetidev.github.io/ristrel/recipes/agency.html): A studio or agency: a hero beside a picture, projects of different sizes, a contact form. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/agency.html
 - [Field Notes: blog recipe](https://disgmetidev.github.io/ristrel/recipes/blog.html): A blog or magazine: a featured article, a list, a reading column. Look `editorial`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/blog.html
+- [Set for Eight: booking admin recipe](https://disgmetidev.github.io/ristrel/recipes/booking-admin.html): The office side of a booking site: a calendar, a table of bookings and a form in steps. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/booking-admin.html
 - [Plain Text 26: conference recipe](https://disgmetidev.github.io/ristrel/recipes/conference.html): A conference or event: a schedule in tabs, a venue, tickets and registration. Look `bold-agency`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/conference.html
 - [Tuesday Table: cooking recipe](https://disgmetidev.github.io/ristrel/recipes/cooking.html): A cooking site: dishes you can filter, a recipe whose quantities follow the servings. Look `playful`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/cooking.html
 - [Handmade School: courses recipe](https://disgmetidev.github.io/ristrel/recipes/courses.html): Online courses: a catalog, lessons with a progress bar, plans. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/courses.html
 - [Beacon: dashboard recipe](https://disgmetidev.github.io/ristrel/recipes/dashboard.html): A dashboard: figures that update, a table, side navigation. Look `dark-security`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/dashboard.html
 - [Pixelpit: game hosting recipe](https://disgmetidev.github.io/ristrel/recipes/hosting.html): Game server hosting: games in a carousel, a price that follows a slider, a status table. Look `dark-dev`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/hosting.html
+- [Counter: inbox recipe](https://disgmetidev.github.io/ristrel/recipes/inbox.html): An inbox or a list of orders: folders in a tree, a data table with filters and pages, a searchable list of people. Look `mono`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/inbox.html
+- [Say It: kinetic type recipe](https://disgmetidev.github.io/ristrel/recipes/kinetic.html): An event or a launch told with type: letters that enter one by one, lines that cross with the scroll, a marquee with its pause. Look `kinetic`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/kinetic.html
 - [The Meridian Post: news recipe](https://disgmetidev.github.io/ristrel/recipes/news.html): A news site: a front page with a lead story, the last hour, sections, a letter to sign up for. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/news.html
 - [Ember: restaurant recipe](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, opening hours, a booking dialog. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
 - [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
+- [One night at the lighthouse: scroll story recipe](https://disgmetidev.github.io/ristrel/recipes/scrollstory.html): A story read by scrolling: parallax, a pinned picture and a bar of reading progress. Look `editorial-mag`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/scrollstory.html
 - [Ledgerline: sign in and settings recipe](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
 - [Northfold: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
+- [Low Tide, a case study: studio recipe](https://disgmetidev.github.io/ristrel/recipes/studio-case.html): A case study: a cover, the facts of the job, a pinned picture, a gallery and the next project. Look `brutalist`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/studio-case.html
+- [Corner Shop: studio recipe](https://disgmetidev.github.io/ristrel/recipes/studio.html): A design studio with its own identity: very large type over shapes, a cut band, projects in a bento, work read sideways, stacked cards. Look `brutalist`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/studio.html
+- [Garden: task board recipe](https://disgmetidev.github.io/ristrel/recipes/taskboard.html): A task manager: a board of cards, a command palette and a panel that can be resized. Look `glass-aurora`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/taskboard.html
 
 ## Examples
 

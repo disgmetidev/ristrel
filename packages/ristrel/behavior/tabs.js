@@ -1,5 +1,5 @@
 // Turns a list of in-page links into a tab list (WAI-ARIA APG tabs, automatic activation).
-import { emit } from './emit.js';
+import { emit, expose } from './emit.js';
 
 let count = 0;
 
@@ -34,6 +34,8 @@ function enhance(list, signal) {
     });
     const changed = byPerson && index !== selected;
     selected = index;
+    // In a list that scrolls sideways the chosen tab is brought into view.
+    if (byPerson) tabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     if (changed) emit(list, 'change', { index, id: panels[index].id });
   }
   const fromHash = tabs.findIndex((tab) => tab.hash === list.ownerDocument.location.hash);
@@ -60,7 +62,11 @@ function enhance(list, signal) {
     tabs[next].focus();
   }, { signal });
 
+  // select(2) or select('panel-id').
+  const undo = expose(list, { select: (which) => { const index = typeof which === 'number' ? which : panels.findIndex((panel) => panel.id === which); if (tabs[index]) select(index, true); } });
+
   return () => {
+    undo();
     list.removeAttribute('role');
     for (const item of items) item.removeAttribute('role');
     for (const tab of tabs) for (const name of ['role', 'aria-controls', 'aria-selected', 'tabindex']) tab.removeAttribute(name);

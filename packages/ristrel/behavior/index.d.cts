@@ -30,12 +30,21 @@ export function initCollapse(root?: Root): () => void;
 export function initDismiss(root?: Root): () => void;
 /** Buttons with `data-rl-theme-toggle`: light or dark, kept for the next page. `rl:change` with `detail.theme`. */
 export function initTheme(root?: Root): () => void;
+/** Adds `show`, `hide` and `toggle` to every popover, details and `data-rl-toggle` region, and `hide` and `toggle` to an `rl-dialog`. */
+export function initMethods(root?: Root): () => void;
 /** Shows a short message that closes by itself after `ms` (4000 by default) or when it is pressed. */
-export function toast(text: string, options?: { ms?: number; tone?: 'ok' | 'warn'; root?: Document }): HTMLElement;
+export function toast(text: string, options?: { ms?: number; tone?: 'ok' | 'warn'; root?: Document }): ToastElement;
 
-/** What the events of the library carry. */
+/** What the events of the library carry. The components of `apps.js` say theirs in `RistrelAppEventMap`. */
 export interface RistrelEventMap {
   'rl:open': CustomEvent<{ kind: 'dialog' | 'popover' | 'details' | 'collapse' }>;
   'rl:close': CustomEvent<{ kind: 'dialog' | 'popover' | 'details' | 'collapse' | 'dismiss'; returnValue?: string }>;
   'rl:change': CustomEvent<{ index?: number; id?: string; theme?: 'light' | 'dark' }>;
 }
+
+/** The methods that `init` puts on the elements. */
+export interface Toggles { show(): void; hide(): void; toggle(): void }
+export interface TabsElement extends HTMLElement { select(tab: number | string): void }
+export interface CarouselElement extends HTMLElement { select(index: number): void; next(): void; previous(): void }
+export interface ThemeButtonElement extends HTMLElement { select(theme: 'light' | 'dark'): void; toggle(): void }
+export interface ToastElement extends HTMLElement { close(): void }

@@ -11,6 +11,8 @@ const COMPONENTS = {
   accordion: 'components/accordion', breadcrumb: 'components/trail', button: 'components/button', code: 'components/code', dialog: 'components/dialog',
   form: 'components/form', navigation: 'base', notice: 'components/notice', popover: 'components/popover',
   progress: 'components/progress', 'helper-classes': 'components/helpers', media: 'base', 'skip-link': 'components/skip', primitives: 'primitives', labels: 'labels', surfaces: 'surfaces', overlay: 'overlay', patterns: 'patterns', themes: 'themes', extras: 'extras', screens: 'screens', navbar: 'interactive', carousel: 'interactive', tooltip: 'interactive', steps: 'interactive', 'button-group': 'interactive', scrollspy: 'screens', motion: 'motion', table: 'components/table', tabs: 'components/tabs',
+  stage: 'stage', marquee: 'stage', 'case-study': 'stage', looks: 'themes', content: 'content', 'scroll-motion': 'motion-scroll', 'motion-module': 'motion-scroll',
+  command: 'apps', combobox: 'apps', datepicker: 'apps', 'data-table': 'apps', kanban: 'apps', tree: 'apps', 'split-pane': 'apps', stepper: 'apps', 'toast-queue': 'apps',
 };
 const APPS = {
   'first-page-1': ['First page, step 1', 'A band with content.', 'band'],
@@ -54,8 +56,9 @@ function resolveLink(from) {
     if (from === 'components' && COMPONENTS[component]) return `${BASE}components/${component}.html`;
     if (pages[name]) return BASE + pages[name];
     if (href.includes('internal/')) return null;
-    // This generator does not build the recipes; the newer one does, and they are on the published site.
+    // This generator does not build the recipes; nor the pages of the later components; the newer one does, and they are on the published site.
     if (href.includes('recipes/')) return `https://disgmetidev.github.io/ristrel/recipes/${name.replace(/^index\.html$/, '')}`;
+    if (/\.md$/.test(name)) return `https://disgmetidev.github.io/ristrel/${href.includes('site/') ? 'docs' : 'components'}/${component}.html`;
     throw new Error(`no page for the link ${href}`);
   };
 }

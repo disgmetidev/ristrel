@@ -8,7 +8,7 @@
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
 </head>
 <body>
 <a class="rl-skip" href="#work">Skip to the work</a>
@@ -31,6 +31,7 @@
 </header>
 
 <main id="top">
+  <!-- data-rl-order moves a block only for the eye. The keyboard and a screen reader keep the order of the markup. -->
   <section class="rl-split" data-rl-order="reverse" aria-labelledby="hero-title" data-rl-sample>
     <img src="../photos/agency-chair.webp" srcset="../photos/agency-chair-640.webp 640w, ../photos/agency-chair.webp 1000w" sizes="(min-width: 48rem) 50vw, 100vw" width="1000" height="1500" alt="A yellow string chair against a pink wall" fetchpriority="high">
     <div class="rl-stack">
@@ -84,7 +85,7 @@
   </div>
 </footer>
 <script type="module">
-  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.10.0/behavior/index.js';
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
   init();
 </script>
 <script type="module" src="simulation.js"></script>

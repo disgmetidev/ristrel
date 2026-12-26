@@ -47,4 +47,4 @@ Nothing changes.
 
 ## Related
 
-[Dialog](dialog.md), [popover](popover.md), [extras](extras.md).
+[Scroll motion](scroll-motion.md) for what follows the scroll, [motion module](motion-module.md), [dialog](dialog.md), [popover](popover.md), [extras](extras.md).

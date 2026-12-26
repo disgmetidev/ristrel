@@ -13,5 +13,6 @@ export function toast(text, { ms = 4000, tone, root = globalThis.document } = {}
   const close = () => { clearTimeout(timer); element.remove(); };
   const timer = setTimeout(close, ms);
   element.addEventListener('click', close);
+  element.close = close;
   return element;
 }

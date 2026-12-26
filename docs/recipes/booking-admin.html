@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-rl-look="playful">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set for Eight: booking admin recipe</title>
+  <meta name="description" content="The office side of a restaurant: a calendar that filters the bookings, a table to sort and search, and a form in three steps that adds a booking to it.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#bookings-title">Skip to the bookings</a>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
+<div class="rl-shell">
+<header class="rl-stack rl-gap-6">
+  <a class="rl-brand" href="#top">Set for Eight</a>
+  <nav class="rl-nav" data-rl-spy aria-label="Main"><ul class="rl-stack"><li><a href="#top" aria-current="true"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M8.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM12.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM16.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM8.5 17.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM12.5 17.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg>Bookings</a></li><li><a href="#new"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M12 13v5M9.5 15.5h5"/></svg>New booking</a></li></ul></nav>
+</header>
+<main class="rl-stack rl-gap-8" id="top" data-sim="app" data-rl-sample>
+  <section class="rl-stack rl-gap-6" aria-labelledby="bookings-title">
+    <div class="rl-row" data-rl-justify="between"><h1 id="bookings-title">Bookings</h1><a class="rl-button" data-rl-emphasis="solid" href="#new"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M12 13v5M9.5 15.5h5"/></svg>New booking</a></div>
+    <div class="rl-grid" data-rl-cols="12">
+      <div class="rl-stack" data-rl-span="12 lg:4">
+        <h2 id="days-title">Days</h2>
+        <div class="rl-datepicker" id="days" data-rl-mode="inline" role="group" aria-labelledby="days-title">
+          <input class="rl-input" type="date" aria-label="From" value="2026-03-12"><input class="rl-input" type="date" aria-label="To" value="2026-03-15">
+        </div>
+        <button class="rl-button" type="button" id="every" data-rl-justify="start">Show every day</button>
+      </div>
+      <div class="rl-stack" data-rl-span="12 lg:8">
+        <div class="rl-field"><label class="rl-label" for="search">Search a name</label><input class="rl-input" type="search" id="search" data-rl-filter-for="bookings"></div>
+        <div class="rl-grid-data" id="bookings">
+          <div role="region" aria-labelledby="caption" tabindex="0">
+            <table class="rl-table">
+              <caption id="caption">Bookings of the chosen days</caption>
+              <thead><tr><th scope="col" data-rl-sort>Name</th><th scope="col" data-rl-sort>Day</th><th scope="col" data-rl-sort>Hour</th><th scope="col" data-rl-sort data-rl-align="end">People</th><th scope="col" data-rl-sort>State</th></tr></thead>
+              <tbody>
+          <tr data-day="2026-03-12"><th scope="row">Vera Molina</th><td><time datetime="2026-03-12">12 March</time></td><td>20:00</td><td data-rl-align="end">4</td><td><span class="rl-chip" data-rl-tone="ok">Confirmed</span></td></tr>
+          <tr data-day="2026-03-12"><th scope="row">Pablo Rey</th><td><time datetime="2026-03-12">12 March</time></td><td>21:30</td><td data-rl-align="end">2</td><td><span class="rl-chip" data-rl-tone="ok">Confirmed</span></td></tr>
+          <tr data-day="2026-03-13"><th scope="row">Clara Nunes</th><td><time datetime="2026-03-13">13 March</time></td><td>20:30</td><td data-rl-align="end">6</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td></tr>
+          <tr data-day="2026-03-14"><th scope="row">Mateo Lang</th><td><time datetime="2026-03-14">14 March</time></td><td>13:00</td><td data-rl-align="end">3</td><td><span class="rl-chip" data-rl-tone="ok">Confirmed</span></td></tr>
+          <tr data-day="2026-03-14"><th scope="row">Julia Ortiz</th><td><time datetime="2026-03-14">14 March</time></td><td>21:00</td><td data-rl-align="end">8</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td></tr>
+          <tr data-day="2026-03-15"><th scope="row">Andres Kim</th><td><time datetime="2026-03-15">15 March</time></td><td>13:30</td><td data-rl-align="end">5</td><td><span class="rl-chip" data-rl-tone="ok">Confirmed</span></td></tr>
+          <tr data-day="2026-03-18"><th scope="row">Rosa Vidal</th><td><time datetime="2026-03-18">18 March</time></td><td>20:00</td><td data-rl-align="end">2</td><td><span class="rl-chip" data-rl-tone="ok">Confirmed</span></td></tr>
+          <tr data-day="2026-03-20"><th scope="row">Leo Grau</th><td><time datetime="2026-03-20">20 March</time></td><td>21:00</td><td data-rl-align="end">4</td><td><span class="rl-chip" data-rl-tone="alert">Cancelled</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p data-rl-when="empty">Nobody has booked those days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rl-surface rl-stack" id="new" aria-labelledby="new-title">
+    <h2 id="new-title">New booking</h2>
+    <form class="rl-stepper" id="booking" action="#">
+      <ol class="rl-steps"><li>When</li><li>Who</li><li>Notes</li></ol>
+      <fieldset class="rl-step"><legend>When</legend>
+        <div class="rl-field"><label class="rl-label" for="day">Day</label><div class="rl-datepicker"><input class="rl-input" id="day" name="day" type="date" min="2026-03-12" required aria-describedby="day-error"></div><span class="rl-error" id="day-error"></span></div>
+        <div class="rl-field"><label class="rl-label" for="hour">Hour</label><input class="rl-input" id="hour" name="hour" type="time" required aria-describedby="hour-error"><span class="rl-error" id="hour-error"></span></div>
+        <div class="rl-field"><label class="rl-label" for="people">People</label><input class="rl-input" id="people" name="people" type="number" min="1" max="12" value="2" required aria-describedby="people-error"><span class="rl-error" id="people-error"></span></div>
+      </fieldset>
+      <fieldset class="rl-step"><legend>Who</legend>
+        <div class="rl-field"><label class="rl-label" for="name">Name</label><input class="rl-input" id="name" name="name" autocomplete="off" required aria-describedby="name-error"><span class="rl-error" id="name-error"></span></div>
+        <div class="rl-field"><label class="rl-label" for="phone">Phone</label><input class="rl-input" id="phone" name="phone" type="tel" autocomplete="off" required aria-describedby="phone-error"><span class="rl-error" id="phone-error"></span></div>
+      </fieldset>
+      <fieldset class="rl-step"><legend>Notes</legend>
+        <div class="rl-field"><label class="rl-label" for="notes">Allergies, a birthday, a chair for a child</label><textarea class="rl-input" id="notes" name="notes" rows="3"></textarea></div>
+      </fieldset>
+      <div class="rl-row">
+        <button class="rl-button" type="button" data-rl-go="prev" hidden>Back</button>
+        <button class="rl-button" type="button" data-rl-emphasis="solid" data-rl-go="next" hidden>Next</button>
+        <button class="rl-button" data-rl-emphasis="solid" type="submit">Add the booking</button>
+      </div>
+    </form>
+  </section>
+</main>
+</div>
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/apps.js';
+
+  // The bookings stay in memory. The calendar chooses the rows; the table sorts and searches them.
+  const by = (id) => document.getElementById(id);
+  const [days, grid, form] = ['days', 'bookings', 'booking'].map(by);
+  const body = grid.querySelector('tbody');
+  const rows = [...body.rows];
+  const [from, to] = days.querySelectorAll('input');
+  let every = false;
+  const show = () => {
+    body.replaceChildren(...rows.filter(({ dataset }) => every || (dataset.day >= from.value && dataset.day <= (to.value || from.value))));
+    grid.refresh();
+  };
+  initApps(document);
+  init();
+  show();
+  const queue = toastQueue();
+  days.addEventListener('rl:change', () => { every = false; show(); });
+  by('every').addEventListener('click', () => { every = true; show(); });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { name, day, hour, people } = Object.fromEntries(new FormData(form));
+    const row = rows[0].cloneNode(true);
+    row.dataset.day = day;
+    row.cells[0].textContent = name;
+    const time = row.querySelector('time');
+    time.dateTime = day;
+    time.textContent = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00Z`));
+    row.cells[2].textContent = hour;
+    row.cells[3].textContent = people;
+    rows.push(row);
+    every = true;
+    show();
+    form.reset();
+    form.select(0);
+    queue.add(`${name} is in the list`, { tone: 'ok' });
+  });
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

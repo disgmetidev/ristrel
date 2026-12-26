@@ -14,6 +14,12 @@ npx @disgmetidev/ristrel utilities src --out src/utilities.css
 
 ## Variants
 
+Every class except the `rl-hide` ones has a form that starts at a width of the window: `rl-sm-*` from 36rem, `rl-md-*` from 48rem and `rl-lg-*` from 64rem. The command writes the ones that your files use; none is in the static file.
+
+```html
+<p class="rl-p-2 rl-md-p-6 rl-lg-align-center">More room on a wide window.</p>
+```
+
 <!-- utilities:start -->
 165 classes in 18 groups. The first column lists every class that sets the property in the second. The last column says whether ristrel-utilities.min.css holds it: 69 classes ship in the file, the CLI writes the others when a project uses them. The rl-hide classes are the only ones that depend on the viewport: they use a media query, not a container, so the same class means the same width everywhere.
 

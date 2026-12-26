@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split pane</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../packages/ristrel/dist/ristrel-all.min.css">
+</head>
+<body>
+<main class="rl-page" id="main">
+  <h1>Split pane</h1>
+  <div class="rl-split-pane">
+    <div class="rl-p-4"><h2>List</h2><p>Drag the line, or move it with the arrow keys. Enter closes this side.</p></div>
+    <div role="separator" aria-label="Width of the list" aria-valuenow="30" aria-valuemin="20" aria-valuemax="70"></div>
+    <div class="rl-p-4"><h2>Detail</h2><p>It takes what is left. On a narrow window one side is under the other and the line is not there.</p></div>
+  </div>
+</main>
+<script type="module">
+  import { initApps } from '../../packages/ristrel/behavior/apps.js';
+
+  initApps(document);
+</script>
+</body>
+</html>

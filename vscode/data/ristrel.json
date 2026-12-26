@@ -1,5 +1,5 @@
 {
- "ristrel": "0.10.0",
+ "ristrel": "0.11.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -45,6 +45,13 @@
    "page": "components/overlay.html"
   },
   {
+   "name": "rl-bento",
+   "kind": "component",
+   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
    "name": "rl-brand",
    "kind": "component",
    "text": "Children: `a.rl-brand`, a `nav.rl-nav`, then a `div.rl-row` of actions.",
@@ -64,6 +71,34 @@
    "text": "`div.rl-button-group[role=\"group\"]` with an `aria-label` and two or more `rl-button`.",
    "title": "Button group",
    "page": "components/button-group.html"
+  },
+  {
+   "name": "rl-calendar",
+   "kind": "component",
+   "text": "The module writes the calendar in an `rl-calendar`: the month in `rl-calendar-title` and the two `rl-calendar-arrow` buttons are in its `rl-calendar-head`.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
+   "name": "rl-calendar-arrow",
+   "kind": "component",
+   "text": "The module writes the calendar in an `rl-calendar`: the month in `rl-calendar-title` and the two `rl-calendar-arrow` buttons are in its `rl-calendar-head`.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
+   "name": "rl-calendar-head",
+   "kind": "component",
+   "text": "The module writes the calendar in an `rl-calendar`: the month in `rl-calendar-title` and the two `rl-calendar-arrow` buttons are in its `rl-calendar-head`.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
+   "name": "rl-calendar-title",
+   "kind": "component",
+   "text": "The module writes the calendar in an `rl-calendar`: the month in `rl-calendar-title` and the two `rl-calendar-arrow` buttons are in its `rl-calendar-head`.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
   },
   {
    "name": "rl-card",
@@ -99,6 +134,27 @@
    "text": "`section.rl-carousel` with an `aria-label` holds a `ul.rl-carousel-track` and an `rl-carousel-bar`.",
    "title": "Carousel",
    "page": "components/carousel.html"
+  },
+  {
+   "name": "rl-case",
+   "kind": "component",
+   "text": "`rl-case` on the `article`.",
+   "title": "Case study",
+   "page": "components/case-study.html"
+  },
+  {
+   "name": "rl-case-gallery",
+   "kind": "component",
+   "text": "In an `rl-case-gallery` the first of every three pictures takes the whole width and the other two are beside each other.",
+   "title": "Case study",
+   "page": "components/case-study.html"
+  },
+  {
+   "name": "rl-case-next",
+   "kind": "component",
+   "text": "`a.rl-case-next` is the link to the next project, as wide as the page.",
+   "title": "Case study",
+   "page": "components/case-study.html"
   },
   {
    "name": "rl-catalog",
@@ -185,6 +241,41 @@
    "page": "components/code.html"
   },
   {
+   "name": "rl-combobox",
+   "kind": "component",
+   "text": "A `div` around a native `select`: `rl-combobox` for one value, `rl-multiselect` for a `select` with `multiple`.",
+   "title": "Combobox and multiselect",
+   "page": "components/combobox.html"
+  },
+  {
+   "name": "rl-combobox-chips",
+   "kind": "component",
+   "text": "The module writes the chosen values of an `rl-multiselect` in an `rl-combobox-chips`.",
+   "title": "Combobox and multiselect",
+   "page": "components/combobox.html"
+  },
+  {
+   "name": "rl-command",
+   "kind": "component",
+   "text": "A `dialog.rl-dialog.rl-command` with a text field and an `rl-options` of buttons or links.",
+   "title": "Command palette",
+   "page": "components/command.html"
+  },
+  {
+   "name": "rl-cursor",
+   "kind": "component",
+   "text": "With `data-rl-cursor` the module draws the ring in an `rl-cursor`, a `span` out of reach of the pointer and of a screen reader.",
+   "title": "Motion module",
+   "page": "components/motion-module.html"
+  },
+  {
+   "name": "rl-datepicker",
+   "kind": "component",
+   "text": "An `rl-datepicker` around one `input type=\"date\"`, or two for a range.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
    "name": "rl-delta",
    "kind": "component",
    "text": "Figures: `div.rl-metric` with `rl-metric-label` and `rl-metric-value`, and an `rl-delta` for the change.",
@@ -194,9 +285,9 @@
   {
    "name": "rl-dialog",
    "kind": "component",
-   "text": "`dialog.rl-dialog` with `aria-labelledby`, usually holding `form method=\"dialog\"`.",
-   "title": "Dialog and drawer",
-   "page": "components/dialog.html"
+   "text": "A `dialog.rl-dialog.rl-command` with a text field and an `rl-options` of buttons or links.",
+   "title": "Command palette",
+   "page": "components/command.html"
   },
   {
    "name": "rl-dialog-foot",
@@ -248,6 +339,13 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-facts",
+   "kind": "component",
+   "text": "`dl.rl-facts` holds the short facts in a row.",
+   "title": "Case study",
+   "page": "components/case-study.html"
+  },
+  {
    "name": "rl-features",
    "kind": "component",
    "text": "`rl-features`: a `ul` of short statements with a rule between them.",
@@ -290,6 +388,20 @@
    "page": "docs/page-and-sections.html"
   },
   {
+   "name": "rl-grid-data",
+   "kind": "component",
+   "text": "An `rl-grid-data` with an `id` holds a region that scrolls, with an `rl-table`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
+   "name": "rl-grid-pages",
+   "kind": "component",
+   "text": "The module puts a button `rl-sort` in each heading with `data-rl-sort`, an `rl-resizer` at the end of a column that can change its width, and the pages in an `rl-grid-pages`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
    "name": "rl-group",
    "kind": "component",
    "text": "`rl-group` holds a field with `rl-addon` text or a button beside it, in one outline.",
@@ -323,6 +435,13 @@
    "text": "Galleries: `rl-hero-stack`, `rl-icon-grid` of `rl-icon-tile`, `rl-logos`, `rl-example`.",
    "title": "Screens",
    "page": "components/screens.html"
+  },
+  {
+   "name": "rl-hscroll",
+   "kind": "component",
+   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
+   "title": "Stage",
+   "page": "components/stage.html"
   },
   {
    "name": "rl-icon",
@@ -395,6 +514,34 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-kanban",
+   "kind": "component",
+   "text": "An `rl-kanban` of sections with a title and a list.",
+   "title": "Board",
+   "page": "components/kanban.html"
+  },
+  {
+   "name": "rl-kanban-column",
+   "kind": "component",
+   "text": "Each `rl-kanban-column` holds a heading and a list.",
+   "title": "Board",
+   "page": "components/kanban.html"
+  },
+  {
+   "name": "rl-kanban-count",
+   "kind": "component",
+   "text": "The module writes the number of cards in an `rl-kanban-count` and a button `rl-kanban-move` in each card.",
+   "title": "Board",
+   "page": "components/kanban.html"
+  },
+  {
+   "name": "rl-kanban-move",
+   "kind": "component",
+   "text": "The module writes the number of cards in an `rl-kanban-count` and a button `rl-kanban-move` in each card.",
+   "title": "Board",
+   "page": "components/kanban.html"
+  },
+  {
    "name": "rl-kbd",
    "kind": "component",
    "text": "A key is `kbd.rl-kbd`.",
@@ -430,6 +577,41 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-marquee",
+   "kind": "component",
+   "text": "`rl-marquee` holds a track with the same list twice, the second with `aria-hidden=\"true\"`, and a label with a checkbox that stops it.",
+   "title": "Marquee",
+   "page": "components/marquee.html"
+  },
+  {
+   "name": "rl-marquee-pause",
+   "kind": "component",
+   "text": "`rl-marquee-track` holds the list twice, and `rl-marquee-pause` is the control that stops it.",
+   "title": "Marquee",
+   "page": "components/marquee.html"
+  },
+  {
+   "name": "rl-marquee-track",
+   "kind": "component",
+   "text": "`rl-marquee-track` holds the list twice, and `rl-marquee-pause` is the control that stops it.",
+   "title": "Marquee",
+   "page": "components/marquee.html"
+  },
+  {
+   "name": "rl-mask",
+   "kind": "component",
+   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "rl-masonry",
+   "kind": "component",
+   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
    "name": "rl-media",
    "kind": "component",
    "text": "`rl-media` is the box.",
@@ -437,11 +619,25 @@
    "page": "components/overlay.html"
   },
   {
+   "name": "rl-mega",
+   "kind": "component",
+   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
    "name": "rl-menu-button",
    "kind": "component",
    "text": "The `rl-menu-button` opens the navigation with `popovertarget`; it shows only when the links do not.",
    "title": "Navigation bar",
    "page": "components/navbar.html"
+  },
+  {
+   "name": "rl-meter",
+   "kind": "component",
+   "text": "`rl-meter` takes the accent in its best part, the soft ink next to it and the alert color in the worst one.",
+   "title": "Content",
+   "page": "components/content.html"
   },
   {
    "name": "rl-metric",
@@ -465,6 +661,13 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-multiselect",
+   "kind": "component",
+   "text": "A `div` around a native `select`: `rl-combobox` for one value, `rl-multiselect` for a `select` with `multiple`.",
+   "title": "Combobox and multiselect",
+   "page": "components/combobox.html"
+  },
+  {
    "name": "rl-nav",
    "kind": "component",
    "text": "`header.rl-header` holds the brand, a `nav.rl-nav` with `popover` and an `id`, and an `rl-row` with the actions.",
@@ -477,6 +680,20 @@
    "text": "`rl-notice` on a `p` or `div`.",
    "title": "Notice",
    "page": "components/notice.html"
+  },
+  {
+   "name": "rl-options",
+   "kind": "component",
+   "text": "A `dialog.rl-dialog.rl-command` with a text field and an `rl-options` of buttons or links.",
+   "title": "Command palette",
+   "page": "components/command.html"
+  },
+  {
+   "name": "rl-outline-text",
+   "kind": "component",
+   "text": "`rl-outline-text` on a `span`: only the outline of the letters.",
+   "title": "Stage",
+   "page": "components/stage.html"
   },
   {
    "name": "rl-overlay",
@@ -570,6 +787,13 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-resizer",
+   "kind": "component",
+   "text": "The module puts a button `rl-sort` in each heading with `data-rl-sort`, an `rl-resizer` at the end of a column that can change its width, and the pages in an `rl-grid-pages`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
    "name": "rl-row",
    "kind": "component",
    "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
@@ -582,6 +806,20 @@
    "text": "`rl-rule` is a thin line for an `hr`: the reset removes the border of `hr`, so a bare `hr` draws nothing.",
    "title": "Primitives",
    "page": "components/primitives.html"
+  },
+  {
+   "name": "rl-scene",
+   "kind": "component",
+   "text": "A pinned scene: `rl-scene` has two children, a block with `data-rl-motion=\"pin\"` and an `rl-scene-steps` that passes beside it.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
+   "name": "rl-scene-steps",
+   "kind": "component",
+   "text": "A pinned scene: `rl-scene` has two children, a block with `data-rl-motion=\"pin\"` and an `rl-scene-steps` that passes beside it.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
   },
   {
    "name": "rl-schedule",
@@ -612,6 +850,13 @@
    "page": "components/button-group.html"
   },
   {
+   "name": "rl-sequence",
+   "kind": "component",
+   "text": "A timed scene: `rl-sequence`, with `data-rl-step=\"1\"` to `\"9\"` on its parts.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
    "name": "rl-shell",
    "kind": "component",
    "text": "Frames: `div.rl-shell` is a side column and the work beside it.",
@@ -640,6 +885,13 @@
    "page": "components/skip-link.html"
   },
   {
+   "name": "rl-sort",
+   "kind": "component",
+   "text": "The module puts a button `rl-sort` in each heading with `data-rl-sort`, an `rl-resizer` at the end of a column that can change its width, and the pages in an `rl-grid-pages`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
    "name": "rl-spinner",
    "kind": "component",
    "text": "Spinner: `span.rl-spinner[role=\"status\"][aria-label]`.",
@@ -654,11 +906,32 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "rl-split-pane",
+   "kind": "component",
+   "text": "`rl-split-pane` takes two children.",
+   "title": "Split pane",
+   "page": "components/split-pane.html"
+  },
+  {
    "name": "rl-stack",
    "kind": "component",
    "text": "`rl-stack` is a vertical list, `rl-row` a wrapping line, `rl-grid` equal columns.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "rl-stack-cards",
+   "kind": "component",
+   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "rl-stage",
+   "kind": "component",
+   "text": "`rl-stage` has twelve columns.",
+   "title": "Stage",
+   "page": "components/stage.html"
   },
   {
    "name": "rl-stat-band",
@@ -668,11 +941,25 @@
    "page": "components/screens.html"
   },
   {
+   "name": "rl-step",
+   "kind": "component",
+   "text": "A `form.rl-stepper` with an `rl-steps`, one `fieldset.rl-step` for each and buttons with `data-rl-go`.",
+   "title": "Form in steps",
+   "page": "components/stepper.html"
+  },
+  {
+   "name": "rl-stepper",
+   "kind": "component",
+   "text": "A `form.rl-stepper` with an `rl-steps`, one `fieldset.rl-step` for each and buttons with `data-rl-go`.",
+   "title": "Form in steps",
+   "page": "components/stepper.html"
+  },
+  {
    "name": "rl-steps",
    "kind": "component",
-   "text": "`ol.rl-steps` with one `li` for each step.",
-   "title": "Steps",
-   "page": "components/steps.html"
+   "text": "A `form.rl-stepper` with an `rl-steps`, one `fieldset.rl-step` for each and buttons with `data-rl-go`.",
+   "title": "Form in steps",
+   "page": "components/stepper.html"
   },
   {
    "name": "rl-stretch",
@@ -698,9 +985,9 @@
   {
    "name": "rl-table",
    "kind": "component",
-   "text": "`table.rl-table` with `caption`, `thead` and `th scope`.",
-   "title": "Table",
-   "page": "components/table.html"
+   "text": "An `rl-grid-data` with an `id` holds a region that scrolls, with an `rl-table`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
   },
   {
    "name": "rl-theme-button",
@@ -745,6 +1032,13 @@
    "page": "components/extras.html"
   },
   {
+   "name": "rl-toast-queue",
+   "kind": "component",
+   "text": "The module writes the messages in a list `rl-toast-queue`.",
+   "title": "Message queue",
+   "page": "components/toast-queue.html"
+  },
+  {
    "name": "rl-toc",
    "kind": "component",
    "text": "`div.rl-docs-layout` is a navigation, the text and an `nav.rl-toc`.",
@@ -771,6 +1065,13 @@
    "text": "`nav aria-label=\"Breadcrumb\"` > `ol.rl-row.rl-trail` > `li` > `a`.",
    "title": "Breadcrumb",
    "page": "components/breadcrumb.html"
+  },
+  {
+   "name": "rl-tree",
+   "kind": "component",
+   "text": "`rl-tree` goes on the outer `ul`.",
+   "title": "Tree",
+   "page": "components/tree.html"
   },
   {
    "name": "rl-truncate",
@@ -2116,6 +2417,13 @@
  ],
  "attributes": [
   {
+   "name": "data-rl-active",
+   "values": [],
+   "text": "The option that Enter would run has `data-rl-active`.",
+   "title": "Command palette",
+   "page": "components/command.html"
+  },
+  {
    "name": "data-rl-align",
    "values": [
     "center",
@@ -2135,6 +2443,67 @@
    "text": "Wrap the price and the button in one `rl-stack` with `data-rl-anchor=\"end\"`: the pair goes to the bottom, so the cards of a row line up whether they have a rating or not.",
    "title": "Patterns",
    "page": "components/patterns.html"
+  },
+  {
+   "name": "data-rl-area",
+   "values": [
+    "aside",
+    "media",
+    "text",
+    "title"
+   ],
+   "text": "A template: `data-rl-areas` on the stage and `data-rl-area` on up to four children, `title`, `media`, `text` and `aside`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "data-rl-areas",
+   "values": [
+    "corner",
+    "lg:corner",
+    "lg:poster",
+    "lg:split",
+    "lg:stairs",
+    "md:corner",
+    "md:poster",
+    "md:split",
+    "md:stairs",
+    "poster",
+    "split",
+    "stairs"
+   ],
+   "text": "A template: `data-rl-areas` on the stage and `data-rl-area` on up to four children, `title`, `media`, `text` and `aside`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "data-rl-bleed",
+   "values": [
+    "end",
+    "start"
+   ],
+   "text": "Its parts keep the reading column, and a cover with `data-rl-bleed` reaches the edges of the window.",
+   "title": "Case study",
+   "page": "components/case-study.html"
+  },
+  {
+   "name": "data-rl-cell",
+   "values": [
+    "full",
+    "large",
+    "small",
+    "wide"
+   ],
+   "text": "`rl-bento` with `data-rl-cell` on each child: `large`, `wide`, `small` or `full`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "data-rl-closed",
+   "values": [],
+   "text": "The module writes `data-rl-closed` on the one that is closed.",
+   "title": "Split pane",
+   "page": "components/split-pane.html"
   },
   {
    "name": "data-rl-collapse",
@@ -2196,11 +2565,80 @@
    "page": "docs/page-and-sections.html"
   },
   {
+   "name": "data-rl-count",
+   "values": [],
+   "text": "`data-rl-count` goes on a number, with or without a unit.",
+   "title": "Motion module",
+   "page": "components/motion-module.html"
+  },
+  {
+   "name": "data-rl-cursor",
+   "values": [],
+   "text": "With `data-rl-cursor` the module draws the ring in an `rl-cursor`, a `span` out of reach of the pointer and of a screen reader.",
+   "title": "Motion module",
+   "page": "components/motion-module.html"
+  },
+  {
+   "name": "data-rl-cut",
+   "values": [
+    "curve",
+    "diagonal",
+    "diagonal-down",
+    "teeth"
+   ],
+   "text": "`data-rl-cut` on an `rl-band`: `diagonal`, `diagonal-down`, `curve` or `teeth`, the shape of its lower edge.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "data-rl-day",
+   "values": [
+    "between",
+    "other"
+   ],
+   "text": "On a day it writes `data-rl-day`, `other` in another month and `between` inside a range, and on the whole component `data-rl-ready`.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
+   "name": "data-rl-delay",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "text": "`data-rl-delay=\"1\"` to `\"5\"`: the entry starts a step later.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
+   "name": "data-rl-depth",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "text": "`data-rl-depth`, from `1` to `5`, says how far a `parallax` block moves.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
    "name": "data-rl-dismiss",
    "values": [],
    "text": "A `div` can hold its text and an `rl-close` with `data-rl-dismiss` and an `aria-label`: with the behavior module the button removes the notice.",
    "title": "Notice",
    "page": "components/notice.html"
+  },
+  {
+   "name": "data-rl-dragging",
+   "values": [],
+   "text": "A card that is dragged has `data-rl-dragging` and the column under it `data-rl-over`.",
+   "title": "Board",
+   "page": "components/kanban.html"
   },
   {
    "name": "data-rl-elevation",
@@ -2253,6 +2691,48 @@
    "page": "components/primitives.html"
   },
   {
+   "name": "data-rl-filled",
+   "values": [],
+   "text": "`data-rl-filled` on an `rl-range`: the track up to the handle takes the accent.",
+   "title": "Content",
+   "page": "components/content.html"
+  },
+  {
+   "name": "data-rl-filter-for",
+   "values": [],
+   "text": "`data-rl-filter-for` with the `id` of the table, on a control anywhere in the page: a search field looks for its words in the whole row; a `select` or a button with `aria-pressed` and a `value` looks for a cell with that text.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
+   "name": "data-rl-fit",
+   "values": [
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "text": "`data-rl-fit` takes the number of characters of the longest line and makes the line as wide as the container.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
+   "name": "data-rl-go",
+   "values": [],
+   "text": "A `form.rl-stepper` with an `rl-steps`, one `fieldset.rl-step` for each and buttons with `data-rl-go`.",
+   "title": "Form in steps",
+   "page": "components/stepper.html"
+  },
+  {
    "name": "data-rl-hint",
    "values": [
     "fade"
@@ -2286,6 +2766,19 @@
    "page": "components/patterns.html"
   },
   {
+   "name": "data-rl-layer",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "text": "`data-rl-layer=\"1\"` to `\"5\"`: which block is on top.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
    "name": "data-rl-level",
    "values": [
     "2",
@@ -2299,18 +2792,36 @@
    "name": "data-rl-look",
    "values": [
     "bold-agency",
+    "brutalist",
     "classic",
     "clean-saas",
     "dark-dev",
     "dark-security",
     "editorial",
+    "editorial-mag",
+    "glass-aurora",
+    "kinetic",
+    "mono",
     "playful",
     "sober-consulting",
     "warm-craft"
    ],
-   "text": "The look of a page changes with `data-rl-look` and with these properties, not with new CSS.",
-   "title": "Patterns",
-   "page": "components/patterns.html"
+   "text": "`data-rl-look` on `html`, or on any element.",
+   "title": "Looks for a studio",
+   "page": "components/looks.html"
+  },
+  {
+   "name": "data-rl-mask",
+   "values": [
+    "arch",
+    "blob",
+    "circle",
+    "pill",
+    "ring"
+   ],
+   "text": "`rl-mask` with `data-rl-mask`: `circle`, `arch`, `blob`, `pill` or `ring`.",
+   "title": "Stage",
+   "page": "components/stage.html"
   },
   {
    "name": "data-rl-message",
@@ -2318,6 +2829,52 @@
    "text": "`data-rl-message` on a control sets its message.",
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "name": "data-rl-mode",
+   "values": [
+    "inline"
+   ],
+   "text": "`data-rl-mode=\"inline\"`: the calendar is always on the page instead of behind a button.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
+   "name": "data-rl-motion",
+   "values": [
+    "clip",
+    "fade",
+    "parallax",
+    "pin",
+    "progress",
+    "rise",
+    "scale",
+    "slide-left",
+    "slide-right"
+   ],
+   "text": "`data-rl-motion` on any block, with the name of a preset.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
+   "name": "data-rl-offset",
+   "values": [
+    "down-24",
+    "down-4",
+    "down-8",
+    "end-24",
+    "end-4",
+    "end-8",
+    "start-24",
+    "start-4",
+    "start-8",
+    "up-24",
+    "up-4",
+    "up-8"
+   ],
+   "text": "`data-rl-offset`: moves a block by a step of the spacing scale without moving the others: `up`, `down`, `start` or `end` with the step `4`, `8` or `24`, as in `up-8` or `up-8 end-4`.",
+   "title": "Stage",
+   "page": "components/stage.html"
   },
   {
    "name": "data-rl-order",
@@ -2351,20 +2908,60 @@
    "page": "components/primitives.html"
   },
   {
+   "name": "data-rl-over",
+   "values": [],
+   "text": "A card that is dragged has `data-rl-dragging` and the column under it `data-rl-over`.",
+   "title": "Board",
+   "page": "components/kanban.html"
+  },
+  {
+   "name": "data-rl-overflow",
+   "values": [
+    "scroll"
+   ],
+   "text": "`data-rl-overflow=\"scroll\"` on the list: the tabs stay in one line that scrolls, and the chosen one is brought into view.",
+   "title": "Tabs",
+   "page": "components/tabs.html"
+  },
+  {
+   "name": "data-rl-page-size",
+   "values": [],
+   "text": "`data-rl-page-size`: rows in each page.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
    "name": "data-rl-ratio",
    "values": [
     "16x9",
     "1x1",
     "21x9",
+    "2x1",
     "2x3",
+    "3x2",
     "3x4",
     "4x3",
     "4x5",
+    "5x4",
     "9x16"
    ],
-   "text": "`data-rl-ratio` on `rl-ratio`: `1x1`, `4x3`, `16x9` (the default), `21x9`.",
+   "text": "`data-rl-ratio` on `rl-ratio`: `1x1`, `4x3`, `16x9` (the default), `21x9`, and in the primitives file `3x2`, `5x4`, `2x1` and four upright ones.",
    "title": "Media",
    "page": "components/media.html"
+  },
+  {
+   "name": "data-rl-ready",
+   "values": [],
+   "text": "On a day it writes `data-rl-day`, `other` in another month and `between` inside a range, and on the whole component `data-rl-ready`.",
+   "title": "Date picker",
+   "page": "components/datepicker.html"
+  },
+  {
+   "name": "data-rl-resizable",
+   "values": [],
+   "text": "`data-rl-resizable`: a handle at the end of each header.",
+   "title": "Data table",
+   "page": "components/data-table.html"
   },
   {
    "name": "data-rl-reveal",
@@ -2377,9 +2974,43 @@
    "page": "components/motion.html"
   },
   {
+   "name": "data-rl-row",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "lg:1",
+    "lg:2",
+    "lg:3",
+    "lg:4",
+    "lg:5",
+    "lg:6",
+    "md:1",
+    "md:2",
+    "md:3",
+    "md:4",
+    "md:5",
+    "md:6"
+   ],
+   "text": "Two children with the same row are over each other, so each one needs its own `data-rl-start` and `data-rl-row`.",
+   "title": "Stage",
+   "page": "components/stage.html"
+  },
+  {
    "name": "data-rl-rows",
    "values": [
-    "2"
+    "2",
+    "3",
+    "4",
+    "lg:2",
+    "lg:3",
+    "lg:4",
+    "md:2",
+    "md:3",
+    "md:4"
    ],
    "text": "`data-rl-rows=\"2\"` on a child makes it two rows tall from 40rem.",
    "title": "Layout",
@@ -2422,6 +3053,13 @@
    "page": "components/primitives.html"
   },
   {
+   "name": "data-rl-shortcut",
+   "values": [],
+   "text": "`data-rl-shortcut`: the keys that open and close it, such as `mod+k` or `alt+/`.",
+   "title": "Command palette",
+   "page": "components/command.html"
+  },
+  {
    "name": "data-rl-side",
    "values": [
     "bottom",
@@ -2443,6 +3081,7 @@
     "large",
     "lg",
     "md",
+    "screen",
     "sm",
     "small",
     "text",
@@ -2452,6 +3091,13 @@
    "text": "`data-rl-size=\"small\"` or `\"large\"`.",
    "title": "Button",
    "page": "components/button.html"
+  },
+  {
+   "name": "data-rl-sort",
+   "values": [],
+   "text": "The module puts a button `rl-sort` in each heading with `data-rl-sort`, an `rl-resizer` at the end of a column that can change its width, and the pages in an `rl-grid-pages`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
   },
   {
    "name": "data-rl-span",
@@ -2511,11 +3157,28 @@
    "page": "docs/page-and-sections.html"
   },
   {
+   "name": "data-rl-split",
+   "values": [],
+   "text": "`data-rl-split` takes text and `br`.",
+   "title": "Motion module",
+   "page": "components/motion-module.html"
+  },
+  {
    "name": "data-rl-spy",
    "values": [],
    "text": "When the links go to sections of the same page, `data-rl-spy` on the `nav` marks the one that is read.",
    "title": "Navigation bar",
    "page": "components/navbar.html"
+  },
+  {
+   "name": "data-rl-stagger",
+   "values": [
+    "rise",
+    "scale"
+   ],
+   "text": "`data-rl-stagger=\"fade\"`, `\"rise\"` or `\"scale\"` on a parent: its children enter one after the other.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
   },
   {
    "name": "data-rl-start",
@@ -2574,6 +3237,34 @@
    "page": "docs/page-and-sections.html"
   },
   {
+   "name": "data-rl-state",
+   "values": [
+    "empty",
+    "error",
+    "loading"
+   ],
+   "text": "`data-rl-state` on the `rl-grid-data` is `empty`, `loading` or `error`, and shows the paragraph with the same `data-rl-when`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
+   "name": "data-rl-step",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9"
+   ],
+   "text": "A timed scene: `rl-sequence`, with `data-rl-step=\"1\"` to `\"9\"` on its parts.",
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
    "name": "data-rl-stroke",
    "values": [
     "bold",
@@ -2605,9 +3296,9 @@
     "dark",
     "light"
    ],
-   "text": "For a dark band, put `data-rl-theme=\"dark\"` on the band.",
-   "title": "Primitives",
-   "page": "components/primitives.html"
+   "text": "`data-rl-theme` on the same element fixes the mode; without it the look follows the system.",
+   "title": "Looks for a studio",
+   "page": "components/looks.html"
   },
   {
    "name": "data-rl-theme-toggle",
@@ -2615,6 +3306,28 @@
    "text": "For the light and the dark, a button with `rl-theme-button` and `data-rl-theme-toggle` draws a moon or a sun and changes the page.",
    "title": "Navigation bar",
    "page": "components/navbar.html"
+  },
+  {
+   "name": "data-rl-tilt",
+   "values": [
+    "down",
+    "up"
+   ],
+   "text": "`data-rl-tilt=\"up\"` or `\"down\"`: the line is on a slope.",
+   "title": "Marquee",
+   "page": "components/marquee.html"
+  },
+  {
+   "name": "data-rl-tint",
+   "values": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "text": "`data-rl-tint` gives it a ground.",
+   "title": "Marquee",
+   "page": "components/marquee.html"
   },
   {
    "name": "data-rl-toggle",
@@ -2672,6 +3385,13 @@
    "page": "components/labels.html"
   },
   {
+   "name": "data-rl-waiting",
+   "values": [],
+   "text": "`data-rl-waiting` on a scene that has not been seen, written by the module.",
+   "title": "Motion module",
+   "page": "components/motion-module.html"
+  },
+  {
    "name": "data-rl-weights",
    "values": [
     "1-2",
@@ -2683,6 +3403,17 @@
    "text": "`data-rl-wide` sets the number for a container of 60rem or more, `data-rl-weights` makes two unequal columns and `data-rl-span` makes an item wider.",
    "title": "Layout",
    "page": "docs/page-and-sections.html"
+  },
+  {
+   "name": "data-rl-when",
+   "values": [
+    "empty",
+    "error",
+    "loading"
+   ],
+   "text": "`data-rl-state` on the `rl-grid-data` is `empty`, `loading` or `error`, and shows the paragraph with the same `data-rl-when`.",
+   "title": "Data table",
+   "page": "components/data-table.html"
   },
   {
    "name": "data-rl-wide",
@@ -2706,6 +3437,13 @@
    "text": "`data-rl-width=\"wide\"` or `\"narrow\"` on `rl-page` or `rl-band`: a wider or narrower column.",
    "title": "Primitives",
    "page": "components/primitives.html"
+  },
+  {
+   "name": "data-rl-words",
+   "values": [],
+   "text": "`data-rl-words` on an item: more words that find it.",
+   "title": "Command palette",
+   "page": "components/command.html"
   }
  ],
  "properties": [
@@ -3685,7 +4423,7 @@
    "name": "--rl-dialog-padding",
    "level": "component",
    "effect": "Dialog padding",
-   "value": "var(--rl-space-6)"
+   "value": "0"
   },
   {
    "name": "--rl-dialog-fg",
@@ -4795,7 +5533,7 @@
    "name": "--rl-avatar-size",
    "level": "component",
    "effect": "Width and height of an rl-avatar; default is the large control size, 3rem",
-   "value": "var(--_step, var(--rl-control-large))"
+   "value": "2.25rem"
   },
   {
    "name": "--rl-avatar-bg",
@@ -5762,9 +6500,187 @@
    "level": "component",
    "effect": "Time of the entry of a block with data-rl-enter",
    "value": "500ms"
+  },
+  {
+   "name": "--rl-font-display",
+   "level": "primitive",
+   "effect": "Face of titles, very large type and marquees; --rl-font-heading takes it",
+   "value": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+  },
+  {
+   "name": "--rl-font-mono",
+   "level": "primitive",
+   "effect": "Face of code and keys; --rl-font-code takes it",
+   "value": "ui-monospace, 'SF Mono', Consolas, Menlo, monospace"
+  },
+  {
+   "name": "--rl-tint-1",
+   "level": "primitive",
+   "effect": "First fill for shapes and blocks",
+   "value": "#ff8f70"
+  },
+  {
+   "name": "--rl-tint-2",
+   "level": "primitive",
+   "effect": "Second fill for shapes and blocks",
+   "value": "#b9a4ff"
+  },
+  {
+   "name": "--rl-tint-3",
+   "level": "primitive",
+   "effect": "Third fill for shapes and blocks",
+   "value": "#4fd1a1"
+  },
+  {
+   "name": "--rl-tint-4",
+   "level": "primitive",
+   "effect": "Fourth fill for shapes and blocks",
+   "value": "#ffd23f"
+  },
+  {
+   "name": "--rl-on-tint",
+   "level": "primitive",
+   "effect": "Text on any of the four fills",
+   "value": "#101014"
+  },
+  {
+   "name": "--rl-cut-size",
+   "level": "component",
+   "effect": "Height of the cut at the foot of a band",
+   "value": "clamp(2.5rem, 8vw, 8rem)"
+  },
+  {
+   "name": "--rl-mega-size",
+   "level": "component",
+   "effect": "Size of very large type without data-rl-fit",
+   "value": "clamp(3.25rem, 17cqi, 17rem)"
+  },
+  {
+   "name": "--rl-mega-weight",
+   "level": "component",
+   "effect": "Weight of very large type",
+   "value": "800"
+  },
+  {
+   "name": "--rl-mega-leading",
+   "level": "component",
+   "effect": "Line height of very large type",
+   "value": "0.86"
+  },
+  {
+   "name": "--rl-mega-tracking",
+   "level": "component",
+   "effect": "Space between the letters of very large type",
+   "value": "-0.05em"
+  },
+  {
+   "name": "--rl-mega-ratio",
+   "level": "component",
+   "effect": "Width of one character of the face in em, for data-rl-fit; a condensed face takes less",
+   "value": "0.6"
+  },
+  {
+   "name": "--rl-outline-width",
+   "level": "component",
+   "effect": "Width of the line of outlined text",
+   "value": "max(1.5px, 0.015em)"
+  },
+  {
+   "name": "--rl-marquee-duration",
+   "level": "component",
+   "effect": "Time of one turn of a marquee",
+   "value": "30s"
+  },
+  {
+   "name": "--rl-bento-row",
+   "level": "component",
+   "effect": "Least height of a row of a bento",
+   "value": "15rem"
+  },
+  {
+   "name": "--rl-masonry-column",
+   "level": "component",
+   "effect": "Least width of a column of a masonry",
+   "value": "16rem"
+  },
+  {
+   "name": "--rl-stack-card-height",
+   "level": "component",
+   "effect": "Least height of a stacked card",
+   "value": "55svh"
+  },
+  {
+   "name": "--rl-hscroll-item",
+   "level": "component",
+   "effect": "Width of an item of a sideways section",
+   "value": "34rem"
+  },
+  {
+   "name": "--rl-pin-top",
+   "level": "component",
+   "effect": "Distance from the top of the window where a pinned block stays",
+   "value": "var(--rl-space-6)"
+  },
+  {
+   "name": "--rl-scene-step",
+   "level": "component",
+   "effect": "Least height of each step of a scene",
+   "value": "70svh"
+  },
+  {
+   "name": "--rl-sequence-step",
+   "level": "component",
+   "effect": "Time between two steps of a sequence",
+   "value": "180ms"
+  },
+  {
+   "name": "--rl-parallax-step",
+   "level": "component",
+   "effect": "Distance of one level of depth of a parallax",
+   "value": "1.5rem"
+  },
+  {
+   "name": "--rl-range-fill",
+   "level": "component",
+   "effect": "Track of a slider up to the handle, with data-rl-filled",
+   "value": "var(--rl-accent)"
+  },
+  {
+   "name": "--rl-grid-height",
+   "level": "component",
+   "effect": "Height at which a data table starts to scroll under its header",
+   "value": "32rem"
+  },
+  {
+   "name": "--rl-kanban-column",
+   "level": "component",
+   "effect": "Least width of a column of a board",
+   "value": "13rem"
+  },
+  {
+   "name": "--rl-kanban-height",
+   "level": "component",
+   "effect": "Least height of a column of a board",
+   "value": "24rem"
+  },
+  {
+   "name": "--rl-split-pane-size",
+   "level": "component",
+   "effect": "Width of the first pane before it is moved",
+   "value": "17rem"
+  },
+  {
+   "name": "--rl-split-pane-height",
+   "level": "component",
+   "effect": "Height of a split pane",
+   "value": "30rem"
   }
  ],
  "pages": [
+  {
+   "title": "A container for another renderer",
+   "page": "docs/external-canvas.html"
+  },
   {
    "title": "Accordion",
    "page": "components/accordion.html"
@@ -5780,6 +6696,10 @@
   {
    "title": "Blocks",
    "page": "docs/blocks.html"
+  },
+  {
+   "title": "Board",
+   "page": "components/kanban.html"
   },
   {
    "title": "Breadcrumb",
@@ -5806,6 +6726,10 @@
    "page": "components/carousel.html"
   },
   {
+   "title": "Case study",
+   "page": "components/case-study.html"
+  },
+  {
    "title": "Checks and radios",
    "page": "forms/checks-and-radios.html"
   },
@@ -5826,12 +6750,32 @@
    "page": "docs/columns.html"
   },
   {
+   "title": "Combobox and multiselect",
+   "page": "components/combobox.html"
+  },
+  {
+   "title": "Command palette",
+   "page": "components/command.html"
+  },
+  {
    "title": "Containers",
    "page": "docs/containers.html"
   },
   {
+   "title": "Content",
+   "page": "components/content.html"
+  },
+  {
    "title": "Customize",
    "page": "docs/customize.html"
+  },
+  {
+   "title": "Data table",
+   "page": "components/data-table.html"
+  },
+  {
+   "title": "Date picker",
+   "page": "components/datepicker.html"
   },
   {
    "title": "Dialog and drawer",
@@ -5864,6 +6808,10 @@
   {
    "title": "Form",
    "page": "components/form.html"
+  },
+  {
+   "title": "Form in steps",
+   "page": "components/stepper.html"
   },
   {
    "title": "Form layout",
@@ -5922,12 +6870,28 @@
    "page": "docs/layout-guide.html"
   },
   {
+   "title": "Looks for a studio",
+   "page": "components/looks.html"
+  },
+  {
+   "title": "Marquee",
+   "page": "components/marquee.html"
+  },
+  {
    "title": "Media",
    "page": "components/media.html"
   },
   {
+   "title": "Message queue",
+   "page": "components/toast-queue.html"
+  },
+  {
    "title": "Motion",
    "page": "components/motion.html"
+  },
+  {
+   "title": "Motion module",
+   "page": "components/motion-module.html"
   },
   {
    "title": "Navigation and pagination",
@@ -5982,6 +6946,10 @@
    "page": "components/screens.html"
   },
   {
+   "title": "Scroll motion",
+   "page": "components/scroll-motion.html"
+  },
+  {
    "title": "Scrollspy and collapse",
    "page": "components/scrollspy.html"
   },
@@ -5996,6 +6964,14 @@
   {
    "title": "Skip link",
    "page": "components/skip-link.html"
+  },
+  {
+   "title": "Split pane",
+   "page": "components/split-pane.html"
+  },
+  {
+   "title": "Stage",
+   "page": "components/stage.html"
   },
   {
    "title": "Steps",
@@ -6038,6 +7014,10 @@
    "page": "components/tooltip.html"
   },
   {
+   "title": "Tree",
+   "page": "components/tree.html"
+  },
+  {
    "title": "Typography",
    "page": "docs/typography.html"
   },
@@ -6071,8 +7051,14 @@
   "blocks",
   "button",
   "carousel",
+  "case-study",
   "code",
   "columns",
+  "combobox",
+  "command",
+  "content",
+  "data-table",
+  "datepicker",
   "dialog",
   "drawer",
   "extras",
@@ -6080,8 +7066,12 @@
   "form",
   "grid",
   "helpers",
+  "kanban",
+  "kinetic-type",
   "labels",
   "layout",
+  "looks",
+  "marquee",
   "media",
   "modal",
   "motion",
@@ -6096,16 +7086,23 @@
   "primitives",
   "screen",
   "screens",
+  "scroll-motion",
   "scrollspy",
   "select",
   "sidebar",
   "skip",
+  "split-pane",
+  "stage",
+  "stepper",
   "steps",
   "surfaces",
   "table",
   "tabs",
+  "tabs-overflow",
   "themes",
-  "tooltip"
+  "toast-queue",
+  "tooltip",
+  "tree"
  ],
  "packageExamples": [
   "accordion",

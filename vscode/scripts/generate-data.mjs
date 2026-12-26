@@ -122,6 +122,48 @@ export function buildIcons() {
   };
 }
 
+// Two groups of snippets are not written by hand. The components of an application and of a stage come from the first code of their page,
+// which the site tests run; the whole pages come from the recipes, without the notice and the scripts of the demonstration.
+const FROM_DOCS = [
+  ['rl:stage', 'stage', 0, 'Blocks placed in twelve columns by a template'], ['rl:stage-cells', 'stage', 1, 'Blocks placed by hand, one over the other'],
+  ['rl:marquee', 'marquee', 0, 'A moving line with its pause'], ['rl:case', 'case-study', 0, 'A case study: cover, facts, gallery and the next project'],
+  ['rl:motion', 'scroll-motion', 0, 'Blocks that enter as the page is scrolled'], ['rl:scene', 'scroll-motion', 1, 'A picture that stays while the text passes'],
+  ['rl:sequence', 'scroll-motion', 2, 'Parts that enter in order'], ['rl:split-text', 'motion-module', 0, 'A title that enters by letters or words'],
+  ['rl:command', 'command', 0, 'A command palette'], ['rl:combobox', 'combobox', 0, 'A list that can be searched'],
+  ['rl:datepicker', 'datepicker', 0, 'A date with a calendar'], ['rl:date-range', 'datepicker', 1, 'Two dates with one calendar'],
+  ['rl:data-table', 'data-table', 0, 'A table that sorts, filters and has pages'], ['rl:kanban', 'kanban', 0, 'A board of cards in columns'],
+  ['rl:tree', 'tree', 0, 'A tree of folders or pages'], ['rl:split-pane', 'split-pane', 0, 'Two panels with a line that moves'],
+  ['rl:stepper', 'stepper', 0, 'A form in steps'],
+];
+const RECIPES = ['studio', 'kinetic', 'scrollstory', 'taskboard', 'inbox', 'booking-admin'];
+const literal = (text) => text.replace(/[\\$}]/g, '\\$&').split('\n');
+
+function page(html) {
+  return html
+    .replace(/<aside class="rl-notice" aria-label="Simulation">[\s\S]*?<\/aside>\n/, '')
+    .replace(/^ *<!-- Everything on this page is sample[^\n]*\n/m, '')
+    .replace(/^ *<link rel="icon" href="data:,">\n/m, '')
+    .replace(/^ *<script(?: type="module")? src="(?:theme|simulation)\.js"><\/script>\n/gm, '')
+    .replace(/ data-(?:sim[a-z-]*|rl-sample)(?:="[^"]*")?/g, '')
+    // The photographs are files of the repository: each one gives its place to a placeholder with the same description.
+    .replace(/<img\b[^>]*?\balt="([^"]*)"[^>]*>/g, (_, alt) => `<div class="rl-placeholder" role="img" aria-label="${alt}"></div>`)
+    .trim();
+}
+
+export function buildSnippets(current = JSON.parse(read('vscode/snippets/ristrel.json'))) {
+  const made = FROM_DOCS.map(([prefix, doc, at, description]) => {
+    const block = [...read(`docs/components/${doc}.md`).matchAll(/```html\n([\s\S]*?)\n```/g)][at][1];
+    return [`Ristrel ${prefix.slice(3)}`, { prefix, description, body: literal(block) }];
+  });
+  const pages = RECIPES.map((name) => {
+    const html = read(`docs/recipes/${name}.html`);
+    return [`Ristrel recipe ${name}`, { prefix: `rl:recipe-${name}`, description: html.match(/<meta name="description" content="([^"]+)"/)[1], body: literal(page(html)) }];
+  });
+  const names = new Set([...made, ...pages].map(([name]) => name));
+  return Object.fromEntries([...Object.entries(current).filter(([name]) => !names.has(name)), ...made, ...pages]);
+}
+export const renderSnippets = () => `${JSON.stringify(buildSnippets(), null, 2)}\n`;
+
 export const renderIcons = () => `${JSON.stringify(buildIcons(), null, 1)}\n`;
 
 export const render = () => `${JSON.stringify(build(), null, 1)}\n`;
@@ -129,4 +171,5 @@ export const render = () => `${JSON.stringify(build(), null, 1)}\n`;
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(new URL('../data/ristrel.json', import.meta.url), render());
   writeFileSync(new URL('../data/icons.json', import.meta.url), renderIcons());
+  writeFileSync(new URL('../snippets/ristrel.json', import.meta.url), renderSnippets());
 }

@@ -16,7 +16,7 @@ Example: [media.html](../examples/media.html).
 
 ## Variants
 
-`data-rl-ratio` on `rl-ratio`: `1x1`, `4x3`, `16x9` (the default), `21x9`. Another shape: set `--rl-ratio` to a ratio such as `3 / 2`.
+`data-rl-ratio` on `rl-ratio`: `1x1`, `4x3`, `16x9` (the default), `21x9`, and in the [primitives](primitives.md) file `3x2`, `5x4`, `2x1` and four upright ones. Another shape: set `--rl-ratio` to a ratio such as `7 / 5`.
 
 ## States
 

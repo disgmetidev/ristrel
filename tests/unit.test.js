@@ -59,11 +59,11 @@ test('size budget: CSS and behavior stay under their gzip limits', () => {
   const behavior = ['index', ...MODULES].map((n) => text(`packages/ristrel/behavior/${n}.js`)).join('');
   assert.ok(size('packages/ristrel/dist/ristrel.min.css') <= 7200, 'core CSS');
   assert.ok(size('packages/ristrel/dist/ristrel-utilities.min.css') <= 1200, 'utilities CSS');
-  assert.ok(gzipSync(behavior).length <= 7680, `behavior ${gzipSync(behavior).length}`);
+  assert.ok(gzipSync(behavior).length <= 8400, `behavior ${gzipSync(behavior).length}`);
 });
 
 // One cap for each optional file, about 5% over the build. A cap is raised only with a reason written in DECISIONS.md.
-const OPTIONAL_CAPS = { primitives: 1650, columns: 950, labels: 1460, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3400, interactive: 2460, motion: 900, themes: 3072 };
+const OPTIONAL_CAPS = { primitives: 1700, columns: 950, labels: 1460, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3400, interactive: 2460, motion: 900, content: 970, stage: 3560, 'motion-scroll': 1240, apps: 3110, themes: 4230 };
 
 test('each optional file stays under its own gzip cap, and the core does not contain any of them', () => {
   for (const [name, cap] of Object.entries(OPTIONAL_CAPS)) {
@@ -269,7 +269,7 @@ describe('themes', async () => {
   const core = readFileSync(new URL('../packages/ristrel/dist/ristrel.min.css', import.meta.url));
 
   test('the slugs and titles are in English, and each theme has its own title and accent', () => {
-    assert.deepEqual(Object.keys(themes), ['bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful']);
+    assert.deepEqual(Object.keys(themes), ['bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful', 'brutalist', 'editorial-mag', 'kinetic', 'mono', 'glass-aurora']);
     for (const theme of Object.values(themes)) assert.match(theme.title, /^[A-Za-z ]+$/);
     assert.doesNotMatch(Object.values(themes).map((t) => t.title).join(' '), /oscuro|limpio|audaz|sobria|contenida|vivo|Marca|Consultoria|Desarrollo|Ciberseguridad|Artesano|Ludico/);
     assert.equal(new Set(Object.values(themes).map((t) => t.title)).size, Object.keys(themes).length);
@@ -280,11 +280,13 @@ describe('themes', async () => {
     assert.deepEqual(themeFailures(themes), []);
   });
 
-  test('no two accents are under 30 degrees of hue apart, in light or dark, whatever the radii are', () => {
+  test('two looks whose accents are under 30 degrees of hue apart differ in at least two more traits, such as the radius, the shadow or the typeface', () => {
     assert.equal(MIN_HUE_GAP, 30);
     assert.deepEqual(distinctionFailures(themes), []);
-    assert.equal(hueTable(themes).length, 28);
-    assert.ok(hueTable(themes)[0].gap >= 30);
+    assert.equal(hueTable(themes).length, 78, 'every pair of the thirteen looks');
+    const sameAccent = (slug) => { const twin = structuredClone(themes[slug]); twin.color.accent = themes['sober-consulting'].color.accent; return distinctionFailures({ a: themes['sober-consulting'], b: twin }).length; };
+    assert.equal(sameAccent('brutalist'), 0, 'the same accent with other corners, another shadow and other lines');
+    assert.equal(sameAccent('mono'), 1, 'the same accent and only another size of title');
   });
 
   test('the notice of each theme is its own, and reaches 4.5:1 for text and alert text and 3:1 for its rule, in light and dark', () => {
@@ -296,10 +298,10 @@ describe('themes', async () => {
     assert.match(noticeFailures({ flat }).join('\n'), /flat light: Notice rule on ground/);
   });
 
-  test('the bottom line of a field is a token of each theme: 3px in bold-agency and sober-consulting, 1 to 2px in the others', () => {
+  test('the bottom line of a field is a token of each theme: 3px in bold-agency, sober-consulting and brutalist, 1 to 2px in the others', () => {
     for (const [slug, theme] of Object.entries(themes)) {
       const px = parseFloat(theme.edge.field);
-      assert.ok(['bold-agency', 'sober-consulting'].includes(slug) ? px === 3 : px >= 1 && px <= 2, slug);
+      assert.ok(['bold-agency', 'sober-consulting', 'brutalist'].includes(slug) ? px === 3 : px >= 1 && px <= 2, slug);
       assert.match(themeBlock(slug, theme), new RegExp(`--rl-edge-field: ${theme.edge.field};`));
     }
   });
@@ -360,10 +362,10 @@ describe('themes', async () => {
     assert.match(separationFailures({ reddish }).join('\n'), /reddish/);
   });
 
-  test('each theme costs under 0.6 KB gzip, and the whole file stays under 3 KB', () => {
-    for (const [slug, theme] of Object.entries(themes)) assert.ok(gzipSync(themeBlock(slug, theme), { level: 9 }).length <= 600, slug);
+  test('each theme costs under 0.65 KB gzip, and the whole file stays under its cap', () => {
+    for (const [slug, theme] of Object.entries(themes)) assert.ok(gzipSync(themeBlock(slug, theme), { level: 9 }).length <= 650, slug);
     const file = readFileSync(new URL('../packages/ristrel/dist/ristrel-themes.min.css', import.meta.url));
-    assert.ok(gzipSync(file, { level: 9 }).length <= 3072, `ristrel-themes.min.css is ${gzipSync(file, { level: 9 }).length} B gzip`);
+    assert.ok(gzipSync(file, { level: 9 }).length <= OPTIONAL_CAPS.themes, `ristrel-themes.min.css is ${gzipSync(file, { level: 9 }).length} B gzip`);
   });
 
   test('the core holds none of the themes, and the themes file loads no font and no image', () => {
@@ -385,7 +387,7 @@ describe('themes', async () => {
 });
 
 describe('blocks: the recipes use only what the library ships', () => {
-  const dist = ['ristrel.css', 'ristrel-primitives.css', 'ristrel-labels.css', 'ristrel-surfaces.css', 'ristrel-overlay.css', 'ristrel-patterns.css', 'ristrel-extras.css', 'ristrel-screens.css', 'ristrel-columns.css', 'ristrel-interactive.css', 'ristrel-motion.css', 'ristrel-themes.css']
+  const dist = ['ristrel.css', 'ristrel-primitives.css', 'ristrel-labels.css', 'ristrel-surfaces.css', 'ristrel-overlay.css', 'ristrel-patterns.css', 'ristrel-extras.css', 'ristrel-screens.css', 'ristrel-columns.css', 'ristrel-interactive.css', 'ristrel-motion.css', 'ristrel-content.css', 'ristrel-stage.css', 'ristrel-motion-scroll.css', 'ristrel-apps.css', 'ristrel-themes.css']
     .map((name) => readFileSync(new URL(`../packages/ristrel/dist/${name}`, import.meta.url), 'utf8')).join('\n');
   const example = readFileSync(new URL('../docs/examples/blocks.html', import.meta.url), 'utf8');
   const page = readFileSync(new URL('../docs/site/blocks.md', import.meta.url), 'utf8');
@@ -444,7 +446,7 @@ describe('the addresses of the files of the package', () => {
   test('ristrel-all.min.css is the core and every optional file with one layer statement, and weighs less than the files separately', () => {
     const file = (name) => readFileSync(new URL(`packages/ristrel/dist/${name}`, root), 'utf8');
     const statement = '@layer rl.reset,rl.tokens,rl.layout,rl.components,rl.utilities;';
-    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-columns', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-patterns', 'ristrel-extras', 'ristrel-screens', 'ristrel-interactive', 'ristrel-motion', 'ristrel-themes', 'ristrel-utilities'].map((name) => file(`${name}.min.css`));
+    const parts = ['ristrel', 'ristrel-primitives', 'ristrel-columns', 'ristrel-labels', 'ristrel-surfaces', 'ristrel-overlay', 'ristrel-patterns', 'ristrel-extras', 'ristrel-screens', 'ristrel-interactive', 'ristrel-motion', 'ristrel-content', 'ristrel-stage', 'ristrel-motion-scroll', 'ristrel-apps', 'ristrel-themes', 'ristrel-utilities'].map((name) => file(`${name}.min.css`));
     const all = file('ristrel-all.min.css');
     assert.equal(all, parts[0] + parts.slice(1).map((part) => part.slice(statement.length)).join(''));
     assert.equal(all.split(statement).length - 1, 1, 'the layer order is declared once');

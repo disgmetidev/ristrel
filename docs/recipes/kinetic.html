@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-rl-look="kinetic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Say It: kinetic type recipe</title>
+  <meta name="description" content="A page for a night of spoken word: a title that enters letter by letter, lines that cross as the page is scrolled, a moving line that can be paused and numbers that count.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#rules">Skip to the rules</a>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
+<header class="rl-header">
+  <a class="rl-brand" href="#top">Say It</a>
+  <nav class="rl-nav" id="menu" popover data-rl-side="end" data-rl-spy aria-label="Main">
+    <button class="rl-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close the menu"></button>
+    <ul class="rl-row">
+      <li><a href="#top" aria-current="true">Say It</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#voices">Voices</a></li>
+      <li><a href="#tickets">Tickets</a></li>
+    </ul>
+  </nav>
+  <div class="rl-row">
+    <a class="rl-button" data-rl-emphasis="solid" href="#tickets">Get a seat</a>
+    <button class="rl-button rl-menu-button" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="rl-band" data-rl-size="small" data-rl-cursor aria-labelledby="hero-title" data-rl-sample>
+    <h1 class="rl-mega" id="hero-title" data-rl-split="letters" data-rl-fit="6">Say it<br>out loud</h1>
+    <div class="rl-row" data-rl-justify="between">
+      <p class="rl-lead" data-rl-split="words">Twelve people, one microphone and three minutes each.</p>
+      <a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#tickets">Get a seat</a>
+    </div>
+  </section>
+
+  <div class="rl-marquee" data-rl-tilt="down" data-rl-sample>
+    <div class="rl-marquee-track">
+      <ul><li>Friday 13 March</li><li>Doors at eight</li><li>No recordings</li><li>Bring a friend</li></ul>
+      <ul aria-hidden="true"><li>Friday 13 March</li><li>Doors at eight</li><li>No recordings</li><li>Bring a friend</li></ul>
+    </div>
+    <label class="rl-marquee-pause"><input type="checkbox"> Pause the line</label>
+  </div>
+
+  <section class="rl-band" id="rules" aria-labelledby="rules-title" data-rl-sample>
+    <h2 id="rules-title">Three rules</h2>
+    <ol class="rl-stack rl-gap-8" role="list">
+      <li class="rl-mega" data-rl-motion="slide-left">No notes</li>
+      <li class="rl-mega" data-rl-motion="slide-right"><span class="rl-outline-text">No music</span></li>
+      <li class="rl-mega" data-rl-motion="slide-left">No sorry</li>
+    </ol>
+  </section>
+
+  <section class="rl-band" data-rl-fill="accent" aria-labelledby="numbers-title" data-rl-sample>
+    <h2 id="numbers-title">Last year</h2>
+    <ul class="rl-grid" data-rl-cols="1 sm:3">
+      <li class="rl-metric"><span class="rl-metric-label">Seats taken</span><span class="rl-metric-value" data-rl-count>1,840</span></li>
+      <li class="rl-metric"><span class="rl-metric-label">Voices</span><span class="rl-metric-value" data-rl-count>96</span></li>
+      <li class="rl-metric"><span class="rl-metric-label">Came back</span><span class="rl-metric-value" data-rl-count>71%</span></li>
+    </ul>
+  </section>
+
+  <section class="rl-band" id="voices" aria-labelledby="voices-title" data-rl-sample>
+    <h2 id="voices-title">Voices</h2>
+    <ul class="rl-grid" data-rl-cols="1 sm:2 lg:4" data-rl-stagger="rise">
+      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" data-rl-mask="blob" role="img" aria-label="Placeholder for a portrait of Ines Duarte"></div><h3>Ines Duarte</h3><p class="rl-muted">Bus driver</p></li>
+      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" data-rl-mask="arch" role="img" aria-label="Placeholder for a portrait of Omar Reyes"></div><h3>Omar Reyes</h3><p class="rl-muted">Teaches chemistry</p></li>
+      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" role="img" aria-label="Placeholder for a portrait of Lena Fox"></div><h3>Lena Fox</h3><p class="rl-muted">Was a judge</p></li>
+      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" data-rl-mask="blob" role="img" aria-label="Placeholder for a portrait of Teo Lund"></div><h3>Teo Lund</h3><p class="rl-muted">Sixteen years old</p></li>
+    </ul>
+  </section>
+
+  <section class="rl-band rl-sequence" id="tickets" data-rl-fill="plane" aria-labelledby="tickets-title" data-rl-sample>
+    <h2 class="rl-mega" id="tickets-title" data-rl-step="1">Sit close.</h2>
+    <p class="rl-lead" data-rl-step="2">Old Cinema, 9 Harbor Street. A seat is 12, and 6 if you are under twenty.</p>
+    <form class="rl-group" action="#" data-rl-step="3"><input class="rl-input" type="email" name="email" autocomplete="email" aria-label="Your email" placeholder="Your email" required><button class="rl-button" data-rl-emphasis="solid" type="submit">Keep me a seat</button></form>
+  </section>
+</main>
+<footer class="rl-band" data-rl-size="tight" data-rl-sample>
+  <div class="rl-row" data-rl-justify="between">
+    <p><strong class="rl-brand">Say It</strong> <span class="rl-muted">Old Cinema, since 2019</span></p>
+    <nav aria-label="Footer"><ul class="rl-row rl-gap-6"><li><a href="#">Instagram</a></li><li><a href="#">Access</a></li><li><a href="#">Privacy</a></li></ul></nav>
+  </div>
+</footer>
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+  import { initMotion } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/motion.js';
+  init();
+  initMotion(document);
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

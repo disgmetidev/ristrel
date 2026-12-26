@@ -1,0 +1,40 @@
+/* Optional content: titles of level four to six, quotes, rules, a caption, a meter, a slider with its track filled, and larger targets for a finger. A separate file. The core stylesheet does not contain it. */
+@layer rl.reset {
+  h4, h5, h6 { margin: 0; color: var(--rl-heading-color, var(--rl-text-color, var(--rl-ink))); font-family: var(--rl-font-heading); font-weight: var(--rl-weight-heavy); line-height: 1.3; }
+  h4 { font-size: var(--rl-text-md); }
+  h5, h6 { font-size: var(--rl-text-sm); }
+  h6 { color: var(--rl-ink-soft); }
+  blockquote { margin: 0; padding-inline-start: var(--rl-space-4); border-inline-start: var(--rl-edge-strong) solid var(--rl-line-strong); }
+  blockquote.rl-quote { padding: 0; border: 0; }
+  hr:not([class]) { inline-size: 100%; margin: 0; border: 0; border-block-start: var(--rl-edge-thin) solid var(--rl-line); }
+  figure > :is(blockquote, .rl-table) + figcaption { margin-block-start: var(--rl-space-1); }
+}
+@layer rl.components {
+  /* A measure inside known limits. The state is the one of the element: low, high and optimum decide it. */
+  .rl-button > .rl-kbd { color: var(--rl-ink); }
+  .rl-meter { appearance: none; display: inline-block; overflow: hidden; inline-size: min(100%, var(--rl-measure-field)); block-size: var(--rl-space-3); background: var(--_track); border: 0; border-radius: var(--rl-radius-pill); --_track: color-mix(in srgb, var(--rl-ink) 16%, transparent); }
+  .rl-meter::-webkit-meter-inner-element { display: grid; grid-template-rows: 100%; block-size: 100%; }
+  .rl-meter::-webkit-meter-bar { grid-row: 1; block-size: 100%; background: none; border: 0; border-radius: 0; }
+  .rl-meter::-webkit-meter-optimum-value { background: var(--rl-accent); }
+  .rl-meter::-webkit-meter-suboptimum-value { background: var(--rl-ink-soft); }
+  .rl-meter::-webkit-meter-even-less-good-value { background: var(--rl-alert); }
+  .rl-meter::-moz-meter-bar { background: var(--rl-accent); }
+  .rl-meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--rl-ink-soft); }
+  .rl-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--rl-alert); }
+  @media (forced-colors: active) { .rl-meter { appearance: auto; } }
+
+  /* data-rl-filled on a slider: the track up to the handle takes the accent. In Chromium and WebKit the handle draws it with its shadow, which the slider cuts. */
+  .rl-range[data-rl-filled] { overflow: hidden; }
+  .rl-range[data-rl-filled]::-webkit-slider-thumb { box-shadow: calc(-50vw - var(--rl-range-thumb-size, 1.25rem) / 2) 0 0 calc(50vw - 0.5rem) var(--rl-range-fill, var(--rl-accent)); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 60%, -100vw 60%, -100vw 40%, 0 40%); }
+  .rl-range[data-rl-filled]:dir(rtl)::-webkit-slider-thumb { box-shadow: calc(50vw + var(--rl-range-thumb-size, 1.25rem) / 2) 0 0 calc(50vw - 0.5rem) var(--rl-range-fill, var(--rl-accent)); clip-path: polygon(0 0, 100% 0, 100% 40%, 100vw 40%, 100vw 60%, 100% 60%, 100% 100%, 0 100%); }
+  .rl-range[data-rl-filled]::-moz-range-progress { block-size: var(--rl-range-track-height, var(--rl-edge-strong)); background: var(--rl-range-fill, var(--rl-accent)); }
+}
+/* A finger needs 44 px. The sizes come from the control tokens, so everything that uses them grows together. */
+@layer rl.tokens {
+  @media (pointer: coarse) {
+    :root { --rl-control-small: 2.75rem; }
+    [data-rl-look="classic"][data-rl-look] { --rl-control-small: 2.75rem; --rl-control-medium: 2.75rem; --rl-control-button: 2.75rem; }
+    .rl-avatar[data-rl-size="small"] { --rl-avatar-size: 2.25rem; }
+    .rl-carousel-dots > button { min-inline-size: 2.75rem; min-block-size: 2.75rem; }
+  }
+}

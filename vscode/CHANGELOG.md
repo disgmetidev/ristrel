@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.11.0
+
+2026-12-25. Names are those of Ristrel 0.11.0. Icons are those of @disgmetidev/ristrel-icons 0.3.0.
+
+- New: completion, hover and checks for the classes, attributes and properties of `stage.css`, `motion-scroll.css`, `apps.css` and `content.css`, the five new looks and the utilities by width.
+- New: whole pages as snippets, `rl:recipe-studio`, `rl:recipe-kinetic`, `rl:recipe-scrollstory`, `rl:recipe-taskboard`, `rl:recipe-inbox` and `rl:recipe-booking-admin`, with placeholders where the recipe has photographs.
+- New: snippets for a stage, a cut band, large type, a marquee, a bento, masonry, stacked cards, a sideways section, masks, a case study and the motion of a page.
+- New: snippets for a command palette, a combobox, a date picker, a data table, a board, a tree, a split pane, a form in steps and a message queue. `rl:apps` loads their module.
+
 ## 0.10.0
 
 Names are those of Ristrel 0.10.0. Icons are those of @disgmetidev/ristrel-icons 0.3.0.

@@ -11,6 +11,11 @@
     --rl-measure-wide: 80rem;
     --rl-measure-narrow: 44rem;
     --rl-radius-large: 12px;
+    /* The faces of the page: set these three to change them. No file is loaded: a face of your own needs your own @font-face. */
+    --rl-font-display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --rl-font-mono: ui-monospace, 'SF Mono', Consolas, Menlo, monospace;
+    --rl-font-heading: var(--rl-font-display);
+    --rl-font-code: var(--rl-font-mono);
   }
 }
 
@@ -51,6 +56,9 @@
   .rl-ratio[data-rl-ratio="3x4"] { --rl-ratio: 3 / 4; }
   .rl-ratio[data-rl-ratio="4x5"] { --rl-ratio: 4 / 5; }
   .rl-ratio[data-rl-ratio="2x3"] { --rl-ratio: 2 / 3; }
+  .rl-ratio[data-rl-ratio="3x2"] { --rl-ratio: 3 / 2; }
+  .rl-ratio[data-rl-ratio="5x4"] { --rl-ratio: 5 / 4; }
+  .rl-ratio[data-rl-ratio="2x1"] { --rl-ratio: 2 / 1; }
   .rl-ratio[data-rl-ratio="9x16"] { --rl-ratio: 9 / 16; }
   [data-rl-shape="large"] { --rl-radius-button: var(--rl-radius-large); --rl-radius-field: var(--rl-radius-large); }
   [data-rl-shape="pill"] { --rl-radius-button: var(--rl-radius-pill); --rl-radius-field: var(--rl-radius-pill); }
@@ -60,7 +68,7 @@
 @layer rl.components {
   .rl-display { margin: 0; font-family: var(--rl-font-heading); font-size: var(--rl-display-size, var(--rl-text-display)); font-weight: var(--rl-display-weight, var(--rl-weight-heavy)); line-height: var(--rl-display-leading, var(--rl-leading-tight)); letter-spacing: var(--rl-display-tracking, -0.02em); text-wrap: balance; }
   /* The title of a section stands between the display type and the text of a card. */
-  :is(.rl-band, .rl-band > :is(.rl-stack, .rl-row, .rl-center, header), .rl-band > .rl-grid > .rl-stack:not(.rl-surface), .rl-band > .rl-row > .rl-stack, .rl-split > .rl-stack) > h2 { font-size: var(--rl-section-title, var(--rl-text-section)); }
+  :is(.rl-band, .rl-band > :is(.rl-stack, .rl-row, .rl-center, header), .rl-band > .rl-grid > .rl-stack:not(.rl-surface), .rl-band > .rl-row > .rl-stack, .rl-split > .rl-stack) > h2:not(.rl-display, .rl-mega) { font-size: var(--rl-section-title, var(--rl-text-section)); }
   .rl-rule { border: 0; border-block-start: var(--rl-rule-width, var(--rl-edge-thin)) solid var(--rl-rule-color, var(--rl-line)); margin: 0; }
   /* A round picture or initials: one box, one size from the control tokens. */
   .rl-avatar { --_size: var(--rl-avatar-size, var(--_step, var(--rl-control-large))); display: inline-grid; place-items: center; flex: none; inline-size: var(--_size); block-size: auto; aspect-ratio: 1; border-radius: 50%; overflow: hidden; object-fit: cover; font-size: calc(var(--_size) * .4); font-weight: var(--rl-weight-heavy); line-height: 1; color: var(--rl-ink); background: var(--rl-avatar-bg, var(--rl-plane)); border: var(--rl-edge-thin) solid var(--rl-line); }

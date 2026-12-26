@@ -31,7 +31,7 @@ const DOCS = {
   'getting-started': 'installation', installation: 'installation', approach: 'approach', 'variables': 'css-variables', 'css-variables': 'css-variables',
   javascript: 'javascript', browsers: 'browsers', accessibility: 'accessibility', theming: 'theming', 'color-modes': 'color-modes',
   tokens: 'tokens', utilities: 'utilities', layout: 'page-and-sections', 'page-and-sections': 'page-and-sections', grid: 'grid', sidebar: 'sidebar',
-  limitations: 'limitations', design: 'design', icons: 'icons', ai: 'ai', 'layout-guide': 'layout-guide', 'first-page': 'first-page',
+  limitations: 'limitations', 'external-canvas': 'external-canvas', design: 'design', icons: 'icons', ai: 'ai', 'layout-guide': 'layout-guide', 'first-page': 'first-page',
   customize: 'customize', optimize: 'optimize', breakpoints: 'breakpoints', containers: 'containers', layers: 'layers', rtl: 'rtl',
   typography: 'typography', 'base-styles': 'base-styles', helpers: 'helpers',
   'utilities-static': 'utilities-static', 'utilities-spacing': 'utilities-spacing', 'utilities-text': 'utilities-text',
@@ -265,6 +265,19 @@ const LEDGER = `.ledger {
 // A page written wholly from a source in code: the text is the Markdown given here.
 const generated = (file, group, area, label, edit, text) => page(file, group, area, label, edit, render(text));
 
+// How many of the looks the recipes use, counted.
+const looksUsed = () => {
+  const looks = Object.keys(loadThemes());
+  const used = new Set(recipesOf().map((r) => r.look));
+  return looks.every((look) => used.has(look)) ? `Every one of the ${looks.length} looks is used,` : `${used.size} of the ${looks.length} looks are used,`;
+};
+
+// The weight of the modules a page loads one by one, with what each imports, joined and minified as a bundler does it.
+const moduleWeights = () => {
+  const { modules } = JSON.parse(read('benchmarks/results/modules.json'));
+  return `| Entry | gzip, bundled |\n|---|---|\n${modules.map((m) => `| \`behavior/${m.name}\` | ${m.gzip.toLocaleString('en-US')} B |`).join('\n')}`;
+};
+
 export function contentPages({ tokens, icons, files }) {
   const names = components();
   const v = values(tokens);
@@ -288,7 +301,7 @@ export function contentPages({ tokens, icons, files }) {
     prose('docs/approach.html', 'Getting started', 'docs', 'Approach', 'docs/site/approach.md'),
     site('docs/ai.html', 'Getting started', 'For AI agents', 'docs/site/ai.md', { recipes: `| You need | Copy | Look |\n| --- | --- | --- |\n${recipesOf().map((r) => `| ${r.kind} | [${r.title.split(':')[0]}](../recipes/${r.name}) | \`${r.look}\` |`).join('\n')}`, count: String(recipesOf().length) }),
     prose('docs/css-variables.html', 'Getting started', 'docs', 'CSS variables', 'docs/VARIABLES.md', { name: 'CSS variables' }),
-    prose('docs/javascript.html', 'Getting started', 'docs', 'JavaScript', 'docs/site/javascript.md'),
+    prose('docs/javascript.html', 'Getting started', 'docs', 'JavaScript', 'docs/site/javascript.md', { replace: { weights: moduleWeights() } }),
     editorPage('docs/editor.html', 'Getting started', 'docs', 'Editor extension', 'docs/site/editor.md'),
     usingIconsPage('docs/icons.html', 'Utilities', 'docs', 'docs/site/icons.md', icons, tokens),
     prose('docs/browsers.html', 'Getting started', 'docs', 'Browser support', 'docs/site/browsers.md', { replace: { engines: enginesList(), support: supportTable() } }),
@@ -313,6 +326,7 @@ export function contentPages({ tokens, icons, files }) {
     site('docs/images.html', 'Content', 'Images', 'docs/site/images.md'),
     site('docs/blocks.html', 'Content', 'Blocks', 'docs/site/blocks.md'),
     site('docs/figures.html', 'Content', 'Figures', 'docs/site/figures.md'),
+    site('docs/external-canvas.html', 'Layout', 'A container for another renderer', 'docs/site/external-canvas.md'),
     ...forms,
     site('docs/helpers.html', 'Helpers', 'Overview', 'docs/site/helpers.md'),
     site('docs/helpers-focus.html', 'Helpers', 'Focus ring', 'docs/site/helpers-focus.md'),
@@ -341,7 +355,7 @@ export function contentPages({ tokens, icons, files }) {
   const examples = page('examples/index.html', null, 'examples', 'Examples', 'packages/ristrel/examples/', { html: '<h1>Examples</h1>', headings: [{ level: 1, text: 'Examples' }] });
   const recipes = generated('recipes/index.html', null, 'recipes', 'Recipes', 'docs/recipes/', `# Recipes
 
-${recipesOf().length} complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. The eight looks are all used, none more than twice, and each page is the starting point for an agent or a person: copy one and change the content.
+${recipesOf().length} complete pages made only with \`ristrel-all.min.css\`: no CSS of their own, content invented for the example, and photographs in the public domain or under CC0 that are in the repository. ${looksUsed()} and each page is the starting point for an agent or a person: copy one and change the content.
 
 **These pages are a simulation.** Their buttons, links and forms do not work, and nothing is sent or saved; what moves (filters, counters, sliders, figures) is a small script of the demonstration, not part of Ristrel. The vocabulary they are made from is on the [patterns](../components/patterns.md) page.
 

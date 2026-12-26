@@ -68,6 +68,9 @@ export function hue(hex) {
   const raw = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
   return (raw * 60 + 360) % 360;
 }
+// A grey has no hue: it cannot read as another color, so its gap to any color is the widest.
+export const isGrey = (hex) => oklch(hex)[1] < 0.02;
+export const colorGap = (a, b) => (isGrey(a) || isGrey(b) ? 180 : hueGap(hue(a), hue(b)));
 export const hueGap = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 
 export const RADII = {
@@ -161,12 +164,12 @@ export const noticeColors = (theme, i) => ({
   bg: mix(theme.color[theme.notice.from][i], theme.color.plane[i], theme.notice.tint),
   rule: mix(theme.color[theme.notice.from][i], theme.color.ground[i], theme.notice.rule),
 });
-// The pairs of a notice, in both modes: the text and the alert text on its fill at 4.5:1, its rule on the ground at 3:1.
+// The pairs of a notice, in both modes: the text, the alert text and a link on its fill at 4.5:1, its rule on the ground at 3:1.
 export function noticeRows(theme) {
   if (!theme.notice) return [];
   return ['light', 'dark'].flatMap((mode, i) => {
     const { bg, rule } = noticeColors(theme, i);
-    return [['Text on notice', theme.color.ink[i], bg, 4.5], ['Alert text on notice', theme.color.alert[i], bg, 4.5], ['Notice rule on ground', rule, theme.color.ground[i], 3]]
+    return [['Text on notice', theme.color.ink[i], bg, 4.5], ['Alert text on notice', theme.color.alert[i], bg, 4.5], ['Link on notice', (theme.link ?? theme.color.accent)[i], bg, 4.5], ['Notice rule on ground', rule, theme.color.ground[i], 3]]
       .map(([label, a, b, min]) => ({ mode, label, min, value: ratio(a, b), ok: ratio(a, b) >= min }));
   });
 }
@@ -174,11 +177,12 @@ export function noticeRows(theme) {
 export const PLACEHOLDER = 'color: var(--rl-ink-soft); opacity: 1;';
 const unit = (rem, scale) => `${+(rem * scale).toFixed(3)}rem`;
 // The block of one theme, as build.js writes it into themes.css. Keys other than color, font, radius and scheme are
-// optional: edge (field, base), notice (from, tint, rule, width), shadow (a key of SHADOWS), density (a factor on the
-// spacing steps), heading (weight, leading, h1, h2, display, displayWeight, displayLeading, tracking) and body (leading, measure).
+// optional: edge (field, base, thin), notice (from, tint, rule, width), shadow (a key of SHADOWS), density (a factor on the
+// spacing steps), heading (weight, leading, h1, h2, display, displayWeight, displayLeading, tracking, style), body (leading, measure),
+// link (light, dark), tints (four fills for shapes) and aurora (stops, glass), a ground of three colors that fade into it.
 export function themeBlock(slug, theme) {
   const lines = ROLES.map((role) => `--rl-${role}: light-dark(${theme.color[role][0]}, ${theme.color[role][1]});`);
-  if (theme.font?.heading) lines.push(`--rl-font-heading: ${theme.font.heading};`);
+  if (theme.font?.heading) lines.push(`--rl-font-display: ${theme.font.heading};`);
   if (theme.font?.body) lines.push(`--rl-font-body: ${theme.font.body};`);
   for (const [key, value] of Object.entries(theme.radius ?? {})) lines.push(`--rl-radius-${key}: ${value};`);
   // Cards, tiles and chips follow the radii of the theme, never the large ones of the base look.
@@ -186,6 +190,9 @@ export function themeBlock(slug, theme) {
   lines.push(`--rl-radius-tile: ${large};`, `--rl-radius-card: ${large};`, `--rl-radius-chip: ${button};`);
   if (theme.edge?.field) lines.push(`--rl-edge-field: ${theme.edge.field};`);
   if (theme.edge?.base) lines.push(`--rl-edge-base: ${theme.edge.base};`);
+  if (theme.edge?.thin) lines.push(`--rl-edge-thin: ${theme.edge.thin};`);
+  if (theme.link) lines.push(`--rl-link-color: light-dark(${theme.link.join(', ')});`, '--rl-focus-color: var(--rl-link-color);');
+  (theme.tints ?? []).forEach((value, i) => lines.push(`--rl-tint-${i + 1}: ${value};`));
   const n = theme.notice;
   if (n) lines.push(`--rl-notice-bg: color-mix(in srgb, var(--rl-${n.from}) ${n.tint}%, var(--rl-plane));`, `--rl-notice-border: color-mix(in srgb, var(--rl-${n.from}) ${n.rule}%, var(--rl-ground));`, `--rl-notice-border-width: ${n.width};`);
   if (theme.shadow) SHADOWS[theme.shadow].forEach((value, i) => lines.push(`--rl-shadow-${i + 1}: ${value};`));
@@ -199,14 +206,34 @@ export function themeBlock(slug, theme) {
   return `  [data-rl-look="${slug}"] { ${lines.join(' ')} }`;
 }
 
+// What a look sets besides properties, after the rules that every look shares.
+export function themeExtras(slug, theme) {
+  const own = `[data-rl-look="${slug}"]`;
+  const lines = [];
+  if (theme.heading?.style) lines.push(`  ${own} :is(h1, h2, .rl-display, .rl-mega) { font-style: ${theme.heading.style}; }`);
+  // A face with one heavy weight is not made heavier by the browser.
+  if (theme.heading?.weight === 900) lines.push(`  ${own} { font-synthesis-weight: none; }`);
+  if (theme.aurora) {
+    const [a, b, c] = theme.aurora.stops.map(([light, dark]) => `light-dark(${light}, ${dark})`);
+    const part = (role) => `color-mix(in srgb, var(--rl-${role}) ${theme.aurora.glass}%, transparent)`;
+    lines.push(`  ${own} { background: radial-gradient(70rem 45rem at 8% 0, ${a}, transparent 70%) fixed, radial-gradient(60rem 50rem at 100% 35%, ${b}, transparent 70%) fixed, radial-gradient(70rem 50rem at 35% 110%, ${c}, transparent 70%) fixed, var(--rl-ground); }`,
+      `  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    ${own} { --rl-card-bg: ${part('raised')}; --rl-surface-bg: ${part('raised')}; --rl-band-bg: ${part('plane')}; }
+    ${own} :is(.rl-card, .rl-surface) { -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    @media (prefers-reduced-transparency: reduce) { ${own} { --rl-card-bg: var(--rl-raised); --rl-surface-bg: var(--rl-raised); --rl-band-bg: var(--rl-plane); } }
+  }`);
+  }
+  return lines;
+}
+
 // The two rules that follow the blocks of a sheet: the look sets the base text and ground, and the placeholder color.
 // The roles the base look has and a theme does not name are made from the eight it does.
-export const LOOK_RULES = `  [data-rl-look] { font-family: var(--rl-font-body); color: var(--rl-ink); background: var(--rl-ground); --rl-raised-2: var(--rl-raised); --rl-line-strong: color-mix(in srgb, var(--rl-ink) 22%, var(--rl-ground)); --rl-field-edge: var(--rl-ink-soft); --rl-on-accent: var(--rl-ground); --rl-ok-bg: color-mix(in srgb, var(--rl-accent) 12%, var(--rl-ground)); --rl-ok-ink: var(--rl-ink); --rl-warn-bg: color-mix(in srgb, var(--rl-alert) 12%, var(--rl-ground)); --rl-warn-ink: var(--rl-alert); --rl-shade: #000; --rl-heading-tracking: normal; }
+export const LOOK_RULES = `  [data-rl-look] { --rl-font-heading: var(--rl-font-display); font-family: var(--rl-font-body); color: var(--rl-ink); background: var(--rl-ground); --rl-raised-2: var(--rl-raised); --rl-line-strong: color-mix(in srgb, var(--rl-ink) 22%, var(--rl-ground)); --rl-field-edge: var(--rl-ink-soft); --rl-on-accent: var(--rl-ground); --rl-ok-bg: color-mix(in srgb, var(--rl-accent) 12%, var(--rl-ground)); --rl-ok-ink: var(--rl-ink); --rl-warn-bg: color-mix(in srgb, var(--rl-alert) 12%, var(--rl-ground)); --rl-warn-ink: var(--rl-alert); --rl-shade: #000; --rl-heading-tracking: normal; }
   [data-rl-look] ::placeholder { ${PLACEHOLDER} }`;
 
 // The sheet around the blocks. `layer` is where the rules go; a person's own theme goes in a layer named user.
 export function themeSheet(themes, { layer, header } = {}) {
   const blocks = Object.entries(themes).map(([slug, theme]) => themeBlock(slug, theme));
-  const body = `${blocks.join('\n')}\n${LOOK_RULES}`;
+  const body = [...blocks, LOOK_RULES, ...Object.entries(themes).flatMap(([slug, theme]) => themeExtras(slug, theme))].join('\n');
   return `${header ? `${header}\n` : ''}${layer ? `@layer ${layer} {\n${body}\n}` : body.replace(/^  /gm, '')}\n`;
 }

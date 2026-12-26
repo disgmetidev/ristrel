@@ -16,7 +16,7 @@ export const sources = ['base', 'layout', 'components/button', 'components/form'
   .map((name) => `css/${name}.css`);
 
 // Files that ship next to the core stylesheet and are imported on their own. The core file does not contain them.
-export const optionalSources = ['css/primitives.css', 'css/columns.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/screens.css', 'css/interactive.css', 'css/motion.css', 'css/themes.css'];
+export const optionalSources = ['css/primitives.css', 'css/columns.css', 'css/labels.css', 'css/surfaces.css', 'css/overlay.css', 'css/patterns.css', 'css/extras.css', 'css/screens.css', 'css/interactive.css', 'css/motion.css', 'css/content.css', 'css/stage.css', 'css/motion-scroll.css', 'css/apps.css', 'css/themes.css'];
 
 export function tokenCss(tokens) {
   const { palette, color, overlay, ...scales } = tokens;
@@ -44,10 +44,13 @@ const minify = (css) => css
   .replace(/ ?([{};,]) ?/g, '$1')
   .replace(/: /g, ':')
   .replace(/;}/g, '}')
+  .replace(/ > /g, '>')
+  .replace(/#([0-9a-f])\1([0-9a-f])\2([0-9a-f])\3\b/gi, '#$1$2$3')
+  .replace(/(?<=[\s:,(-])0\.(?=\d)/g, '.')
   .trim();
 
 // The modules of behavior/, the one the others import first.
-export const MODULES = ['emit', 'invokers', 'tabs', 'validation', 'scroll', 'toast', 'events', 'menu', 'tooltip', 'carousel', 'spy', 'collapse', 'dismiss', 'theme'];
+export const MODULES = ['emit', 'invokers', 'tabs', 'validation', 'scroll', 'toast', 'events', 'menu', 'tooltip', 'carousel', 'spy', 'collapse', 'dismiss', 'theme', 'methods'];
 
 // Node 18 cannot require() an ES module, so CommonJS gets one file made from the same sources.
 // Each module keeps its own scope, because two of them declare a counter with the same name.

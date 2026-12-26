@@ -37,8 +37,8 @@ const logoFile = brand('ristrel-logo')
   .replace('fill="#00616B"', '')
   .replaceAll('#15181A', 'currentColor')
   .replace(/\d+\.\d{2,}/g, (n) => Number(n).toFixed(1)); // the outlines are drawn at 22 px, more digits only weigh
-// The address the site is published at, for the tags that need a whole one.
-const ORIGIN = 'https://disgmetidev.github.io';
+// A page of a folder is reached by the folder.
+const addressOf = (file) => file.replace(/(^|\/)index\.html$/, '$1');
 const DESCRIPTION = 'Complete web pages from native HTML, with no CSS of your own: layout, components, looks and a small behavior module.';
 const logo = `<svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="${BASE}assets/logo.svg#logo"/></svg>`;
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 0 82 82"><style>.o{fill:none;stroke:#15181A;stroke-width:12}.b{fill:#00616B}@media (prefers-color-scheme:dark){.o{stroke:#ECEFF1}.b{fill:#4FD6DE}}</style>${brand('ristrel-mark').match(/<g [^>]*>([\s\S]*)<\/g>/)[1].replace('fill="none" stroke="#15181A" stroke-width="12"', 'class="o"').replace('fill="#00616B"', 'class="b"')}</svg>\n`;
@@ -47,7 +47,7 @@ const links = (list, area) => list.map(([label, url, id]) => `<li><a href="${BAS
 const header = (area) => `<a class="rl-skip" href="#content">Skip to content</a>
 <header class="rl-header" data-rl-collapse="large">
 <a class="rl-brand" href="${BASE}">${logo}</a>
-<nav class="rl-nav" aria-label="Main"><ul class="rl-row">${links(MAIN, area)}</ul></nav>
+<nav class="rl-nav" aria-label="Main"><ul class="rl-row rl-gap-2">${links(MAIN, area)}</ul></nav>
 <div class="rl-row">
 <button type="button" class="rl-button" id="open-search" aria-haspopup="dialog" aria-label="Search Ctrl K">${icon('search')}<span class="rl-hide-md-down">Search <kbd class="rl-kbd">Ctrl K</kbd></span></button>
 <span class="rl-chip rl-hide-md-down">VERSION</span>
@@ -58,7 +58,7 @@ const header = (area) => `<a class="rl-skip" href="#content">Skip to content</a>
 
 // The footer lists only pages that exist.
 const FOOT = (version) => [
-  ['Docs', [['Installation', PAGES.install], ['Theming', 'docs/theming.html'], ['Browser support', 'docs/browsers.html'], ['Accessibility', 'docs/accessibility.html']]],
+  ['Docs', [['All pages', 'docs/'], ['Installation', PAGES.install], ['Theming', 'docs/theming.html'], ['Browser support', 'docs/browsers.html'], ['Accessibility', 'docs/accessibility.html']]],
   ['Library', [['Components', PAGES.components], ['Icons', PAGES.icons], ['Examples', PAGES.examples]]],
   ['Tools', [['Theme builder', PAGES.builder], ['VS Code extension', 'docs/editor.html'], ['Changelog', PAGES.changelog]]],
   ['Project', [['Repository', REPO, true], ['Limitations', 'docs/limitations.html'], ['License', REPO + '/blob/main/LICENSE', true]]],
@@ -145,7 +145,9 @@ export function build(out = path('web/dist-next'), from = (specifier) => import.
   };
   const withThemesPage = (file) => file === 'components/themes.html';
   const withIcons = (file) => file === PAGES.icons + 'index.html' || file === 'docs/icons.html' || file === PAGES.button;
-  const shell = (area, title, content, file = '', drawer = menu('', version)) => `<!doctype html>
+  // The ground of the page in each mode, for the bar of the browser: the same tokens the stylesheet reads.
+  const [groundLight, groundDark] = tokens.color.ground.map((name) => tokens.palette[name]);
+  const shell = (area, title, content, file = '', drawer = menu('', version), canonical = file) => `<!doctype html>
 <html lang="en" data-base="${BASE}">
 <head>
 <meta charset="utf-8">
@@ -154,8 +156,14 @@ export function build(out = path('web/dist-next'), from = (specifier) => import.
 <meta name="description" content="${DESCRIPTION}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${DESCRIPTION}">
-<meta property="og:image" content="${ORIGIN}${BASE}assets/social.jpg">
+${canonical === PAGES.notFound ? '' : `<link rel="canonical" href="${SITE}${BASE}${addressOf(canonical)}">
+<meta property="og:url" content="${SITE}${BASE}${addressOf(canonical)}">`}
+<meta property="og:type" content="website">
+<meta name="theme-color" content="${groundLight}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="${groundDark}" media="(prefers-color-scheme: dark)">
+<meta property="og:image" content="${SITE}${BASE}assets/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${BASE}favicon.ico" sizes="32x32">
 <link rel="icon" href="${BASE}favicon.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.js = '';</script>
 <script>${read('web/src/theme.js')}</script>
@@ -186,7 +194,7 @@ ${footer(version)}
   const gz = (file) => gzipSync(readFileSync(file), { level: 9 }).length;
   const iconSizes = { sprite: icons.spriteGzip.toLocaleString('en-US'), one: gz(set.one), render: gz(set.render) };
   const themeCount = Object.keys(JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'))).length;
-  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['columns.css', 'Columns, spans, starts and order by size', '/columns.css'], ['labels.css', 'Badge, pill, rating, icon', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['interactive.css', 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones', '/interactive.css'], ['motion.css', 'Hover effects, transitions, entry of blocks and dialogs, reveal on scroll', '/motion.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
+  const list = [['ristrel.min.css', 'Components, tokens, base styles', '/css/min'], ['primitives.css', 'Display type, band, rule, quote, avatar, ratio, grid options', '/primitives.css'], ['columns.css', 'Columns, spans, starts and order by size', '/columns.css'], ['labels.css', 'Badge, pill, rating, icon', '/labels.css'], ['surfaces.css', 'Surface, elevation, glass', '/surfaces.css'], ['overlay.css', 'Media, overlay, scroll row', '/overlay.css'], ['patterns.css', 'Header, menu button, theme button, hero, card, catalog, tiles, toolbar, split, features, footer, placeholder', '/patterns.css'], ['extras.css', 'Toast, spinner, pagination, list group', '/extras.css'], ['screens.css', 'Metric, segmented control, plan, shell, docs layout, timeline, empty state, charts, releases', '/screens.css'], ['interactive.css', 'Navigation as a menu, dialog parts, close button, button group, tooltip, carousel, steps, notice tones', '/interactive.css'], ['motion.css', 'Hover effects, transitions, entry of blocks and dialogs, reveal on scroll', '/motion.css'], ['content.css', 'Titles of level four to six, quote, rule, meter, slider with a filled track, larger targets for a finger', '/content.css'], ['stage.css', 'Stage, cut bands, giant type, marquee, masks, bento, masonry, stacked cards, case study', '/stage.css'], ['motion-scroll.css', 'Motion that follows the scroll, pinned scene, reading progress, sequence', '/motion-scroll.css'], ['apps.css', 'Command palette, combobox, date picker, data table, board, tree, split pane, form in steps, message queue', '/apps.css'], ['themes.css', `${themeCount} looks set by data-rl-look`, '/themes.css']]
     .map(([name, adds, entry]) => ({ name, adds, gzip: gz(exported(entry)) }));
   const { docs, comp, reference, changelog, overview, examples, recipes } = contentPages({ tokens, icons, files: { version, list } });
   // The order of the side navigation is the order of Previous and Next.
@@ -214,10 +222,15 @@ ${footer(version)}
   };
   const files = {
     'index.html': shell('', 'ristrel', main(home({ version, components: comp.length, icons: icons.count, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html'),
-    [PAGES.notFound]: shell('', 'Page not found, ristrel', plain('<h1>Page not found</h1><p>This address has no page. Start from the <a href="' + BASE + '">home page</a>, or press Ctrl K to search.</p>')),
+    [PAGES.notFound]: shell('', 'Page not found, ristrel', plain('<h1>Page not found</h1><p>This address has no page. Start from the <a href="' + BASE + '">home page</a>, or press Ctrl K to search.</p>'), PAGES.notFound),
   };
   ordered.forEach((p, i) => { files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, reading(p, ordered[i - 1], ordered[i + 1], side(p.file, ordered)), p.file, drawerFor(p.file)); });
   files[gallery.file] = shell('icons', 'Icons, ristrel', plain(iconsPage({ ...set.data, sizes: iconSizes })), gallery.file);
+  // The two folders a person types: the list of the documentation, and the changelog under its other address.
+  files['docs/index.html'] = shell('docs', 'Documentation, ristrel', plain(`<div class="rl-stack"><h1 class="rl-display">Documentation</h1>
+<p class="rl-lead">Every page, by group. Start with <a href="${BASE}${PAGES.install}">Installation</a>.</p>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:3">${GROUPS.map((name) => `<nav class="rl-nav rl-stack" aria-label="${name}"><h2 class="rl-text-lg">${name}</h2>${navList(ordered.filter((p) => groupOf(p) === name).map((p) => [p.label, BASE + p.file]), '')}</nav>`).join('')}</div></div>`), 'docs/index.html');
+  files['changelog/index.html'] = shell('changelog', 'Changelog, ristrel', plain(changelog.body), 'changelog/index.html', undefined, changelog.file);
   const builderFile = PAGES.builder + 'index.html';
   files[builderFile] = shell('builder', 'Theme builder, ristrel', plain(builderPage({ version })), builderFile);
   for (const p of [examples, recipes]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, plain(p.body), p.file);
@@ -240,6 +253,7 @@ ${footer(version)}
   cpSync(exported('/extras.css'), resolve(out, 'lib/dist/ristrel-extras.min.css'));
   cpSync(exported('/screens.css'), resolve(out, 'lib/dist/ristrel-screens.min.css'));
   cpSync(exported('/motion.css'), resolve(out, 'lib/dist/ristrel-motion.min.css'));
+  for (const name of ['content', 'stage', 'motion-scroll', 'apps']) cpSync(exported(`/${name}.css`), resolve(out, `lib/dist/ristrel-${name}.min.css`));
   cpSync(exported('/themes.css'), resolve(out, 'lib/dist/ristrel-themes.min.css'));
   cpSync(exported('/all.css'), resolve(out, 'lib/dist/ristrel-all.min.css'));
   // The files for AI agents are at the root of the site, as the package ships them.
@@ -258,7 +272,7 @@ ${footer(version)}
   cpSync(path('web/assets/thumbs'), resolve(out, 'assets/thumbs'), { recursive: true });
   // The recipes load their pictures from ../photos and their demonstration script from their own folder.
   cpSync(path('docs/photos'), resolve(out, 'photos'), { recursive: true });
-  for (const file of ['simulation.js', 'theme.js']) cpSync(path(`docs/recipes/${file}`), resolve(out, 'recipes', file));
+  for (const file of ['simulation.js', 'motion.js', 'theme.js']) cpSync(path(`docs/recipes/${file}`), resolve(out, 'recipes', file));
   // The images of the extension are kept with it and served from here, so the site makes no request elsewhere.
   cpSync(path('vscode/images'), resolve(out, 'assets/editor'), { recursive: true });
 
@@ -278,10 +292,11 @@ ${footer(version)}
   write('assets/search.json', JSON.stringify(index));
   // Every page of the site, the pages of the demos excluded, as the address a visitor reaches.
   const address = (url) => `${SITE}${url}`;
-  const urls = [BASE, ...pages.map((p) => BASE + p.file.replace(/(^|\/)index\.html$/, '$1'))];
+  const urls = [BASE, `${BASE}docs/`, ...pages.map((p) => BASE + p.file.replace(/(^|\/)index\.html$/, '$1'))];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `<url><loc>${address(url)}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${address(BASE)}sitemap.xml\n`);
   write('favicon.svg', favicon);
+  cpSync(path('docs/brand/favicon.ico'), resolve(out, 'favicon.ico'));
   write('assets/logo.svg', logoFile);
   write('.nojekyll', '');
   return pages;

@@ -1,0 +1,182 @@
+{
+  "browser": "Edge 159.0.4402.78",
+  "processor": "AMD Ryzen 9 5900XT 16-Core Processor",
+  "results": [
+    {
+      "rate": 1,
+      "width": 390,
+      "page": "studio",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 390,
+      "page": "studio-case",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 390,
+      "page": "kinetic",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 390,
+      "page": "scrollstory",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 1280,
+      "page": "studio",
+      "readTo": 100,
+      "cls": 0.0001,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 1280,
+      "page": "studio-case",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 1280,
+      "page": "kinetic",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 1,
+      "width": 1280,
+      "page": "scrollstory",
+      "readTo": 100,
+      "cls": 0.0001,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 390,
+      "page": "studio",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 390,
+      "page": "studio-case",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 390,
+      "page": "kinetic",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 1,
+      "longReading": 0,
+      "longest": 64,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 390,
+      "page": "scrollstory",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 1280,
+      "page": "studio",
+      "readTo": 100,
+      "cls": 0.0001,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 1280,
+      "page": "studio-case",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 1280,
+      "page": "kinetic",
+      "readTo": 100,
+      "cls": 0,
+      "longLoading": 1,
+      "longReading": 0,
+      "longest": 62,
+      "frame95": 6.5
+    },
+    {
+      "rate": 4,
+      "width": 1280,
+      "page": "scrollstory",
+      "readTo": 100,
+      "cls": 0.0001,
+      "longLoading": 0,
+      "longReading": 0,
+      "longest": 0,
+      "frame95": 6.5
+    }
+  ]
+}

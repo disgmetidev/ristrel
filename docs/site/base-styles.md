@@ -18,7 +18,7 @@ The base styles are the `rl.reset` layer. They are small, and they set only what
 
 ## What they do not set
 
-Images, figures, video, lists in running text, `blockquote`, `hr`, `table` (the `rl-table` class does that) and form controls (the `rl-input` class does that) have no base style. See [Limitations](limitations.md).
+Lists in running text, `table` (the `rl-table` class does that) and form controls (the `rl-input` class does that) have no base style. See [Limitations](limitations.md).
 
 ## Custom properties
 

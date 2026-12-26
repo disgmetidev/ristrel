@@ -1,7 +1,7 @@
 {
   "name": "@disgmetidev/ristrel",
-  "version": "0.10.0",
-  "description": "Complete web pages from native HTML, with no CSS of your own: layout, components, themes and a small behavior module. No build step, no dependencies.",
+  "version": "0.11.0",
+  "description": "Complete web pages from native HTML, with no CSS of your own: layout, components, looks, scroll motion and the parts of an application. No build step, no dependencies.",
   "keywords": [
     "css",
     "css-framework",
@@ -18,6 +18,14 @@
     "design-tokens",
     "icons",
     "landing-page",
+    "portfolio",
+    "scroll-animations",
+    "marquee",
+    "command-palette",
+    "combobox",
+    "datepicker",
+    "data-table",
+    "kanban",
     "responsive"
   ],
   "author": "disgmetidev",
@@ -99,6 +107,22 @@
     "./motion.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/ristrel-motion.min.css"
+    },
+    "./content.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-content.min.css"
+    },
+    "./stage.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-stage.min.css"
+    },
+    "./motion-scroll.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-motion-scroll.min.css"
+    },
+    "./apps.css": {
+      "types": "./dist/css.d.ts",
+      "default": "./dist/ristrel-apps.min.css"
     },
     "./themes.css": {
       "types": "./dist/css.d.ts",

@@ -125,7 +125,7 @@ describe('one color mode for the site and the recipes', () => {
 
   test('the picture of a recipe is in the mode of the page it opens', () => open('recipes/', { colorScheme: 'dark' }, async (page) => {
     const shown = await page.$$eval('.rl-example', (all) => all.map((el) => [...el.querySelectorAll('img')].filter((i) => i.checkVisibility()).map((i) => i.getAttribute('src').split('/').pop())));
-    assert.equal(shown.length, 12);
+    assert.equal(shown.length, readdirSync(new URL('../../docs/recipes/', import.meta.url)).filter((f) => f.endsWith('.html') && f !== 'index.html').length);
     for (const files of shown) { assert.equal(files.length, 1); assert.match(files[0], /-dark\.webp$/); }
     await page.click('#theme');
     assert.ok(await page.$eval('.rl-example img[src$="agency.webp"]', (el) => el.checkVisibility()));

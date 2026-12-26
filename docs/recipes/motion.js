@@ -5,8 +5,10 @@ export const move = (el, keyframes, options) => (calm ? null : el.animate(keyfra
 
 // Entrances: the first section at once, the rest when they come into view, cards in a short sequence. Nothing waits for them.
 const enter = [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }];
+// A page with motion of its own, or an application, does not need the entrances.
+const own = document.querySelector('[data-rl-motion], [data-rl-split], [data-sim="app"]');
 const first = document.querySelector('main > section, main > article');
-if (first) move(first, enter, { duration: 600 });
+if (first && !own) move(first, enter, { duration: 600 });
 if (!calm && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
@@ -17,7 +19,7 @@ if (!calm && 'IntersectionObserver' in window) {
       if (target.dataset.simCountup !== undefined) countUp(target);
     }
   }, { rootMargin: '0px 0px -12% 0px' });
-  for (const el of all('main > section:not(:first-child), main > article:not(:first-child), footer, .rl-catalog > li, .rl-grid > li, .rl-features > li, .rl-tiles > li')) if (el.getBoundingClientRect().top > innerHeight) seen.observe(el);
+  if (!own) for (const el of all('main > section:not(:first-child), main > article:not(:first-child), footer, .rl-catalog > li, .rl-grid > li, .rl-features > li, .rl-tiles > li')) if (el.getBoundingClientRect().top > innerHeight) seen.observe(el);
   for (const el of all('[data-sim-countup]')) seen.observe(el);
 }
 function countUp(el) {

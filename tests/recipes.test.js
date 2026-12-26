@@ -27,10 +27,12 @@ after(async () => {
   server.close();
 });
 
-test('there are twelve recipes: a store, an agency, a SaaS landing, a blog, game hosting, news, cooking, a dashboard, a restaurant, courses, a conference and sign-in with settings', () => {
-  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'news.html', 'restaurant.html', 'saas.html', 'settings.html', 'store.html']);
+test('there are eighteen recipes; the studio has a second page, its case study', () => {
+  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'booking-admin.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'inbox.html', 'kinetic.html', 'news.html', 'restaurant.html', 'saas.html', 'scrollstory.html', 'settings.html', 'store.html', 'studio-case.html', 'studio.html', 'taskboard.html']);
 });
 
+// The animations that end: a marquee has no end, and an entry that follows the scroll ends when the page is there.
+const settle = (page) => page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.playState === 'running' && a.timeline === document.timeline && Number.isFinite(a.effect.getComputedTiming().endTime)).map((a) => a.finished)));
 const read = (file) => readFileSync(new URL(`../docs/recipes/${file}`, import.meta.url), 'utf8');
 test('every recipe loads one stylesheet, from the CDN at the version of the package, and has no CSS of its own', () => {
   for (const file of recipes) assert.deepEqual(problems(read(file)), [], file);
@@ -70,11 +72,11 @@ test('in every recipe the navigation marks the section that is read, by scroll a
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
-    const links = await page.$$eval('header nav a[href^="#"]', (all) => all.map((a) => a.getAttribute('href')).filter((h) => h.length > 1));
-    const marked = () => page.$$eval('header nav [aria-current]', (all) => all.map((a) => a.getAttribute('href')));
+    const links = await page.$$eval('header nav.rl-nav a[href^="#"]', (all) => all.map((a) => a.getAttribute('href')).filter((h) => h.length > 1));
+    const marked = () => page.$$eval('header nav.rl-nav [aria-current]', (all) => all.map((a) => a.getAttribute('href')));
     for (const href of links) {
-      await page.click(`header nav a[href="${href}"]`);
-      await page.waitForFunction((h) => [...document.querySelectorAll('header nav [aria-current]')].map((a) => a.getAttribute('href')).join() === h, href, { timeout: 5000 }).catch(() => {});
+      await page.click(`header nav.rl-nav a[href="${href}"]`);
+      await page.waitForFunction((h) => [...document.querySelectorAll('header nav.rl-nav [aria-current]')].map((a) => a.getAttribute('href')).join() === h, href, { timeout: 5000 }).catch(() => {});
       assert.deepEqual(await marked(), [href], `${file}: after a click on ${href}`);
     }
     await page.mouse.move(640, 400);
@@ -170,10 +172,11 @@ for (const file of recipes) {
   });
 }
 
-test('the recipes use every look, and no look more than twice: there are eight looks and twelve pages', () => {
+test('the recipes use every look, and no look more than twice', async () => {
+  const { loadThemes } = await import('../scripts/themes.js');
   const looks = recipes.map((file) => readFileSync(new URL(`../docs/recipes/${file}`, import.meta.url), 'utf8').match(/data-rl-look="([^"]+)"/)?.[1]);
   const counts = looks.reduce((m, look) => m.set(look, (m.get(look) ?? 0) + 1), new Map());
-  assert.equal(counts.size, 8, looks.join(', '));
+  assert.deepEqual([...counts.keys()].sort(), Object.keys(loadThemes()).sort());
   assert.ok([...counts.values()].every((n) => n <= 2), looks.join(', '));
 });
 
@@ -194,10 +197,20 @@ for (const file of recipes) {
       await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
       await page.waitForLoadState('load');
       // A transition of the first paint (seen once, on a cold start) would make axe read a color in between.
-      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+      await settle(page);
       await page.addScriptTag({ path: axePath });
-      const violations = await page.evaluate(async () => (await axe.run(document)).violations.map((v) => `${v.id} ${v.nodes.slice(0, 2).map((n) => n.target).join(' ')}`));
-      assert.deepEqual(violations, []);
+      const run = () => page.evaluate(async () => (await axe.run(document)).violations.map((v) => `${v.id} ${v.nodes.slice(0, 2).map((n) => n.target).join(' ')}`));
+      // A block that enters with the scroll has no color to read before it enters: such a page is read whole with reduced motion, and moving for everything else.
+      const enters = await page.locator('[data-rl-motion], [data-rl-stagger], .rl-marquee').count() > 0;
+      assert.deepEqual((await run()).filter((line) => !enters || !line.startsWith('color-contrast')), []);
+      if (enters) {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        // Opened again, as a person with that setting opens it: a word caught in the middle of its entry has no final color.
+        await page.reload({ waitUntil: 'load' });
+        await settle(page);
+        await page.addScriptTag({ path: axePath });
+        assert.deepEqual(await run(), []);
+      }
       for (const width of [360, 390, 736, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -238,7 +251,7 @@ async function open(file, options = {}) {
   const page = await context.newPage();
   await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
   await page.waitForLoadState('load');
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+  await settle(page);
   return { page, close: () => context.close() };
 }
 const shown = (page, selector) => page.evaluate((s) => [...document.querySelectorAll(s)].filter((el) => !el.hidden && el.getClientRects().length).length, selector);
@@ -322,5 +335,104 @@ test('the figures that move by themselves are only touched while the window show
   for (let i = 0; i < 6; i++) { await page.waitForTimeout(2100); seen.add(await page.textContent('[data-sim="live"]')); }
   assert.ok(seen.size > 1, 'the figure changed at least once in 13 seconds');
   assert.equal(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length), 0, 'no animation is left running');
+  await close();
+});
+
+test('every recipe has one h1, a language and a description of each picture and placeholder', () => {
+  for (const file of recipes) {
+    const html = read(file);
+    assert.equal([...html.matchAll(/<h1[\s>]/g)].length, 1, file);
+    assert.match(html, /<html lang="en"/, file);
+    for (const [tag] of html.matchAll(/<[a-z]+ [^>]*class="[^"]*\brl-placeholder\b[^>]*>/g)) assert.match(tag, /aria-hidden="true"|role="img" aria-label="[^"]{8,}"/, `${file}: ${tag}`);
+  }
+});
+
+test('the studio: the section of projects scrolls sideways with the keyboard, the line has a pause and the case study is one click away and back', async () => {
+  const { page, close } = await open('studio.html');
+  const rail = page.locator('.rl-hscroll');
+  assert.equal(await rail.getAttribute('tabindex'), '0');
+  assert.ok(await rail.evaluate((el) => el.scrollWidth > el.clientWidth));
+  const pause = page.locator('.rl-marquee-pause input').first();
+  await pause.check();
+  assert.equal(await page.locator('.rl-marquee-track').first().evaluate((el) => el.getAnimations()[0].playState), 'paused');
+  // The block enters as it is scrolled to: the link moves 18 px on the way.
+  const link = page.locator('a[href^="studio-case.html"]').first();
+  await link.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
+  await settle(page);
+  await link.click();
+  await page.waitForURL(/studio-case/);
+  assert.equal(await page.locator('.rl-case').count(), 1);
+  assert.ok(await page.locator('main a[href^="studio.html"]').count() > 0);
+  await close();
+});
+
+test('the pages with motion: no shift, and everything in its place at the end', { skip: engine !== 'chromium' && 'layout shifts are measured in Chromium' }, async () => {
+  for (const file of ['studio.html', 'studio-case.html', 'kinetic.html', 'scrollstory.html']) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.addInitScript(() => { window.shift = 0; new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
+    await page.goto(`http://localhost:${server.address().port}/docs/recipes/${file}`);
+    await page.waitForLoadState('load');
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= height; y += 400) { await page.evaluate((top) => window.scrollTo(0, top), y); await page.waitForTimeout(60); }
+    assert.ok(await page.evaluate(() => window.shift) <= 0.01, `${file}: ${await page.evaluate(() => window.shift)}`);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('[data-rl-motion]:not([data-rl-motion="progress"]), [data-rl-stagger] > *')].filter((el) => el.getBoundingClientRect().bottom <= innerHeight && getComputedStyle(el).opacity !== '1').length), 0, file);
+    await context.close();
+  }
+});
+
+test('the board: a card moves with the keyboard, the palette moves and creates, and the panel saves', async () => {
+  const { page, close } = await open('taskboard.html', { reducedMotion: 'reduce' });
+  const column = (id) => page.evaluate((card) => document.getElementById(card).closest('.rl-kanban-column').id, id);
+  const first = await page.locator('.rl-kanban-column li[id]').first().getAttribute('id');
+  await page.locator(`#${first} .rl-kanban-move`).focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await column(first), 'doing');
+  const cards = await page.locator('.rl-kanban-column li[id]').count();
+  await page.keyboard.press('Control+k');
+  await page.keyboard.type('new card');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.rl-kanban-column li[id]').count(), cards + 1);
+  assert.equal(await page.inputValue('#title'), 'New card');
+  await page.fill('#title', 'Water the beds');
+  await page.click('#editor button[type="submit"], #editor button:not([type])');
+  assert.equal(await page.locator('#c10 strong').textContent(), 'Water the beds');
+  await page.waitForFunction(() => /Card saved/.test(document.querySelector('.rl-toast-queue')?.textContent));
+  await close();
+});
+
+test('the inbox: a folder changes the table, the table chooses and the messages are given to a person', async () => {
+  const { page, close } = await open('inbox.html', { reducedMotion: 'reduce' });
+  const rows = () => page.locator('#messages tbody tr:visible').count();
+  const all = await page.evaluate(() => document.querySelectorAll('#messages tbody tr').length);
+  const folder = page.locator('#folders li[data-value]:not([data-value=""]) > [role="treeitem"]').first();
+  await folder.click();
+  assert.ok(await page.evaluate(() => document.querySelectorAll('#messages tbody tr').length) < all);
+  assert.ok(await rows() > 0);
+  await page.locator('#messages tbody input[type="checkbox"]').first().check();
+  assert.equal(await page.textContent('#chosen'), '1 chosen');
+  await page.getByRole('treeitem', { name: 'Everything' }).click();
+  assert.equal(await page.evaluate(() => document.querySelectorAll('#messages tbody tr').length), all);
+  await close();
+});
+
+test('the bookings: a day of the calendar filters the table, and the form in steps adds a row', async () => {
+  const { page, close } = await open('booking-admin.html', { reducedMotion: 'reduce' });
+  const count = () => page.evaluate(() => document.querySelectorAll('#bookings tbody tr').length);
+  const shownFirst = await count();
+  await page.click('#every');
+  const every = await count();
+  assert.ok(every > shownFirst);
+  await page.locator('#booking').evaluate((form) => {
+    // The WebKit of Windows has no date or time field and calls them text: the type is the one that is written.
+    const written = (control) => control.getAttribute('type');
+    for (const control of form.querySelectorAll('input, select')) if (control.required && !control.value) control.value = written(control) === 'email' ? 'ana@example.com' : written(control) === 'tel' ? '099 123 456' : written(control) === 'date' ? '2026-10-09' : written(control) === 'time' ? '20:30' : 'Ana Sosa';
+    form.elements.name.value = 'Ana Sosa';
+  });
+  for (let i = 0; i < 2; i += 1) await page.click('#booking [data-rl-go="next"]');
+  await page.click('#booking button:not([type="button"]):visible');
+  await page.waitForFunction((n) => document.querySelectorAll('#bookings tbody tr').length === n + 1, every);
+  assert.ok((await page.locator('#bookings tbody').textContent()).includes('Ana Sosa'));
   await close();
 });

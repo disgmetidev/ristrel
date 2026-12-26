@@ -496,5 +496,391 @@
       "leading": 1.1,
       "h1": "2.5rem"
     }
+  },
+  "brutalist": {
+    "title": "Brutalist",
+    "color": {
+      "ground": [
+        "#ffffff",
+        "#0c0c0c"
+      ],
+      "plane": [
+        "#e9e9e4",
+        "#222222"
+      ],
+      "raised": [
+        "#ffffff",
+        "#0c0c0c"
+      ],
+      "line": [
+        "#000000",
+        "#ffffff"
+      ],
+      "ink": [
+        "#000000",
+        "#ffffff"
+      ],
+      "ink-soft": [
+        "#3a3a3a",
+        "#c9c9c9"
+      ],
+      "accent": [
+        "#1a1aff",
+        "#ffe500"
+      ],
+      "alert": [
+        "#b3001b",
+        "#ff8f8a"
+      ]
+    },
+    "font": {
+      "heading": "Arial, 'Liberation Sans', Helvetica, sans-serif",
+      "body": "Arial, 'Liberation Sans', Helvetica, sans-serif"
+    },
+    "radius": {
+      "button": "0",
+      "field": "0",
+      "large": "0"
+    },
+    "edge": {
+      "field": "3px",
+      "base": "3px",
+      "thin": "3px"
+    },
+    "notice": {
+      "from": "ink",
+      "tint": 6,
+      "rule": 100,
+      "width": "3px"
+    },
+    "shadow": "hard",
+    "density": 1,
+    "heading": {
+      "weight": 700,
+      "leading": 1,
+      "h1": "clamp(2.5rem, 1.5rem + 4vw, 4.5rem)",
+      "h2": "clamp(1.75rem, 1.25rem + 2vw, 2.75rem)",
+      "display": "clamp(3rem, 1rem + 9vw, 8rem)",
+      "displayWeight": 700,
+      "displayLeading": 0.9,
+      "tracking": "-0.06em"
+    },
+    "tints": [
+      "#ff7a59",
+      "#b7a6ff",
+      "#59d98e",
+      "#ffe500"
+    ]
+  },
+  "editorial-mag": {
+    "title": "Editorial mag",
+    "color": {
+      "ground": [
+        "#f8f4f5",
+        "#1a1114"
+      ],
+      "plane": [
+        "#ece3e6",
+        "#32242a"
+      ],
+      "raised": [
+        "#ffffff",
+        "#23181c"
+      ],
+      "line": [
+        "#cdbcc2",
+        "#5b444c"
+      ],
+      "ink": [
+        "#1d1216",
+        "#f7edf0"
+      ],
+      "ink-soft": [
+        "#5d4a51",
+        "#cbb7be"
+      ],
+      "accent": [
+        "#8a1c4a",
+        "#ff8fb8"
+      ],
+      "alert": [
+        "#8f4400",
+        "#ffb06b"
+      ]
+    },
+    "font": {
+      "heading": "Didot, 'Bodoni MT', 'Bodoni 72', Constantia, Georgia, serif",
+      "body": "Georgia, 'Times New Roman', serif"
+    },
+    "radius": {
+      "button": "2px",
+      "field": "0",
+      "large": "2px"
+    },
+    "edge": {
+      "field": "1px"
+    },
+    "notice": {
+      "from": "accent",
+      "tint": 6,
+      "rule": 100,
+      "width": "1px"
+    },
+    "shadow": "none",
+    "density": 1.2,
+    "heading": {
+      "weight": 600,
+      "leading": 1.05,
+      "style": "italic",
+      "h1": "clamp(2.75rem, 1.25rem + 5vw, 5rem)",
+      "h2": "clamp(1.75rem, 1.25rem + 2vw, 2.75rem)",
+      "display": "clamp(3.25rem, 1rem + 9vw, 8.5rem)",
+      "displayWeight": 600,
+      "displayLeading": 0.95,
+      "tracking": "-0.03em"
+    },
+    "body": {
+      "leading": 1.7,
+      "measure": "60ch"
+    },
+    "tints": [
+      "#f2a7b8",
+      "#d9c7a0",
+      "#a9c4b8",
+      "#f0d58c"
+    ]
+  },
+  "kinetic": {
+    "title": "Kinetic",
+    "color": {
+      "ground": [
+        "#ffffff",
+        "#050505"
+      ],
+      "plane": [
+        "#efeeec",
+        "#1c1b1a"
+      ],
+      "raised": [
+        "#ffffff",
+        "#0f0e0e"
+      ],
+      "line": [
+        "#bdbab5",
+        "#4b4744"
+      ],
+      "ink": [
+        "#050505",
+        "#ffffff"
+      ],
+      "ink-soft": [
+        "#4a4744",
+        "#c7c2bd"
+      ],
+      "accent": [
+        "#943100",
+        "#ff8a4c"
+      ],
+      "alert": [
+        "#a8104e",
+        "#ff8db4"
+      ]
+    },
+    "font": {
+      "heading": "Impact, Haettenschweiler, 'Arial Narrow Bold', 'Roboto Condensed', sans-serif",
+      "body": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    },
+    "radius": {
+      "button": "999px",
+      "field": "10px",
+      "large": "16px"
+    },
+    "edge": {
+      "field": "2px"
+    },
+    "notice": {
+      "from": "accent",
+      "tint": 10,
+      "rule": 100,
+      "width": "2px"
+    },
+    "shadow": "none",
+    "density": 1.1,
+    "heading": {
+      "weight": 900,
+      "leading": 0.98,
+      "h1": "clamp(3rem, 1.5rem + 7vw, 7rem)",
+      "h2": "clamp(2rem, 1.25rem + 3.5vw, 4rem)",
+      "display": "clamp(4rem, 1rem + 15vw, 14rem)",
+      "displayWeight": 900,
+      "displayLeading": 0.86,
+      "tracking": "0"
+    },
+    "tints": [
+      "#ff8a4c",
+      "#9fc0ff",
+      "#c8e06b",
+      "#ffd23f"
+    ]
+  },
+  "mono": {
+    "title": "Mono",
+    "color": {
+      "ground": [
+        "#f4f4f4",
+        "#121212"
+      ],
+      "plane": [
+        "#e2e2e2",
+        "#2b2b2b"
+      ],
+      "raised": [
+        "#ffffff",
+        "#1b1b1b"
+      ],
+      "line": [
+        "#bdbdbd",
+        "#4d4d4d"
+      ],
+      "ink": [
+        "#111111",
+        "#f4f4f4"
+      ],
+      "ink-soft": [
+        "#505050",
+        "#bababa"
+      ],
+      "accent": [
+        "#222222",
+        "#ededed"
+      ],
+      "alert": [
+        "#a3231a",
+        "#ff9b90"
+      ]
+    },
+    "font": {
+      "heading": "'Helvetica Neue', 'Segoe UI', Arial, sans-serif",
+      "body": "'Helvetica Neue', 'Segoe UI', Arial, sans-serif"
+    },
+    "radius": {
+      "button": "2px",
+      "field": "2px"
+    },
+    "edge": {
+      "field": "1px",
+      "base": "1px"
+    },
+    "notice": {
+      "from": "ink-soft",
+      "tint": 12,
+      "rule": 100,
+      "width": "1px"
+    },
+    "shadow": "none",
+    "density": 1,
+    "heading": {
+      "weight": 600,
+      "leading": 1.1,
+      "h1": "clamp(2.25rem, 1.5rem + 3vw, 3.75rem)",
+      "tracking": "-0.045em"
+    },
+    "link": [
+      "#0a47c4",
+      "#8fb3ff"
+    ],
+    "tints": [
+      "#8fb3ff",
+      "#c9c9c9",
+      "#a8a8a8",
+      "#e6e6e6"
+    ]
+  },
+  "glass-aurora": {
+    "title": "Glass aurora",
+    "color": {
+      "ground": [
+        "#f3f2ff",
+        "#130f33"
+      ],
+      "plane": [
+        "#e2e0fa",
+        "#28235c"
+      ],
+      "raised": [
+        "#ffffff",
+        "#1c1746"
+      ],
+      "line": [
+        "#c3bfe8",
+        "#4e4892"
+      ],
+      "ink": [
+        "#17123a",
+        "#f3f2ff"
+      ],
+      "ink-soft": [
+        "#4a4475",
+        "#c5c1ea"
+      ],
+      "accent": [
+        "#4a2fc0",
+        "#7ff0d2"
+      ],
+      "alert": [
+        "#a81848",
+        "#ff9db4"
+      ]
+    },
+    "font": {
+      "heading": "'Segoe UI Variable Display', system-ui, 'Helvetica Neue', Arial, sans-serif",
+      "body": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    },
+    "radius": {
+      "button": "999px",
+      "field": "14px",
+      "large": "28px"
+    },
+    "edge": {
+      "field": "1px"
+    },
+    "notice": {
+      "from": "accent",
+      "tint": 10,
+      "rule": 100,
+      "width": "1px"
+    },
+    "shadow": "soft",
+    "density": 1.1,
+    "heading": {
+      "weight": 650,
+      "leading": 1.08,
+      "h1": "clamp(2.5rem, 1.5rem + 3.5vw, 4.25rem)",
+      "display": "clamp(3rem, 1.5rem + 6vw, 6.5rem)",
+      "tracking": "-0.035em"
+    },
+    "aurora": {
+      "stops": [
+        [
+          "#d9ccff",
+          "#3a1c78"
+        ],
+        [
+          "#c3efff",
+          "#0e4a66"
+        ],
+        [
+          "#ffdcef",
+          "#571f5c"
+        ]
+      ],
+      "glass": 68
+    },
+    "tints": [
+      "#ff9d86",
+      "#c0adff",
+      "#7ff0d2",
+      "#ffd76b"
+    ]
   }
 }
