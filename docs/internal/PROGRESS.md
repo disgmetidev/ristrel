@@ -2,6 +2,8 @@
 
 - D217. `web/gallery/login-looks.html`: a login page on two bands, in the 14 looks. It is the 62nd example made for the site, 78 in the list, 2 in Looks. The options of its list are compared by a test with the values in `ristrel-themes.css`.
 
+- D218. The same example has only the code of the video: no list of looks, no button for the mode, no script and no mark. `whole: true` in `web/src/gallery-data.js` shows the whole file as its code, with the head, because without `data-rl-look` on `html` a copy would look different. For a wide window the two bands have `data-rl-width="narrow"` and the form is an `rl-grid` of one column in place of an `rl-stack`: the title, the fields and the button share their sides. These three are the only differences with the video. Its kind is now Forms, and it takes the whole line. The address `#login-looks` stays, because the video links to it.
+
 # Progress: Ristrel, Part 16 (the Examples page with 0.11.0, only the site)
 
 State: done and verified, 2026-12-26; what is left is to publish the site. Nothing committed, pushed or published: the owner does it with the commands of the final report.

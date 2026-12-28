@@ -42,7 +42,8 @@ describe('the files of the examples', () => {
       assert.deepEqual(problems.filter((p) => p.code !== 'remote-image').map((p) => `${name}:${p.line} ${p.message}`), []);
       for (const p of problems) assert.ok(p.message.includes(PHOTOS), `${name}: ${p.message}`);
       assert.deepEqual(ownCss, { styleLines: 0, styleAttributes: 0 }, name);
-      assert.ok(source(name).includes('data-rl-sample'), `${name} does not mark its content as made up`);
+      // The login page has only labels: there is no made up content to mark.
+      if (name !== 'login-looks') assert.ok(source(name).includes('data-rl-sample'), `${name} does not mark its content as made up`);
     }
   });
 
@@ -454,21 +455,23 @@ describe('each example used', () => {
     assert.match(await view.evaluate(() => window.copied ?? ''), /^<svg [^>]*><path d="/);
   }));
 
-  test('the login page takes every look of the stylesheet, light and dark', () => alone('login-looks', {}, async (view) => {
-    const css = readFileSync(new URL('../../packages/ristrel/dist/ristrel-themes.css', import.meta.url), 'utf8');
-    const looks = [...new Set([...css.matchAll(/\[data-rl-look="([a-z-]+)"\]/g)].map((m) => m[1]))].sort();
-    const offered = await view.locator('#look option').evaluateAll((list) => list.map((o) => o.value));
-    assert.deepEqual([...offered].sort(), looks);
-    const seen = new Set();
-    for (const look of offered) {
-      await view.selectOption('#look', look);
-      assert.equal(await view.getAttribute('html', 'data-rl-look'), look);
-      seen.add(await view.evaluate(() => { const band = getComputedStyle(document.querySelector('header')), title = getComputedStyle(document.querySelector('h1')); return `${band.backgroundColor} ${title.fontFamily} ${title.fontWeight}`; }));
-    }
-    assert.ok(seen.size >= 12, `${seen.size} different pages`);
-    const before = await view.getAttribute('#dark', 'aria-pressed');
-    await view.click('#dark');
-    assert.notEqual(await view.getAttribute('#dark', 'aria-pressed'), before);
+  test('the login page shows its whole file as its code, with no script and no controls of the example', () => {
+    const card = cards.find((c) => attribute(c, 'id') === 'login-looks');
+    const shown = card.match(/<pre[^>]*>([\s\S]*?)<\/pre>/)[1].replace(/<[^>]+>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&').trim();
+    const { version } = JSON.parse(read('packages/ristrel/package.json'));
+    const file = source('login-looks').replace(/\r/g, '').replace('  <link rel="icon" href="data:,">\n', '').replace('../../packages/ristrel/', `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@${version}/`).trim();
+    assert.equal(shown, file);
+    assert.doesNotMatch(shown, /<script|<select|<!--|data-rl-sample/);
+  });
+  for (const width of [390, 1280, 1920]) test(`the title, the fields and the button of the login page are one column at ${width}`, () => alone('login-looks', { viewport: { width, height: 800 } }, async (view) => {
+    const boxes = await view.$$eval('h1, input, button', (all) => all.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.bottom]; }));
+    const [left, right] = boxes[1];
+    for (const [l, r] of boxes.slice(1)) { assert.ok(Math.abs(l - left) < 1 && Math.abs(r - right) < 1, JSON.stringify(boxes)); }
+    assert.ok(Math.abs(boxes[0][0] - left) < 1, JSON.stringify(boxes));
+    assert.ok(right - left <= 720 && right - left >= Math.min(width - 48, 480), `${right - left} px wide`);
+    assert.ok(Math.abs((left + right) / 2 - width / 2) < 2, 'not in the middle');
+    assert.ok(boxes.at(-1)[2] < 800, 'the button is under the first screen');
+    assert.equal(await view.evaluate(() => document.documentElement.scrollWidth), width);
   }));
   test('each look changes the page and the mode', () => alone('new-looks', {}, async (view) => {
     const seen = new Set();

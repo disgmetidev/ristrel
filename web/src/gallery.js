@@ -57,13 +57,14 @@ function packaged(name) {
 }
 function served(name) {
   const page = read(`web/gallery/${name}.html`);
-  const { height, ...rest } = SITE[name];
+  const { height, whole, ...rest } = SITE[name];
   const title = page.match(/<title>(.*?)<\/title>/)[1];
   const [, body, script = ''] = page.match(/<body>\n([\s\S]*?)\n(?:<script type="module">\n([\s\S]*?)\n<\/script>\n)?<\/body>/);
   return {
     name, title, ...rest,
     // What is copied works in a page of its own: the modules come from the CDN and the sprite from the folder of the page.
-    html: body.replaceAll('../../packages/ristrel-icons/dist/', ''),
+    // A whole page is shown with its head; the empty icon is only for this site.
+    html: whole ? page.replace(/ *<link rel="icon"[^>]*>\r?\n/, '').replace('../../packages/ristrel/', CDN).trim() : body.replaceAll('../../packages/ristrel-icons/dist/', ''),
     script: script.replaceAll('../../packages/ristrel/', CDN).replace(/^ {2}/gm, ''),
     files: [...stylesheets(page), ...modules(script)],
     // A page of its own in a frame: a shortcut, a look on html or a scroll of the example stays in it.

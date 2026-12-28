@@ -62,7 +62,7 @@ export const SITE = {
   'component-methods': { kind: 'Overlays', height: 38, text: 'The methods that init() adds: show(), hide() and toggle() on a dialog, a popover and a details, select() on tabs, next() and previous() on a carousel, and close() on a toast.' },
   'tabs-overflow': { kind: 'Navigation', text: 'Twelve tabs in one line that scrolls, with data-rl-overflow="scroll", and the ratios 3x2, 5x4 and 2x1 of data-rl-ratio.', note: 'Left and Right choose a tab and bring it into view.' },
   'utilities-by-size': { kind: 'Layout', wide: true, text: 'Utilities that start at a width of the window: rl-sm-*, rl-md-* and rl-lg-*. The command writes the ones your pages use; they are not in the published files.' },
-  'login-looks': { kind: 'Looks', text: 'A login page on two bands, with no CSS of its own, in the 14 looks. The accent band, its diagonal cut and the type come from data-rl-look on html.', note: 'The list and the button are native controls: the arrow keys change the look, Space or Enter the mode.' },
+  'login-looks': { kind: 'Forms', wide: true, whole: true, text: 'The login page of the video: two bands and a form, with no CSS of its own. The code is the whole file. Change data-rl-look on html and the page takes another of the 14 looks.' },
   'new-looks': { kind: 'Looks', wide: true, text: 'The same card, buttons, field and table in brutalist, editorial-mag, kinetic, mono and glass-aurora. A look is data-rl-look on html and the mode is data-rl-theme.' },
 
   'photo-caption': { kind: 'Images', text: 'A figure with its figcaption around an rl-ratio.' },
