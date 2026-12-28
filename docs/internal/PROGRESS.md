@@ -1,3 +1,7 @@
+## After Part 16: the example of the login page, 2026-12-28
+
+- D217. `web/gallery/login-looks.html`: a login page on two bands, in the 14 looks. It is the 62nd example made for the site, 78 in the list, 2 in Looks. The options of its list are compared by a test with the values in `ristrel-themes.css`.
+
 # Progress: Ristrel, Part 16 (the Examples page with 0.11.0, only the site)
 
 State: done and verified, 2026-12-26; what is left is to publish the site. Nothing committed, pushed or published: the owner does it with the commands of the final report.

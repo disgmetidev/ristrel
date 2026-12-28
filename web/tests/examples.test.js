@@ -454,6 +454,22 @@ describe('each example used', () => {
     assert.match(await view.evaluate(() => window.copied ?? ''), /^<svg [^>]*><path d="/);
   }));
 
+  test('the login page takes every look of the stylesheet, light and dark', () => alone('login-looks', {}, async (view) => {
+    const css = readFileSync(new URL('../../packages/ristrel/dist/ristrel-themes.css', import.meta.url), 'utf8');
+    const looks = [...new Set([...css.matchAll(/\[data-rl-look="([a-z-]+)"\]/g)].map((m) => m[1]))].sort();
+    const offered = await view.locator('#look option').evaluateAll((list) => list.map((o) => o.value));
+    assert.deepEqual([...offered].sort(), looks);
+    const seen = new Set();
+    for (const look of offered) {
+      await view.selectOption('#look', look);
+      assert.equal(await view.getAttribute('html', 'data-rl-look'), look);
+      seen.add(await view.evaluate(() => { const band = getComputedStyle(document.querySelector('header')), title = getComputedStyle(document.querySelector('h1')); return `${band.backgroundColor} ${title.fontFamily} ${title.fontWeight}`; }));
+    }
+    assert.ok(seen.size >= 12, `${seen.size} different pages`);
+    const before = await view.getAttribute('#dark', 'aria-pressed');
+    await view.click('#dark');
+    assert.notEqual(await view.getAttribute('#dark', 'aria-pressed'), before);
+  }));
   test('each look changes the page and the mode', () => alone('new-looks', {}, async (view) => {
     const seen = new Set();
     for (const look of ['brutalist', 'editorial-mag', 'kinetic', 'mono', 'glass-aurora']) {
