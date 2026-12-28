@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-rl-look="brutalist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One login page, 14 looks</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../lib/dist/ristrel-all.min.css">
+</head>
+<body>
+<div data-rl-sample>
+  <!-- The band has the accent of the look, so its color changes the whole page. The cut is its lower edge. -->
+  <header class="rl-band" data-rl-size="tight" data-rl-fill="accent" data-rl-cut="diagonal">
+    <h1 class="rl-mega" data-rl-fit="8">Welcome</h1>
+  </header>
+  <main class="rl-band" data-rl-size="tight">
+    <form class="rl-stack" action="#" method="get">
+      <div class="rl-field"><label class="rl-label" for="mail">Email</label><input class="rl-input" id="mail" type="email" autocomplete="off"></div>
+      <div class="rl-field"><label class="rl-label" for="pass">Password</label><input class="rl-input" id="pass" type="password" autocomplete="off"></div>
+      <button class="rl-button" data-rl-emphasis="solid" type="submit">Log in</button>
+    </form>
+  </main>
+</div>
+<!-- Only for this example: it writes data-rl-look and data-rl-theme on html. -->
+<section class="rl-band" data-rl-size="tight" data-rl-fill="plane" aria-label="Look of the page">
+  <div class="rl-stack">
+    <div class="rl-field"><label class="rl-label" for="look">Look</label>
+      <select class="rl-input" id="look">
+        <option value="brutalist">brutalist</option>
+        <option value="bold-agency">bold-agency</option>
+        <option value="dark-dev">dark-dev</option>
+        <option value="dark-security">dark-security</option>
+        <option value="kinetic">kinetic</option>
+        <option value="glass-aurora">glass-aurora</option>
+        <option value="playful">playful</option>
+        <option value="warm-craft">warm-craft</option>
+        <option value="sober-consulting">sober-consulting</option>
+        <option value="editorial">editorial</option>
+        <option value="editorial-mag">editorial-mag</option>
+        <option value="clean-saas">clean-saas</option>
+        <option value="mono">mono</option>
+        <option value="classic">classic</option>
+      </select>
+    </div>
+    <button class="rl-pill" id="dark" type="button" aria-pressed="false" data-rl-justify="start">Dark</button>
+  </div>
+</section>
+<script type="module">
+  const page = document.documentElement, look = document.querySelector('#look'), dark = document.querySelector('#dark');
+  const isDark = () => (page.dataset.rlTheme ? page.dataset.rlTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+  const mark = () => { look.value = page.dataset.rlLook; dark.setAttribute('aria-pressed', String(isDark())); };
+  look.addEventListener('change', () => { page.dataset.rlLook = look.value; });
+  dark.addEventListener('click', () => { page.dataset.rlTheme = isDark() ? 'light' : 'dark'; });
+  new MutationObserver(mark).observe(page, { attributeFilter: ['data-rl-look', 'data-rl-theme'] });
+  mark();
+</script>
+</body>
+</html>
