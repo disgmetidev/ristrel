@@ -42,8 +42,9 @@ describe('the files of the examples', () => {
       assert.deepEqual(problems.filter((p) => p.code !== 'remote-image').map((p) => `${name}:${p.line} ${p.message}`), []);
       for (const p of problems) assert.ok(p.message.includes(PHOTOS), `${name}: ${p.message}`);
       assert.deepEqual(ownCss, { styleLines: 0, styleAttributes: 0 }, name);
-      // The login page has only labels: there is no made up content to mark.
-      if (name !== 'login-looks') assert.ok(source(name).includes('data-rl-sample'), `${name} does not mark its content as made up`);
+      // The login page has only labels: there is no made up content to mark. The code of the camp is the one of a video, so its card says it.
+      if (name === 'camp-page') assert.match(SITE[name].text, /The camp is made up/);
+      else if (name !== 'login-looks') assert.ok(source(name).includes('data-rl-sample'), `${name} does not mark its content as made up`);
     }
   });
 
@@ -455,11 +456,11 @@ describe('each example used', () => {
     assert.match(await view.evaluate(() => window.copied ?? ''), /^<svg [^>]*><path d="/);
   }));
 
-  test('the login page shows its whole file as its code, with no script and no controls of the example', () => {
-    const card = cards.find((c) => attribute(c, 'id') === 'login-looks');
+  for (const name of ['login-looks', 'camp-page']) test(`${name} shows its whole file as its code, with no script and no controls of the example`, () => {
+    const card = cards.find((c) => attribute(c, 'id') === name);
     const shown = card.match(/<pre[^>]*>([\s\S]*?)<\/pre>/)[1].replace(/<[^>]+>/g, '').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"').replaceAll('&amp;', '&').trim();
     const { version } = JSON.parse(read('packages/ristrel/package.json'));
-    const file = source('login-looks').replace(/\r/g, '').replace('  <link rel="icon" href="data:,">\n', '').replace('../../packages/ristrel/', `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@${version}/`).trim();
+    const file = source(name).replace(/\r/g, '').replace('  <link rel="icon" href="data:,">\n', '').replace('../../packages/ristrel/', `https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@${version}/`).trim();
     assert.equal(shown, file);
     assert.doesNotMatch(shown, /<script|<select|<!--|data-rl-sample/);
   });
@@ -472,6 +473,14 @@ describe('each example used', () => {
     assert.ok(Math.abs((left + right) / 2 - width / 2) < 2, 'not in the middle');
     assert.ok(boxes.at(-1)[2] < 800, 'the button is under the first screen');
     assert.equal(await view.evaluate(() => document.documentElement.scrollWidth), width);
+  }));
+  for (const [width, features, tents] of [[390, 1, 1], [768, 3, 2], [1280, 3, 2], [1920, 3, 2]]) test(`the page of the camp has ${features} and ${tents} columns at ${width}`, () => alone('camp-page', { viewport: { width, height: 800 } }, async (view) => {
+    const columns = (selector) => view.$$eval(selector, (all) => new Set(all.map((e) => Math.round(e.getBoundingClientRect().left))).size);
+    assert.equal(await columns('li.rl-surface'), features);
+    assert.equal(await columns('.rl-plan'), tents);
+    assert.equal(await view.evaluate(() => document.documentElement.scrollWidth), width);
+    const [title, limit] = await view.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('h1')); return [r.getBoundingClientRect().right, innerWidth]; });
+    assert.ok(title < limit, `the title ends at ${title}`);
   }));
   test('each look changes the page and the mode', () => alone('new-looks', {}, async (view) => {
     const seen = new Set();
