@@ -40,7 +40,7 @@ try {
 <nav class="rl-nav" aria-label="Main"><ul class="rl-row rl-gap-2"><li><a href="/ristrel/docs/installation.html" aria-current="page">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <div class="rl-row">
 <button type="button" class="rl-button" id="open-search" aria-haspopup="dialog" aria-label="Search Ctrl K"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#search"/></svg><span class="rl-hide-md-down">Search <kbd class="rl-kbd">Ctrl K</kbd></span></button>
-<span class="rl-chip rl-hide-md-down">0.11.0</span>
+<span class="rl-chip rl-hide-md-down">0.12.0</span>
 <button type="button" class="rl-button rl-theme-button" id="theme" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button>
 <button type="button" class="rl-button rl-menu-button" command="show-modal" commandfor="menu">Menu</button>
 </div>
@@ -56,13 +56,13 @@ try {
 
 <p>From an empty file to a page with a band, a grid, a form, a menu, a look and a dark mode, in the order you would write it. Each step adds markup and shows the page. Every page here has no CSS of its own, and the last step checks it.</p>
 <h2 id="the-template">The template</h2>
-<p>Save this as <code>index.html</code>. It loads Ristrel 0.11.0 from a CDN, so there is nothing to install, and it is already a valid page.</p><div class="rl-code" data-language="html" data-wrap><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, The template"><svg class="rl-icon" data-rl-size="16" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="HTML code, The template"><code><span class="t-k">&lt;!DOCTYPE html&gt;</span>
+<p>Save this as <code>index.html</code>. It loads Ristrel 0.12.0 from a CDN, so there is nothing to install, and it is already a valid page.</p><div class="rl-code" data-language="html" data-wrap><div class="rl-code-head"><span>HTML</span><button type="button" class="rl-button" data-rl-emphasis="quiet" data-rl-size="small" data-copy aria-label="Copy HTML code, The template"><svg class="rl-icon" data-rl-size="16" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#copy"/></svg><span>Copy</span></button></div><pre tabindex="0" role="region" aria-label="HTML code, The template"><code><span class="t-k">&lt;!DOCTYPE html&gt;</span>
 &lt;<span class="t-t">html</span> <span class="t-a">lang</span>=<span class="t-s">&quot;en&quot;</span> <span class="t-a">data-rl-look</span>=<span class="t-s">&quot;clean-saas&quot;</span>&gt;
 &lt;<span class="t-t">head</span>&gt;
   &lt;<span class="t-t">meta</span> <span class="t-a">charset</span>=<span class="t-s">&quot;utf-8&quot;</span>&gt;
   &lt;<span class="t-t">meta</span> <span class="t-a">name</span>=<span class="t-s">&quot;viewport&quot;</span> <span class="t-a">content</span>=<span class="t-s">&quot;width=device-width, initial-scale=1&quot;</span>&gt;
   &lt;<span class="t-t">title</span>&gt;My page&lt;/<span class="t-t">title</span>&gt;
-  &lt;<span class="t-t">link</span> <span class="t-a">rel</span>=<span class="t-s">&quot;stylesheet&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css&quot;</span>&gt;
+  &lt;<span class="t-t">link</span> <span class="t-a">rel</span>=<span class="t-s">&quot;stylesheet&quot;</span> <span class="t-a">href</span>=<span class="t-s">&quot;https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/dist/ristrel-all.min.css&quot;</span>&gt;
 &lt;/<span class="t-t">head</span>&gt;
 &lt;<span class="t-t">body</span>&gt;
   &lt;<span class="t-t">main</span>&gt;
@@ -76,7 +76,7 @@ try {
   &lt;/<span class="t-t">main</span>&gt;
   <span class="t-c">&lt;!-- Optional: tabs, form messages and the command attribute in older browsers.
   &lt;script type=&quot;module&quot;&gt;
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
     init(document);
   &lt;/script&gt;
   --&gt;</span>
@@ -200,7 +200,7 @@ try {
 <nav class="rl-toc" aria-label="On this page"><strong>On this page</strong><a href="#the-template">The template</a><a href="#a-band-with-content">A band with content</a><a href="#a-grid">A grid</a><a href="#a-form">A form</a><a href="#a-menu">A menu</a><a href="#a-look">A look</a><a href="#dark-mode">Dark mode</a><a href="#check-the-page">Check the page</a><a href="#attributes">Attributes on this page</a></nav>
 </div>
 <dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
-<div class="rl-dialog-head"><h2 id="menu-title">ristrel 0.11.0</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
+<div class="rl-dialog-head"><h2 id="menu-title">ristrel 0.12.0</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
 <nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Docs</a></li><li><a href="/ristrel/examples/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Examples</a></li><li><a href="/ristrel/components/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg>Components</a></li><li><a href="/ristrel/icons/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg>Icons</a></li><li><a href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg>Recipes</a></li><li><a href="/ristrel/changelog.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#history"/></svg>Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#branch"/></svg>Repository</a></li></ul>
 <div class="rl-stack rl-gap-6"><div class="rl-stack rl-gap-2"><h2 class="rl-text-sm rl-muted">Getting started</h2><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/first-page.html" aria-current="page">Your first page</a></li><li><a href="/ristrel/docs/approach.html">Approach</a></li><li><a href="/ristrel/docs/ai.html">For AI agents</a></li><li><a href="/ristrel/docs/css-variables.html">CSS variables</a></li><li><a href="/ristrel/docs/javascript.html">JavaScript</a></li><li><a href="/ristrel/docs/editor.html">Editor extension</a></li><li><a href="/ristrel/docs/browsers.html">Browser support</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></div>
 <div class="rl-stack rl-gap-2"><h2 class="rl-text-sm rl-muted">Customize</h2><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/customize.html">Overview</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/color-modes.html">Color modes</a></li><li><a href="/ristrel/docs/tokens.html">Tokens</a></li><li><a href="/ristrel/docs/optimize.html">Optimize</a></li></ul></div>
@@ -224,6 +224,6 @@ try {
 <nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
 </div>
 <hr class="rl-rule">
-<p class="rl-muted rl-text-sm">ristrel 0.11.0. MIT license. No analytics. Two parts make a request to another host: the recipes load the package from jsDelivr, as your page would, and the examples with a photo load it from Unsplash.</p></footer>
+<p class="rl-muted rl-text-sm">ristrel 0.12.0. MIT license. No analytics. Two parts make a request to another host: the recipes load the package from jsDelivr, as your page would, and the examples with a photo load it from Unsplash.</p></footer>
 </body>
 </html>
