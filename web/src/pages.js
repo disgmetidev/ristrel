@@ -17,7 +17,10 @@ import { iconUse } from './icons.js';
 import { installation } from './installation.js';
 import { firstPage } from './first-page.js';
 import { recipeList as recipesOf } from '../../scripts/recipes.js';
+import { CDN } from '../../scripts/recipes-local.mjs';
 import { showcase } from './theme-samples.js';
+import { whatsNew } from './news.js';
+import { modules, stylesheets } from './gallery.js';
 
 const slugOf = (text) => text.toLowerCase().replaceAll(' ', '-');
 
@@ -69,11 +72,12 @@ function exampleParts(example) {
 
 function showExample(example) {
   const { markup, script } = exampleParts(example);
-  return `<h3 id="${slug(example)}">${escape(example)}</h3>
-<iframe class="demo" title="Running ${escape(example)}" src="${BASE}demo/${example}" loading="lazy"></iframe>
-<p class="rl-muted rl-text-sm"><a href="${BASE}demo/${example}">Open ${escape(example)} alone</a></p>
+  const name = read(`docs/examples/${example}`).match(/<title>(.*?)<\/title>/)[1];
+  return `<h3 id="${slug(example)}">${name}</h3>
+<iframe class="demo" title="${name}, running" src="${BASE}demo/${example}" loading="lazy" data-fit></iframe>
+<p class="rl-muted rl-text-sm"><a href="${BASE}demo/${example}">Open <code>${escape(example)}</code> alone</a></p>
 ${codeBlock(markup, `HTML of ${example}`, 'html')}
-${script ? codeBlock(script, `JavaScript of ${example}`, 'js') : ''}`;
+${script ? codeBlock(script.replaceAll('../../packages/ristrel/', CDN), `JavaScript of ${example}`, 'js') : ''}`;
 }
 
 // The property table comes from the registry, for the prefixes the page names under Properties.
@@ -182,6 +186,12 @@ const loadLine = (file) => {
   return row ? `<p class="load"><strong>Load:</strong> after the core, <code>${escape(linkTag(row))}</code></p>` : '';
 };
 
+// The files that the examples of a component load: the stylesheets that hold what they use, and the modules.
+const needs = (examples) => {
+  const html = examples.map((example) => read(`docs/examples/${example}`));
+  return [...new Set([...html.flatMap((page) => stylesheets(page.slice(page.indexOf('<body')))), ...html.flatMap(modules)])];
+};
+
 function componentPage(file, group, area, edit, label) {
   const source = read(edit);
   const [intro, ...rest] = source.split('\n## ');
@@ -194,7 +204,7 @@ ${loadLine(file)}
 ${themed ? showcase(loadThemes(), { base: BASE, builder: `${BASE}theme-builder/` }) : `<h2 id="examples">Examples</h2>${examples.map(showExample).join('\n')}`}
 ${sections.html.replace('<h2 id="tokens">', `${propertyTable(source)}\n<h2 id="tokens">`).replace('<h2 id="states">', `${file === 'components/themes.html' ? themesMeasured() : ''}${file === 'components/button.html' ? playground() : ''}<h2 id="states">`)}`;
   const headings = [...lede.headings, { level: 2, id: 'examples', text: 'Examples' }, ...sections.headings.flatMap((h) => (h.level === 2 && h.id === 'states' && file === 'components/themes.html' ? [{ level: 2, id: 'measured', text: 'Measured in this build' }, h] : h.level === 2 && h.id === 'states' && file === 'components/button.html' ? [{ level: 2, id: 'playground', text: 'Playground' }, h] : [h])).flatMap((h) => (h.level === 2 && h.id === 'tokens' && propertyTable(source) ? [{ level: 2, id: 'custom-properties', text: 'Custom properties' }, h] : [h]))];
-  return { ...page(file, group, area, label ?? title(source), edit, { html, headings }), examples };
+  return { ...page(file, group, area, label ?? title(source), edit, { html, headings }), examples, needs: needs(examples) };
 }
 
 function tokensPage(file, group, area, tokens) {
@@ -245,12 +255,6 @@ export const CAPTURE_WIDTHS = [320, 1280];
 const PLACES = [['web/examples/', 'examples/'], ['web/gallery/', 'examples/'], ['docs/recipes/', 'recipes/'], ['docs/examples/', 'demo/']];
 const exampleList = () => PLACES.flatMap(([folder, served]) => list(folder, '.html').map((example) => ({ folder, served, example })));
 
-function overviewPage(file, group, area, componentPages) {
-  const cards = componentPages.map((p) => `<li class="rl-card"><h2 class="rl-text-lg" id="${slug(p.label)}"><a href="${BASE}${p.file}">${escape(p.label)}</a></h2><p>${escape(p.summary)}</p></li>`);
-  const html = `<h1>Components</h1><ul class="rl-grid" data-rl-orphan="fill">${cards.join('')}</ul>`;
-  return page(file, group, area, 'Components', 'docs/components/', { html, headings: [{ level: 1, text: 'Components' }] });
-}
-
 // The text of the theme and Ledger blocks is read from the files that run, so the page cannot drift from them.
 const LEDGER = `.ledger {
   --rl-ground: light-dark(#fffcf0, #211c12);
@@ -287,7 +291,7 @@ export function contentPages({ tokens, icons, files }) {
     const file = `components/${name}.html`;
     // The form page is an index; the parts of the form have pages of their own.
     const result = name === 'form' ? prose(file, 'Components', 'components', 'Form', 'docs/site/form-index.md') : componentPage(file, 'Components', 'components', edit);
-    return { ...result, summary: read(edit).split('\n\n')[1].replace(/`/g, '') };
+    return { ...result, summary: read(edit).split(/\r?\n\r?\n/)[1].replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') };
   });
   const site = (file, group, label, edit, replace = {}) => prose(file, group, 'docs', label, edit, { replace: { ...v, ...replace } });
   const forms = [
@@ -298,6 +302,7 @@ export function contentPages({ tokens, icons, files }) {
   const docs = [
     installation(page, { version: files.version, files: files.list, themes: Object.keys(loadThemes()).length, engines: engineRows() }),
     firstPage(page, { version: files.version, shots: manifest() }),
+    whatsNew(page, 'docs/whats-new.html', 'Getting started', 'docs'),
     prose('docs/approach.html', 'Getting started', 'docs', 'Approach', 'docs/site/approach.md'),
     site('docs/ai.html', 'Getting started', 'For AI agents', 'docs/site/ai.md', { recipes: `| You need | Copy | Look |\n| --- | --- | --- |\n${recipesOf().map((r) => `| ${r.kind} | [${r.title.split(':')[0]}](../recipes/${r.name}) | \`${r.look}\` |`).join('\n')}`, count: String(recipesOf().length) }),
     prose('docs/css-variables.html', 'Getting started', 'docs', 'CSS variables', 'docs/VARIABLES.md', { name: 'CSS variables' }),
@@ -351,7 +356,7 @@ export function contentPages({ tokens, icons, files }) {
   const versions = (file) => read(file).replace(/^# .+\n+/, '').replace(/^## /gm, '### ');
   const changelog = generated('changelog.html', 'Reference', 'changelog', 'Changelog', 'packages/ristrel/CHANGELOG.md',
     `# Changelog\n\nThe changes of each package, newest first. Each package has its own version.\n\n## @disgmetidev/ristrel\n\n${versions('packages/ristrel/CHANGELOG.md')}\n## @disgmetidev/ristrel-icons\n\n${versions('packages/ristrel-icons/CHANGELOG.md')}\n## Visual Studio Code extension\n\n${versions('vscode/CHANGELOG.md')}`);
-  const overview = overviewPage('components/index.html', null, 'components', comp);
+  const overview = page('components/index.html', null, 'components', 'Components', 'docs/components/', { html: '<h1>Components</h1>', headings: [{ level: 1, text: 'Components' }] });
   const examples = page('examples/index.html', null, 'examples', 'Examples', 'packages/ristrel/examples/', { html: '<h1>Examples</h1>', headings: [{ level: 1, text: 'Examples' }] });
   const recipes = generated('recipes/index.html', null, 'recipes', 'Recipes', 'docs/recipes/', `# Recipes
 

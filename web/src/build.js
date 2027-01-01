@@ -9,23 +9,26 @@ import { vocabulary } from '../../scripts/llms.js';
 import { path, read } from '../lib/sources.js';
 import { icon } from './blocks.js';
 import { home } from './home.js';
+import { AREAS, opening } from './front.js';
+import { MINIS } from './minis.js';
+import { componentsContents, componentsIndex, docsIndex, notFound } from './indexes.js';
 import { changelogBody, examplesBody, examplesContents, recipesBody } from './gallery.js';
 import { contentPages, demoFiles, REPO } from './pages.js';
 import { iconFiles, iconsPage } from './icons.js';
 import { builderPage } from './builder.js';
+import { recipeList } from '../../scripts/recipes.js';
 
 export const PAGES = { home: '', install: 'docs/installation.html', components: 'components/', icons: 'icons/', builder: 'theme-builder/', button: 'components/button.html', examples: 'examples/', changelog: 'changelog.html', notFound: '404.html', optimize: 'docs/optimize.html', layers: 'docs/layers.html', typography: 'docs/typography.html', textFields: 'forms/text-fields.html', helpers: 'docs/helpers.html', spacing: 'docs/utilities-spacing.html' };
 // Where the site is served; the sitemap needs whole addresses.
 const SITE = process.env.SITE_ORIGIN ?? 'https://disgmetidev.github.io';
 // Five groups in the side navigation. The pages keep the finer group they are written in; it only orders them inside a group.
 const GROUPS = ['Getting started', 'Customize', 'Layout', 'Components', 'Reference'];
+// The color at the top of the pages of each group. The components have the one of their index.
+const TINTS = { 'Getting started': 4, Customize: 1, Layout: 3, Components: 2, Reference: 4 };
 const FINER = ['Getting started', 'Customize', 'Layout', 'Content', 'Components', 'Forms', 'Helpers', 'Utilities', 'Reference'];
 const GROUP_OF = { Content: 'Layout', Forms: 'Components', Helpers: 'Components', Utilities: 'Reference' };
 const groupOf = (page) => GROUP_OF[page.group] ?? page.group;
-const MAIN = [['Docs', PAGES.install, 'docs'], ['Examples', PAGES.examples, 'examples'], ['Components', PAGES.components, 'components'], ['Icons', PAGES.icons, 'icons'], ['Recipes', 'recipes/', 'recipes'], ['Changelog', PAGES.changelog, 'changelog']];
-
-// The drawing beside each area in the menu of a narrow window.
-const AREA_ICONS = { docs: 'file-text', examples: 'code', components: 'boxes', icons: 'grid', recipes: 'layout', changelog: 'history' };
+const MAIN = [['Docs', 'docs/', 'docs'], ['Examples', PAGES.examples, 'examples'], ['Components', PAGES.components, 'components'], ['Icons', PAGES.icons, 'icons'], ['Recipes', 'recipes/', 'recipes'], ['Changelog', PAGES.changelog, 'changelog']];
 
 const brand = (name) => readFileSync(path(`docs/brand/${name}.svg`), 'utf8');
 // The logo is one cached file, drawn through <use>. The ink follows the text color and the bar follows the
@@ -59,11 +62,11 @@ const header = (area) => `<a class="rl-skip" href="#content">Skip to content</a>
 // The footer lists only pages that exist.
 const FOOT = (version) => [
   ['Docs', [['All pages', 'docs/'], ['Installation', PAGES.install], ['Theming', 'docs/theming.html'], ['Browser support', 'docs/browsers.html'], ['Accessibility', 'docs/accessibility.html']]],
-  ['Library', [['Components', PAGES.components], ['Icons', PAGES.icons], ['Examples', PAGES.examples]]],
-  ['Tools', [['Theme builder', PAGES.builder], ['VS Code extension', 'docs/editor.html'], ['Changelog', PAGES.changelog]]],
-  ['Project', [['Repository', REPO, true], ['Limitations', 'docs/limitations.html'], ['License', REPO + '/blob/main/LICENSE', true]]],
+  ['Library', [['Recipes', 'recipes/'], ['Examples', PAGES.examples], ['Components', PAGES.components], ['Icons', PAGES.icons]]],
+  ['Tools', [['Theme builder', PAGES.builder], ['VS Code extension', 'docs/editor.html'], ['For AI agents', 'docs/ai.html'], ['ristrel check', 'docs/ai.html#check-the-page']]],
+  ['Project', [['What is new', 'docs/whats-new.html'], ['Changelog', PAGES.changelog], ['Limitations', 'docs/limitations.html'], ['Repository', REPO, true], ['License', REPO + '/blob/main/LICENSE', true]]],
 ];
-const footer = (version) => `<footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
+const footer = (version) => `<footer class="rl-band" data-rl-theme="dark"><div class="rl-footer">
 <div class="rl-stack"><a class="rl-brand" href="${BASE}">${logo}</a><p>Whole pages on native HTML, with no CSS of your own.</p></div>
 ${FOOT(version).map(([name, list]) => `<nav aria-label="${name}" class="rl-stack"><h2>${name}</h2><ul class="rl-stack">${list.map(([label, url, external]) => `<li><a href="${external ? url : BASE + url}">${label}</a></li>`).join('')}</ul></nav>`).join('\n')}
 </div>
@@ -83,7 +86,7 @@ const navGroups = (current, pages) => `<div class="rl-stack rl-gap-6">${GROUPS.m
 // The menu of a narrow window: the areas of the site and, on a documentation page, its sections.
 const menu = (current, version, pages) => `<dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
 <div class="rl-dialog-head"><h2 id="menu-title">ristrel ${version}</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
-<nav class="rl-nav" aria-label="Menu">${navList([...MAIN.map(([l, u, id]) => [l, BASE + u, AREA_ICONS[id]]), ['Repository', REPO, 'branch']], current)}
+<nav class="rl-nav" aria-label="Menu">${navList([...MAIN.map(([l, u, id]) => [l, BASE + u, AREAS[id].icon]), ['Repository', REPO, 'branch']], current)}
 ${pages ? navGroups(current, pages) : ''}</nav>
 </div></dialog>`;
 const side = (current, pages) => `<nav id="side" class="rl-nav" aria-label="Documentation">${navGroups(current, pages)}</nav>`;
@@ -120,11 +123,15 @@ function reading(p, previous, next, nav) {
   const neighbour = (page, word) => (page ? `<a class="rl-surface rl-stack" href="${BASE}${page.file}" rel="${word === 'Next' ? 'next' : 'prev'}"><span class="rl-muted rl-text-sm">${word}</span><strong>${escape(page.label)}</strong></a>` : '<span></span>');
   const attributes = attributeTable(p.body);
   const toc = attributes ? [...p.toc, { id: 'attributes', text: 'Attributes on this page' }] : p.toc;
-  return `<div class="rl-docs-layout">
+  const component = p.area === 'components' ? p.file.match(/components\/(.*)\.html/)[1] : '';
+  // The first paragraph goes under the title, unless it is long or has to keep its place.
+  const [first, lead = ''] = p.body.match(/^\s*<p>((?:(?!<\/p>)[\s\S]){1,420})<\/p>/) ?? [''];
+  const trail = p.area === 'components' ? [['Components', `${BASE}${PAGES.components}`]] : [['Docs', `${BASE}docs/`], [escape(p.group)]];
+  return `<div data-rl-motion="progress" aria-hidden="true"></div><div class="rl-docs-layout">
 ${nav}
 <main id="content" tabindex="-1"><article class="rl-stack">
-<p class="rl-muted rl-text-sm">${p.area === 'components' ? 'Components' : 'Docs'} / ${escape(p.group ? groupOf(p) : p.label)}</p><h1 class="rl-display">${escape(p.title)}</h1>
-${preview(p.body)}
+${opening(TINTS[groupOf(p)], { trail: [...trail, [escape(p.label)]], title: escape(p.title), lead, needs: p.needs, drawing: MINIS[component] })}
+${preview(p.body.slice(first.length))}
 ${attributes}
 <p class="rl-muted rl-text-sm">${source}</p>
 ${previous || next ? `<nav aria-label="Previous and next" class="rl-grid" data-rl-columns="2">${neighbour(previous, 'Previous')}${neighbour(next, 'Next')}</nav>` : ''}
@@ -208,9 +215,9 @@ ${footer(version)}
   const after = { ...Object.fromEntries(list.map((f) => [f.name, f.gzip])), 'ristrel-all.min.css': gz(exported('/all.css')) };
   const weightTable = table(['File', '0.6.0', version], Object.keys(before).map((name) => [`<code>${name}</code>`, `${n(before[name])} B`, `${n(after[name])} B`]), 'Sizes, gzip');
   Object.assign(changelog, changelogBody(weightTable));
+  Object.assign(overview, { body: '', toc: componentsContents });
   const pages = [...ordered, overview, examples, recipes, gallery];
   const main = (body) => `<main id="content" tabindex="-1">${body}</main>`;
-  const plain = (body) => main(`<div class="rl-page">${body}</div>`);
   const drawerFor = (current) => menu(current, version, ordered);
   const behaviorGzip = JSON.parse(read('benchmarks/results/compare.json')).ristrel.js.gzip;
   const themeData = JSON.parse(readFileSync(path('packages/ristrel/tokens/themes.json'), 'utf8'));
@@ -221,21 +228,19 @@ ${footer(version)}
     figures: [[`${n(list[0].gzip)} B`, 'Core stylesheet, gzip', 'file-code'], [`${n(behaviorGzip)} B`, 'Behavior module, gzip', 'bolt'], [String(dependencies), 'Runtime dependencies', 'package-check'], [String(icons.count), 'Icons in the set', 'grid']],
   };
   const files = {
-    'index.html': shell('', 'ristrel', main(home({ version, components: comp.length, icons: icons.count, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html'),
-    [PAGES.notFound]: shell('', 'Page not found, ristrel', plain('<h1>Page not found</h1><p>This address has no page. Start from the <a href="' + BASE + '">home page</a>, or press Ctrl K to search.</p>'), PAGES.notFound),
+    'index.html': shell('', 'ristrel', main(home({ version, examples: examples.toc.length, components: comp.length, icons: icons.count, looks: homeFacts.looks, figures: homeFacts.figures })), 'index.html'),
+    [PAGES.notFound]: shell('', 'Page not found, ristrel', main(notFound()), PAGES.notFound),
   };
   ordered.forEach((p, i) => { files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, reading(p, ordered[i - 1], ordered[i + 1], side(p.file, ordered)), p.file, drawerFor(p.file)); });
-  files[gallery.file] = shell('icons', 'Icons, ristrel', plain(iconsPage({ ...set.data, sizes: iconSizes })), gallery.file);
+  files[gallery.file] = shell('icons', 'Icons, ristrel', main(iconsPage({ ...set.data, sizes: iconSizes })), gallery.file);
   // The two folders a person types: the list of the documentation, and the changelog under its other address.
-  files['docs/index.html'] = shell('docs', 'Documentation, ristrel', plain(`<div class="rl-stack"><h1 class="rl-display">Documentation</h1>
-<p class="rl-lead">Every page, by group. Start with <a href="${BASE}${PAGES.install}">Installation</a>.</p>
-<div class="rl-grid" data-rl-cols="1 sm:2 lg:3">${GROUPS.map((name) => `<nav class="rl-nav rl-stack" aria-label="${name}"><h2 class="rl-text-lg">${name}</h2>${navList(ordered.filter((p) => groupOf(p) === name).map((p) => [p.label, BASE + p.file]), '')}</nav>`).join('')}</div></div>`), 'docs/index.html');
-  files['changelog/index.html'] = shell('changelog', 'Changelog, ristrel', plain(changelog.body), 'changelog/index.html', undefined, changelog.file);
+  files['docs/index.html'] = shell('docs', 'Documentation, ristrel', main(docsIndex(ordered)), 'docs/index.html', drawerFor('docs/'));
+  files['changelog/index.html'] = shell('changelog', 'Changelog, ristrel', main(changelog.body), 'changelog/index.html', undefined, changelog.file);
   const builderFile = PAGES.builder + 'index.html';
-  files[builderFile] = shell('builder', 'Theme builder, ristrel', plain(builderPage({ version })), builderFile);
-  for (const p of [examples, recipes]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, plain(p.body), p.file);
-  files[overview.file] = shell(overview.area, 'Components, ristrel', reading(overview, undefined, undefined, side(overview.file, ordered)), overview.file, drawerFor(overview.file));
-  files[changelog.file] = shell('changelog', 'Changelog, ristrel', plain(changelog.body), changelog.file);
+  files[builderFile] = shell('builder', 'Theme builder, ristrel', main(builderPage({ version })), builderFile);
+  for (const p of [examples, recipes]) files[p.file] = shell(p.area, `${escape(p.title)}, ristrel`, main(p.body), p.file);
+  files[overview.file] = shell(overview.area, 'Components, ristrel', main(componentsIndex(comp)), overview.file, drawerFor(overview.file));
+  files[changelog.file] = shell('changelog', 'Changelog, ristrel', main(changelog.body), changelog.file);
   for (const [file, html] of Object.entries(files)) write(file, html);
   for (const [file, html] of demoFiles()) write(file, html);
 
@@ -289,6 +294,8 @@ ${footer(version)}
   }
   // One entry per icon, found by its name, its aliases and its tags.
   for (const i of set.data.icons) index.push({ section: 'Icons', page: 'Icons', title: i.name, url: `${BASE}icons/#${i.name}`, keywords: [...i.aliases, ...i.tags].join(' ') });
+  // One entry per recipe, found by its name and by what it is for.
+  for (const r of recipeList()) index.push({ section: 'Recipes', page: 'Recipes', title: r.title.split(':')[0], url: `${BASE}recipes/${r.name}`, keywords: `${r.kind} ${r.look ?? ''}` });
   write('assets/search.json', JSON.stringify(index));
   // Every page of the site, the pages of the demos excluded, as the address a visitor reaches.
   const address = (url) => `${SITE}${url}`;

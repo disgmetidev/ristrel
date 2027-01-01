@@ -1,3 +1,46 @@
+# Progress: the site renewed with the parts of 0.9 to 0.12, 2027-01-01
+
+State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.
+It is an update of the site only. No file of the three packages changes, so there is no npm release and no extension.
+
+### Decisions
+
+- D239. The site is made with 0.12.0 as it is published. The new parts are on the pages themselves (large type, cut bands, tints, bento, stage, masks, sideways section, hover and entry effects) and not only in their documentation. What 0.12.0 does wrong is avoided and written below.
+- D240. Each area has an opening of its own, with a color: `AREAS` in `web/src/front.js`. The same color marks the area in the cells of the home page. Inside the documentation each group of pages has its color, `TINTS` in `web/src/build.js`, and the components have the one of their index.
+- D241. The looks of the home page are tiles that change `data-rl-look` on `html`. The page a visitor reads is the sample. The five panels with a small screen each are gone. Without JavaScript the tiles are hidden.
+- D242. Each component has a drawing made with the component, in `web/src/minis.js`. They are `inert` and hidden from assistive technology, because the name and the text of the card say the same. The index of components is in 8 groups.
+- D243. What is new takes its names from the vocabulary of the package, and a test asks that each one is in the section of its version in the changelog.
+- D244. Color is on the head of each group and not under the drawings. A tint on the first child of `rl-example` is mixed with the plane and looks muddy.
+- D245. A live preview is as tall as what it holds, up to 84rem. It was cut at a fixed height, and one that was loaded before the script kept its first height.
+- D246. The theme builder shows its themes drawn, with the CSS of each one in an accordion.
+- D247. The search opens with six pages to begin with, and finds the twenty recipes one by one.
+- D248. `web/src/site.css` has four new rules: the line height of the title of the home page, set with the property of the package, the width of the tiles, the room of the drawings, and names of classes that are not broken in two. None has a color, a border or a shape. The round head of a documentation page is an `rl-surface` with the tint of its group.
+
+### Results
+
+- New tests, `web/tests/renewal.test.js`. They found two faults that were corrected: two regions of the home page with the same name, and two releases of the changelog, with no change of a marked kind, that did not come back with the filter "All".
+- The tests that were there found six more, all corrected: a large figure that went out of its drawing and made `motion-module.html` scroll sideways, a code drawing that scrolled with no way to reach it, a checkbox of 20 px in a drawing, the second row of icons under the first window at 1280 by 900, the note of the recipes page that put the first card under the first window, and the versions of the changelog with other markup, where the selector of the test changed.
+- The home page has no fault of axe and no sideways scroll in the 13 looks, in light and in dark, at 320 and 1280 px.
+- Tests of the old home that were taken out because what they measured is gone: the five panels of looks and the cards of the hero. Their place is taken by the tests of the tiles and of the first window. No test of accessibility was changed.
+- `npm test`: 1,365 tests, 1,363 pass, 1 fail, 1 skipped. The one that failed read the version in the headings of the changelog, whose markup had changed; the markup was corrected and not the test. After that the whole suite was not run again: the tests that build the site were, 246 of 246.
+
+### Mistakes of 0.12.0 found here, for the next version
+
+- `data-rl-bleed` on `rl-hscroll` itself does nothing; it works on a parent.
+- `rl-chip`, and the head of `rl-code`, in a band with `data-rl-fill="accent"`: the text has the color of the ground.
+- `data-rl-tint` on the first child of `rl-example` is painted with the mix of the plane.
+- `rl-mask` inside a surface on a tinted band, in dark: the shape takes the dark mix and is almost lost.
+- `rl-inspector` at 320 px: the five sizes of `rl-icon-preview` are 26 px wider than the sheet, which then scrolls sideways. It is so in the published site too.
+- `rl-mega` with `data-rl-fit` takes its size from the nearest container: in an `rl-surface`, which is not one, it is as large as the column.
+- `rl-scroll-row` with `data-rl-hint="fade"` is animated with reduced motion.
+- The ones of the recipes, below, are still there.
+
+### NOT verified
+
+- The new pages in Firefox and in WebKit. The captures and the tests were in Chromium (Edge).
+- Screen readers and a real phone.
+- The published site: `npm run links -w web` and `scripts/verify-published.js` are run after publishing.
+
 # Progress: the twenty recipes with the parts of 0.9 to 0.12, 2027-01-01
 
 State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.

@@ -9,15 +9,20 @@ init(document);
 
 const system = matchMedia('(prefers-color-scheme: dark)');
 const isDark = () => (root.dataset.rlTheme ? root.dataset.rlTheme === 'dark' : system.matches);
-// The looks of the home page: every panel is in the page; with script one is shown at a time.
-const chips = all('.live-chips [data-look]');
-function showLook(chip, announce = true) {
-  for (const other of chips) other.setAttribute('aria-pressed', String(other === chip));
-  for (const panel of all('.looks .look')) panel.hidden = panel.id !== `look-${chip.dataset.look}`;
-  if (announce) one('#said').textContent = `${chip.textContent} look shown`;
+// The looks of the home page: each tile changes data-rl-look on html, so the page a visitor is reading is the sample.
+const looks = all('.live-chips [data-look]');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function showLook(tile) {
+  // The blocks above change their height with the look: the tile stays under the pointer.
+  const before = tile.getBoundingClientRect().top;
+  if (tile.dataset.look) root.dataset.rlLook = tile.dataset.look;
+  else delete root.dataset.rlLook;
+  for (const other of looks) other.setAttribute('aria-pressed', String(other === tile));
+  one('#look-code').textContent = tile.dataset.look ? `<html data-rl-look="${tile.dataset.look}">` : '<html>';
+  scrollBy({ top: tile.getBoundingClientRect().top - before, behavior: 'instant' });
+  one('#said').textContent = `${tile.textContent} look shown`;
 }
-for (const chip of chips) chip.addEventListener('click', () => showLook(chip));
-if (chips.length) showLook(chips[0], false);
+for (const tile of looks) tile.addEventListener('click', () => (document.startViewTransition && !calm.matches ? document.startViewTransition(() => showLook(tile)) : showLook(tile)));
 
 // The film: the player takes the place of its cover, so nothing is asked of YouTube before that. A modified click follows the link.
 let stop = () => {};
@@ -50,6 +55,8 @@ for (const group of all('[data-filters]')) {
     if (!chosen) return;
     for (const button of group.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed', String(button === chosen));
     for (const card of all('[data-kind]')) card.hidden = chosen.dataset.filter !== 'All' && card.dataset.kind !== chosen.dataset.filter;
+    // A section with nothing left in it goes too.
+    for (const section of all('[data-group]')) section.hidden = chosen.dataset.filter !== 'All' && !section.querySelector('[data-kind]:not([hidden])');
     one('#said').textContent = `${chosen.dataset.filter}: ${all('[data-kind]:not([hidden])').length} shown`;
   });
 }
@@ -61,14 +68,28 @@ function paintFrames() {
     try { frame.contentDocument.documentElement.dataset.rlTheme = isDark() ? 'dark' : 'light'; } catch {}
   }
 }
-// On the Examples page a frame takes the height of what it holds, within limits, or the one its card gives in rem.
+// A frame takes the height of what it holds, within limits, or the one its example gives in rem. An example that opens something over
+// itself takes the room for it when it is used: before that it would be an empty box.
 const rem = parseFloat(getComputedStyle(root).fontSize);
 function fit(frame) {
-  try { frame.style.blockSize = `${Math.min(48, Math.max(14, frame.contentDocument.documentElement.scrollHeight / rem + 0.25))}rem`; } catch {}
+  try {
+    const page = frame.contentDocument;
+    // Measured with no height of its own, or a page shorter than its frame would count the frame.
+    frame.style.blockSize = '0';
+    const whole = page.documentElement.scrollHeight / rem + 0.25;
+    // A page of several windows is read inside its frame.
+    const tall = whole > 84 ? 48 : Math.max(8, whole);
+    frame.style.blockSize = `${tall}rem`;
+    const room = Math.max(tall, Number(frame.dataset.fit));
+    for (const name of ['pointerdown', 'focusin']) page.addEventListener(name, () => { frame.style.blockSize = `${room}rem`; }, { once: true });
+  } catch {}
 }
 for (const frame of frames) {
   if (frame.dataset.height) frame.style.blockSize = `${frame.dataset.height}rem`;
-  frame.addEventListener('load', () => { paintFrames(); if ('fit' in frame.dataset) fit(frame); });
+  const ready = () => { paintFrames(); if ('fit' in frame.dataset) fit(frame); };
+  frame.addEventListener('load', ready);
+  // It may have been loaded before this script was.
+  if (frame.contentDocument?.readyState === 'complete' && frame.contentDocument.URL !== 'about:blank') ready();
 }
 // The button is data-rl-theme-toggle of the behavior module, which keeps the choice. The frames follow it.
 new MutationObserver(paintFrames).observe(root, { attributeFilter: ['data-rl-theme'] });
@@ -98,8 +119,12 @@ if (tabs.length) {
   for (const tab of tabs) tab.addEventListener('click', () => { try { localStorage.setItem('ristrel-pm', tab.id); } catch {} });
 }
 
+// The list of pages starts on the one being read.
+const here = one('#side [aria-current]');
+if (here) one('#side').scrollTop = here.offsetTop - one('#side').clientHeight / 2;
+
 // Contents: the last heading above the upper quarter of the window is the current one.
-const links = all('.rl-toc a');
+const links = all('nav.rl-toc a');
 const headings = links.map((a) => document.getElementById(a.hash.slice(1)));
 function mark() {
   const end = scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 2;
@@ -115,6 +140,8 @@ const list = one('#results');
 let index;
 let options = [];
 let active = 0;
+// With nothing typed, the pages to begin with.
+const FIRST = ['Installation', 'Your first page', 'What is new', 'Theming', 'Layout guide', 'For AI agents'];
 const select = (next) => {
   active = next;
   options.forEach((option, i) => option.setAttribute('aria-selected', String(i === active)));
@@ -124,7 +151,7 @@ const select = (next) => {
 };
 const marked = (text, term) => {
   const at = text.toLowerCase().indexOf(term);
-  if (at < 0) return [text];
+  if (!term || at < 0) return [text];
   const mark = Object.assign(document.createElement('mark'), { textContent: text.slice(at, at + term.length) });
   return [text.slice(0, at), mark, text.slice(at + term.length)];
 };
@@ -137,7 +164,8 @@ const item = (attributes, ...children) => {
 async function render() {
   index ??= await (await fetch(`${base}assets/search.json`)).json();
   const term = input.value.trim().toLowerCase();
-  const found = term ? index.filter((e) => `${e.title} ${e.page} ${e.keywords ?? ''}`.toLowerCase().includes(term)).slice(0, 12) : [];
+  const found = term ? index.filter((e) => `${e.title} ${e.page} ${e.keywords ?? ''}`.toLowerCase().includes(term)).slice(0, 12)
+    : FIRST.map((page) => index.find((e) => e.page === page && e.title === page));
   options = [];
   const nodes = [];
   for (const section of new Set(found.map((e) => e.section))) {

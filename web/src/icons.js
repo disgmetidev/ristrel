@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { BASE } from '../config.js';
 import { escape } from '../lib/markdown.js';
 import { codeBlock, icon } from './blocks.js';
+import { front } from './front.js';
 
 export const iconFiles = (from) => ({
   data: JSON.parse(readFileSync(fileURLToPath(from('@disgmetidev/ristrel-icons/icons.json')), 'utf8')),
@@ -73,7 +74,7 @@ export function iconsPage({ version, icons, categories, sizes }) {
   const solids = icons.filter((i) => i.solid).length;
   const chips = [['', 'All', icons.length], ...categories.map((c) => [c.id, c.label, icons.filter((i) => i.category === c.id).length])];
   const tools = `<form class="icon-tools rl-stack" id="icon-tools" role="search" aria-label="Filter icons">
-<label class="rl-field"><span class="rl-label">Search ${icons.length} icons (press /)</span><input class="rl-input" id="icon-query" type="search" autocomplete="off" placeholder="Name, alias or tag"></label>
+<div class="rl-row" data-rl-align="end"><label class="rl-field rl-flex-grow"><span class="rl-label">Search ${icons.length} icons (press /)</span><input class="rl-input" id="icon-query" type="search" autocomplete="off" placeholder="Name, alias or tag"></label><p class="rl-muted rl-text-sm" id="icon-count" role="status"></p></div>
 <label class="rl-field rl-hide-md-up"><span class="rl-label">Category</span><select class="rl-input" id="icon-category">${chips.map(([id, label, n]) => `<option value="${id}">${escape(label)} (${n})</option>`).join('')}</select></label>
 <div class="rl-row rl-gap-2 rl-hide-md-down" role="group" aria-label="Category">${chips.map(([id, label, n]) => `<button type="button" class="rl-pill" data-category="${id}" aria-pressed="${id === ''}">${escape(label)} ${n}</button>`).join('')}</div>
 <div class="rl-row rl-gap-4" role="group" aria-label="How the icons are drawn">
@@ -101,13 +102,16 @@ ${act('module', 'copy', 'Import')}
 ${act('download', 'download', 'Download')}
 </div>
 </aside>`;
-  return `<div class="rl-stack">
-<h1 class="rl-display">Icons</h1>
-<p class="rl-lead">${icons.length} outline icons in ${categories.length} categories, ${solids} also solid. <a href="#using">How to use them</a>.</p>
+  return `${front('icons', {
+    size: 'tight',
+    title: `${icons.length} icons`,
+    lead: `In ${categories.length} categories, and ${solids} are also solid. <a href="#using">How to use them</a>.`,
+    aside: `<div class="rl-row rl-display" data-rl-justify="end" aria-hidden="true">${['rocket', 'camera', 'puzzle', 'umbrella', 'ghost'].map((name) => icon(name, 'text')).join('')}</div>`,
+  })}
+<div class="rl-band" data-rl-size="tight">
 <div class="rl-sidebar icons-body" data-rl-side="end">
 <div class="rl-stack">
 ${tools}
-<p class="rl-muted rl-text-sm" id="icon-count" role="status"></p>
 <div class="rl-stack" id="icon-sections">${sections.join('\n')}
 <div class="rl-empty" id="icon-empty" hidden><h2>No icon matches</h2><p>Try a shorter word, or a tag such as arrow, money or file.</p><button type="button" class="rl-button" id="icon-reset">Show all icons</button></div></div>
 </div>

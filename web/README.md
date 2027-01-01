@@ -22,12 +22,16 @@ slashes, when building and serving.
 
 | Page | Source |
 |---|---|
+| Home page | `web/src/home.js`; the cards of the last versions are in `web/src/news.js` |
+| Openings and indexes of Docs and Components | `web/src/front.js` and `web/src/indexes.js`; the drawing of each component is in `web/src/minis.js` |
 | Component pages | `docs/components/*.md`, `docs/examples/`, `docs/a11y/`, the CSS sources |
 | Demos | `docs/examples/`, copied with the path to the library rewritten |
 | Example screens | `web/examples/` |
 | Examples page | `packages/ristrel/examples/`, `web/gallery/` (a page for each one, shown in a frame) and `web/src/gallery-data.js` |
 | Comparison table | `benchmarks/results/compare.json` (`npm run benchmark`) |
 | Other pages | the Markdown files in `docs/` and `packages/ristrel/CHANGELOG.md` |
+
+A new component needs a drawing and a group in `web/src/minis.js`: `web/tests/renewal.test.js` fails without them.
 
 A change to the CSS, the behavior module or an example makes the screenshots stale and fails `npm test`
 until they are regenerated. A CSS change also requires `npm run benchmark`.

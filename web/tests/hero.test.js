@@ -1,4 +1,4 @@
-// The hero of the home page: a short headline and, on a phone, cards that do not sit on each other. Then the film.
+// The top of the home page: a short headline, the command and the looks in the first window. Then the film.
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -39,24 +39,13 @@ for (const [width, most] of [[1440, 3], [390, 4]]) {
   });
 }
 
-test('at 1440px the column of the headline is wider than the column of the cards', async () => {
+test('the first window has the headline, the command and the looks at 1440px', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(`http://localhost:${server.address().port}${BASE}`, { waitUntil: 'networkidle' });
-  const [text, cards] = await page.evaluate(() => [document.querySelector('h1').parentElement, document.querySelector('.rl-hero-stack')].map((el) => el.getBoundingClientRect().width));
+  const ends = await page.evaluate(() => ['h1', 'main [data-copy]', '.live-chips [data-look]'].map((selector) => document.querySelector(selector).getBoundingClientRect().bottom));
   await page.close();
-  assert.ok(text > cards * 1.05, `${text} beside ${cards}`);
+  assert.ok(ends.every((end) => end < 900), `${ends}`);
 });
-
-for (const width of [390, 768]) {
-  test(`at ${width}px the hero cards leave each other's text visible`, async () => {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
-    await page.goto(`http://localhost:${server.address().port}${BASE}`, { waitUntil: 'networkidle' });
-    const overlaps = await page.$$eval('.rl-hero-stack > *', (cards) => cards.slice(1).map((card, i) => cards[i].getBoundingClientRect().bottom - card.getBoundingClientRect().top));
-    await page.close();
-    if (width < 768) assert.ok(overlaps.every((v) => v < 0), `overlap under 48rem: ${overlaps}`);
-    else assert.ok(overlaps.every((v) => v < 16), `overlap deeper than the padding of a card: ${overlaps}`);
-  });
-}
 
 // The player is answered here: the test asks nothing of YouTube.
 async function film(run, options = {}) {

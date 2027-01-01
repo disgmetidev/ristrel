@@ -1,15 +1,15 @@
 # Publishing 0.12.0
 
-0.12.0 is published: the package, the extension and the site, on 2026-12-31. What is left is the first part of this file, an update of the site with the new recipes. The second part is the release, kept as it was done.
+0.12.0 is published: the package, the extension and the site, on 2026-12-31. The recipes of 2027-01-01 are published too. What is left is the first part of this file, an update of the site. The second part is the release, kept as it was done.
 
-## The recipes of 2027-01-01: only the site
+## The renewal of the site, 2027-01-01: only the site
 
 | Item | Published | In the repository |
 |---|---|---|
-| `@disgmetidev/ristrel` | 0.12.0 | 0.12.0. `llms.txt`, `llms-full.txt` and the README have new lines about the recipes; they go to npm with the next version |
+| `@disgmetidev/ristrel` | 0.12.0 | 0.12.0, no change in this work |
 | `@disgmetidev/ristrel-icons` | 0.3.0 | 0.3.0, no change |
-| Extension `disgmetidev.ristrel` | 0.12.0 | 0.12.0. The snippets made from six recipes are new; they go with the next version |
-| Site on `gh-pages` | the 0.12.0 build | rebuilt from this work |
+| Extension `disgmetidev.ristrel` | 0.12.0 | 0.12.0, no change in this work |
+| Site on `gh-pages` | the build with the new recipes | rebuilt from this work |
 
 Every command is yours, from the repository root, in this order. Stop at the first error.
 
@@ -22,7 +22,7 @@ git status --short
 git add -A
 ```
 ```powershell
-git commit -m "Recipes: new parts of 0.9 to 0.12 in the twenty pages"
+git commit -m "Site: new home, openings, indexes and search with the parts of 0.9 to 0.12"
 ```
 ```powershell
 git push origin main
@@ -42,7 +42,7 @@ robocopy web\dist ..\ristrel-pages /MIR /XD .git /XF .git
 git -C ..\ristrel-pages add -A
 ```
 ```powershell
-git -C ..\ristrel-pages commit -m "Recipes with the new parts"
+git -C ..\ristrel-pages commit -m "Site renewed with the parts of 0.9 to 0.12"
 ```
 ```powershell
 git -C ..\ristrel-pages push origin gh-pages

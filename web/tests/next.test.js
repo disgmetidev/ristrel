@@ -173,37 +173,7 @@ describe('home', () => {
     assert.equal(await page.locator('main .rl-grid >> nth=0').locator('.rl-stack >> nth=0').locator('[data-rl-emphasis="solid"]').count(), 1);
   }));
 
-  const looks = Object.keys(JSON.parse(readFileSync(new URL('../../packages/ristrel/tokens/themes.json', import.meta.url), 'utf8')));
-  for (const scheme of schemes) {
-    test(`the default and every look, each with a screen, and the chips show one at a time, ${scheme}`, () => open(PAGES.home, { colorScheme: scheme }, async (page) => {
-      const panels = await page.$$eval('.looks .look', (all) => all.map((el) => ({ look: el.dataset.rlLook ?? '', body: el.innerHTML })));
-      assert.deepEqual(panels.map((p) => p.look), ['', ...looks]);
-      assert.equal(new Set(panels.map((p) => p.body)).size, looks.length + 1);
-      const visible = () => page.$$eval('.looks .look', (all) => all.filter((el) => el.offsetParent !== null).map((el) => el.id));
-      assert.deepEqual(await visible(), ['look-default']);
-      const grounds = new Set();
-      for (const chip of await page.locator('.live-chips [data-look]').all()) {
-        await chip.click();
-        const slug = await chip.getAttribute('data-look');
-        assert.deepEqual(await visible(), [`look-${slug}`]);
-        assert.equal(await chip.getAttribute('aria-pressed'), 'true');
-        assert.equal(await page.locator('.live-chips [aria-pressed="true"]').count(), 1);
-        grounds.add(await page.$eval(`#look-${slug}`, (el) => `${getComputedStyle(el).backgroundColor} ${getComputedStyle(el).borderTopLeftRadius} ${getComputedStyle(el).fontFamily}`));
-        assert.match(await page.textContent('#said'), /look shown$/);
-      }
-      assert.ok(grounds.size >= looks.length - 1, `${grounds.size} different surfaces`);
-    }));
-  }
-
-  test('without JavaScript the panels are all shown', async () => {
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 1280, height: 800 } });
-    const page = await context.newPage();
-    await page.goto(`${origin}${BASE}`);
-    assert.equal(await page.locator('.looks .look').evaluateAll((all) => all.filter((el) => el.offsetParent !== null).length), looks.length + 1);
-    assert.equal(await page.locator('.live-chips').isVisible(), false);
-    await context.close();
-  });
-
+  // Its looks are in renewal.test.js.
   test('the figures on the home page are read from the build', async () => {
     const html = readFileSync(join(dist, 'index.html'), 'utf8');
     const figure = (label) => html.match(new RegExp(`>${label}</span><span class="rl-metric-value">([^<]+)<`))[1];
@@ -592,7 +562,7 @@ describe('documentation', () => {
   test('the changelog page has a section for each package and lists the versions of its CHANGELOG.md', () => {
     const page = built.find((p) => p.file === 'changelog.html');
     assert.deepEqual(page.toc.map((h) => h.text), ['@disgmetidev/ristrel', '@disgmetidev/ristrel-icons', 'Visual Studio Code extension']);
-    const shown = [...page.body.matchAll(/<h3 id="[^"]+">([^<]+)<\/h3>/g)].map((m) => m[1]);
+    const shown = [...page.body.matchAll(/<h3 id="[^"]+" class="rl-display">([^<]+)<\/h3>/g)].map((m) => m[1]);
     const written = ['packages/ristrel/CHANGELOG.md', 'packages/ristrel-icons/CHANGELOG.md', 'vscode/CHANGELOG.md'].flatMap((file) => [...read(file).matchAll(/^## (.+)$/gm)].map((m) => m[1]));
     assert.deepEqual(shown, written);
   });
