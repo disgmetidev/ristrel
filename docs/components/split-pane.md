@@ -70,6 +70,6 @@ Two panes. For three, put a split pane inside a pane. The size is not saved: rea
 
 ## Related
 
-The recipes that use it: [Taskboard](../recipes/taskboard.html), [Inbox](../recipes/inbox.html).
+The recipes use this component with no CSS of their own: [Inbox](../recipes/inbox.html), [Taskboard](../recipes/taskboard.html). Copy the page that is closest to yours and change its content.
 
 [Layout](layout.md), [tree](tree.md).

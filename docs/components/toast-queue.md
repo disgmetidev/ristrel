@@ -55,4 +55,6 @@ A message with an action and a time can go before a slow reader uses it. Give it
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Dashboard](../recipes/dashboard.html), [Inbox](../recipes/inbox.html), [Settings](../recipes/settings.html), [Shop](../recipes/shop.html). Copy the page that is closest to yours and change its content.
+
 [Extras](extras.md) for one message with `toast()`, [notice](notice.md).

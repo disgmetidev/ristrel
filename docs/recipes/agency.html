@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Halftone: agency recipe</title>
-  <meta name="description" content="A creative agency: a large opening line beside a picture, work of different sizes, services that open, a client quote on color and a contact form.">
+  <meta name="description" content="A creative agency: a large opening line beside an arched picture, work of different heights, services that open, a client quote on a cut band of color and a contact form with a list of several choices.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -31,27 +31,30 @@
 </header>
 
 <main id="top">
-  <!-- data-rl-order moves a block only for the eye. The keyboard and a screen reader keep the order of the markup. -->
-  <section class="rl-split" data-rl-order="reverse" aria-labelledby="hero-title" data-rl-sample>
-    <img src="../photos/agency-chair.webp" srcset="../photos/agency-chair-640.webp 640w, ../photos/agency-chair.webp 1000w" sizes="(min-width: 48rem) 50vw, 100vw" width="1000" height="1500" alt="A yellow string chair against a pink wall" fetchpriority="high">
-    <div class="rl-stack">
-      <h1 class="rl-display" id="hero-title">We make quiet companies loud.</h1>
-      <p class="rl-lead">Names, identities and campaigns for people who are good at their job and bad at saying so.</p>
-      <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#work">See the work</a><a class="rl-button" data-rl-size="large" href="#contact">Talk to us</a></div>
+  <section class="rl-band" data-rl-size="small" aria-labelledby="hero-title" data-rl-sample>
+    <!-- Twelve columns and no template: the ring is under the photo because its layer is lower. -->
+    <div class="rl-stage" data-rl-cols="12" data-rl-align="center">
+      <div class="rl-stack rl-gap-6" data-rl-span="12 md:7" data-rl-start="1" data-rl-row="1" data-rl-layer="3">
+        <h1 class="rl-display" id="hero-title">We make quiet brands loud.</h1>
+        <p class="rl-lead">Names, identities and campaigns for people who are good at their job and bad at saying so.</p>
+        <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#work">See the work</a><a class="rl-button" data-rl-size="large" href="#contact">Talk to us</a></div>
+      </div>
+      <div class="rl-mask" data-rl-mask="ring" data-rl-tint="4" data-rl-span="6 md:4" data-rl-start="1 md:7" data-rl-row="2 md:1" data-rl-layer="1" data-rl-offset="down-8" aria-hidden="true"></div>
+      <img class="rl-mask" data-rl-mask="arch" data-rl-span="9 md:4" data-rl-start="4 md:9" data-rl-row="2 md:1" data-rl-layer="2" src="../photos/agency-chair.webp" srcset="../photos/agency-chair-640.webp 640w, ../photos/agency-chair.webp 1000w" sizes="(min-width: 48rem) 50vw, 100vw" width="1000" height="1500" alt="A yellow string chair against a pink wall" fetchpriority="high">
     </div>
   </section>
 
   <section class="rl-band" id="work" aria-labelledby="work-title" data-rl-sample>
     <div class="rl-row" data-rl-justify="between"><h2 id="work-title">Selected work</h2><a href="#">All 48 projects</a></div>
-    <ul class="rl-grid" data-rl-cols="12">
-      <li data-rl-span="12 md:7"><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-sound.webp" srcset="../photos/agency-sound-640.webp 640w, ../photos/agency-sound.webp 1200w" sizes="(min-width: 48rem) 50vw, 100vw" width="1200" height="800" alt="Black headphones on a ledge in front of painted bricks" loading="lazy"><span class="rl-overlay">Murmur<br><span class="rl-text-sm">Identity and packaging</span></span></a></li>
-      <li data-rl-span="12 md:5"><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"><span class="rl-overlay">Kiln Coffee<br><span class="rl-text-sm">Signs for eleven shops</span></span></a></li>
-      <li data-rl-span="12 md:5"><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="600" alt="A pink neon sign that reads Thank you on a concrete wall" loading="lazy"><span class="rl-overlay">Maple Bank<br><span class="rl-text-sm">Campaign</span></span></a></li>
-      <li data-rl-span="12 md:7"><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><img src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 48rem) 50vw, 100vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint" loading="lazy"><span class="rl-overlay">Santa Tecla<br><span class="rl-text-sm">City festival, three years</span></span></a></li>
+    <ul class="rl-masonry" data-rl-cols="1 sm:2">
+      <li><div class="rl-ratio rl-media rl-stretch" data-rl-ratio="4x5" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/agency-sound.webp" srcset="../photos/agency-sound-640.webp 640w, ../photos/agency-sound.webp 1200w" sizes="(min-width: 48rem) 50vw, 100vw" width="1200" height="800" alt="Black headphones on a ledge in front of painted bricks" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#">Murmur</a></h3><p>Identity and packaging</p></div></div></li>
+      <li><div class="rl-ratio rl-media rl-stretch" data-rl-ratio="3x2" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="600" alt="A pink neon sign that reads Thank you on a concrete wall" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#">Maple Bank</a></h3><p>Campaign</p></div></div></li>
+      <li><div class="rl-ratio rl-media rl-stretch" data-rl-ratio="3x2" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#">Kiln Coffee</a></h3><p>Signs for eleven shops</p></div></div></li>
+      <li><div class="rl-ratio rl-media rl-stretch" data-rl-ratio="4x5" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 48rem) 50vw, 80vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#">Santa Tecla</a></h3><p>City festival, three years</p></div></div></li>
     </ul>
   </section>
 
-  <section class="rl-band" data-rl-fill="accent" aria-label="A client" data-rl-sample>
+  <section class="rl-band" data-rl-fill="accent" data-rl-cut="diagonal" aria-label="A client" data-rl-sample>
     <blockquote class="rl-quote rl-stack"><p class="rl-display">They told us what we did not want to hear. Sales doubled.</p><footer>Iris Calder, Kiln Coffee</footer></blockquote>
   </section>
 
@@ -64,6 +67,12 @@
         <details class="rl-accordion" name="service"><summary>Campaigns</summary><p>One idea in posters, film and social, with a budget that is mostly media and not us.</p></details>
       </div>
     </div>
+    <dl class="rl-facts">
+      <div><dt>People</dt><dd>Nine</dd></div>
+      <div><dt>Projects at a time</dt><dd>Three</dd></div>
+      <div><dt>From the first call to a name</dt><dd>Five weeks</dd></div>
+      <div><dt>Pitches without pay</dt><dd>None</dd></div>
+    </dl>
     <ul class="rl-logos" aria-label="Clients"><li>Murmur</li><li>Kiln Coffee</li><li>Maple Bank</li><li>Northline Rail</li><li>Santa Tecla</li></ul>
   </section>
 
@@ -72,6 +81,8 @@
       <div class="rl-stack" data-rl-span="12 md:5"><h2 id="contact-title">Tell us about it.</h2><p>We answer in two days, also when the answer is no.</p><p><a class="rl-icon-link" href="mailto:hello@example.com"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.28 6.73L12 13l8.72-6.27"/></svg>hello@example.com</a></p><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21c-4-4-7-7.5-7-11a6.99 6.99 0 0 1 14 0c0 3.5-3 7-7 11zM14.5 10a2.49 2.49 0 0 1-5 0a2.49 2.49 0 0 1 5 0z"/></svg>14 Press Lane, second floor</p></div>
       <form class="rl-surface rl-stack" data-rl-span="12 md:7" action="#">
         <div class="rl-grid" data-rl-columns="2"><label class="rl-field"><span class="rl-label">Name</span><input class="rl-input" id="name" name="name" autocomplete="name" required></label><label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" id="email" type="email" name="email" autocomplete="email" required></label></div>
+        <!-- A native select with multiple. initApps puts the search and the chosen values over it. -->
+        <div class="rl-field"><label class="rl-label" for="needs">What do you need?</label><div class="rl-multiselect"><select class="rl-input" id="needs" name="needs" multiple><option>A name</option><option selected>An identity</option><option>Packaging</option><option>Signs</option><option>A website</option><option>A campaign</option></select></div></div>
         <label class="rl-field"><span class="rl-label">What is going on?</span><textarea class="rl-input" name="brief" rows="4"></textarea></label>
         <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.18 5.12l-5.33 13.7a1 1 0 0 1-1.84 .06l-2.28-4.89a1.5 1.5 0 0 0-.72-.72L5.12 10.99a1 1 0 0 1 .06-1.84l13.7-5.33a1 1 0 0 1 1.3 1.3zM20.2 3.8l-9.7 9.7"/></svg>Send it</button></div>
       </form>
@@ -86,6 +97,8 @@
 </footer>
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+  import { initApps } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/apps.js';
+  initApps(document);
   init();
 </script>
 <script type="module" src="simulation.js"></script>

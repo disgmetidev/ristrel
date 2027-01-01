@@ -47,4 +47,6 @@ Nothing changes.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Blog](../recipes/blog.html), [Hosting](../recipes/hosting.html), [Store](../recipes/store.html). Copy the page that is closest to yours and change its content.
+
 [Scroll motion](scroll-motion.md) for what follows the scroll, [motion module](motion-module.md), [dialog](dialog.md), [popover](popover.md), [extras](extras.md).

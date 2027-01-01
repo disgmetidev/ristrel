@@ -12,7 +12,7 @@ Complete web pages from native HTML, with no CSS of your own.
 </p>
 <!-- badges:end -->
 
-![An online store: a header, a photograph with the title over it and the start of the catalog](https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/brand/page.jpg)
+![An online store: a header, a photograph with the title over it and the departments below](https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/brand/page.jpg)
 
 This page is [store.html](https://github.com/disgmetidev/ristrel/blob/main/docs/recipes/store.html): HTML, one stylesheet from the CDN and no CSS of its own. There are
 [more pages like it](https://disgmetidev.github.io/ristrel/recipes/): a studio, a story told by scrolling, a board of tasks, an inbox.

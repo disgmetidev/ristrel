@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Corner Shop: studio recipe</title>
-  <meta name="description" content="A design studio with a headline over cut shapes, a moving line, projects of different sizes, work to read sideways, stacked cards and a link to a case study.">
+  <meta name="description" content="A design studio with its own identity: very large type over shapes and a photo cut as an arch, bands with a diagonal and teeth, a bento with a photo cell, work read sideways and prices.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -36,12 +36,12 @@
     <div class="rl-stage" data-rl-cols="12">
       <h1 class="rl-mega" id="hero-title" data-rl-span="12" data-rl-start="1" data-rl-row="1" data-rl-layer="3" data-rl-offset="down-8">Brands<br>with a<br>corner.</h1>
       <div class="rl-mask" data-rl-mask="circle" data-rl-tint="1" data-rl-span="8 md:5" data-rl-start="5 md:6" data-rl-row="1" data-rl-layer="1" aria-hidden="true"></div>
-      <div class="rl-mask" data-rl-mask="arch" data-rl-tint="2" data-rl-span="5 md:4" data-rl-start="8 md:9" data-rl-row="1" data-rl-layer="2" data-rl-offset="down-24" aria-hidden="true"></div>
-      <div class="rl-stack" data-rl-span="12 md:5" data-rl-start="1" data-rl-row="2" data-rl-layer="3" data-rl-offset="down-8">
+      <img class="rl-mask" data-rl-mask="arch" data-rl-span="5 md:4" data-rl-start="8 md:9" data-rl-row="2 md:1" data-rl-layer="2" src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 48rem) 33vw, 100vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint" fetchpriority="high">
+      <div class="rl-stack" data-rl-span="12 md:5" data-rl-start="1" data-rl-row="3 md:2" data-rl-layer="3" data-rl-offset="down-8">
         <p class="rl-lead">Identity, packaging and websites for shops, clinics and festivals that want to be found twice.</p>
         <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#work">See the work</a></div>
       </div>
-      <div class="rl-mask" data-rl-mask="pill" data-rl-tint="4" data-rl-span="5 md:3" data-rl-start="7 md:6" data-rl-row="3 md:2" data-rl-layer="1" data-rl-offset="down-4" aria-hidden="true"></div>
+      <div class="rl-mask" data-rl-mask="pill" data-rl-tint="4" data-rl-span="5 md:3" data-rl-start="2 md:6" data-rl-row="2" data-rl-layer="1" data-rl-offset="down-4" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -55,11 +55,11 @@
 
   <section class="rl-band" id="work" data-rl-tint="2" data-rl-cut="diagonal" aria-labelledby="work-title" data-rl-sample>
     <h2 class="rl-mega" id="work-title">Lately</h2>
-    <p class="rl-lead">Five jobs from this year. The first one has the whole story.</p>
+    <p class="rl-lead">Five jobs from this year. The one with the photo has the whole story.</p>
   </section>
   <section class="rl-band" aria-label="Projects" data-rl-sample>
     <ul class="rl-bento">
-      <li data-rl-cell="large" data-rl-tint="1"><div class="rl-mask" data-rl-mask="circle" data-rl-tint="4" aria-hidden="true"></div><h3><a href="studio-case.html">Low Tide</a></h3><p>Headphones and the box they come in</p></li>
+      <li class="rl-media" data-rl-cell="large" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/agency-sound.webp" srcset="../photos/agency-sound-640.webp 640w, ../photos/agency-sound.webp 1200w" sizes="(min-width: 48rem) 50vw, 100vw" width="1200" height="800" alt="Black headphones on a ledge in front of painted bricks" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="studio-case.html">Low Tide</a></h3><p>Headphones and the box they come in</p></div></li>
       <li data-rl-cell="wide" data-rl-tint="3"><div class="rl-mask" data-rl-mask="pill" data-rl-tint="4" aria-hidden="true"></div><h3><a href="#">Copper Row</a></h3><p>A shop with one shelf a week</p></li>
       <li data-rl-cell="small" data-rl-tint="4"><div class="rl-mask" data-rl-mask="arch" data-rl-tint="1" aria-hidden="true"></div><h3><a href="#">Wave Fair</a></h3><p>Nine days of posters</p></li>
       <li data-rl-cell="small"><div class="rl-mask" data-rl-mask="blob" data-rl-tint="2" aria-hidden="true"></div><h3><a href="#">Rumba Coffee</a></h3><p>Four bags, one label</p></li>
@@ -67,13 +67,13 @@
     </ul>
   </section>
 
-  <section class="rl-band" id="shelf" data-rl-fill="plane" aria-labelledby="shelf-title" data-rl-sample>
+  <section class="rl-band" id="shelf" data-rl-fill="plane" data-rl-cut="teeth" aria-labelledby="shelf-title" data-rl-sample>
     <div class="rl-row" data-rl-justify="between"><h2 id="shelf-title">On the table</h2><p class="rl-muted">Scroll it, or use the arrow keys.</p></div>
     <div class="rl-hscroll" role="region" aria-label="Notes from the table" tabindex="0">
-      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 48rem) 50vw, 100vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint" loading="lazy"></div><div class="rl-stack"><h3>Paint before pixels</h3><p>Every color starts on a wall, where we can stand far from it.</p></div></article>
-      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"></div><div class="rl-stack"><h3>Signs at night</h3><p>We test them after dark, from across the street.</p></div></article>
-      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-chair.webp" srcset="../photos/agency-chair-640.webp 640w, ../photos/agency-chair.webp 1000w" sizes="(min-width: 48rem) 50vw, 100vw" width="1000" height="1500" alt="A yellow string chair against a pink wall" loading="lazy"></div><div class="rl-stack"><h3>One loud thing</h3><p>A room, like a page, has space for one.</p></div></article>
-      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="600" alt="A pink neon sign that reads Thank you on a concrete wall" loading="lazy"></div><div class="rl-stack"><h3>The last word</h3><p>Receipts and thank-you notes are part of the job.</p></div></article>
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/store-workshop.webp" srcset="../photos/store-workshop-640.webp 640w, ../photos/store-workshop.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="A leather card holder, a hammer and stitching tools" loading="lazy"></div><div class="rl-stack"><h3>Hands before screens</h3><p>The first version of a box is card, glue and a knife.</p></div></article>
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 33vw, 100vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"></div><div class="rl-stack"><h3>Signs at night</h3><p>We test them after dark, from across the street.</p></div></article>
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-chair.webp" srcset="../photos/agency-chair-640.webp 640w, ../photos/agency-chair.webp 1000w" sizes="(min-width: 48rem) 33vw, 100vw" width="1000" height="1500" alt="A yellow string chair against a pink wall" loading="lazy"></div><div class="rl-stack"><h3>One loud thing</h3><p>A room, like a page, has space for one.</p></div></article>
+      <article class="rl-card"><div class="rl-ratio" data-rl-ratio="3x2"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 33vw, 100vw" width="900" height="600" alt="A pink neon sign that reads Thank you on a concrete wall" loading="lazy"></div><div class="rl-stack"><h3>The last word</h3><p>Receipts and thank-you notes are part of the job.</p></div></article>
     </div>
   </section>
 
@@ -84,6 +84,21 @@
       <li class="rl-surface rl-stack" data-rl-tint="3"><h3 class="rl-display">Then we show one idea</h3><p class="rl-lead">Not three. If it is wrong, you say why and we make another one.</p></li>
       <li class="rl-surface rl-stack" data-rl-tint="1"><h3 class="rl-display">Then we leave you the tools</h3><p class="rl-lead">Files, sizes and the name of the printer. You do not need us for the next label.</p></li>
     </ol>
+  </section>
+
+  <section class="rl-band" aria-labelledby="cost-title" data-rl-sample>
+    <div class="rl-stage" data-rl-cols="12" data-rl-align="center">
+      <div class="rl-mask" data-rl-mask="ring" data-rl-tint="1" data-rl-span="7 md:4" data-rl-start="5 md:9" data-rl-row="1" data-rl-layer="1" aria-hidden="true"></div>
+      <div class="rl-stack rl-gap-6" data-rl-span="12 md:9" data-rl-start="1" data-rl-row="2 md:1" data-rl-layer="2">
+        <h2 class="rl-display" id="cost-title">What it costs, before you ask</h2>
+        <dl class="rl-facts">
+          <div><dt>A sign</dt><dd>$900, two weeks</dd></div>
+          <div><dt>A label or a bag</dt><dd>$2,400, four weeks</dd></div>
+          <div><dt>A whole identity</dt><dd>$9,000, eleven weeks</dd></div>
+          <div><dt>A talk over coffee</dt><dd>You bring the coffee</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <section class="rl-band" id="contact" data-rl-fill="accent" aria-labelledby="contact-title" data-rl-sample>

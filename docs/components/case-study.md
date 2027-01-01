@@ -54,6 +54,8 @@ The link is the only stop.
 
 ## Related
 
+The recipe that uses it: [Studio case](../recipes/studio-case.html).
+
 The recipes use this block with no CSS of their own: [Studio, case study](../recipes/studio-case.html).
 
 [Stage](stage.md), [scroll motion](scroll-motion.md).

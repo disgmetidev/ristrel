@@ -34,6 +34,6 @@ None, or the close button. After it closes, the focus goes to the next control o
 
 ## Related
 
-The recipes use this component with no CSS of their own: [Store](../recipes/store.html), [Dashboard](../recipes/dashboard.html), [Settings](../recipes/settings.html), [Saas](../recipes/saas.html). Copy the page that is closest to yours and change its content.
+The recipes use this component with no CSS of their own: [Dashboard](../recipes/dashboard.html), [SaaS](../recipes/saas.html), [Settings](../recipes/settings.html), [Store](../recipes/store.html). Copy the page that is closest to yours and change its content.
 
 [Form](form.md).

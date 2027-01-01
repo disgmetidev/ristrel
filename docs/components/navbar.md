@@ -67,4 +67,6 @@ The page behind the menu can still scroll. For a panel that makes the rest of th
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Courses](../recipes/courses.html), [News](../recipes/news.html), [Shop](../recipes/shop.html), [Studio](../recipes/studio.html). Copy the page that is closest to yours and change its content.
+
 [Patterns](patterns.md), [Navigation](navigation.md), [Popover](popover.md).

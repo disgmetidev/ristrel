@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ember: restaurant recipe</title>
-  <meta name="description" content="A restaurant that cooks over fire: a full picture, the menu in tabs, the kitchen, opening hours and a table to book in a dialog.">
+  <meta name="description" content="A restaurant: a fire behind a sheet of glass with tonight's tables, a menu in tabs whose dishes are photos, the kitchen as steps of a page, the hours of a night and a booking dialog with a calendar.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -31,28 +31,40 @@
 <dialog class="rl-dialog" id="book" aria-labelledby="book-title">
   <form class="rl-stack" action="#">
     <div class="rl-dialog-head"><h2 id="book-title">Book a table</h2><button class="rl-close" type="button" command="close" commandfor="book" aria-label="Close"></button></div>
-    <div class="rl-grid" data-rl-columns="2"><label class="rl-field"><span class="rl-label">Day</span><input class="rl-input" type="date" name="day" required></label><label class="rl-field"><span class="rl-label">Time</span><select class="rl-input" name="time"><option>19:00</option><option>20:30</option><option>22:00</option></select></label></div>
-    <label class="rl-field"><span class="rl-label">People</span><input class="rl-input" type="number" name="people" min="1" max="8" value="2" required></label>
+    <!-- A native date field. initApps puts a calendar beside it. -->
+    <div class="rl-field"><label class="rl-label" for="day">Day</label><div class="rl-datepicker"><input class="rl-input" type="date" id="day" name="day" required></div></div>
+    <div class="rl-grid" data-rl-columns="2"><label class="rl-field"><span class="rl-label">Time</span><select class="rl-input" name="time"><option>19:00</option><option>20:30</option><option>22:00</option></select></label><label class="rl-field"><span class="rl-label">People</span><input class="rl-input" type="number" name="people" min="1" max="8" value="2" required></label></div>
     <label class="rl-field"><span class="rl-label">Name</span><input class="rl-input" name="name" autocomplete="name" required></label>
+    <label class="rl-choice"><input type="checkbox" name="counter"> <span>At the counter, if there is a seat</span></label>
     <div class="rl-dialog-foot"><button class="rl-button" type="button" command="close" commandfor="book">Not now</button><button class="rl-button" data-rl-emphasis="solid" type="submit">Book it</button></div>
   </form>
 </dialog>
 
+
 <main id="top">
-  <section class="rl-media rl-hero" data-rl-scrim="side" aria-labelledby="hero-title" data-rl-sample>
+  <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="hero-title" data-rl-sample>
     <img src="../photos/rest-fire.webp" srcset="../photos/rest-fire-640.webp 640w, ../photos/rest-fire.webp 960w" sizes="100vw" width="960" height="640" alt="Iron pans over a wood fire, seen from above" fetchpriority="high">
-    <div class="rl-overlay rl-stack"><h1 class="rl-display" id="hero-title">Oak, salt and forty seats.</h1><p class="rl-lead">We light the fire at four. Dinner is ready when it is.</p><div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="button" command="show-modal" commandfor="book"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7"/></svg>Book a table</button></div></div>
+    <div class="rl-overlay rl-stack rl-gap-6">
+      <h1 class="rl-display" id="hero-title">Oak, salt and forty seats.</h1><p class="rl-lead">We light the fire at four. Dinner is ready when it is.</p>
+      <section class="rl-surface rl-stack" data-rl-surface="glass" data-rl-elevation="3" aria-labelledby="tonight-title">
+        <h2 id="tonight-title">Tonight</h2>
+        <ul class="rl-schedule"><li><time datetime="19:00">19:00</time><span>Two tables of two</span></li><li><time datetime="20:30">20:30</time><span>Full</span></li><li><time datetime="22:00">22:00</time><span>Three seats at the counter</span></li></ul>
+        <button class="rl-button" data-rl-emphasis="solid" type="button" command="show-modal" commandfor="book" data-rl-justify="start"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7"/></svg>Book a table</button>
+      </section>
+    </div>
   </section>
 
   <section class="rl-band" id="food" aria-labelledby="menu-title" data-rl-sample>
     <div class="rl-row" data-rl-justify="between"><h2 id="menu-title">The menu, tonight</h2>
     <ul class="rl-segmented" data-rl-tabs aria-label="Courses"><li><a class="rl-button" href="#fire">From the fire</a></li><li><a class="rl-button" href="#small">Small plates</a></li><li><a class="rl-button" href="#glass">By the glass</a></li></ul></div>
-    <section id="fire" aria-label="From the fire"><ul class="rl-grid rl-gap-8" data-rl-cols="1 md:2">
-          <li class="rl-item"><img src="../photos/rest-ribs.webp" srcset="../photos/rest-ribs-640.webp 640w, ../photos/rest-ribs.webp 960w" sizes="6rem" width="960" height="720" alt="A roasted rack of ribs on a slate board with thyme" loading="lazy"><div class="rl-stack rl-gap-1"><div class="rl-row" data-rl-justify="between"><h3>Short ribs</h3><strong>$32</strong></div><p class="rl-muted">Nine hours in the embers, black garlic</p></div></li>
-          <li class="rl-item"><img src="../photos/rest-salmon.webp" srcset="../photos/rest-salmon-640.webp 640w, ../photos/rest-salmon.webp 960w" sizes="6rem" width="960" height="640" alt="Grilled salmon with sauce and roasted peppers on a black plate" loading="lazy"><div class="rl-stack rl-gap-1"><div class="rl-row" data-rl-justify="between"><h3>Salmon on cedar</h3><strong>$28</strong></div><p class="rl-muted">Smoked cream, dill, burnt lemon</p></div></li>
-          <li class="rl-item"><img src="../photos/rest-steak.webp" srcset="../photos/rest-steak-640.webp 640w, ../photos/rest-steak.webp 960w" sizes="6rem" width="960" height="640" alt="A steak with asparagus and half a grilled tomato" loading="lazy"><div class="rl-stack rl-gap-1"><div class="rl-row" data-rl-justify="between"><h3>Bavette</h3><strong>$34</strong></div><p class="rl-muted">Dry aged for 30 days, bone marrow butter</p></div></li>
-          <li class="rl-item"><span class="rl-placeholder" role="img" aria-label="No photo of the cabbage yet"></span><div class="rl-stack rl-gap-1"><div class="rl-row" data-rl-justify="between"><h3>Whole cabbage</h3><strong>$19</strong></div><p class="rl-muted">Charred outside, sweet inside, hazelnuts</p></div></li>
-    </ul></section>
+    <section class="rl-stack rl-gap-6" id="fire" aria-label="From the fire">
+      <ul class="rl-tiles">
+        <li><article class="rl-media rl-tile" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/rest-ribs.webp" srcset="../photos/rest-ribs-640.webp 640w, ../photos/rest-ribs.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="720" alt="A roasted rack of ribs on a slate board with thyme" loading="lazy"><div class="rl-overlay"><h3>Short ribs, $32</h3><p class="rl-text-sm">Nine hours in the embers, black garlic</p></div></article></li>
+        <li><article class="rl-media rl-tile" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/rest-salmon.webp" srcset="../photos/rest-salmon-640.webp 640w, ../photos/rest-salmon.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="Grilled salmon with sauce and roasted peppers on a black plate" loading="lazy"><div class="rl-overlay"><h3>Salmon on cedar, $28</h3><p class="rl-text-sm">Smoked cream, dill, burnt lemon</p></div></article></li>
+        <li><article class="rl-media rl-tile" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/rest-steak.webp" srcset="../photos/rest-steak-640.webp 640w, ../photos/rest-steak.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="A steak with asparagus and half a grilled tomato" loading="lazy"><div class="rl-overlay"><h3>Bavette, $34</h3><p class="rl-text-sm">Dry aged for 30 days, bone marrow butter</p></div></article></li>
+      </ul>
+      <div class="rl-row" data-rl-justify="between"><p><strong>Whole cabbage</strong><br><span class="rl-muted">Charred outside, sweet inside, hazelnuts</span></p><strong>$19</strong></div>
+    </section>
     <section id="small" aria-label="Small plates"><ul class="rl-grid rl-gap-8" data-rl-cols="1 md:2">
           <li><div class="rl-row" data-rl-justify="between"><strong>Bread and ash butter</strong><span>$7</span></div><p class="rl-muted">Baked in the last heat of the day before</p></li>
           <li><div class="rl-row" data-rl-justify="between"><strong>Oysters, three</strong><span>$15</span></div><p class="rl-muted">Two minutes over the coals</p></li>
@@ -69,9 +81,23 @@
   </section>
 
   <section class="rl-band" id="kitchen" data-rl-fill="plane" aria-labelledby="kitchen-title" data-rl-sample>
-    <div class="rl-grid rl-gap-8" data-rl-cols="12" data-rl-align="center">
-      <div class="rl-ratio" data-rl-ratio="4x3" data-rl-span="12 md:7"><img src="../photos/rest-chef.webp" srcset="../photos/rest-chef-640.webp 640w, ../photos/rest-chef.webp 960w" sizes="(min-width: 48rem) 58vw, 100vw" width="960" height="564" alt="The hands of a cook placing food on four black plates" loading="lazy"></div>
-      <div class="rl-stack" data-rl-span="12 md:5"><h2 id="kitchen-title">There is no other stove.</h2><p class="rl-lead">Bread, meat, milk and fruit all go over the same oak. It limits what we can do, which is the point.</p><p>The kitchen has six seats at the counter. Ask for them when you book, and bring a jacket you do not mind smelling of smoke.</p></div>
+    <div class="rl-stage rl-gap-6" data-rl-areas="md:stairs">
+      <h2 class="rl-display" data-rl-area="title" id="kitchen-title">There is no other stove.</h2>
+      <div class="rl-ratio" data-rl-area="media" data-rl-ratio="4x3"><img src="../photos/rest-chef.webp" srcset="../photos/rest-chef-640.webp 640w, ../photos/rest-chef.webp 960w" sizes="(min-width: 48rem) 50vw, 100vw" width="960" height="564" alt="The hands of a cook placing food on four black plates" loading="lazy"></div>
+      <p class="rl-lead" data-rl-area="text">Bread, meat, milk and fruit all go over the same oak. It limits what we can do, which is the point.</p>
+      <p data-rl-area="aside">The kitchen has six seats at the counter. Ask for them when you book, and bring a jacket you do not mind smelling of smoke.</p>
+    </div>
+  </section>
+
+  <section class="rl-band" id="night" aria-labelledby="night-title" data-rl-sample>
+    <div class="rl-grid rl-gap-8" data-rl-cols="12">
+      <div class="rl-stack" data-rl-span="12 md:5"><h2 id="night-title">One fire, one night</h2><p class="rl-lead">Sixty kilos of oak. Nothing else heats the room, either.</p></div>
+      <ol class="rl-timeline" data-rl-span="12 md:7">
+        <li><strong>16:00, the fire</strong><p class="rl-muted">Two people and no music. The bread goes in first, while the bricks are still cold.</p></li>
+        <li><strong>18:00, the doors</strong><p class="rl-muted">The ribs have been in the embers since the morning.</p></li>
+        <li><strong>20:30, all forty seats</strong><p class="rl-muted">If you want to talk, come at seven. If you want to shout, come now.</p></li>
+        <li><strong>00:30, the ash</strong><p class="rl-muted">Tomorrow's butter spends the night in it.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -93,6 +119,8 @@
 </footer>
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+  import { initApps } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/apps.js';
+  initApps(document);
   init();
 </script>
 <script type="module" src="simulation.js"></script>

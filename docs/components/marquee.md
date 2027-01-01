@@ -50,4 +50,6 @@ Both lists are written by hand and have to be the same. Links inside the copy wo
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Kinetic](../recipes/kinetic.html), [Shop](../recipes/shop.html), [Studio](../recipes/studio.html). Copy the page that is closest to yours and change its content.
+
 [Stage](stage.md), [motion](motion.md).

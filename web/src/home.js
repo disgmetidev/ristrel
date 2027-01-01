@@ -82,7 +82,7 @@ ${FILM.map(cover).join('\n')}
 </section>
 <section class="rl-band" data-rl-fill="plane" aria-labelledby="proof">
 <div class="rl-grid rl-gap-8" data-rl-cols="12" data-rl-align="center">
-<a class="rl-surface rl-p-1" data-rl-elevation="3" data-rl-span="12 md:7" href="${BASE}recipes/store.html">${picture('page', 960, 840, 'The store recipe: a winter hero, a catalog with search and filters, and product cards')}</a>
+<a class="rl-surface rl-p-1" data-rl-elevation="3" data-rl-span="12 md:7" href="${BASE}recipes/store.html">${picture('page', 960, 840, 'The store recipe: a header, a winter photo with the title over it and the departments cut as arches')}</a>
 <div class="rl-stack" data-rl-span="12 md:5">
 <h2 id="proof">This page is one link and HTML.</h2>
 <p class="rl-lead">A store with a bag in a side panel, a catalog that filters and a product with sizes.</p>

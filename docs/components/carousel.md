@@ -54,4 +54,6 @@ It does not start again after the last slide and it has no automatic play.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Cooking](../recipes/cooking.html), [Hosting](../recipes/hosting.html). Copy the page that is closest to yours and change its content.
+
 [Overlay](overlay.md) for a scroll row without controls, [Extras](extras.md).

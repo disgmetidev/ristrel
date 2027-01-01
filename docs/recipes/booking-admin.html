@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Set for Eight: booking admin recipe</title>
-  <meta name="description" content="The office side of a restaurant: a calendar that filters the bookings, a table to sort and search, and a form in three steps that adds a booking to it.">
+  <meta name="description" content="The office of a restaurant: a calendar that filters the bookings, figures and a chart that follow it, the tables of the room to press, and a form in steps that adds a row.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
   <script src="theme.js"></script>
@@ -16,11 +16,17 @@
 <div class="rl-shell">
 <header class="rl-stack rl-gap-6">
   <a class="rl-brand" href="#top">Set for Eight</a>
-  <nav class="rl-nav" data-rl-spy aria-label="Main"><ul class="rl-stack"><li><a href="#top" aria-current="true"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M8.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM12.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM16.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM8.5 17.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM12.5 17.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg>Bookings</a></li><li><a href="#new"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M12 13v5M9.5 15.5h5"/></svg>New booking</a></li></ul></nav>
+  <nav class="rl-nav" data-rl-spy aria-label="Main"><ul class="rl-stack"><li><a href="#top" aria-current="true"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M8.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM12.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM16.5 14a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM8.5 17.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM12.5 17.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg>Bookings</a></li><li><a href="#tables"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 3V21M5.5 3V7a2.99 2.99 0 0 0 6 0V3M18.5 21V3c-2.2 2-3 5-3 10.5h3"/></svg>Tables</a></li><li><a href="#new"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M12 13v5M9.5 15.5h5"/></svg>New booking</a></li></ul></nav>
 </header>
 <main class="rl-stack rl-gap-8" id="top" data-sim="app" data-rl-sample>
   <section class="rl-stack rl-gap-6" aria-labelledby="bookings-title">
     <div class="rl-row" data-rl-justify="between"><h1 id="bookings-title">Bookings</h1><a class="rl-button" data-rl-emphasis="solid" href="#new"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M8 3V7M16 3V7M12 13v5M9.5 15.5h5"/></svg>New booking</a></div>
+    <!-- The figures, the bar and the chart follow the days of the calendar. -->
+    <div class="rl-grid" data-rl-cols="12">
+      <div class="rl-surface rl-stack" data-rl-tint="4" data-rl-span="12 sm:6 lg:3"><div class="rl-metric"><span class="rl-metric-label">Bookings</span><span class="rl-metric-value" id="sum-bookings">6</span></div><p id="sum-waiting">2 of them wait for an answer</p></div>
+      <div class="rl-surface rl-stack" data-rl-tint="3" data-rl-span="12 sm:6 lg:3"><div class="rl-metric"><span class="rl-metric-label">People</span><span class="rl-metric-value" id="sum-people">28</span></div><meter class="rl-meter" id="sum-seats" min="0" max="160" value="28" aria-label="Seats taken">28 of 160 seats</meter></div>
+      <div class="rl-surface rl-stack rl-gap-2" data-rl-span="12 lg:6"><strong>People by hour</strong><svg class="rl-chart-bar" id="hours" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="People by hour"><path d=""/></svg><div class="rl-row rl-muted rl-text-sm" data-rl-justify="between" aria-hidden="true"><span>13:00</span><span>13:30</span><span>20:00</span><span>20:30</span><span>21:00</span><span>21:30</span></div></div>
+    </div>
     <div class="rl-grid" data-rl-cols="12">
       <div class="rl-stack" data-rl-span="12 lg:4">
         <h2 id="days-title">Days</h2>
@@ -54,13 +60,28 @@
     </div>
   </section>
 
+  <section class="rl-stack" id="tables" aria-labelledby="tables-title">
+    <div class="rl-row" data-rl-justify="between"><h2 id="tables-title">Tables, tonight</h2><p role="status" id="free">5 free, 20 seats</p></div>
+    <p class="rl-muted">Press a table when somebody sits down, and again when they leave.</p>
+    <ul class="rl-icon-grid" id="room">
+      <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>Table 1<small>2 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>Table 2<small>2 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>Table 3<small>2 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>Table 4<small>4 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>Table 5<small>4 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 7a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM4.5 20.5c.5-3.3 3.5-5.5 7.5-5.5c4 0 7 2.2 7.5 5.5"/></svg>Table 6<small>4 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 7a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0zM3 20.5c.4-3.2 2.8-5.5 6-5.5c3.2 0 5.6 2.3 6 5.5M15.8 3.7a3.5 3.5 0 0 1 0 6.6M18 15.4c1.7 1 2.8 2.8 3 5.1"/></svg>Table 7<small>8 seats</small></button></li>
+      <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 7a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0zM3 20.5c.4-3.2 2.8-5.5 6-5.5c3.2 0 5.6 2.3 6 5.5M15.8 3.7a3.5 3.5 0 0 1 0 6.6M18 15.4c1.7 1 2.8 2.8 3 5.1"/></svg>Table 8<small>8 seats</small></button></li>
+    </ul>
+  </section>
+
   <section class="rl-surface rl-stack" id="new" aria-labelledby="new-title">
     <h2 id="new-title">New booking</h2>
     <form class="rl-stepper" id="booking" action="#">
       <ol class="rl-steps"><li>When</li><li>Who</li><li>Notes</li></ol>
       <fieldset class="rl-step"><legend>When</legend>
         <div class="rl-field"><label class="rl-label" for="day">Day</label><div class="rl-datepicker"><input class="rl-input" id="day" name="day" type="date" min="2026-03-12" required aria-describedby="day-error"></div><span class="rl-error" id="day-error"></span></div>
-        <div class="rl-field"><label class="rl-label" for="hour">Hour</label><input class="rl-input" id="hour" name="hour" type="time" required aria-describedby="hour-error"><span class="rl-error" id="hour-error"></span></div>
+        <div class="rl-field"><div class="rl-row rl-gap-2"><label class="rl-label" for="hour">Hour</label><span class="rl-tip"><button class="rl-button rl-icon-button" data-rl-size="small" data-rl-emphasis="quiet" type="button" aria-label="When the kitchen is open"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.99 8.99 0 0 1-18 0a8.99 8.99 0 0 1 18 0zM9.5 9.5a2.5 2.5 0 1 1 2.5 2.5v1.3M12.5 16.6a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg></button><span class="rl-tooltip" role="tooltip">The kitchen closes at 22:30, and at 16:00 on Sunday</span></span></div><input class="rl-input" id="hour" name="hour" type="time" required aria-describedby="hour-error"><span class="rl-error" id="hour-error"></span></div>
         <div class="rl-field"><label class="rl-label" for="people">People</label><input class="rl-input" id="people" name="people" type="number" min="1" max="12" value="2" required aria-describedby="people-error"><span class="rl-error" id="people-error"></span></div>
       </fieldset>
       <fieldset class="rl-step"><legend>Who</legend>
@@ -90,9 +111,19 @@
   const rows = [...body.rows];
   const [from, to] = days.querySelectorAll('input');
   let every = false;
+  const HOURS = ['13:00', '13:30', '20:00', '20:30', '21:00', '21:30'];
+  // The people of a list of rows. A cancelled booking has nobody.
+  const people = (list) => list.filter((row) => row.cells[4].textContent !== 'Cancelled').reduce((sum, row) => sum + Number(row.cells[3].textContent), 0);
   const show = () => {
-    body.replaceChildren(...rows.filter(({ dataset }) => every || (dataset.day >= from.value && dataset.day <= (to.value || from.value))));
+    const list = rows.filter(({ dataset }) => every || (dataset.day >= from.value && dataset.day <= (to.value || from.value)));
+    body.replaceChildren(...list);
     grid.refresh();
+    const byHour = HOURS.map((hour) => people(list.filter((row) => row.cells[2].textContent === hour)));
+    by('sum-bookings').textContent = list.length;
+    by('sum-people').textContent = by('sum-seats').value = people(list);
+    by('sum-waiting').textContent = `${list.filter((row) => row.cells[4].textContent === 'Waiting').length} of them wait for an answer`;
+    by('hours').ariaLabel = `People by hour: ${HOURS.map((hour, i) => `${byHour[i]} at ${hour}`).join(', ')}`;
+    by('hours').firstElementChild.setAttribute('d', byHour.map((n, i) => `M${5 + i * 50} ${98 - n * 8}h40v${2 + n * 8}h-40z`).join(''));
   };
   initApps(document);
   init();
@@ -100,6 +131,13 @@
   const queue = toastQueue();
   days.addEventListener('rl:change', () => { every = false; show(); });
   by('every').addEventListener('click', () => { every = true; show(); });
+  by('room').addEventListener('click', ({ target }) => {
+    const table = target.closest('button');
+    if (!table) return;
+    table.ariaPressed = String(table.ariaPressed !== 'true');
+    const free = [...by('room').querySelectorAll('[aria-pressed="false"] small')];
+    by('free').textContent = `${free.length} free, ${free.reduce((sum, seats) => sum + parseInt(seats.textContent, 10), 0)} seats`;
+  });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const { name, day, hour, people } = Object.fromEntries(new FormData(form));

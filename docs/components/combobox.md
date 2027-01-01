@@ -78,6 +78,6 @@ The combobox pattern of the ARIA authoring practices with a list. The label of t
 
 ## Related
 
-The recipe that uses it: [Inbox](../recipes/inbox.html).
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Inbox](../recipes/inbox.html), [Settings](../recipes/settings.html), [Store](../recipes/store.html), [Taskboard](../recipes/taskboard.html). Copy the page that is closest to yours and change its content.
 
 [Form](form.md), [select](../site/forms-select.md), [command palette](command.md).

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fairly Cold: clothing shop recipe</title>
-  <meta name="description" content="A clothing shop with a bag that works: categories with photos, a list with filters, search, order and saved pieces, a side panel with quantities, a lookbook and a letter.">
+  <meta name="description" content="A clothing shop that starts from the weather: categories with photos, a list to filter, search and order, a slider of degrees that picks what to wear, a bag that counts and a lookbook.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -87,23 +87,23 @@
       <div class="rl-field"><label class="rl-label" for="order">Order</label><select class="rl-input" id="order"><option value="new">Newest first</option><option value="low">Lowest price first</option><option value="high">Highest price first</option></select></div>
     </div>
     <ul class="rl-catalog" id="list">
-      <li class="rl-card" data-kind="Snow" data-price="240">
+      <li class="rl-card" data-degrees="-10" data-kind="Snow" data-price="240">
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><span class="rl-badge" data-rl-tone="accent">New</span><img src="../photos/store-down.webp" srcset="../photos/store-down-640.webp 640w, ../photos/store-down.webp 800w" sizes="(min-width: 56rem) 25vw, 50vw" width="800" height="1066" alt="A navy down jacket with the hood up in front of a brick wall" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save Minus Ten down jacket" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>Minus Ten down jacket</h3><p class="rl-muted rl-text-sm">Warm at ten below, standing still</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$240</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
-      <li class="rl-card" data-kind="Rain" data-price="195">
+      <li class="rl-card" data-degrees="5" data-kind="Rain" data-price="195">
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><img src="../photos/store-shell.webp" srcset="../photos/store-shell-640.webp 640w, ../photos/store-shell.webp 800w" sizes="(min-width: 56rem) 25vw, 50vw" width="800" height="1198" alt="A man in a black hooded shell jacket, in profile" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save All Day shell" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>All Day shell</h3><p class="rl-muted rl-text-sm">Nine hours of steady rain</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$195</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
-      <li class="rl-card" data-kind="Wind" data-price="280">
+      <li class="rl-card" data-degrees="0" data-kind="Wind" data-price="280">
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><img src="../photos/store-anorak.webp" srcset="../photos/store-anorak-640.webp 640w, ../photos/store-anorak.webp 800w" sizes="(min-width: 56rem) 25vw, 50vw" width="800" height="1166" alt="A man in a burgundy coat in front of misty hills, from behind" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save Ridge coat" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>Ridge coat</h3><p class="rl-muted rl-text-sm">Boiled wool, closed at the neck</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$280</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
-      <li class="rl-card" data-kind="Snow" data-price="310">
+      <li class="rl-card" data-degrees="-14" data-kind="Snow" data-price="310">
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><span class="rl-badge">Last units</span><img src="../photos/store-parka.webp" srcset="../photos/store-parka-640.webp 640w, ../photos/store-parka.webp 800w" sizes="(min-width: 56rem) 25vw, 50vw" width="800" height="1000" alt="A woman in a dark parka walking on a snowy road, from behind" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save First Snow parka" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>First Snow parka</h3><p class="rl-muted rl-text-sm">Waterproof, with a wool lining</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$310</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
-      <li class="rl-card" data-kind="Wind" data-price="38">
+      <li class="rl-card" data-degrees="-8" data-kind="Wind" data-price="38">
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><img src="../photos/store-hat.webp" srcset="../photos/store-hat-640.webp 640w, ../photos/store-hat.webp 800w" sizes="(min-width: 56rem) 25vw, 50vw" width="800" height="1000" alt="A person in a knitted hat and a fur collar facing a frozen lake" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save North hat" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>North hat</h3><p class="rl-muted rl-text-sm">Knitted in one piece</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$38</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
@@ -111,7 +111,7 @@
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><img src="../photos/store-bag.webp" srcset="../photos/store-bag-640.webp 640w, ../photos/store-bag.webp 720w" sizes="(min-width: 56rem) 25vw, 50vw" width="720" height="900" alt="A green canvas backpack with leather straps held up in front of a valley" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save Day Out backpack" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>Day Out backpack</h3><p class="rl-muted rl-text-sm">Waxed canvas, 22 liters</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$120</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
-      <li class="rl-card" data-kind="Snow" data-price="265">
+      <li class="rl-card" data-degrees="-20" data-kind="Snow" data-price="265">
         <div class="rl-ratio rl-media" data-rl-ratio="4x5"><img src="../photos/store-puffer.webp" srcset="../photos/store-puffer-640.webp 640w, ../photos/store-puffer.webp 1440w" sizes="(min-width: 56rem) 25vw, 50vw" width="1440" height="960" alt="A person in a gray puffer jacket with a fur hood facing snowy mountains" loading="lazy"><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save Long Frost puffer" aria-pressed="false" data-save><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5z"/></svg></button></div></div>
         <div class="rl-stack rl-gap-2"><h3>Long Frost puffer</h3><p class="rl-muted rl-text-sm">Hood that stays up by itself</p><div class="rl-stack rl-gap-3" data-rl-anchor="end"><strong>$265</strong><button class="rl-button" type="button" data-add>Add to bag</button></div></div>
       </li>
@@ -129,6 +129,18 @@
       <li data-rl-cell="small"><h3>Wind, in km/h</h3><p>When you start to feel it.</p></li>
       <li data-rl-cell="wide" data-rl-tint="4"><h3>Two sizes, sixty days</h3><p>Not sure? Take both. The one that goes back travels for free.</p></li>
     </ul>
+  </section>
+
+  <!-- A slider of degrees. The script lists the pieces whose number is as low as that, and the button puts them in the shop. -->
+  <section class="rl-band" id="degrees" aria-labelledby="degrees-title" data-rl-sample data-sim="app">
+    <div class="rl-grid rl-gap-8" data-rl-cols="12" data-rl-align="center">
+      <div class="rl-stack" data-rl-span="12 md:6">
+        <h2 id="degrees-title">How cold is it where you stand?</h2>
+        <p class="rl-mega"><output id="cold-now" for="cold">-6</output></p>
+        <div class="rl-field"><label class="rl-label" for="cold">Degrees, from ten above to twenty below</label><input class="rl-range" data-rl-filled id="cold" type="range" min="-10" max="20" value="6"></div>
+      </div>
+      <div class="rl-stack" data-rl-span="12 md:6"><p class="rl-muted" id="cold-count" role="status"></p><ul class="rl-stack" id="cold-list" role="list"></ul></div>
+    </div>
   </section>
 
   <section class="rl-band" id="outside" aria-labelledby="outside-title" data-rl-sample>
@@ -265,6 +277,29 @@
       show();
     }
   });
+
+  // ---- the degrees: the slider goes to the right as it gets colder, so its value is the degrees below zero ----
+  const warm = cards.filter((card) => card.dataset.degrees).sort((a, b) => b.dataset.degrees - a.dataset.degrees);
+  const lines = new Map(warm.map((card) => {
+    const line = document.createElement('li');
+    line.className = 'rl-item';
+    const photo = card.querySelector('img').cloneNode();
+    photo.sizes = '6rem';
+    const text = document.createElement('div');
+    text.className = 'rl-stack rl-gap-1';
+    text.append(Object.assign(document.createElement('strong'), { textContent: nameOf(card) }), Object.assign(document.createElement('span'), { className: 'rl-muted', textContent: `Down to ${card.dataset.degrees} degrees, $${priceOf(card)}` }));
+    line.append(photo, text);
+    return [card, line];
+  }));
+  function feel() {
+    const degrees = -by('cold').value;
+    const right = warm.filter((card) => card.dataset.degrees <= degrees).slice(0, 3);
+    by('cold-now').value = degrees;
+    by('cold-count').textContent = right.length ? 'This is enough, standing still' : 'Stay at home. We do.';
+    by('cold-list').replaceChildren(...right.map((card) => lines.get(card)));
+  }
+  by('cold').addEventListener('input', feel);
+  feel();
 </script>
 <script type="module" src="simulation.js"></script>
 </body>

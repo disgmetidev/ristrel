@@ -51,4 +51,6 @@ The slider keeps the keys of the browser.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Hosting](../recipes/hosting.html), [News](../recipes/news.html), [Shop](../recipes/shop.html), [Studio case](../recipes/studio-case.html). Copy the page that is closest to yours and change its content.
+
 [Typography](../site/typography.md), [Range](../site/forms-range.md), [primitives](primitives.md).

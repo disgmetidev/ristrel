@@ -43,4 +43,6 @@ Links and buttons take Tab. Enter or Space presses the button.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Blog](../recipes/blog.html), [Courses](../recipes/courses.html), [News](../recipes/news.html), [SaaS](../recipes/saas.html). Copy the page that is closest to yours and change its content.
+
 [Accordion](accordion.md), [Navigation](navigation.md), [Screens](screens.md).

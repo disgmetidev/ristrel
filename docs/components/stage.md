@@ -94,6 +94,6 @@ The arrow keys scroll an `rl-hscroll` that has the focus. With the focus inside 
 
 ## Related
 
-The recipes use this file with no CSS of their own: [Studio](../recipes/studio.html), [Scrollstory](../recipes/scrollstory.html).
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Cooking](../recipes/cooking.html), [Courses](../recipes/courses.html), [Restaurant](../recipes/restaurant.html), [Studio](../recipes/studio.html). Copy the page that is closest to yours and change its content.
 
 [Marquee](marquee.md), [case study](case-study.md), [scroll motion](scroll-motion.md), [layout](layout.md), [a container for another renderer](../site/external-canvas.md).

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ledgerline: sign in and settings recipe</title>
-  <meta name="description" content="The account pages of a product: a sign-in card, a profile form, switches, sessions, a table of invoices and a delete dialog.">
+  <meta name="description" content="Sign in and account settings of a bookkeeping product: labels that float, a time zone to search, a list of several choices, days away in a calendar, how much of the plan is used and a dialog to delete the account.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -39,8 +39,9 @@
   <section class="rl-band" data-rl-fill="plane" data-rl-width="narrow" aria-labelledby="signin-title" data-rl-sample>
     <div class="rl-stack" data-rl-align="center"><h1 id="signin-title">Welcome back</h1><p class="rl-muted">March closes in three days.</p></div>
     <form class="rl-surface rl-stack rl-center" data-rl-elevation="2" action="#">
-      <label class="rl-field"><span class="rl-label">Email</span><input class="rl-input" type="email" name="email" autocomplete="email" required></label>
-      <label class="rl-field"><span class="rl-label">Password</span><input class="rl-input" type="password" name="password" autocomplete="current-password" required></label>
+      <!-- rl-float: the label is in the field while it is empty. The placeholder is one space. -->
+      <div class="rl-float"><input class="rl-input" id="email" type="email" name="email" placeholder=" " autocomplete="email" required><label class="rl-label" for="email">Email</label></div>
+      <div class="rl-float"><input class="rl-input" id="password" type="password" name="password" placeholder=" " autocomplete="current-password" required><label class="rl-label" for="password">Password</label></div>
       <div class="rl-row" data-rl-justify="between"><label class="rl-choice"><input type="checkbox" name="remember"> <span>Keep me signed in</span></label><a href="#">Forgot it?</a></div>
       <button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="submit">Sign in</button>
       <button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.28 6.73L12 13l8.72-6.27"/></svg>Send me a link instead</button>
@@ -50,16 +51,24 @@
   <section class="rl-band" id="settings" aria-labelledby="settings-title" data-rl-sample>
     <h2 id="settings-title">Settings</h2>
     <div class="rl-grid rl-gap-8" data-rl-cols="12">
-      <nav class="rl-toc" data-rl-spy data-rl-span="12 md:3" aria-label="Settings sections"><a href="#profile">Profile</a><a href="#notifications">Notifications</a><a href="#sessions">Sessions</a><a href="#billing">Billing</a><a href="#danger">Delete the account</a></nav>
+      <nav class="rl-toc" data-rl-spy data-rl-span="12 md:3" aria-label="Settings sections"><a href="#profile">Profile</a><a href="#notifications">Notifications</a><a href="#away">Away</a><a href="#sessions">Sessions</a><a href="#billing">Plan and billing</a><a href="#danger">Delete the account</a></nav>
       <div class="rl-stack rl-gap-8" data-rl-span="12 md:9">
         <section class="rl-surface rl-stack" id="profile" aria-labelledby="profile-title"><h3 id="profile-title">Profile</h3>
           <div class="rl-row"><span class="rl-avatar" data-rl-size="large" aria-hidden="true">AR</span><button class="rl-button" data-rl-size="small" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7H7.23a.5 .5 0 0 0 .42-.22L9.2 4.45a1 1 0 0 1 .84-.45h3.92a1 1 0 0 1 .84 .45l1.55 2.33a.5 .5 0 0 0 .42 .22H18a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3zM15.5 13a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0z"/></svg>Change the picture</button></div>
-          <form class="rl-stack" action="#"><div class="rl-grid" data-rl-columns="2"><label class="rl-field"><span class="rl-label">Display name</span><input class="rl-input" name="display" value="Ana Ruiz" autocomplete="name"></label><label class="rl-field"><span class="rl-label">Language</span><select class="rl-input" name="lang"><option>English</option><option>Spanish</option></select></label></div><div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Save changes</button></div></form>
+          <form class="rl-stack" id="profile-form" action="#"><div class="rl-grid" data-rl-columns="2"><label class="rl-field"><span class="rl-label">Display name</span><input class="rl-input" name="display" value="Ana Ruiz" autocomplete="name"></label><div class="rl-field"><label class="rl-label" for="zone">Time zone</label><div class="rl-combobox"><select class="rl-input" id="zone" name="zone"><option selected>Lisbon, UTC+0</option><option>Madrid, UTC+1</option><option>Helsinki, UTC+2</option><option>Montevideo, UTC-3</option><option>New York, UTC-5</option><option>Tokyo, UTC+9</option></select></div></div></div><div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Save changes</button></div></form>
         </section>
-        <section class="rl-surface rl-stack" id="notifications" aria-labelledby="notif-title"><h3 id="notif-title">Notifications</h3><label class="rl-choice"><input type="checkbox" role="switch" checked> <span>Weekly summary<br><span class="rl-muted rl-text-sm">Mondays at 8:00</span></span></label><label class="rl-choice"><input type="checkbox" role="switch" checked> <span>A payment is late<br><span class="rl-muted rl-text-sm">As soon as it happens</span></span></label><label class="rl-choice"><input type="checkbox" role="switch"> <span>Product news<br><span class="rl-muted rl-text-sm">Once a month at most</span></span></label></section>
+        <section class="rl-surface rl-stack" id="notifications" aria-labelledby="notif-title"><h3 id="notif-title">Notifications</h3><div class="rl-field"><label class="rl-label" for="about">Write to me about</label><div class="rl-multiselect"><select class="rl-input" id="about" name="about" multiple><option selected>Late payments</option><option selected>New invoices</option><option>Bank lines without a match</option><option>People who join</option><option>Exports that are ready</option></select></div></div><label class="rl-choice"><input type="checkbox" role="switch" checked> <span>Weekly summary<br><span class="rl-muted rl-text-sm">Mondays at 8:00</span></span></label><label class="rl-choice"><input type="checkbox" role="switch"> <span>Product news<br><span class="rl-muted rl-text-sm">Once a month at most</span></span></label></section>
+        <section class="rl-surface rl-stack" id="away" aria-labelledby="away-title"><div class="rl-row" data-rl-justify="between"><h3 id="away-title">Away</h3><span class="rl-tip"><button class="rl-button rl-icon-button" data-rl-size="small" data-rl-emphasis="quiet" type="button" data-sim="own" aria-label="What happens while you are away"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.99 8.99 0 0 1-18 0a8.99 8.99 0 0 1 18 0zM9.5 9.5a2.5 2.5 0 1 1 2.5 2.5v1.3M12.5 16.6a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg></button><span class="rl-tooltip" role="tooltip">Approvals go to Jon, and we write to nobody in your name</span></span></div>
+          <form class="rl-stack" id="away-form" action="#"><fieldset class="rl-stack rl-gap-2"><legend class="rl-label">From and to</legend><div class="rl-datepicker"><input class="rl-input" type="date" name="from" aria-label="First day away" value="2026-04-02"><input class="rl-input" type="date" name="to" aria-label="Last day away" value="2026-04-10"></div></fieldset><div class="rl-row"><button class="rl-button" type="submit">Save the dates</button></div></form>
+        </section>
         <section class="rl-stack" id="sessions" aria-labelledby="sessions-title"><h3 id="sessions-title">Where you are signed in</h3>
           <ul class="rl-list-group"><li><div class="rl-row" data-rl-justify="between"><span class="rl-row"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5H17a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 20H21"/></svg><span><strong>Laptop, Lisbon</strong><br><span class="rl-muted">This one</span></span></span><span class="rl-chip" data-rl-tone="ok">Active</span></div></li><li><div class="rl-row" data-rl-justify="between"><span class="rl-row"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3h4a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM11.5 17.5h1"/></svg><span><strong>Phone, Lisbon</strong><br><span class="rl-muted">Two hours ago</span></span></span><button class="rl-button" data-rl-size="small" type="button">Sign it out</button></div></li></ul></section>
-        <section class="rl-stack" id="billing" aria-labelledby="billing-title"><h3 id="billing-title">Billing</h3>
+        <section class="rl-stack" id="billing" aria-labelledby="billing-title"><h3 id="billing-title">Plan and billing</h3>
+          <div class="rl-grid" data-rl-cols="1 sm:3">
+            <div class="rl-surface rl-stack rl-gap-2"><strong>Companies</strong><meter class="rl-meter" min="0" max="5" low="3" high="4" optimum="1" value="2" aria-label="Companies, 2 of 5">2 of 5</meter><span class="rl-muted rl-text-sm">2 of 5</span></div>
+            <div class="rl-surface rl-stack rl-gap-2"><strong>Lines this month</strong><meter class="rl-meter" min="0" max="2000" low="1400" high="1800" optimum="100" value="1215" aria-label="Lines this month, 1,215 of 2,000">1,215 of 2,000</meter><span class="rl-muted rl-text-sm">1,215 of 2,000</span></div>
+            <div class="rl-surface rl-stack rl-gap-2"><strong>Receipts</strong><meter class="rl-meter" min="0" max="10" low="7" high="9" optimum="1" value="9.2" aria-label="Space for receipts, 9.2 of 10 GB">9.2 of 10 GB</meter><span class="rl-muted rl-text-sm">9.2 of 10 GB</span></div>
+          </div>
           <div role="region" aria-label="Invoices" tabindex="0"><table class="rl-table"><caption>Invoices of this year</caption><thead><tr><th scope="col">Invoice</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody><tr><th scope="row">2026-03</th><td>1 March</td><td>$49.00</td><td><span class="rl-chip" data-rl-tone="warn">Due</span></td></tr><tr><th scope="row">2026-02</th><td>1 February</td><td>$49.00</td><td><span class="rl-chip" data-rl-tone="ok">Paid</span></td></tr><tr><th scope="row">2026-01</th><td>1 January</td><td>$49.00</td><td><span class="rl-chip" data-rl-tone="ok">Paid</span></td></tr></tbody></table></div></section>
         <section class="rl-notice rl-stack" data-rl-tone="alert" id="danger" aria-labelledby="danger-title"><h3 id="danger-title">Delete the account</h3><p>Every workspace you own goes with it. We keep nothing after 30 days.</p><div class="rl-row"><button class="rl-button" data-rl-tone="alert" type="button" command="show-modal" commandfor="delete"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6H20M9 6V4.5a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5V6M6 6l.81 12.2a3 3 0 0 0 3 2.8h4.38a3 3 0 0 0 3-2.8L18 6M10 11v5M14 11v5"/></svg>Delete account</button></div></section>
       </div>
@@ -74,7 +83,18 @@
 </footer>
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/apps.js';
+  initApps(document);
   init();
+
+  // Two forms say what they kept. simulation.js leaves alone a form that has been answered.
+  const queue = toastQueue();
+  const answer = (id, text) => document.getElementById(id).addEventListener('submit', (event) => {
+    event.preventDefault();
+    queue.add(text(Object.fromEntries(new FormData(event.target))), { tone: 'ok' });
+  });
+  answer('profile-form', ({ display, zone }) => `${display}, ${zone.split(',')[0]} time: saved`);
+  answer('away-form', ({ from, to }) => (from && to ? `Away from ${from} to ${to}` : 'You are not away'));
 </script>
 <script type="module" src="simulation.js"></script>
 </body>

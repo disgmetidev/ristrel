@@ -39,6 +39,6 @@ Links and buttons take Tab. A dropdown opens with Enter or Space on its button a
 
 ## Related
 
-The recipes use this component with no CSS of their own: [Conference](../recipes/conference.html), [Courses](../recipes/courses.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
+The recipes use this component with no CSS of their own: [Blog](../recipes/blog.html), [Courses](../recipes/courses.html), [Dashboard](../recipes/dashboard.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
 
 [Message queue](toast-queue.md) for several messages, [popover](popover.md), [Overlay](overlay.md), [Notice](notice.md), [Progress](progress.md).

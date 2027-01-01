@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Handmade School: courses recipe</title>
-  <meta name="description" content="A school of crafts: a catalog of courses, the page of a lesson with progress and steps, how a course works, and prices.">
+  <meta name="description" content="A craft school: a wide photo with its title on the corner, the courses as photo cells of different sizes, six weeks as stacked cards, a lesson with its progress and the prices.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -13,12 +13,13 @@
 <body>
 <a class="rl-skip" href="#courses">Skip to the courses</a>
 <aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
-<header class="rl-header">
+<header class="rl-header" data-rl-collapse="large">
   <a class="rl-brand" href="#top">Handmade School</a>
   <nav class="rl-nav" id="menu" popover data-rl-spy aria-label="Main">
     <ul class="rl-row">
       <li><a href="#top" aria-current="true">Home</a></li>
       <li><a href="#courses">Courses</a></li>
+      <li><a href="#weeks">Six weeks</a></li>
       <li><a href="#lesson">A lesson</a></li>
       <li><a href="#prices">Prices</a></li>
     </ul>
@@ -29,20 +30,36 @@
   </div>
 </header>
 
+
 <main id="top">
-  <section class="rl-split" aria-labelledby="hero-title" data-rl-sample>
-    <img src="../photos/course-pottery.webp" srcset="../photos/course-pottery-640.webp 640w, ../photos/course-pottery.webp 1280w" sizes="(min-width: 48rem) 50vw, 100vw" width="1280" height="854" alt="Two hands shaping clay on a potter's wheel, seen from above" fetchpriority="high">
-    <div class="rl-stack"><h1 class="rl-display" id="hero-title">Make one thing well.</h1><p class="rl-lead">Slow courses for hands, taught by people who do it for a living. You finish with an object, not a certificate.</p><p><strong>Open now: Your first ten bowls.</strong> Six weeks with Nadia Brandt, $140.</p><div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#courses">Choose a craft</a></div></div>
+  <section class="rl-band" data-rl-size="small" aria-labelledby="hero-title" data-rl-sample>
+    <div class="rl-stage rl-gap-6" data-rl-areas="md:corner">
+      <div class="rl-ratio" data-rl-area="media" data-rl-ratio="21x9"><img src="../photos/course-pottery.webp" srcset="../photos/course-pottery-640.webp 640w, ../photos/course-pottery.webp 1280w" sizes="(min-width: 72rem) 70rem, 100vw" width="1280" height="854" alt="Two hands shaping clay on a potter's wheel, seen from above" fetchpriority="high"></div>
+      <h1 class="rl-display" data-rl-area="title" id="hero-title">Make one thing well.</h1>
+      <div class="rl-stack" data-rl-area="text"><p class="rl-lead">Slow courses for hands, taught by people who do it for a living. You finish with an object, not a certificate.</p><div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#courses">Choose a craft</a><a class="rl-button" data-rl-size="large" href="#lesson">Look inside a lesson</a></div></div>
+      <p data-rl-area="aside"><strong>Open now: Your first ten bowls.</strong><br>Six weeks with Nadia Brandt, $140.</p>
+    </div>
   </section>
 
-  <section class="rl-band" id="courses" aria-labelledby="courses-title" data-rl-sample>
-    <div class="rl-row" data-rl-justify="between"><h2 id="courses-title">Also starting in January</h2><div class="rl-row" role="group" aria-label="Craft"><button class="rl-pill" type="button" aria-pressed="true" data-all>All</button><button class="rl-pill" type="button" aria-pressed="false">Wood</button><button class="rl-pill" type="button" aria-pressed="false">Kitchen</button><button class="rl-pill" type="button" aria-pressed="false">Leather</button><button class="rl-pill" type="button" aria-pressed="false">Glass</button></div></div>
-    <ul class="rl-catalog">
-      <li class="rl-card" data-group="Wood" data-rl-hover="lift"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/course-wood.webp" srcset="../photos/course-wood-640.webp 640w, ../photos/course-wood.webp 1200w" sizes="(min-width: 56rem) 25vw, 50vw" width="1200" height="892" alt="A carpenter's workshop with benches under a timber roof" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>A stool with no screws</h3><p class="rl-muted">Emil Sand, 8 weeks</p><div class="rl-row" data-rl-justify="between" data-rl-anchor="end"><strong>$180</strong><a class="rl-button" data-rl-size="small" href="#lesson">Look inside</a></div></div></li>
-      <li class="rl-card" data-group="Kitchen" data-rl-hover="lift"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/course-pasta.webp" srcset="../photos/course-pasta-640.webp 640w, ../photos/course-pasta.webp 960w" sizes="(min-width: 56rem) 25vw, 50vw" width="960" height="640" alt="Hands lifting fresh pasta out of a hand-cranked machine" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Pasta without a machine</h3><p class="rl-muted">Rosa Conti, 3 weeks</p><div class="rl-row" data-rl-justify="between" data-rl-anchor="end"><strong>$70</strong><a class="rl-button" data-rl-size="small" href="#lesson">Look inside</a></div></div></li>
-      <li class="rl-card" data-group="Leather" data-rl-hover="lift"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/store-workshop.webp" srcset="../photos/store-workshop-640.webp 640w, ../photos/store-workshop.webp 960w" sizes="(min-width: 56rem) 25vw, 50vw" width="960" height="640" alt="A leather card holder, a hammer and stitching tools" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>A bag that lasts</h3><p class="rl-muted">Omar Haddad, 5 weeks</p><div class="rl-row" data-rl-justify="between" data-rl-anchor="end"><strong>$160</strong><a class="rl-button" data-rl-size="small" href="#lesson">Look inside</a></div></div></li>
+  <section class="rl-band" id="courses" data-rl-size="small" aria-labelledby="courses-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between"><h2 id="courses-title">Starting in January</h2><p class="rl-muted">Twelve people in each group</p></div>
+    <!-- A cell that is an rl-media is a photo that fills its cell. -->
+    <ul class="rl-bento">
+      <li class="rl-media" data-rl-cell="large" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/course-wood.webp" srcset="../photos/course-wood-640.webp 640w, ../photos/course-wood.webp 1200w" sizes="(min-width: 48rem) 66vw, 100vw" width="1200" height="892" alt="A carpenter's workshop with benches under a timber roof" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#lesson">A stool with no screws</a></h3><p>Emil Sand, 8 weeks, $180</p></div></li>
+      <li class="rl-media" data-rl-cell="wide" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/course-pasta.webp" srcset="../photos/course-pasta-640.webp 640w, ../photos/course-pasta.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="Hands lifting fresh pasta out of a hand-cranked machine" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#lesson">Pasta without a machine</a></h3><p>Rosa Conti, 3 weeks, $70</p></div></li>
+      <li data-rl-cell="small" data-rl-tint="4"><h3>Glass</h3><p>The furnace is being rebuilt. It comes back in April.</p></li>
+      <li data-rl-cell="small" data-rl-tint="3"><h3>Gift one</h3><p>A card, a date and an apron in a box.</p></li>
+      <li class="rl-media" data-rl-cell="wide" data-rl-scrim="bottom" data-rl-hover="zoom"><img src="../photos/store-workshop.webp" srcset="../photos/store-workshop-640.webp 640w, ../photos/store-workshop.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="A leather card holder, a hammer and stitching tools" loading="lazy"><div class="rl-overlay"><h3><a class="rl-stretched" href="#lesson">A bag that lasts</a></h3><p>Omar Haddad, 5 weeks, $160</p></div></li>
     </ul>
-    <div class="rl-empty" data-sim="empty" hidden><h3>No glass this season</h3><p>The furnace is being rebuilt. It comes back in April.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
+  </section>
+
+  <section class="rl-band" id="weeks" aria-labelledby="weeks-title" data-rl-sample>
+    <div class="rl-stack" data-rl-align="center"><h2 class="rl-display" id="weeks-title">Six weeks, ten bowls</h2><p class="rl-lead">This is what happens if you take the first one.</p></div>
+    <ol class="rl-stack-cards">
+      <li class="rl-surface rl-p-8" data-rl-tint="4"><div class="rl-grid rl-gap-8" data-rl-cols="12"><div class="rl-stack" data-rl-span="12 md:7"><p>Weeks 1 and 2</p><h3 class="rl-display">Centering</h3><p class="rl-lead">Two kilos of clay and no bowl. Your shoulders learn it before your hands do.</p><ul class="rl-checks"><li>One hour of video</li><li>Clay and a wire at your door</li></ul></div><p class="rl-stack rl-gap-2" data-rl-span="12 md:5"><strong class="rl-mega">0</strong><span>bowls you keep</span></p></div></li>
+      <li class="rl-surface rl-p-8" data-rl-tint="1"><div class="rl-grid rl-gap-8" data-rl-cols="12"><div class="rl-stack" data-rl-span="12 md:7"><p>Weeks 3 and 4</p><h3 class="rl-display">Walls</h3><p class="rl-lead">Seven of them collapse. You keep the three that do not, and you know why.</p><ul class="rl-checks"><li>A photo of each one to Nadia</li><li>Notes back on Thursday</li></ul></div><p class="rl-stack rl-gap-2" data-rl-span="12 md:5"><strong class="rl-mega">3</strong><span>bowls you keep</span></p></div></li>
+      <li class="rl-surface rl-p-8" data-rl-tint="3"><div class="rl-grid rl-gap-8" data-rl-cols="12"><div class="rl-stack" data-rl-span="12 md:7"><p>Weeks 5 and 6</p><h3 class="rl-display">Glaze and fire</h3><p class="rl-lead">You send us the box, we fire it at 1,240 degrees and post it back.</p><ul class="rl-checks"><li>Three glazes to choose from</li><li>The box is paid both ways</li></ul></div><p class="rl-stack rl-gap-2" data-rl-span="12 md:5"><strong class="rl-mega">10</strong><span>bowls on your table</span></p></div></li>
+    </ol>
   </section>
 
   <section class="rl-band" id="lesson" data-rl-fill="plane" aria-labelledby="lesson-title" data-rl-sample>
@@ -62,11 +79,16 @@
   </section>
 
   <section class="rl-band" id="prices" aria-labelledby="prices-title" data-rl-sample>
-    <h2 id="prices-title">Pay once, keep it</h2>
-    <ul class="rl-grid" data-rl-cols="1 md:2">
-      <li class="rl-plan" data-rl-hover="lift"><h3>One course</h3><p><span class="rl-plan-price">$70</span> and up</p><ul><li>Every video, forever</li><li>Notes from the teacher each week</li><li>A list of tools under $50</li></ul><a class="rl-button" href="#courses">Choose a craft</a></li>
-      <li class="rl-plan" data-rl-featured data-rl-hover="lift"><h3>The whole winter</h3><p><span class="rl-plan-price">$390</span></p><ul><li>All four courses</li><li>A box of materials at your door</li><li>Two evenings in the workshop</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Join the winter</a></li>
-    </ul>
+    <div class="rl-grid rl-gap-8" data-rl-cols="12">
+      <blockquote class="rl-quote rl-stack" data-rl-span="12 lg:4"><p>My third bowl leaks. I drink my coffee from the ninth.</p><footer class="rl-row"><span class="rl-avatar" aria-hidden="true">HL</span><span>Hanna Lind<br>Winter of 2024</span></footer></blockquote>
+      <div class="rl-stack" data-rl-span="12 lg:8">
+        <h2 id="prices-title">Pay once, keep it</h2>
+        <ul class="rl-grid" data-rl-cols="1 md:2">
+          <li class="rl-plan" data-rl-hover="lift"><h3>One course</h3><p><span class="rl-plan-price">$70</span> and up</p><ul><li>Every video, forever</li><li>Notes from the teacher each week</li><li>A list of tools under $50</li></ul><a class="rl-button" href="#courses">Choose a craft</a></li>
+          <li class="rl-plan" data-rl-featured data-rl-hover="lift"><h3>The whole winter</h3><p><span class="rl-plan-price">$390</span></p><ul><li>All four courses</li><li>A box of materials at your door</li><li>Two evenings in the workshop</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Join the winter</a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 </main>
 <footer class="rl-band" data-rl-size="small" data-rl-theme="dark" data-rl-sample>

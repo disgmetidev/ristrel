@@ -36,6 +36,6 @@ Arrow keys scroll the region when it has focus.
 
 ## Related
 
-The recipes use this component with no CSS of their own: [Conference](../recipes/conference.html), [Dashboard](../recipes/dashboard.html), [Hosting](../recipes/hosting.html), [Restaurant](../recipes/restaurant.html). Copy the page that is closest to yours and change its content.
+The recipes use this component with no CSS of their own: [Dashboard](../recipes/dashboard.html), [Hosting](../recipes/hosting.html), [Inbox](../recipes/inbox.html), [SaaS](../recipes/saas.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
 
 [Utilities](utilities.md).

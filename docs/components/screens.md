@@ -43,4 +43,6 @@ Native buttons and links. No keys of its own.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Booking admin](../recipes/booking-admin.html), [Dashboard](../recipes/dashboard.html), [Hosting](../recipes/hosting.html), [SaaS](../recipes/saas.html). Copy the page that is closest to yours and change its content.
+
 [Surfaces](surfaces.md), [labels](labels.md), [patterns](patterns.md).

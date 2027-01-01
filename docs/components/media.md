@@ -46,6 +46,6 @@ None.
 
 ## Related
 
-The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Blog](../recipes/blog.html), [Conference](../recipes/conference.html), [Cooking](../recipes/cooking.html), [Courses](../recipes/courses.html). Copy the page that is closest to yours and change its content.
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Blog](../recipes/blog.html), [Cooking](../recipes/cooking.html), [Shop](../recipes/shop.html), [Store](../recipes/store.html). Copy the page that is closest to yours and change its content.
 
 [Helper classes](helper-classes.md), [layout](layout.md), [utilities](utilities.md).

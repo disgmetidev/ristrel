@@ -1,3 +1,40 @@
+# Progress: the twenty recipes with the parts of 0.9 to 0.12, 2027-01-01
+
+State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.
+It is an update of the site. No file of `dist/` or `behavior/` changes, so there is no npm release.
+
+### Decisions
+
+- D231. The recipes load 0.12.0 from the CDN, which is published and cannot change, so a recipe uses only what that version has. Two things that 0.12.0 does wrong are avoided in the pages and written below, not corrected.
+- D232. Each recipe keeps its look, its title, its content and what its tests use, and gets parts of its own. The measure is how many different classes and attributes the twenty use together, not how many each one has.
+- D233. No new photo. The places that had `rl-placeholder` have a photo that was in `docs/photos` already, a shape made with `rl-mask`, or text. The column "Used in" of ASSETS.md has the new uses.
+- D234. The home page of the agency says "quiet brands" and not "quiet companies": at 768 px the longer word was broken in two.
+- D235. The photos that fill half of a page on a wide screen ask for 80vw on a phone. With a screen of two pixels per point it is the 640 px copy. Without it `agency.html` was 506 KB and `store.html` 668 KB; the limit is 500.
+- D236. `data-rl-hint="fade"` is not in the recipes. Its fade is an animation tied to the scroll, and the test of reduced motion asks for none.
+- D237. The component pages name the recipes that use each part. Seven named a recipe that no longer has it, and 14 named none. The list was compared with the markup.
+- D238. `llms.txt` and `llms-full.txt` change because they list the recipes with one line each. The site serves the new ones now and npm gets them with the next version.
+
+### Results
+
+- Different classes of the vocabulary in the recipes: 124 to 146 of 225. Different `data-rl-` attributes: 54 to 63. Placeholders: 9 to 0.
+- First time in a recipe: `rl-meter`, `rl-tooltip`, `rl-button-group`, `rl-multiselect`, `rl-inspector`, `rl-icon-grid`, `rl-scroll-row`, `rl-chart-line`, `rl-chart-bar`, `rl-hero-stack`, `rl-release`, `rl-sidebar`, `rl-features`, `rl-addon`, `rl-skeleton`, `rl-spinner`, `rl-float`, `rl-stretched`, `data-rl-reveal`, `data-rl-areas`, `data-rl-surface`, `data-rl-filled`.
+- `ristrel check` on the twenty: 0 errors, 0 warnings, 0 lines of CSS.
+- New tests: the scripts of the dashboard, the bookings, the inbox, the board, the shop and the settings, and the contrast of what is typed in every field. The last one failed with the letter of `news.html` on an accent band, which axe had passed, and the band was changed.
+- `npm test` on the final tree: 1,355 tests, 1,354 pass, 0 fail, 1 skipped. The package installed from its tarball: pass. The recipes alone: 129 of 129.
+- Every file of 0.12.0 on the CDN is the one of the repository. No broken link in the site.
+
+### Mistakes of 0.12.0 found here, for the next version
+
+- `data-rl-tint` on `rl-marquee`: in dark the words have almost the color of the ground. The page of the component says that the attribute works there.
+- `rl-timeline` in a band with `data-rl-fill="accent"`: the dots have the color of the band.
+- `rl-input` in a band with `data-rl-fill="accent"`: the text has the color of the field. It was known; the correction is in `git stash`.
+- A band with `data-rl-cut` as the last one of `main` goes over the footer: the space is given to the next sibling and the footer is not one.
+
+### NOT verified
+
+- The twenty pages with the published CDN after the site is updated, in Firefox and in WebKit. The captures and the tests were in Chromium (Edge).
+- Screen readers and a real phone.
+
 # Progress: Ristrel 0.12.0, Part 17 (pages written by an AI)
 
 State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.

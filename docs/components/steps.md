@@ -42,4 +42,6 @@ None, unless a step holds a link.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Booking admin](../recipes/booking-admin.html), [Courses](../recipes/courses.html). Copy the page that is closest to yours and change its content.
+
 [Breadcrumb](breadcrumb.md), [Form](form.md), [Progress](progress.md).

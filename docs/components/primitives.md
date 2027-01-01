@@ -64,4 +64,6 @@ The display size is fluid between 2.25rem and 4.25rem and follows the width of t
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Agency](../recipes/agency.html), [Blog](../recipes/blog.html), [Conference](../recipes/conference.html), [News](../recipes/news.html). Copy the page that is closest to yours and change its content.
+
 [Layout](layout.md), [media](media.md), [utilities](utilities.md).

@@ -83,6 +83,6 @@ The date picker dialog and grid patterns of the ARIA authoring practices. Each d
 
 ## Related
 
-The recipe that uses it: [Booking admin](../recipes/booking-admin.html).
+The recipes use this component with no CSS of their own: [Booking admin](../recipes/booking-admin.html), [Restaurant](../recipes/restaurant.html), [Settings](../recipes/settings.html), [Taskboard](../recipes/taskboard.html). Copy the page that is closest to yours and change its content.
 
 [Form](form.md), [text fields](../site/forms-text.md).

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beacon: dashboard recipe</title>
-  <meta name="description" content="A monitoring dashboard: a side menu, figures that update, charts, alerts to filter, servers to search and a menu for each thing you can add.">
+  <meta name="description" content="The dashboard of a team that runs servers: figures that move, charts that follow the period, alerts to close or mute with a way back, budgets, and a panel with the inside of each server.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -22,7 +22,7 @@
   <section class="rl-stack rl-gap-6" aria-labelledby="overview-title" data-rl-sample>
     <div class="rl-row" data-rl-justify="between">
       <h1 id="overview-title">Overview</h1>
-      <div class="rl-row"><div class="rl-segmented" role="group" aria-label="Period"><button class="rl-button" type="button" aria-pressed="true">24 hours</button><button class="rl-button" type="button" aria-pressed="false">7 days</button><button class="rl-button" type="button" aria-pressed="false">30 days</button></div>
+      <div class="rl-row"><div class="rl-segmented" id="period" role="group" aria-label="Period"><button class="rl-button" type="button" aria-pressed="true" value="day">24 hours</button><button class="rl-button" type="button" aria-pressed="false" value="week">7 days</button><button class="rl-button" type="button" aria-pressed="false" value="month">30 days</button></div>
       <button class="rl-button" data-rl-emphasis="solid" type="button" popovertarget="add"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5V19M5 12H19"/></svg>Add</button><div class="rl-popover" id="add" popover><ul class="rl-stack rl-gap-1"><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A server</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">An alert rule</button></li><li><button class="rl-button" data-rl-emphasis="quiet" type="button">A teammate</button></li></ul></div></div>
     </div>
     <p class="rl-notice" data-rl-tone="warn" role="status">db-1 has been over 80% of its memory for 40 minutes. <a href="#servers">Look at the server</a></p>
@@ -34,12 +34,22 @@
     </div>
     <div class="rl-grid" data-rl-cols="12">
       <section class="rl-surface rl-stack" data-rl-span="12 md:8" aria-labelledby="traffic-title">
-        <div class="rl-row" data-rl-justify="between"><h2 id="traffic-title">Requests per hour</h2><span class="rl-muted rl-text-sm">Peak 150k at 18:00</span></div>
-        <svg class="rl-chart-area" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Requests per hour over the last 24 hours: quiet at night, rising from 07:00 to a peak at 18:00, falling after 21:00"><path d="M0 66 L27 70 L53 69 L80 48 L107 28 L133 20 L160 19 L187 12 L213 6 L240 22 L267 48 L293 64 L320 70 L320 90 L0 90 Z"/></svg>
+        <div class="rl-row" data-rl-justify="between"><h2 id="traffic-title">Requests</h2><span class="rl-muted rl-text-sm" id="peak">Peak 150k at 18:00</span></div>
+        <svg class="rl-chart-area" id="traffic" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Requests per hour over the last 24 hours: quiet at night, rising from 07:00 to a peak at 18:00, falling after 21:00"><path d="M0 66 L27 70 L53 69 L80 48 L107 28 L133 20 L160 19 L187 12 L213 6 L240 22 L267 48 L293 64 L320 70 L320 90 L0 90 Z"/></svg>
       </section>
-      <section class="rl-surface rl-stack" data-rl-span="12 md:4" aria-labelledby="deploys-title">
+      <section class="rl-surface rl-stack" data-rl-span="12 md:4" aria-labelledby="errors-title">
+        <div class="rl-row" data-rl-justify="between"><h2 id="errors-title">Errors</h2><span class="rl-tip"><button class="rl-button rl-icon-button" data-rl-size="small" type="button" data-sim="own" aria-label="What counts as an error"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.99 8.99 0 0 1-18 0a8.99 8.99 0 0 1 18 0zM9.5 9.5a2.5 2.5 0 1 1 2.5 2.5v1.3M12.5 16.6a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg></button><span class="rl-tooltip" role="tooltip">Answers from 500 up, and requests that took longer than 10 seconds</span></span></div>
+        <svg class="rl-chart-bar" id="errors" viewBox="0 0 120 60" preserveAspectRatio="none" role="img" aria-label="Errors in the last 24 hours, in blocks of four hours: most of them between 12:00 and 16:00"><path d="M2 48h14v12h-14zM22 52h14v8h-14zM42 40h14v20h-14zM62 10h14v50h-14zM82 30h14v30h-14zM102 44h14v16h-14z"/></svg>
+      </section>
+      <section class="rl-surface rl-stack" data-rl-span="12 md:5" aria-labelledby="deploys-title">
         <h2 id="deploys-title">Today</h2>
-        <ol class="rl-timeline"><li><strong>Deployment 4821</strong><br><span class="rl-muted">14:20, by Ines</span></li><li><strong>Certificate renewed</strong><br><span class="rl-muted">11:02, automatic</span></li><li><strong>web-2 restarted</strong><br><span class="rl-muted">08:47, by Tom</span></li></ol>
+        <ol class="rl-timeline"><li><strong class="rl-row rl-gap-2">Deployment 4822 <span class="rl-spinner" role="status" aria-label="Running"></span></strong><span class="rl-muted">Started at 18:31, by Ines</span></li><li><strong>Deployment 4821</strong><br><span class="rl-muted">14:20, by Ines</span></li><li><strong>Certificate renewed</strong><br><span class="rl-muted">11:02, automatic</span></li></ol>
+      </section>
+      <section class="rl-surface rl-stack" data-rl-span="12 md:7" aria-labelledby="budget-title">
+        <h2 id="budget-title">What is left of March</h2>
+        <div class="rl-stack rl-gap-2"><div class="rl-row" data-rl-justify="between"><span>Errors we allow ourselves</span><strong>62% used</strong></div><meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="10" value="62" aria-label="Errors we allow ourselves, 62 percent used">62 percent</meter></div>
+        <div class="rl-stack rl-gap-2"><div class="rl-row" data-rl-justify="between"><span>Traffic in the plan</span><strong>81% used</strong></div><meter class="rl-meter" min="0" max="100" low="70" high="90" optimum="10" value="81" aria-label="Traffic in the plan, 81 percent used">81 percent</meter></div>
+        <div class="rl-stack rl-gap-2"><div class="rl-row" data-rl-justify="between"><span>Nights without a call</span><strong>19 of 22</strong></div><meter class="rl-meter" min="0" max="22" value="19" aria-label="Nights without a call, 19 of 22">19 of 22</meter></div>
       </section>
     </div>
   </section>
@@ -51,10 +61,10 @@
         <caption>Alerts that nobody has closed</caption>
         <thead><tr><th scope="col">Alert</th><th scope="col">Severity</th><th scope="col">Since</th><th scope="col">Action</th></tr></thead>
         <tbody>
-          <tr data-group="Critical"><th scope="row">Database replica is 40 seconds behind</th><td><span class="rl-chip" data-rl-tone="alert">Critical</span></td><td>12 minutes</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
-          <tr data-group="Warning"><th scope="row">Disk of web-3 is 82 percent full</th><td><span class="rl-chip" data-rl-tone="warn">Warning</span></td><td>3 hours</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
-          <tr data-group="Warning"><th scope="row">Certificate for api.example.com expires in 9 days</th><td><span class="rl-chip" data-rl-tone="warn">Warning</span></td><td>1 day</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
-          <tr data-group="Info"><th scope="row">Deployment 4821 finished</th><td><span class="rl-chip" data-rl-tone="accent">Info</span></td><td>2 days</td><td><button class="rl-button" data-rl-size="small" type="button">Acknowledge</button></td></tr>
+          <tr data-group="Critical"><th scope="row">Database replica is 40 seconds behind</th><td><span class="rl-chip" data-rl-tone="alert">Critical</span></td><td>12 minutes</td><td><div class="rl-button-group" role="group" aria-label="Answer the alert"><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="closed">Close</button><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="muted for an hour">Mute</button></div></td></tr>
+          <tr data-group="Warning"><th scope="row">Disk of web-3 is 82 percent full</th><td><span class="rl-chip" data-rl-tone="warn">Warning</span></td><td>3 hours</td><td><div class="rl-button-group" role="group" aria-label="Answer the alert"><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="closed">Close</button><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="muted for an hour">Mute</button></div></td></tr>
+          <tr data-group="Warning"><th scope="row">Certificate for api.example.com expires in 9 days</th><td><span class="rl-chip" data-rl-tone="warn">Warning</span></td><td>1 day</td><td><div class="rl-button-group" role="group" aria-label="Answer the alert"><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="closed">Close</button><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="muted for an hour">Mute</button></div></td></tr>
+          <tr data-group="Info"><th scope="row">Deployment 4821 finished</th><td><span class="rl-chip" data-rl-tone="accent">Info</span></td><td>2 days</td><td><div class="rl-button-group" role="group" aria-label="Answer the alert"><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="closed">Close</button><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-answer="muted for an hour">Mute</button></div></td></tr>
         </tbody>
       </table>
     </div>
@@ -63,11 +73,21 @@
 
   <section class="rl-stack" id="servers" aria-labelledby="servers-title" data-rl-sample>
     <div class="rl-toolbar"><h2 id="servers-title">Servers</h2><div class="rl-field"><label class="rl-label" for="search">Search</label><input class="rl-input" id="search" type="search" placeholder="web, db"></div></div>
-    <ul class="rl-grid" data-rl-cols="1 sm:2 lg:3">
-      <li class="rl-surface rl-stack rl-gap-2" data-group="server"><div class="rl-row" data-rl-justify="between"><h3>web-1</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Frankfurt, 8 cores</p><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="54" aria-label="Memory of web-1">54 percent</meter></li>
-      <li class="rl-surface rl-stack rl-gap-2" data-group="server"><div class="rl-row" data-rl-justify="between"><h3>web-2</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Frankfurt, 8 cores</p><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="61" aria-label="Memory of web-2">61 percent</meter></li>
-      <li class="rl-surface rl-stack rl-gap-2" data-group="server"><div class="rl-row" data-rl-justify="between"><h3>db-1</h3><span class="rl-chip" data-rl-tone="warn">High memory</span></div><p class="rl-muted">Virginia, 16 cores</p><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="83" aria-label="Memory of db-1">83 percent</meter></li>
-    </ul>
+    <!-- The panel is beside the list in a wide window and at the foot of a narrow one: rl-inspector. -->
+    <div class="rl-grid" data-rl-cols="12">
+      <ul class="rl-grid" id="machines" data-rl-cols="1 sm:2" data-rl-span="12 lg:7">
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server" data-up="41 days" data-load="0.8" data-last="Kernel update, 3 March"><div class="rl-row" data-rl-justify="between"><h3>web-1</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Frankfurt, 8 cores</p><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="54" aria-label="Memory of web-1">54 percent</meter><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-open data-rl-justify="start" aria-controls="inspector">Look inside</button></li>
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server" data-up="10 hours" data-load="1.1" data-last="Restarted by Tom, 08:47"><div class="rl-row" data-rl-justify="between"><h3>web-2</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Frankfurt, 8 cores</p><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="61" aria-label="Memory of web-2">61 percent</meter><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-open data-rl-justify="start" aria-controls="inspector">Look inside</button></li>
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server" data-up="122 days" data-load="6.4" data-last="A report query, since 17:50"><div class="rl-row" data-rl-justify="between"><h3>db-1</h3><span class="rl-chip" data-rl-tone="warn">High memory</span></div><p class="rl-muted">Virginia, 16 cores</p><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="83" aria-label="Memory of db-1">83 percent</meter><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-open data-rl-justify="start" aria-controls="inspector">Look inside</button></li>
+      <li class="rl-surface rl-stack rl-gap-2" data-group="server" data-up="122 days" data-load="2.0" data-last="Copy of db-1, 40 seconds behind"><div class="rl-row" data-rl-justify="between"><h3>db-2</h3><span class="rl-chip" data-rl-tone="ok">Healthy</span></div><p class="rl-muted">Virginia, 16 cores</p><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="47" aria-label="Memory of db-2">47 percent</meter><button class="rl-button" data-rl-size="small" type="button" data-sim="own" data-open data-rl-justify="start" aria-controls="inspector">Look inside</button></li>
+      </ul>
+      <aside class="rl-inspector rl-surface" data-rl-level="2" data-rl-span="12 lg:5" id="inspector" aria-labelledby="inside-title" hidden>
+        <div class="rl-row" data-rl-justify="between"><h3 id="inside-title">web-1</h3><button class="rl-close" type="button" data-sim="own" aria-label="Close the panel"></button></div>
+        <dl class="rl-facts"><div><dt>Running for</dt><dd data-field="up"></dd></div><div><dt>Load</dt><dd data-field="load"></dd></div></dl>
+        <p><strong>Last thing that happened</strong><br><span data-field="last"></span></p>
+        <div class="rl-row"><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.06 11a8 8 0 0 1 15.14-2.5M20 4V8.5H15.5M19.94 13a8 8 0 0 1-15.14 2.5M4 20V15.5H8.5"/></svg>Restart</button><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Console</button></div>
+      </aside>
+    </div>
     <div class="rl-empty" data-sim="empty" hidden><h3>No server has that name</h3><p>Names start with web or db.</p><button class="rl-button" type="button" data-sim="clear">Clear the filters</button></div>
   </section>
 </main>
@@ -75,7 +95,54 @@
 
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+  import { toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/toastqueue.js';
   init();
+  const queue = toastQueue();
+  const by = (id) => document.getElementById(id);
+
+  // ---- the period: each button changes the two charts and what they say ----
+  const bars = (heights) => heights.map((height, i) => `M${2 + i * 20} ${60 - height}h14v${height}h-14z`).join('');
+  const area = (points) => `M${points.map((y, i) => `${Math.round((i * 320) / (points.length - 1))} ${y}`).join(' L')} L320 90 L0 90 Z`;
+  const PERIODS = {
+    day: { peak: 'Peak 150k at 18:00', traffic: [66, 70, 69, 48, 28, 20, 19, 12, 6, 22, 48, 64, 70], errors: [12, 8, 20, 50, 30, 16], about: 'over the last 24 hours' },
+    week: { peak: 'Peak 2.1M on Thursday', traffic: [34, 22, 14, 6, 18, 58, 64], errors: [18, 22, 14, 44, 20, 9], about: 'over the last 7 days' },
+    month: { peak: 'Peak 2.4M on 3 March', traffic: [52, 40, 44, 28, 6, 24, 30, 18, 22, 12], errors: [30, 52, 24, 20, 14, 10], about: 'over the last 30 days' },
+  };
+  by('period').addEventListener('click', ({ target }) => {
+    const period = PERIODS[target.value];
+    if (!period) return;
+    for (const button of by('period').children) button.ariaPressed = String(button === target);
+    by('peak').textContent = period.peak;
+    for (const [id, shape, name] of [['traffic', area(period.traffic), 'Requests'], ['errors', bars(period.errors), 'Errors']]) {
+      by(id).firstElementChild.setAttribute('d', shape);
+      by(id).ariaLabel = `${name} ${period.about}. ${name === 'Requests' ? period.peak : ''}`.trim();
+    }
+  });
+
+  // ---- an alert leaves the table, and the message brings it back ----
+  by('alerts').addEventListener('click', ({ target }) => {
+    const answer = target.dataset.answer;
+    if (!answer) return;
+    const row = target.closest('tr');
+    const [list, next] = [row.parentElement, row.nextSibling];
+    row.remove();
+    queue.add(`${row.cells[0].textContent}: ${answer}`, { ms: 8000, action: { label: 'Undo', run: () => list.insertBefore(row, next) } });
+  });
+
+  // ---- the inside of a server ----
+  const panel = by('inspector');
+  let opener;
+  const look = (button) => {
+    opener = button;
+    const machine = button.closest('li');
+    by('inside-title').textContent = machine.querySelector('h3').textContent;
+    for (const field of panel.querySelectorAll('[data-field]')) field.textContent = machine.dataset[field.dataset.field];
+    panel.hidden = false;
+  };
+  by('machines').addEventListener('click', ({ target }) => { if (target.matches('[data-open]')) look(target); });
+  // A wide window has room for it from the start: it opens on the server that the notice names.
+  if (matchMedia('(min-width: 64rem)').matches) look(by('machines').querySelector('li:nth-child(3) [data-open]'));
+  panel.querySelector('.rl-close').addEventListener('click', () => { panel.hidden = true; opener.focus(); });
 </script>
 <script type="module" src="simulation.js"></script>
 </body>

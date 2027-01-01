@@ -104,6 +104,6 @@ Time to sort, in ms, until the next frame is painted. Measured by `benchmarks/co
 
 ## Related
 
-The recipes that use it: [Inbox](../recipes/inbox.html), [Booking admin](../recipes/booking-admin.html).
+The recipes use this component with no CSS of their own: [Booking admin](../recipes/booking-admin.html), [Inbox](../recipes/inbox.html). Copy the page that is closest to yours and change its content.
 
 [Table](table.md), [form](form.md), [split pane](split-pane.md).

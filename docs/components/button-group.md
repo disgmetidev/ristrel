@@ -41,4 +41,6 @@ Each button takes Tab.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Dashboard](../recipes/dashboard.html), [Inbox](../recipes/inbox.html), [Taskboard](../recipes/taskboard.html). Copy the page that is closest to yours and change its content.
+
 [Button](button.md), [Screens](screens.md), [Form](form.md).

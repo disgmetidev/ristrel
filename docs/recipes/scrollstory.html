@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>One night at the lighthouse: scroll story recipe</title>
-  <meta name="description" content="A story told while you scroll: a title that is uncovered, shapes that move at different speeds, a picture that stays while the text passes and a bar with what is left to read.">
+  <meta name="description" content="A story read by scrolling: shapes that move at different depths, a photo from edge to edge, a lamp drawn with shapes that stays while the night passes, a log and a bar of reading progress.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
   <script src="theme.js"></script>
@@ -54,7 +54,12 @@
   <section class="rl-band" id="lamp" aria-labelledby="lamp-title" data-rl-sample>
     <h2 class="rl-display" id="lamp-title">What the lamp needs</h2>
     <div class="rl-scene">
-      <div data-rl-motion="pin"><div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for a drawing of the lamp and its lens"></div></div></div>
+      <div data-rl-motion="pin"><div class="rl-stage" data-rl-cols="12" data-rl-align="center" role="img" aria-label="The lamp drawn with four shapes: a tall arch, a ring of glass in it, the flame in the middle and the base">
+        <div class="rl-mask" data-rl-mask="arch" data-rl-tint="2" data-rl-span="10" data-rl-start="2" data-rl-row="1" data-rl-layer="1"></div>
+        <div class="rl-mask" data-rl-mask="ring" data-rl-tint="4" data-rl-span="6" data-rl-start="4" data-rl-row="1" data-rl-layer="2"></div>
+        <div class="rl-mask" data-rl-mask="circle" data-rl-tint="1" data-rl-span="2" data-rl-start="6" data-rl-row="1" data-rl-layer="3"></div>
+        <div class="rl-mask" data-rl-mask="pill" data-rl-tint="3" data-rl-span="12" data-rl-start="1" data-rl-row="2" data-rl-layer="2"></div>
+      </div></div>
       <ol class="rl-scene-steps">
         <li class="rl-stack"><h3>21:15, wind it</h3><p>A weight on a chain turns the lens. It goes down eleven meters in four hours, and then somebody has to bring it up again.</p></li>
         <li class="rl-stack"><h3>01:30, clean it</h3><p>Salt gets in through a closed window. A cloth, vinegar and no light in the eyes for ten minutes after.</p></li>
@@ -64,7 +69,31 @@
   </section>
 
   <section class="rl-band" data-rl-fill="plane" aria-label="The keeper" data-rl-sample>
-    <blockquote data-rl-motion="fade"><p class="rl-display">Nobody thanks a light. They thank the harbor.</p><footer>Amparo Gil, keeper from 1958 to 1989</footer></blockquote>
+    <blockquote class="rl-quote rl-stack" data-rl-motion="fade"><p class="rl-display">Nobody thanks a light. They thank the harbor.</p><footer>Amparo Gil, keeper from 1958 to 1989</footer></blockquote>
+  </section>
+
+  <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="ferry-title" data-rl-sample>
+    <img src="../photos/news-ferry.webp" srcset="../photos/news-ferry-640.webp 640w, ../photos/news-ferry.webp 900w" sizes="100vw" width="900" height="603" alt="The green and yellow ferry of the night, crossing the bay under a bridge" loading="lazy">
+    <div class="rl-overlay rl-stack"><h2 class="rl-display" id="ferry-title" data-rl-motion="rise">23:10, the last ferry</h2><p class="rl-lead">It passes under the bridge with its lights on. Somebody on deck always waves. The keeper always waves back.</p></div>
+  </section>
+
+  <section class="rl-band" id="book" aria-labelledby="book-title" data-rl-sample>
+    <div class="rl-grid rl-gap-8" data-rl-cols="12">
+      <div class="rl-stack" data-rl-span="12 md:5"><h2 class="rl-display" id="book-title">What is in the book</h2><p class="rl-lead">Forty volumes, one line an hour. These are from that night.</p></div>
+      <ol class="rl-schedule" data-rl-span="12 md:7" data-rl-stagger="rise">
+        <li><time datetime="22:00">22:00</time><span>Wind from the west, four. Two boats.</span></li>
+        <li><time datetime="00:00">00:00</time><span>Two boats. Good.</span></li>
+        <li><time datetime="02:00">02:00</time><span>Fog. The horn, every thirty seconds.</span></li>
+        <li><time datetime="03:00">03:00</time><span>Fog. One boat. Waited.</span></li>
+        <li><time datetime="03:40">03:40</time><span>Two boats.</span></li>
+      </ol>
+    </div>
+    <dl class="rl-facts">
+      <div><dt>Nights in the lighthouse</dt><dd data-rl-count>11,322</dd></div>
+      <div><dt>Steps to the lamp</dt><dd data-rl-count>214</dd></div>
+      <div><dt>Ships on the rocks</dt><dd>None</dd></div>
+      <div><dt>Days off</dt><dd data-rl-count>93</dd></div>
+    </dl>
   </section>
 
   <section class="rl-band" id="dawn" data-rl-tint="4" aria-labelledby="dawn-title" data-rl-sample>
@@ -81,7 +110,9 @@
 </footer>
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+  import { initMotion } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/motion.js';
   init();
+  initMotion(document);
 </script>
 <script type="module" src="simulation.js"></script>
 </body>

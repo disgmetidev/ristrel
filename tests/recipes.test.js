@@ -259,7 +259,7 @@ const toastText = async (page) => { await page.waitForFunction(() => document.qu
 
 test('a link to nowhere and a form say that this is a simulation, and the page does not move', async () => {
   const { page, close } = await open('agency.html');
-  await page.click('.rl-tile >> nth=0');
+  await page.click('.rl-masonry a >> nth=0');
   assert.equal(await toastText(page), 'Simulation: nothing was sent.');
   assert.equal(new URL(page.url()).hash, '');
   await page.fill('#email', 'name@example.com');
@@ -440,7 +440,10 @@ test('the studio: the section of projects scrolls sideways with the keyboard, th
 });
 
 test('the pages with motion: no shift, and everything in its place at the end', { skip: engine !== 'chromium' && 'layout shifts are measured in Chromium' }, async () => {
-  for (const file of ['studio.html', 'studio-case.html', 'kinetic.html', 'scrollstory.html']) {
+  // The studio moves on its own: a marquee and the stacked cards.
+  const moving = recipes.filter((file) => file === 'studio.html' || /data-rl-(motion|stagger)/.test(readFileSync(new URL(`../docs/recipes/${file}`, import.meta.url), 'utf8')));
+  assert.ok(moving.length >= 5, String(moving));
+  for (const file of moving) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.addInitScript(() => { window.shift = 0; new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.shift += e.value; }).observe({ type: 'layout-shift', buffered: true }); });
@@ -507,4 +510,121 @@ test('the bookings: a day of the calendar filters the table, and the form in ste
   await page.waitForFunction((n) => document.querySelectorAll('#bookings tbody tr').length === n + 1, every);
   assert.ok((await page.locator('#bookings tbody').textContent()).includes('Ana Sosa'));
   await close();
+});
+
+test('the dashboard: the period draws other charts, a closed alert comes back with undo, and a server opens in the panel', async () => {
+  const { page, close } = await open('dashboard.html', { reducedMotion: 'reduce' });
+  const shapes = () => page.$$eval('#traffic path, #errors path', (all) => all.map((el) => el.getAttribute('d')));
+  const day = await shapes();
+  await page.click('#period button:text-is("7 days")');
+  const week = await shapes();
+  assert.ok(week[0] !== day[0] && week[1] !== day[1]);
+  assert.match(await page.getAttribute('#traffic', 'aria-label'), /last 7 days/);
+  assert.equal(await page.locator('#period [aria-pressed="true"]').textContent(), '7 days');
+  await page.click('#period button:text-is("24 hours")');
+  assert.deepEqual(await shapes(), day);
+  const alerts = () => page.$$eval('#alerts tbody tr', (all) => all.map((el) => el.cells[0].textContent));
+  const all = await alerts();
+  await page.click('#alerts tbody tr:nth-child(2) [data-answer="closed"]');
+  assert.equal((await alerts()).length, all.length - 1);
+  await page.click('.rl-toast-queue button:text-is("Undo")');
+  assert.deepEqual(await alerts(), all);
+  assert.equal(await page.textContent('#inside-title'), 'db-1');
+  await page.click('#machines li:nth-child(1) [data-open]');
+  assert.equal(await page.textContent('#inside-title'), 'web-1');
+  await page.click('#inspector .rl-close');
+  assert.equal(await page.locator('#inspector').isVisible(), false);
+  assert.equal(await page.evaluate(() => document.activeElement.closest('li').querySelector('h3').textContent), 'web-1');
+  await close();
+});
+
+test('the bookings: the figures are the sum of the rows, and a table of the room is taken and left', async () => {
+  const { page, close } = await open('booking-admin.html', { reducedMotion: 'reduce' });
+  const right = () => page.evaluate(() => {
+    const rows = [...document.querySelectorAll('#bookings tbody tr')];
+    const people = rows.filter((row) => row.cells[4].textContent !== 'Cancelled').reduce((sum, row) => sum + Number(row.cells[3].textContent), 0);
+    return { rows: [String(rows.length), document.getElementById('sum-bookings').textContent], people: [String(people), document.getElementById('sum-people').textContent], chart: document.querySelector('#hours path').getAttribute('d') };
+  });
+  const first = await right();
+  await page.click('#every');
+  const every = await right();
+  for (const { rows, people } of [first, every]) { assert.equal(rows[0], rows[1]); assert.equal(people[0], people[1]); }
+  assert.notEqual(first.chart, every.chart);
+  assert.equal(await page.textContent('#free'), '5 free, 20 seats');
+  await page.click('#room button:has-text("Table 7")');
+  assert.equal(await page.textContent('#free'), '4 free, 12 seats');
+  await page.click('#room button:has-text("Table 7")');
+  assert.equal(await page.textContent('#free'), '5 free, 20 seats');
+  await close();
+});
+
+test('the inbox: a message opens with a draft, the tone writes another, and the answer closes it', async () => {
+  const { page, close } = await open('inbox.html', { reducedMotion: 'reduce' });
+  const first = page.locator('#messages tbody tr').first();
+  await first.locator('[data-read]').click();
+  assert.equal(await page.locator('#message').evaluate((el) => el.matches(':modal')), true);
+  assert.equal(await page.textContent('#message-from'), 'Ana Pereira');
+  assert.match(await page.inputValue('#draft'), /^Hello Ana,/);
+  await page.click('#tone button:text-is("Warm")');
+  assert.match(await page.inputValue('#draft'), /^Dear Ana,/);
+  await page.click('#reply button[type="submit"]');
+  assert.equal(await page.locator('#message').isVisible(), false);
+  assert.equal(await first.locator('.rl-chip').textContent(), 'Closed');
+  assert.equal(await page.textContent('#today'), '15 of 20 answered today');
+  await close();
+});
+
+test('the board: one person at a time, and the bar counts what is done', async () => {
+  const { page, close } = await open('taskboard.html', { reducedMotion: 'reduce' });
+  const people = () => page.$$eval('#board li[id]:not([hidden]) .rl-muted', (all) => [...new Set(all.map((el) => el.textContent))]);
+  await page.click('#whose button:text-is("Luis")');
+  assert.deepEqual(await people(), ['Luis']);
+  await page.click('#whose button:text-is("Everybody")');
+  assert.equal((await people()).length, 3);
+  await page.evaluate(() => document.getElementById('board').move('c1', 'done'));
+  await page.waitForFunction(() => document.getElementById('ready').textContent === '3 of 9 done');
+  // A card keeps its day and its labels when it is opened in the panel and saved.
+  await page.selectOption('#card', 'c6', { force: true });
+  assert.equal(await page.inputValue('#due'), '2026-03-12');
+  await page.fill('#due', '2026-03-18');
+  await page.click('#editor button[type="submit"]');
+  assert.equal(await page.textContent('#c6 time'), '18 March');
+  assert.deepEqual(await page.$$eval('#c6 .rl-chip', (all) => all.map((el) => el.textContent).sort()), ['Code', 'Photos']);
+  await close();
+});
+
+test('the shop: the slider of degrees lists what is warm enough, and the pages with a form of their own say what they kept', async () => {
+  const shop = await open('shop.html', { reducedMotion: 'reduce' });
+  const list = () => shop.page.$$eval('#cold-list strong', (all) => all.map((el) => el.textContent));
+  assert.equal(await shop.page.textContent('#cold-now'), '-6');
+  assert.ok((await list()).includes('North hat'));
+  await shop.page.fill('#cold', '18');
+  assert.deepEqual(await list(), ['Long Frost puffer']);
+  await shop.page.fill('#cold', '-10');
+  assert.equal((await list()).length, 3);
+  await shop.close();
+  const settings = await open('settings.html', { reducedMotion: 'reduce' });
+  await settings.page.fill('#profile-form [name="display"]', 'Ana R.');
+  await settings.page.click('#profile-form button[type="submit"]');
+  await settings.page.waitForFunction(() => /^Ana R\., Lisbon time: saved/.test(document.querySelector('.rl-toast-queue')?.textContent ?? ''));
+  await settings.close();
+});
+
+// axe does not look at the text of an empty field, so a field whose text has the color of its own ground passes it.
+test('what is typed in a field of a recipe can be read, in light and dark', async () => {
+  for (const file of recipes) for (const colorScheme of ['light', 'dark']) {
+    const { page, close } = await open(file, { colorScheme, reducedMotion: 'reduce' });
+    const low = await page.evaluate(() => {
+      const pen = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      const rgba = (color) => { pen.clearRect(0, 0, 1, 1); pen.fillStyle = color; pen.fillRect(0, 0, 1, 1); return pen.getImageData(0, 0, 1, 1).data; };
+      const light = (color) => { const [r, g, b] = [...color].map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const ground = (el) => { const color = rgba(getComputedStyle(el).backgroundColor); return color[3] > 200 || !el.parentElement ? color : ground(el.parentElement); };
+      return [...document.querySelectorAll('.rl-input')].filter((el) => {
+        const [a, b] = [light(rgba(getComputedStyle(el).color)), light(ground(el))].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05) < 4.5;
+      }).map((el) => el.outerHTML.slice(0, 90));
+    });
+    assert.deepEqual(low, [], `${file} ${colorScheme}`);
+    await close();
+  }
 });

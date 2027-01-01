@@ -88,6 +88,6 @@ Nothing changes. A block that has the focus is in the window, so its entry is ov
 
 ## Related
 
-The recipes use these presets with no CSS of their own: [Scrollstory](../recipes/scrollstory.html), [Kinetic](../recipes/kinetic.html).
+The recipes use this component with no CSS of their own: [Conference](../recipes/conference.html), [Kinetic](../recipes/kinetic.html), [Scrollstory](../recipes/scrollstory.html), [Studio case](../recipes/studio-case.html). Copy the page that is closest to yours and change its content.
 
 [Motion module](motion-module.md), [motion](motion.md), [stage](stage.md).

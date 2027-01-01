@@ -86,4 +86,6 @@ Set on any ancestor or on the element: `--rl-header-*`, `--rl-brand-*`, `--rl-he
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Cooking](../recipes/cooking.html), [News](../recipes/news.html), [Shop](../recipes/shop.html), [Store](../recipes/store.html). Copy the page that is closest to yours and change its content.
+
 [Primitives](primitives.md), [Labels](labels.md), [Overlay](overlay.md), [Navigation](navigation.md), [Dialog](dialog.md).

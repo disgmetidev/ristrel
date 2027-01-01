@@ -38,4 +38,6 @@ None.
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Conference](../recipes/conference.html), [Dashboard](../recipes/dashboard.html), [News](../recipes/news.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
+
 [Notice](notice.md).

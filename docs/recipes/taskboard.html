@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Garden: task board recipe</title>
-  <meta name="description" content="A board of tasks that move by dragging, with the keyboard or from a menu, a command palette and a panel with the chosen card. Its state is in memory.">
+  <meta name="description" content="The board of a small team: cards with a person, labels and a day that move by hand or by keyboard, a panel to change them with a calendar, a bar with what is done and a command palette.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
   <script src="theme.js"></script>
@@ -26,29 +26,34 @@
       <div class="rl-field"><label class="rl-label" for="card">Open</label><div class="rl-combobox"><select class="rl-input" id="card" name="card"><option value="c1">Read the home page aloud</option><option value="c2">Pictures for the menu</option><option value="c3">Contact form</option><option value="c4">Prices for groups</option><option value="c5">Opening hours in the footer</option><option value="c6">Map of the garden</option><option value="c7">Email after a booking</option><option value="c8">Logo and colors</option><option value="c9">List of dishes</option></select></div></div>
       <div class="rl-field"><label class="rl-label" for="title">Title</label><input class="rl-input" id="title" name="title" value="Read the home page aloud" required></div>
       <div class="rl-field"><label class="rl-label" for="person">Person</label><select class="rl-input" id="person" name="person"><option>Ana</option><option>Luis</option><option>Paula</option></select></div>
+      <div class="rl-field"><label class="rl-label" for="due">Ready on</label><div class="rl-datepicker"><input class="rl-input" id="due" name="due" type="date" value="2026-03-12" required></div></div>
+      <div class="rl-field"><label class="rl-label" for="labels">Labels</label><div class="rl-multiselect" id="labels-box"><select class="rl-input" id="labels" name="labels" multiple><option selected>Text</option><option>Photos</option><option>Code</option><option>Design</option></select></div></div>
       <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="submit">Save the card</button></div>
     </form>
     </div>
     <div role="separator" aria-label="Width of the card" aria-valuenow="22" aria-valuemin="16" aria-valuemax="60"></div>
     <div class="rl-stack rl-p-4">
-      <h1 class="rl-text-lg" id="board-title">Restaurant site, this week</h1>
+      <div class="rl-grid" data-rl-cols="1 md:2" data-rl-align="center">
+        <div class="rl-stack rl-gap-2"><h1 class="rl-text-lg" id="board-title">Restaurant site, this week</h1><div class="rl-button-group" id="whose" role="group" aria-label="Whose cards"><button class="rl-button" data-rl-size="small" type="button" aria-pressed="true" value="">Everybody</button><button class="rl-button" data-rl-size="small" type="button" aria-pressed="false" value="Ana">Ana</button><button class="rl-button" data-rl-size="small" type="button" aria-pressed="false" value="Luis">Luis</button><button class="rl-button" data-rl-size="small" type="button" aria-pressed="false" value="Paula">Paula</button></div></div>
+        <div class="rl-surface rl-stack rl-gap-2" data-rl-surface="glass"><div class="rl-row" data-rl-justify="between"><strong>Opens on 20 March</strong><span class="rl-muted rl-text-sm" id="ready">2 of 9 done</span></div><meter class="rl-meter" id="ready-bar" min="0" max="9" value="2" aria-label="Cards done">2 of 9</meter></div>
+      </div>
       <div class="rl-kanban" id="board" role="group" aria-labelledby="board-title" tabindex="0">
         <section class="rl-kanban-column" id="todo" aria-labelledby="todo-title"><h2 id="todo-title">To do <span class="rl-kanban-count"></span></h2><ul>
-          <li id="c1"><strong>Read the home page aloud</strong><span class="rl-muted">Ana</span></li>
-          <li id="c2"><strong>Pictures for the menu</strong><span class="rl-muted">Luis</span></li>
-          <li id="c3"><strong>Contact form</strong><span class="rl-muted">Paula</span></li>
-          <li id="c4"><strong>Prices for groups</strong><span class="rl-muted">Ana</span></li>
+          <li id="c1"><strong>Read the home page aloud</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Text</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Ana</span><time class="rl-text-sm" datetime="2026-03-12">12 March</time></span></li>
+          <li id="c2"><strong>Pictures for the menu</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Photos</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Luis</span><time class="rl-text-sm" datetime="2026-03-13">13 March</time></span></li>
+          <li id="c3"><strong>Contact form</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Code</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Paula</span><time class="rl-text-sm" datetime="2026-03-16">16 March</time></span></li>
+          <li id="c4"><strong>Prices for groups</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Text</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Ana</span><time class="rl-text-sm" datetime="2026-03-17">17 March</time></span></li>
         </ul></section>
         <section class="rl-kanban-column" id="doing" aria-labelledby="doing-title"><h2 id="doing-title">Doing <span class="rl-kanban-count"></span></h2><ul>
-          <li id="c5"><strong>Opening hours in the footer</strong><span class="rl-muted">Luis</span></li>
-          <li id="c6"><strong>Map of the garden</strong><span class="rl-muted">Paula</span></li>
+          <li id="c5"><strong>Opening hours in the footer</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Code</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Luis</span><time class="rl-text-sm" datetime="2026-03-11">11 March</time></span></li>
+          <li id="c6"><strong>Map of the garden</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Code</span><span class="rl-chip">Photos</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Paula</span><time class="rl-text-sm" datetime="2026-03-12">12 March</time></span></li>
         </ul></section>
         <section class="rl-kanban-column" id="review" aria-labelledby="review-title"><h2 id="review-title">In review <span class="rl-kanban-count"></span></h2><ul>
-          <li id="c7"><strong>Email after a booking</strong><span class="rl-muted">Ana</span></li>
+          <li id="c7"><strong>Email after a booking</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Text</span><span class="rl-chip">Code</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Ana</span><time class="rl-text-sm" datetime="2026-03-11">11 March</time></span></li>
         </ul></section>
         <section class="rl-kanban-column" id="done" aria-labelledby="done-title"><h2 id="done-title">Done <span class="rl-kanban-count"></span></h2><ul>
-          <li id="c8"><strong>Logo and colors</strong><span class="rl-muted">Luis</span></li>
-          <li id="c9"><strong>List of dishes</strong><span class="rl-muted">Ana</span></li>
+          <li id="c8"><strong>Logo and colors</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Design</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Luis</span><time class="rl-text-sm" datetime="2026-03-05">5 March</time></span></li>
+          <li id="c9"><strong>List of dishes</strong><span class="rl-row rl-gap-1" data-labels><span class="rl-chip">Text</span></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Ana</span><time class="rl-text-sm" datetime="2026-03-06">6 March</time></span></li>
         </ul></section>
       </div>
     </div>
@@ -72,13 +77,17 @@
 
   // The state is the page itself: it starts again when the page is loaded.
   const by = (id) => document.getElementById(id);
-  const [board, select, title, person] = ['board', 'card', 'title', 'person'].map(by);
+  const [board, select, title, person, due, labels] = ['board', 'card', 'title', 'person', 'due', 'labels'].map(by);
   const card = () => by(select.value);
-  const show = () => { title.value = card().querySelector('strong').textContent; person.value = card().querySelector('.rl-muted').textContent; };
+  const show = () => { title.value = card().querySelector('strong').textContent; person.value = card().querySelector('.rl-muted').textContent; due.value = card().querySelector('time').dateTime; by('labels-box').select([...card().querySelectorAll('.rl-chip')].map((chip) => chip.textContent)); };
   const choose = (id) => { select.value = id; select.dispatchEvent(new Event('change', { bubbles: true })); };
   const save = () => {
     card().querySelector('strong').textContent = title.value;
     card().querySelector('.rl-muted').textContent = person.value;
+    const time = card().querySelector('time');
+    time.dateTime = due.value;
+    time.textContent = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${due.value}T00:00Z`));
+    card().querySelector('[data-labels]').replaceChildren(...[...labels.selectedOptions].map(({ text }) => Object.assign(document.createElement('span'), { className: 'rl-chip', textContent: text })));
     select.selectedOptions[0].textContent = title.value;
     choose(select.value);
     board.refresh();
@@ -89,6 +98,20 @@
   select.addEventListener('change', show);
   by('editor').addEventListener('submit', (event) => { event.preventDefault(); save(); queue.add('Card saved', { tone: 'ok' }); });
 
+  // The bar counts what is in the last column, whatever moved it there: the mouse, a key or a command.
+  const count = () => {
+    const [done, all] = [by('done'), board].map((part) => part.querySelectorAll('li[id]').length);
+    by('ready').textContent = `${done} of ${all} done`;
+    Object.assign(by('ready-bar'), { max: all, value: done });
+  };
+  new MutationObserver(count).observe(board, { childList: true, subtree: true });
+
+  by('whose').addEventListener('click', ({ target }) => {
+    if (!target.matches('button')) return;
+    for (const button of by('whose').children) button.ariaPressed = String(button === target);
+    for (const item of board.querySelectorAll('li[id]')) item.hidden = target.value !== '' && item.querySelector('.rl-muted').textContent !== target.value;
+  });
+
   let next = 10;
   by('commands').addEventListener('rl:select', ({ detail }) => {
     const [action, value] = detail.value.split(':');
@@ -97,7 +120,7 @@
     if (action === 'new') {
       const item = card().cloneNode(false);
       item.id = `c${next++}`;
-      item.innerHTML = '<strong>New card</strong><span class="rl-muted">Ana</span>';
+      item.innerHTML = '<strong>New card</strong><span class="rl-row rl-gap-1" data-labels></span><span class="rl-row" data-rl-justify="between"><span class="rl-muted">Ana</span><time class="rl-text-sm" datetime="2026-03-19">19 March</time></span>';
       by('todo').querySelector('ul').prepend(item);
       select.add(new Option('New card', item.id));
       board.refresh();

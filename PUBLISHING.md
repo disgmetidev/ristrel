@@ -1,5 +1,64 @@
 # Publishing 0.12.0
 
+0.12.0 is published: the package, the extension and the site, on 2026-12-31. What is left is the first part of this file, an update of the site with the new recipes. The second part is the release, kept as it was done.
+
+## The recipes of 2027-01-01: only the site
+
+| Item | Published | In the repository |
+|---|---|---|
+| `@disgmetidev/ristrel` | 0.12.0 | 0.12.0. `llms.txt`, `llms-full.txt` and the README have new lines about the recipes; they go to npm with the next version |
+| `@disgmetidev/ristrel-icons` | 0.3.0 | 0.3.0, no change |
+| Extension `disgmetidev.ristrel` | 0.12.0 | 0.12.0. The snippets made from six recipes are new; they go with the next version |
+| Site on `gh-pages` | the 0.12.0 build | rebuilt from this work |
+
+Every command is yours, from the repository root, in this order. Stop at the first error.
+
+### Site update, 1. git
+
+```powershell
+git status --short
+```
+```powershell
+git add -A
+```
+```powershell
+git commit -m "Recipes: new parts of 0.9 to 0.12 in the twenty pages"
+```
+```powershell
+git push origin main
+```
+
+### Site update, 2. site
+
+```powershell
+npm run build -w web
+```
+```powershell
+robocopy web\dist ..\ristrel-pages /MIR /XD .git /XF .git
+```
+(`robocopy` returns 0 to 7 when it worked.)
+
+```powershell
+git -C ..\ristrel-pages add -A
+```
+```powershell
+git -C ..\ristrel-pages commit -m "Recipes with the new parts"
+```
+```powershell
+git -C ..\ristrel-pages push origin gh-pages
+```
+
+### Site update, 3. checks after publishing (read only)
+
+```powershell
+node scripts/verify-published.js
+```
+```powershell
+npm run links -w web
+```
+
+## The release of 0.12.0, done
+
 | Item | Published | In the repository |
 |---|---|---|
 | `@disgmetidev/ristrel` | 0.11.0 | 0.12.0 |

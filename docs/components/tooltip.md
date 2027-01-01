@@ -45,4 +45,6 @@ It does not move to the other side when there is no room above. The behavior mod
 
 ## Related
 
+The recipes use this component with no CSS of their own: [Booking admin](../recipes/booking-admin.html), [Dashboard](../recipes/dashboard.html), [Inbox](../recipes/inbox.html), [SaaS](../recipes/saas.html), [Settings](../recipes/settings.html). Copy the page that is closest to yours and change its content.
+
 [Popover](popover.md) for content a person can act on, [Button](button.md).

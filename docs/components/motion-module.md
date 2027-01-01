@@ -65,6 +65,6 @@ Nothing changes.
 
 ## Related
 
-The recipe that uses it: [Kinetic](../recipes/kinetic.html).
+The recipes use this component with no CSS of their own: [Kinetic](../recipes/kinetic.html), [Scrollstory](../recipes/scrollstory.html), [Studio case](../recipes/studio-case.html). Copy the page that is closest to yours and change its content.
 
 [Scroll motion](scroll-motion.md), [JavaScript](../site/javascript.md).
