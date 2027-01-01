@@ -191,6 +191,16 @@ test('the controls of the patterns are 44px high on a phone', async () => {
   }
 });
 
+test('with the fade scrim the text over the photo of a card starts where the text under it does', async () => {
+  const html = '<section class="rl-band"><ul class="rl-grid" data-rl-cols="1 sm:3"><li class="rl-card"><div class="rl-ratio rl-media" data-rl-ratio="3x2" data-rl-scrim="fade"><div class="rl-placeholder"></div><div class="rl-overlay"><h2>Hedge Maze</h2></div></div><div class="rl-stack"><p>Playing Survival</p></div></li></ul></section>';
+  for (const width of [1280, 360]) {
+    const { page, close } = await open(html, width);
+    const [over, under] = await page.evaluate(() => ['h2', '.rl-card p'].map((selector) => Math.round(document.querySelector(selector).getBoundingClientRect().left)));
+    await close();
+    assert.equal(over, under, `at ${width}`);
+  }
+});
+
 test('tiles scroll sideways on a phone and fill a grid from 40rem, with no page overflow', async () => {
   const tiles = `<section class="rl-band"><ul class="rl-tiles" tabindex="0" aria-label="Categories">${['Women', 'Men', 'Accessories'].map((name) => `<li><a class="rl-media rl-tile" data-rl-scrim="bottom" href="#"><div class="rl-placeholder"></div><span class="rl-overlay">${name}</span></a></li>`).join('')}</ul></section>`;
   const narrow = await open(tiles, 390);

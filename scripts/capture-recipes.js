@@ -1,4 +1,4 @@
-// One small WebP of each recipe for the galleries of the site: node scripts/capture-recipes.js
+// One small WebP of each recipe for the galleries of the site: node scripts/capture-recipes.js [page.html ...]
 // The pictures are kept in the repository (web/assets/thumbs). Each one is at most 40 KB.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -8,6 +8,8 @@ import { recipeList } from './recipes.js';
 
 const out = new URL('../web/assets/thumbs/', import.meta.url);
 const LIMIT = 40 * 1024;
+const only = process.argv.slice(2);
+const list = recipeList().filter((r) => !only.length || only.includes(r.name));
 mkdirSync(out, { recursive: true });
 const server = await serve(0);
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
@@ -31,7 +33,7 @@ async function webp(shot, width, height, limit) {
   return data;
 }
 // Each page is taken in the light and in the dark: the site shows the one of its own mode, which is the one the recipe opens in.
-for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) for (const { name } of recipeList()) {
+for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) for (const { name } of list) {
   await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
   await page.goto(`http://localhost:${server.address().port}/docs/recipes/${name}`, { waitUntil: 'networkidle' });
   const shot = `data:image/png;base64,${(await page.screenshot()).toString('base64')}`;
@@ -41,7 +43,7 @@ for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) for (const { nam
 }
 // The page of the home and of the README: the top of the store, taller than a window.
 await page.setViewportSize({ width: 1280, height: 1120 });
-for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) {
+if (!only.length) for (const [scheme, end] of [['light', ''], ['dark', '-dark']]) {
 await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
 await page.goto(`http://localhost:${server.address().port}/docs/recipes/store.html`, { waitUntil: 'networkidle' });
 await page.$$eval('img', (all) => Promise.all(all.map((i) => { i.loading = 'eager'; return i.decode().catch(() => {}); })));

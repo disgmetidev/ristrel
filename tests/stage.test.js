@@ -222,6 +222,8 @@ describe('content', () => {
   }));
   test('the meter and the slider are drawn by the stylesheet and work without it', () => open('content', async (page) => {
     assert.equal(await page.locator('.rl-meter').first().evaluate((el) => getComputedStyle(el).appearance), 'none');
+    const heights = await page.locator('.rl-meter').first().evaluate((el) => [el.offsetHeight, (el.dataset.rlSize = 'small', el.offsetHeight)]);
+    assert.deepEqual(heights, [12, 6], 'the small one is half as thick');
     await page.locator('#volume').focus();
     await page.keyboard.press('ArrowRight');
     assert.equal(await page.inputValue('#volume'), '41');

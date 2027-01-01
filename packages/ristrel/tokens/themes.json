@@ -882,5 +882,86 @@
       "#7ff0d2",
       "#ffd76b"
     ]
+  },
+  "arcade": {
+    "title": "Arcade",
+    "color": {
+      "ground": [
+        "#060605",
+        "#060605"
+      ],
+      "plane": [
+        "#1b1a18",
+        "#1b1a18"
+      ],
+      "raised": [
+        "#0e0e0c",
+        "#0e0e0c"
+      ],
+      "line": [
+        "#2e2c26",
+        "#2e2c26"
+      ],
+      "ink": [
+        "#ffffff",
+        "#ffffff"
+      ],
+      "ink-soft": [
+        "#aca89c",
+        "#aca89c"
+      ],
+      "accent": [
+        "#f2c20a",
+        "#f2c20a"
+      ],
+      "alert": [
+        "#ff8b8b",
+        "#ff8b8b"
+      ]
+    },
+    "font": {
+      "heading": "'Avenir Next', 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "body": "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+    },
+    "radius": {
+      "button": "10px",
+      "field": "10px",
+      "large": "16px"
+    },
+    "scheme": "dark",
+    "edge": {
+      "field": "1px",
+      "base": "1px"
+    },
+    "notice": {
+      "from": "accent",
+      "tint": 12,
+      "rule": 100,
+      "width": "1px"
+    },
+    "ok": {
+      "bg": [
+        "#0c2a1c",
+        "#0c2a1c"
+      ],
+      "ink": [
+        "#62e6a2",
+        "#62e6a2"
+      ]
+    },
+    "shadow": "none",
+    "density": 1,
+    "heading": {
+      "weight": 700,
+      "leading": 1.2,
+      "h1": "clamp(1.75rem, 1.5rem + 1vw, 2.25rem)",
+      "h2": "1.5rem"
+    },
+    "tints": [
+      "#f2c20a",
+      "#62e6a2",
+      "#7fcbff",
+      "#ff9f7a"
+    ]
   }
 }

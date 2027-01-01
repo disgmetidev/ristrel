@@ -27,8 +27,8 @@ after(async () => {
   server.close();
 });
 
-test('there are nineteen recipes; the studio has a second page, its case study', () => {
-  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'booking-admin.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'inbox.html', 'kinetic.html', 'news.html', 'restaurant.html', 'saas.html', 'scrollstory.html', 'settings.html', 'shop.html', 'store.html', 'studio-case.html', 'studio.html', 'taskboard.html']);
+test('there are twenty recipes; the studio has a second page, its case study', () => {
+  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'booking-admin.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'inbox.html', 'kinetic.html', 'news.html', 'restaurant.html', 'saas.html', 'scrollstory.html', 'server-panel.html', 'settings.html', 'shop.html', 'store.html', 'studio-case.html', 'studio.html', 'taskboard.html']);
 });
 
 // The animations that end: a marquee has no end, and an entry that follows the scroll ends when the page is there.
@@ -535,6 +535,81 @@ test('the dashboard: the period draws other charts, a closed alert comes back wi
   await page.click('#inspector .rl-close');
   assert.equal(await page.locator('#inspector').isVisible(), false);
   assert.equal(await page.evaluate(() => document.activeElement.closest('li').querySelector('h3').textContent), 'web-1');
+  await close();
+});
+
+test('the panel of servers: one stops, starts and restarts, another one opens, and the console answers', async () => {
+  const { page, close } = await open('server-panel.html', { reducedMotion: 'reduce' });
+  const text = (selector) => page.textContent(selector);
+  const hedge = (field) => `[data-server="hedge"] [data-field="${field}"]`;
+  const power = (value) => `#dashboard [role="group"] button[value="${value}"]`;
+  const queue = (words) => page.waitForFunction((w) => document.querySelector('.rl-toast-queue')?.textContent.includes(w), words);
+  assert.equal(await text('#running'), '4 of 5 online, 71 people playing');
+  // The sums of the page are those of its server cards, and the dashboard opens on the first one.
+  assert.equal(await page.locator('#list [data-field="state"]:text-is("Online")').count(), 4);
+  assert.equal(await text('#cpu'), await text(hedge('cpu')));
+  assert.equal(await text('#memory'), await text(hedge('memory')));
+  // What a card says and what the dashboard says are the same server.
+  await page.click(hedge('power'));
+  assert.equal(await text(hedge('state')), 'Stopped');
+  assert.equal(await text('#state'), 'Stopped');
+  assert.equal(await text('#players-now'), '0 of 40');
+  assert.equal(await page.getAttribute(hedge('power'), 'aria-label'), 'Start Hedge Maze');
+  assert.equal(await text('#running'), '3 of 5 online, 53 people playing');
+  assert.deepEqual([await page.isDisabled(power('start')), await page.isDisabled(power('restart')), await page.isDisabled(power('stop'))], [false, true, true]);
+  await queue('Hedge Maze stopped');
+  await page.click('.rl-toast-queue button:text-is("Start again")');
+  assert.equal(await text('#state'), 'Starting');
+  await queue('Hedge Maze is online');
+  assert.equal(await text('#players-now'), '18 of 40');
+  await page.click(power('restart'));
+  assert.equal(await text('#state'), 'Starting');
+  await page.waitForFunction(() => document.getElementById('state').textContent === 'Online');
+  // Another server: its name, its address, its photo and its figures.
+  await page.click('[data-server="circuit"] [data-field="open"]');
+  assert.equal(await text('#name'), 'Night Circuit');
+  assert.equal(await text('#address'), 'circuit.pixelpit.example');
+  assert.equal(await page.inputValue('#sftp-address'), 'sftp://circuit.pixelpit.example:2022');
+  assert.equal(await text('#players-now'), '32 of 60');
+  assert.equal(await page.getAttribute('#photo', 'alt'), await page.getAttribute('[data-server="circuit"] img', 'alt'));
+  assert.deepEqual(await page.$$eval('[data-field="open"][aria-current="true"]', (all) => all.map((el) => el.closest('li').dataset.server)), ['circuit']);
+  const say = async (line) => { await page.fill('#command input', line); await page.press('#command input', 'Enter'); return (await text('#log')).split('\n').at(-1); };
+  assert.match(await say('list'), /32 of 60 people online$/);
+  assert.match(await say('say <b>hello</b>'), /\[Server\] <b>hello<\/b>$/);
+  assert.match(await say('fly'), /There is no command "fly"\. Type help\.$/);
+  assert.match(await say('constructor'), /There is no command "constructor"/);
+  for (let i = 0; i < 9; i += 1) await say('help');
+  assert.equal((await text('#log')).split('\n').length, 9);
+  await close();
+});
+
+test('the panel of servers: the detail of the cards, the palette, the files, the plugins, the copies and a person who comes back', async () => {
+  const { page, close } = await open('server-panel.html', { reducedMotion: 'reduce' });
+  const lines = () => page.locator('[data-field="advanced"]:visible').count();
+  assert.equal(await lines(), 0);
+  await page.click('#detail button[value="advanced"]');
+  assert.equal(await lines(), 5);
+  await page.click('#detail button[value="simple"]');
+  assert.equal(await lines(), 0);
+  await page.keyboard.press('Control+k');
+  await page.fill('#commands input', 'minigames');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#name'), 'Arcade Lobby');
+  assert.equal(await page.locator('#commands').isVisible(), false);
+  await page.click('#tree button:text-is("night-shop.yml"), #tree [role="treeitem"]:text-is("night-shop.yml")');
+  assert.equal(await page.textContent('#file-name'), 'night-shop.yml');
+  assert.match(await page.textContent('#file'), /opens: sunset/);
+  await page.click('#switches label:has-text("Duels")');
+  assert.equal(await page.textContent('#plugins-on'), '5 of 6 on');
+  const copies = await page.locator('#copies > li').count();
+  await page.click('#save');
+  assert.equal(await page.locator('#copies > li').count(), copies + 1);
+  const people = () => page.$$eval('#people strong', (all) => all.map((el) => el.textContent));
+  const all = await people();
+  await page.click('#people button[aria-label="Remove kettle"]');
+  assert.deepEqual(await people(), all.filter((name) => name !== 'kettle'));
+  await page.click('.rl-toast-queue button:text-is("Undo")');
+  assert.deepEqual(await people(), all);
   await close();
 });
 

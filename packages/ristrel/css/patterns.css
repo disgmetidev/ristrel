@@ -49,6 +49,8 @@
   /* A photo has light and dark parts: an icon button on it brings its own ground. */
   .rl-media:not([data-rl-scrim]) > .rl-overlay .rl-icon-button:not([data-rl-emphasis], [aria-pressed="true"], :hover) { background: var(--rl-raised); }
   .rl-card > .rl-stack { flex: 1; padding: var(--rl-card-padding, var(--_pad)); }
+  /* With the fade scrim the photo and the card are one surface: the text over it lines up with the one under it. */
+  .rl-card > [data-rl-scrim="fade"] > .rl-overlay { padding: 0 var(--rl-card-padding, var(--_pad)); }
   .rl-card { --_pad: var(--rl-space-4); }
   /* A card with no picture and no stack holds its content itself. */
   .rl-card:not(:has(> .rl-stack, > .rl-ratio, > .rl-media, > img)) { --_pad: var(--rl-space-6); gap: var(--rl-space-3); padding: var(--rl-card-padding, var(--_pad)); }

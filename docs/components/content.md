@@ -23,7 +23,7 @@ Plain elements, with no class: `h4`, `h5`, `h6`, `blockquote`, `hr`, and `figcap
 
 ## States
 
-`rl-meter` takes the accent in its best part, the soft ink next to it and the alert color in the worst one. `low`, `high` and `optimum` decide which.
+`rl-meter` takes the accent in its best part, the soft ink next to it and the alert color in the worst one. `low`, `high` and `optimum` decide which. `data-rl-size="small"` makes the bar 6px thick, for a card with several.
 
 ## Properties
 

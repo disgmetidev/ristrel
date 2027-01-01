@@ -36,8 +36,9 @@ The value of `data-rl-look` is the name of the theme. The table under Measured i
 - `dark-security`: always dark, a green accent, square fields, monospace everywhere, thin edges and the tightest spacing.
 - `warm-craft`: a warm ground, an ochre accent, a serif heading, soft radii of 14px and 10px, soft shadows and wide spacing. For food, craft and local trade.
 - `playful`: a violet accent, pill buttons, fields of 14px, a rounded heading face, a hard offset shadow and thick button edges. For games, play and young products.
+- `arcade`: always dark, a yellow accent on near black, cards of 16px and buttons of 10px, lines of one pixel, no shadow. The tone `ok` is green and not the accent. For game panels, servers and streaming.
 
-`dark-dev` and `dark-security` stay dark when the person's system is light. `brutalist`, `editorial-mag`, `kinetic`, `mono` and `glass-aurora` are on [a page of their own](looks.md), each in light and dark. The others follow the system, or `data-rl-theme` on the same element.
+`dark-dev`, `dark-security` and `arcade` stay dark when the person's system is light. `brutalist`, `editorial-mag`, `kinetic`, `mono` and `glass-aurora` are on [a page of their own](looks.md), each in light and dark. The others follow the system, or `data-rl-theme` on the same element.
 
 ## States
 
@@ -68,7 +69,7 @@ None.
 ## Limitations
 
 - A look recolors the text and controls inside it. A picture, a logo or a drawing of your own does not change with it.
-- `dark-dev` and `dark-security` have one palette. They do not have a light version, and `data-rl-theme="light"` does not make them light.
+- `dark-dev`, `dark-security` and `arcade` have one palette. They do not have a light version, and `data-rl-theme="light"` does not make them light.
 - A look is a choice of colors, radii and a few values of spacing, type and shadow, not a layout. Two pages with different looks and the same markup differ in feel, not in structure.
 - Two looks whose accents are under 30 degrees of hue apart differ in at least two more things: the face, the radius, the shadow, the lines, the ground or the size of the titles. The alert color is at least 40 degrees of hue from the accent in every theme. That makes them tell apart; it does not make each a brand identity.
 - The fonts are the ones the system has. The same theme looks different on Windows, macOS and Linux, and only Windows has been looked at.

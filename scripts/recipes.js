@@ -27,6 +27,7 @@ export const KINDS = {
   'scrollstory.html': 'A story read by scrolling: parallax, a pinned picture drawn with shapes, a photo that fills the window, a bar of reading progress',
   'taskboard.html': 'A task manager: a board of cards with labels and days, a filter by person, a command palette, a panel that can be resized with a calendar',
   'inbox.html': 'An inbox or a list of orders: folders in a tree, a data table with filters and pages, messages that open at the side with a draft, a searchable list of people',
+  'server-panel.html': 'The panel of a game server host: server cards with a cover that start and stop, a dashboard with meters, SFTP details and server info, a console that answers, a tree of files, plugins with switches, players, backups, a command palette',
   'booking-admin.html': 'The office side of a booking site: a calendar, figures and a chart that follow it, a table of bookings, the tables of the room as tiles, a form in steps',
 };
 

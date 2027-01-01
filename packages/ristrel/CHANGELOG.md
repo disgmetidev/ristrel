@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.12.1
+
+2027-01-01. A look for game panels and a scrim that joins a photo to its card. Nothing that existed looks different at rest, and no class, attribute, event or export was renamed or removed.
+
+### Added
+
+- New: the look `arcade`, always dark: near black, cards of 16px with thin edges, a yellow accent and green for the tone `ok`.
+- New: `data-rl-scrim="fade"` on `rl-media`. The photo ends in the color of its `rl-card`, and the text at its foot keeps 4.5:1 over any photo, in every look.
+- New: `data-rl-size="small"` on `rl-meter`, a bar of 6px.
+
+### Fixed
+
+- Fixed: the look `classic` kept its transitions of 120ms with `prefers-reduced-motion: reduce`. They are off now, as in the other looks.
+
+### Documentation
+
+- New: the recipe of the panel of a game server host.
+
 ## 0.12.0
 
 2026-12-31. `llms-full.txt` shows whole patterns to copy, and three parts of the stage accept the markup that people write. No class, attribute, event or export was renamed or removed.

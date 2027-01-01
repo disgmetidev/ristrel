@@ -1218,6 +1218,11 @@ describe('optional themes file', () => {
     assert.equal(looks.size, slugs.length);
   }));
 
+  // The look classic set its own 120ms and a person who asks for less motion still had the change of color of its buttons.
+  test('no look brings back a transition for who asks for less motion', () => open('themes.html', { reducedMotion: 'reduce' }, async (page) => {
+    const slow = await page.evaluate((looks) => looks.filter((look) => { document.documentElement.dataset.rlLook = look; const b = document.body.appendChild(document.createElement('button')); b.className = 'rl-button'; const own = getComputedStyle(b).transitionDuration; b.remove(); return own.split(', ').some((v) => parseFloat(v) > 0); }), [...Object.keys(themes), 'classic']);
+    assert.deepEqual(slow, []);
+  }));
   test('a look inside another look wins, and a data-rl-shape on a button wins over the look', () => open('themes.html', { colorScheme: 'light' }, async (page) => {
     await page.evaluate(() => document.querySelector('[data-rl-look="bold-agency"]').insertAdjacentHTML('beforeend', '<div data-rl-look="sober-consulting" id="inner"><button class="rl-button" id="b1" type="button">x</button><button class="rl-button" id="b2" data-rl-shape="pill" type="button">y</button></div>'));
     assert.equal(hexOf(await style(page, '#inner', 'backgroundColor')), themes['sober-consulting'].color.ground[0]);
@@ -1496,6 +1501,26 @@ describe('optional overlay file: page column, accent in the layer and the edge h
       const left = await page.$eval('#wide-h', (el) => Math.round(el.getBoundingClientRect().left));
       const column = await page.$eval('main h1', (el) => Math.round(el.getBoundingClientRect().left));
       assert.equal(left, column, `at ${width}`);
+    }
+  }));
+
+  test('the fade scrim ends in the color of the card, and the text of its lower part passes 4.5:1 over the worst picture, in every look and mode', () => open('overlay.html', {}, async (page) => {
+    await page.evaluate(() => document.body.insertAdjacentHTML('afterbegin', '<div class="rl-card" id="card"><div class="rl-ratio rl-media" id="fade" data-rl-ratio="3x2" data-rl-scrim="fade"><img src="data:," alt=""><div class="rl-overlay"><h2>Hedge Maze</h2><a href="#x">Open</a></div></div></div>'));
+    for (const look of [null, ...Object.keys(themes)]) for (const mode of ['light', 'dark']) {
+      await page.$eval('#card', (el, [slug, theme]) => { slug ? el.setAttribute('data-rl-look', slug) : el.removeAttribute('data-rl-look'); el.dataset.rlTheme = theme; }, [look, mode]);
+      const image = (await page.$eval('#fade', (el) => getComputedStyle(el, '::after').backgroundImage));
+      const stops = [...image.matchAll(/((?:rgba?|color)\([^)]*\))(?: ([\d.]+)%)?/g)].map((m) => ({ color: m[1], at: m[2] ? Number(m[2]) : 100 }));
+      const raised = await page.evaluate(() => { const probe = document.createElement('i'); probe.style.color = 'var(--rl-raised)'; document.querySelector('#card').append(probe); const c = getComputedStyle(probe).color; probe.remove(); return c; });
+      assert.deepEqual(parse(stops.at(-1).color), parse(raised), `${look} ${mode}: it ends in the color of the card`);
+      assert.equal(stops.at(-1).color.match(/[\d.]+/g).length, 3, 'with no transparency');
+      assert.equal(alphaOf(stops[0].color), 0);
+      // From the second stop down the veil only gets stronger: that is where the layer puts its text.
+      const veil = stops[1];
+      assert.ok(veil.at <= 60, `${veil.at}`);
+      for (const part of ['h2', 'a']) {
+        const text = parse(await style(page, `#fade .rl-overlay ${part}`, 'color'));
+        for (const under of worst(veil.color)) assert.ok(contrast(`rgb(${text.join(',')})`, `rgb(${under.map(Math.round).join(',')})`) >= 4.5, `${look} ${mode} ${part} over ${under}`);
+      }
     }
   }));
 

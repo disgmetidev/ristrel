@@ -1,3 +1,30 @@
+# Progress: 0.12.1, the panel of a game server host, 2027-01-01
+
+State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.
+
+### Decisions
+
+- D249. The recipe is one page with the whole panel: servers, dashboard, console, files, plugins, players and backups. The brand, the names and the photos are ours; no game and no other host is named.
+- D250. No look had what a game panel has: near black, round cards, thin edges and one yellow. A recipe has no CSS of its own, so the look goes in the package as `arcade`, and the package goes to 0.12.1. It is dark by design. In the light the recipe shows `clean-saas`, as the other dark recipes do.
+- D251. A theme can name its tone `ok` (`ok.bg` and `ok.ink`). The others make it from the accent, and a yellow "Online" reads as a warning.
+- D252. `data-rl-scrim="fade"` ends in `--rl-raised`, so the photo and the card are one surface in light and in dark. From 60% of the height down the veil is at least 92%: the text and the accent keep 4.5:1 over black and over white in every look.
+- D253. `data-rl-size="small"` on `rl-meter` is 6px thick. The size of the others does not change.
+- D254. `scripts/capture-recipes.js` takes the names of the pages to capture, so one new recipe does not write the other forty pictures again.
+- D255. `classic` wrote its own duration over the zero of the core for `prefers-reduced-motion: reduce`. The axe run of the examples found it: with `arcade` just before, the button was measured between yellow and green. The fix is in the look, and the test of the examples is the same.
+- D256. The work was numbered 0.13.0 and it goes out as 0.12.1: 0.12.0 is from the day before. 0.13.0 was never published, pushed or tagged. Nothing in the files of the package changes but the number.
+
+### Results
+
+- `npm test`: 1376 tests, 1375 pass, 0 fail, 1 skipped, and the tarball installs and builds the site.
+- `ristrel check docs/recipes/server-panel.html`: 0 errors, 0 warnings, 0 notes, no CSS of its own.
+- `ristrel-all.min.css`: 28,663 B gzip. `npm pack`: 117 files, 209.8 kB, without tests or internal docs.
+
+### Not verified
+
+- The recipe with the files of the CDN: 0.12.1 is not there until it is published. The tests serve the local build.
+- A real phone. The recipe was seen at 390 px in an emulated window.
+- Firefox and Safari: this run used Edge only.
+
 # Progress: the site renewed with the parts of 0.9 to 0.12, 2027-01-01
 
 State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.

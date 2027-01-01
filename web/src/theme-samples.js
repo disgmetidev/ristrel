@@ -190,6 +190,18 @@ const SAMPLES = {
 <label class="rl-field"><span class="rl-label">Stop after, minutes</span><input class="rl-input" type="text" inputmode="numeric" placeholder="40" autocomplete="off"></label></div>
 <p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Play</button><button class="rl-button" type="button">Set a timer</button></p>`,
   },
+  arcade: {
+    shows: 'One server in a game panel: who is playing, how much it uses and the button that opens it.',
+    html: () => `<h4>${sample('Hedge Maze')}</h4>
+<p><span class="rl-badge" data-rl-tone="ok">Online</span> 18 of 40 people playing</p>
+<div class="rl-grid" data-rl-columns="2" data-tx-narrow="10">
+<div class="rl-surface rl-stack rl-gap-2"><span class="rl-muted">CPU</span><strong>42%</strong><meter class="rl-meter" data-rl-size="small" max="100" value="42" aria-label="CPU in use">42%</meter></div>
+<div class="rl-surface rl-stack rl-gap-2"><span class="rl-muted">RAM</span><strong>5.1 GB</strong><meter class="rl-meter" data-rl-size="small" max="8" value="5.1" aria-label="Memory in use">5.1 of 8 GB</meter></div>
+</div>
+<p class="rl-notice">A backup is saved every six hours.</p>
+<label class="rl-field"><span class="rl-label">Command</span><input class="rl-input" type="text" placeholder="say hello" autocomplete="off"></label>
+<p class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button">Manage</button><button class="rl-button" data-rl-tone="alert" type="button">Stop</button></p>`,
+  },
 };
 
 const FONT_KEYS = (theme) => (/monospace/.test(theme.font?.heading ?? '') ? 'mono' : /Arial Black/.test(theme.font?.heading ?? '') ? 'display' : /Charter|Iowan/.test(theme.font?.heading ?? '') ? 'serif' : 'system');

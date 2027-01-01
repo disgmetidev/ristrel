@@ -265,11 +265,12 @@ describe('the core stylesheet stays small', () => {
 
 describe('themes', async () => {
   const { loadThemes, themeFailures, themeBlock, themeCss, hue, hueGap, radiusClass, distinctionFailures, separationFailures, secondaryTable, hueTable, noticeFailures, placeholderTable, MIN_HUE_GAP, surfaceFailures, MIN_SURFACE_STEP } = await import('../scripts/themes.js');
+  const { ratio } = await import('../scripts/contrast.js');
   const themes = loadThemes();
   const core = readFileSync(new URL('../packages/ristrel/dist/ristrel.min.css', import.meta.url));
 
   test('the slugs and titles are in English, and each theme has its own title and accent', () => {
-    assert.deepEqual(Object.keys(themes), ['bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful', 'brutalist', 'editorial-mag', 'kinetic', 'mono', 'glass-aurora']);
+    assert.deepEqual(Object.keys(themes), ['bold-agency', 'editorial', 'sober-consulting', 'dark-dev', 'clean-saas', 'dark-security', 'warm-craft', 'playful', 'brutalist', 'editorial-mag', 'kinetic', 'mono', 'glass-aurora', 'arcade']);
     for (const theme of Object.values(themes)) assert.match(theme.title, /^[A-Za-z ]+$/);
     assert.doesNotMatch(Object.values(themes).map((t) => t.title).join(' '), /oscuro|limpio|audaz|sobria|contenida|vivo|Marca|Consultoria|Desarrollo|Ciberseguridad|Artesano|Ludico/);
     assert.equal(new Set(Object.values(themes).map((t) => t.title)).size, Object.keys(themes).length);
@@ -283,7 +284,7 @@ describe('themes', async () => {
   test('two looks whose accents are under 30 degrees of hue apart differ in at least two more traits, such as the radius, the shadow or the typeface', () => {
     assert.equal(MIN_HUE_GAP, 30);
     assert.deepEqual(distinctionFailures(themes), []);
-    assert.equal(hueTable(themes).length, 78, 'every pair of the thirteen looks');
+    assert.equal(hueTable(themes).length, 91, 'every pair of the fourteen looks');
     const sameAccent = (slug) => { const twin = structuredClone(themes[slug]); twin.color.accent = themes['sober-consulting'].color.accent; return distinctionFailures({ a: themes['sober-consulting'], b: twin }).length; };
     assert.equal(sameAccent('brutalist'), 0, 'the same accent with other corners, another shadow and other lines');
     assert.equal(sameAccent('mono'), 1, 'the same accent and only another size of title');
@@ -303,6 +304,16 @@ describe('themes', async () => {
       const px = parseFloat(theme.edge.field);
       assert.ok(['bold-agency', 'sober-consulting', 'brutalist'].includes(slug) ? px === 3 : px >= 1 && px <= 2, slug);
       assert.match(themeBlock(slug, theme), new RegExp(`--rl-edge-field: ${theme.edge.field};`));
+    }
+  });
+
+  test('a look with its own ok colors keeps them at 4.5:1, in light and dark, and apart from its accent', () => {
+    const own = Object.entries(themes).filter(([, theme]) => theme.ok);
+    assert.deepEqual(own.map(([slug]) => slug), ['arcade']);
+    for (const [slug, { ok: { ink, bg }, color }] of own) for (const i of [0, 1]) {
+      assert.ok(ratio(ink[i], bg[i]) >= 4.5, `${slug}: ${ratio(ink[i], bg[i])}`);
+      assert.ok(hueGap(hue(ink[i]), hue(color.accent[i])) >= 40, slug);
+      assert.ok(themeCss(themes).includes(`[data-rl-look="${slug}"] { --rl-ok-bg: light-dark(${bg.join(', ')}); --rl-ok-ink: light-dark(${ink.join(', ')}); }`), slug);
     }
   });
 

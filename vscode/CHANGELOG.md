@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.1
+
+Names are those of Ristrel 0.12.1. Icons are those of @disgmetidev/ristrel-icons 0.3.0.
+
+- New: the look `arcade` and the value `fade` of `data-rl-scrim`, in completion, hover and checks.
+- Change: the descriptions of `rl-meter` and `data-rl-size` name the thin bar.
+
 ## 0.12.0
 
 Names are those of Ristrel 0.12.0. Icons are those of @disgmetidev/ristrel-icons 0.3.0.

@@ -125,7 +125,7 @@ const PARTS = [
   ['Form in steps', /rl-stepper/], ['Side panel', /data-rl-side/], ['Charts', /rl-chart/], ['Timeline', /rl-timeline/], ['Accordion', /rl-accordion/], ['Plans', /rl-plan/], ['Row that scrolls', /rl-scroll-row/], ['Reading progress', /data-rl-motion="progress"/], ['Filters', /rl-toolbar/], ['Hero with a photo', /rl-media rl-hero/], ['Schedule', /rl-schedule/], ['Pages of a list', /rl-pagination/], ['Picture and text', /rl-item/], ['Facts', /rl-facts/], ['Meters', /rl-meter/], ['Rating', /rl-rating/],
 ];
 const RECIPE_KINDS = {
-  Shops: ['store', 'shop'], Studios: ['agency', 'studio', 'studio-case'], Applications: ['dashboard', 'settings', 'taskboard', 'inbox', 'booking-admin'],
+  Shops: ['store', 'shop'], Studios: ['agency', 'studio', 'studio-case'], Applications: ['dashboard', 'settings', 'taskboard', 'inbox', 'booking-admin', 'server-panel'],
   Services: ['saas', 'hosting', 'courses'], Reading: ['blog', 'news', 'cooking', 'scrollstory'], Events: ['restaurant', 'conference', 'kinetic'],
 };
 export function recipesBody() {

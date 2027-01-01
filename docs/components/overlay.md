@@ -33,6 +33,7 @@ Example: [overlay.html](../examples/overlay.html).
 - `data-rl-scrim="light"`: a light veil, with dark text.
 - `data-rl-scrim="bottom"`: a dark gradient that starts at about a third of the height and is as strong as `dark` at the bottom. Put the text at the bottom, which is where the layer sits by default.
 - `data-rl-scrim="side"`: from 64rem, as strong as `dark` over the first 55% from the start side and clear at the other; the content of the layer is held to 30rem so that it stays in the dark part. Narrower, the same as `dark`.
+- `data-rl-scrim="fade"`: the picture ends in the color of the `rl-card` that holds it. The text keeps the colors of the page, in light and in dark. Put it in the lower 40% of the box, which is where the layer sits by default: from there down it reaches 4.5:1 over any picture.
 - No attribute: no scrim. The text is yours to keep readable. An `rl-icon-button` has a ground of its own there, and an `rl-media` that is a cell of an `rl-bento` has a dark one under its text.
 - `data-rl-hint="fade"` on `rl-scroll-row`: the end of the row fades while there is more to scroll to. Where the engine has scroll timelines the fade goes away when the row reaches its end; elsewhere it stays. It is off while the row has focus, so the focus ring is whole.
 

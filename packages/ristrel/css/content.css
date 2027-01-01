@@ -13,6 +13,7 @@
   /* A measure inside known limits. The state is the one of the element: low, high and optimum decide it. */
   .rl-button > .rl-kbd { color: var(--rl-ink); }
   .rl-meter { appearance: none; display: inline-block; overflow: hidden; inline-size: min(100%, var(--rl-measure-field)); block-size: var(--rl-space-3); background: var(--_track); border: 0; border-radius: var(--rl-radius-pill); --_track: color-mix(in srgb, var(--rl-ink) 16%, transparent); }
+  .rl-meter[data-rl-size="small"] { block-size: .375rem; }
   .rl-meter::-webkit-meter-inner-element { display: grid; grid-template-rows: 100%; block-size: 100%; }
   .rl-meter::-webkit-meter-bar { grid-row: 1; block-size: 100%; background: none; border: 0; border-radius: 0; }
   .rl-meter::-webkit-meter-optimum-value { background: var(--rl-accent); }

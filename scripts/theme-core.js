@@ -179,7 +179,7 @@ const unit = (rem, scale) => `${+(rem * scale).toFixed(3)}rem`;
 // The block of one theme, as build.js writes it into themes.css. Keys other than color, font, radius and scheme are
 // optional: edge (field, base, thin), notice (from, tint, rule, width), shadow (a key of SHADOWS), density (a factor on the
 // spacing steps), heading (weight, leading, h1, h2, display, displayWeight, displayLeading, tracking, style), body (leading, measure),
-// link (light, dark), tints (four fills for shapes) and aurora (stops, glass), a ground of three colors that fade into it.
+// link (light, dark), ok (bg, ink: the tone ok when it is not made from the accent), tints (four fills for shapes) and aurora (stops, glass), a ground of three colors that fade into it.
 export function themeBlock(slug, theme) {
   const lines = ROLES.map((role) => `--rl-${role}: light-dark(${theme.color[role][0]}, ${theme.color[role][1]});`);
   if (theme.font?.heading) lines.push(`--rl-font-display: ${theme.font.heading};`);
@@ -211,6 +211,7 @@ export function themeExtras(slug, theme) {
   const own = `[data-rl-look="${slug}"]`;
   const lines = [];
   if (theme.heading?.style) lines.push(`  ${own} :is(h1, h2, .rl-display, .rl-mega) { font-style: ${theme.heading.style}; }`);
+  if (theme.ok) lines.push(`  ${own} { --rl-ok-bg: light-dark(${theme.ok.bg.join(', ')}); --rl-ok-ink: light-dark(${theme.ok.ink.join(', ')}); }`);
   // A face with one heavy weight is not made heavier by the browser.
   if (theme.heading?.weight === 900) lines.push(`  ${own} { font-synthesis-weight: none; }`);
   if (theme.aurora) {
