@@ -36,7 +36,7 @@ try {
 <a class="rl-skip" href="#content">Skip to content</a>
 <header class="rl-header" data-rl-collapse="large">
 <a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a>
-<nav class="rl-nav" aria-label="Main"><ul class="rl-row rl-gap-2"><li><a href="/ristrel/docs/installation.html">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
+<nav class="rl-nav" aria-label="Main"><ul class="rl-row rl-gap-2"><li><a href="/ristrel/docs/">Docs</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
 <div class="rl-row">
 <button type="button" class="rl-button" id="open-search" aria-haspopup="dialog" aria-label="Search Ctrl K"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#search"/></svg><span class="rl-hide-md-down">Search <kbd class="rl-kbd">Ctrl K</kbd></span></button>
 <span class="rl-chip rl-hide-md-down">0.12.0</span>
@@ -44,10 +44,26 @@ try {
 <button type="button" class="rl-button rl-menu-button" command="show-modal" commandfor="menu">Menu</button>
 </div>
 </header>
-<main id="content" tabindex="-1"><div class="rl-page"><h1>Page not found</h1><p>This address has no page. Start from the <a href="/ristrel/">home page</a>, or press Ctrl K to search.</p></div></main>
+<main id="content" tabindex="-1"><section class="rl-band" data-rl-tint="2" data-rl-cut="diagonal" aria-labelledby="lost">
+<p class="rl-mega" data-rl-fit="4" aria-hidden="true">404</p>
+<h1 id="lost">Page not found</h1>
+<p class="rl-lead">This address has no page. The ones people look for are below, and Ctrl K searches all of them.</p>
+<div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" href="/ristrel/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#home"/></svg>Go to the home page</a><a class="rl-button" href="/ristrel/docs/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Documentation</a><a class="rl-button" href="/ristrel/components/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg>Components</a></div>
+</section>
+<section class="rl-band" aria-labelledby="instead"><h2 id="instead">Or open a whole page</h2>
+<div class="rl-grid" data-rl-cols="1 sm:2 lg:3"><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/agency.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/agency-dark.webp" width="640" height="400" loading="lazy" alt="The Halftone recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/agency.html">Halftone</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/dashboard.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/dashboard-dark.webp" width="640" height="400" loading="lazy" alt="The Beacon recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/dashboard.html">Beacon</a></strong></div>
+</article><article class="rl-example rl-stretch" data-rl-hover="lift">
+<div><img class="shot-light" src="/ristrel/assets/thumbs/restaurant.webp" width="640" height="400" loading="lazy" alt="The Ember recipe"><img class="shot-dark" src="/ristrel/assets/thumbs/restaurant-dark.webp" width="640" height="400" loading="lazy" alt="The Ember recipe"></div>
+<div><strong><a class="rl-stretched" href="/ristrel/recipes/restaurant.html">Ember</a></strong></div>
+</article></div></section></main>
 <dialog class="rl-dialog" data-rl-side="start" id="menu" aria-labelledby="menu-title"><div class="rl-stack">
 <div class="rl-dialog-head"><h2 id="menu-title">ristrel 0.12.0</h2><button class="rl-close" type="button" command="close" commandfor="menu" aria-label="Close"></button></div>
-<nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/installation.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Docs</a></li><li><a href="/ristrel/examples/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Examples</a></li><li><a href="/ristrel/components/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg>Components</a></li><li><a href="/ristrel/icons/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg>Icons</a></li><li><a href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg>Recipes</a></li><li><a href="/ristrel/changelog.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#history"/></svg>Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#branch"/></svg>Repository</a></li></ul>
+<nav class="rl-nav" aria-label="Menu"><ul class="rl-stack rl-gap-0"><li><a href="/ristrel/docs/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#file-text"/></svg>Docs</a></li><li><a href="/ristrel/examples/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#code"/></svg>Examples</a></li><li><a href="/ristrel/components/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#boxes"/></svg>Components</a></li><li><a href="/ristrel/icons/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#grid"/></svg>Icons</a></li><li><a href="/ristrel/recipes/"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#layout"/></svg>Recipes</a></li><li><a href="/ristrel/changelog.html"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#history"/></svg>Changelog</a></li><li><a href="https://github.com/disgmetidev/ristrel"><svg class="rl-icon" data-rl-size="20" aria-hidden="true" focusable="false"><use href="/ristrel/assets/icons.svg#branch"/></svg>Repository</a></li></ul>
 </nav>
 </div></dialog>
 <dialog class="rl-dialog" id="find" aria-labelledby="find-title"><div class="rl-stack">
@@ -58,12 +74,12 @@ try {
 <p class="rl-visually-hidden" id="count" role="status"></p>
 </div></dialog>
 <p class="rl-visually-hidden" id="said" role="status"></p>
-<footer class="rl-band" data-rl-fill="plane"><div class="rl-footer">
+<footer class="rl-band" data-rl-theme="dark"><div class="rl-footer">
 <div class="rl-stack"><a class="rl-brand" href="/ristrel/"><svg class="logo" width="78" height="22" role="img" aria-label="ristrel"><use href="/ristrel/assets/logo.svg#logo"/></svg></a><p>Whole pages on native HTML, with no CSS of your own.</p></div>
 <nav aria-label="Docs" class="rl-stack"><h2>Docs</h2><ul class="rl-stack"><li><a href="/ristrel/docs/">All pages</a></li><li><a href="/ristrel/docs/installation.html">Installation</a></li><li><a href="/ristrel/docs/theming.html">Theming</a></li><li><a href="/ristrel/docs/browsers.html">Browser support</a></li><li><a href="/ristrel/docs/accessibility.html">Accessibility</a></li></ul></nav>
-<nav aria-label="Library" class="rl-stack"><h2>Library</h2><ul class="rl-stack"><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li><li><a href="/ristrel/examples/">Examples</a></li></ul></nav>
-<nav aria-label="Tools" class="rl-stack"><h2>Tools</h2><ul class="rl-stack"><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li></ul></nav>
-<nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
+<nav aria-label="Library" class="rl-stack"><h2>Library</h2><ul class="rl-stack"><li><a href="/ristrel/recipes/">Recipes</a></li><li><a href="/ristrel/examples/">Examples</a></li><li><a href="/ristrel/components/">Components</a></li><li><a href="/ristrel/icons/">Icons</a></li></ul></nav>
+<nav aria-label="Tools" class="rl-stack"><h2>Tools</h2><ul class="rl-stack"><li><a href="/ristrel/theme-builder/">Theme builder</a></li><li><a href="/ristrel/docs/editor.html">VS Code extension</a></li><li><a href="/ristrel/docs/ai.html">For AI agents</a></li><li><a href="/ristrel/docs/ai.html#check-the-page">ristrel check</a></li></ul></nav>
+<nav aria-label="Project" class="rl-stack"><h2>Project</h2><ul class="rl-stack"><li><a href="/ristrel/docs/whats-new.html">What is new</a></li><li><a href="/ristrel/changelog.html">Changelog</a></li><li><a href="/ristrel/docs/limitations.html">Limitations</a></li><li><a href="https://github.com/disgmetidev/ristrel">Repository</a></li><li><a href="https://github.com/disgmetidev/ristrel/blob/main/LICENSE">License</a></li></ul></nav>
 </div>
 <hr class="rl-rule">
 <p class="rl-muted rl-text-sm">ristrel 0.12.0. MIT license. No analytics. Two parts make a request to another host: the recipes load the package from jsDelivr, as your page would, and the examples with a photo load it from Unsplash.</p></footer>

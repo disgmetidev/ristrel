@@ -18,6 +18,12 @@ html { scroll-padding-block-start: 5rem; }
 #find [role="listbox"] { margin: 0; padding: 0; list-style: none; max-block-size: 50vh; overflow-y: auto; }
 #find [role="option"] { padding: var(--rl-space-2) var(--rl-space-3); border-radius: var(--rl-radius-tile); cursor: pointer; }
 #find [role="option"]:is([aria-selected="true"], :hover) { background: var(--rl-plane); }
+/* The drawing of a component on its card: the same room for all, so the names are in one line. */
+.mini { flex: none; block-size: 15rem; overflow: hidden; }
+/* The headline of the home has a g over capitals: its lines have the room for it. */
+#top { --rl-mega-leading: 1; }
+/* The tiles of the looks are as wide as their names, and each line is filled. */
+.live-chips .rl-icon-tile { flex: 1 1 auto; inline-size: auto; }
 .logo { display: block; fill: var(--rl-accent); }
 .capture { margin: 0; }
 /* The covers of the film keep the shape of the film. The vertical one has its button at the end and does not get taller than a window. */
@@ -41,8 +47,9 @@ html { scroll-padding-block-start: 5rem; }
 .rl-icon-sample { display: inline-flex; align-items: center; gap: var(--rl-space-2); }
 /* Under two columns the list of pages is in the menu: the text comes first. */
 @container (max-width: 55.99rem) { #side { display: none; } }
-/* The last column of the table of files is a sentence: it keeps the room to be one. */
+/* The last column of the table of files is a sentence: it keeps the room to be one. A name of the library is not broken in two. */
 [aria-label="Files of the package"] td:last-child { min-inline-size: 18rem; }
+[aria-label^="Names of"] code { white-space: nowrap; }
 /* Controls that only work with the script. */
 :root:not([data-js]) :is(.live-chips, [data-filters], #icon-tools) { display: none; }
 :root[data-js] .builder-nojs, :root:not([data-js]) .builder-live { display: none; }
