@@ -833,3 +833,9 @@ The pictures named here are in `docs/internal/refs/`. Each gave a direction of c
 
 - D202. `vscode/images/demo.gif` is no longer a recording. It is drawn from the published extension, with its own functions for the documentation, the messages and the icons, so the version and the figures are read and not typed. 50 frames in a second, the most a GIF has in browsers.
 - D203. The home page has the film of YouTube: the wide cut in a window of 64rem or more, the vertical one in a tablet and a phone. The page keeps the two covers (`web/assets/thumbs/film.webp` and `film-short.webp`) and asks nothing of YouTube until a cover is pressed; without script a cover is a link. One film plays at a time.
+
+## D220 to D230: pages written by an AI (0.12.0)
+
+The text of each one is in `docs/internal/PROGRESS.md`, Part 17. The one that this file has to hold:
+
+- D223. The cap of `ristrel-stage.min.css` in `tests/unit.test.js` goes from 3,560 to 3,800 B gzip, for a file of 3,675 B. Reason: four things that pages got wrong with the markup people write, a photo in a bento, a mask on a block, the columns of masonry and a large title over a photo. The other caps do not change: columns is 946 of 950 and patterns 3,194 of 3,250.

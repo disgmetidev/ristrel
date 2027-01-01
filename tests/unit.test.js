@@ -63,7 +63,7 @@ test('size budget: CSS and behavior stay under their gzip limits', () => {
 });
 
 // One cap for each optional file, about 5% over the build. A cap is raised only with a reason written in DECISIONS.md.
-const OPTIONAL_CAPS = { primitives: 1700, columns: 950, labels: 1460, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3400, interactive: 2460, motion: 900, content: 970, stage: 3560, 'motion-scroll': 1240, apps: 3110, themes: 4230 };
+const OPTIONAL_CAPS = { primitives: 1700, columns: 950, labels: 1460, surfaces: 600, overlay: 1100, patterns: 3250, extras: 900, screens: 3400, interactive: 2460, motion: 900, content: 970, stage: 3800, 'motion-scroll': 1240, apps: 3110, themes: 4230 };
 
 test('each optional file stays under its own gzip cap, and the core does not contain any of them', () => {
   for (const [name, cap] of Object.entries(OPTIONAL_CAPS)) {
@@ -430,7 +430,9 @@ describe('the addresses of the files of the package', () => {
 
   test('every jsDelivr or unpkg address in the README, the docs and the site sources is a file of the packed package', () => {
     const known = packed();
-    const found = sources().flatMap((file) => cdnProblems(text(file), known).map((problem) => `${file}: ${problem}`));
+    // The fragments of docs/patterns have marks for the versions, which scripts/llms.js fills.
+    const filled = (file) => text(file).replaceAll('@{{version}}', `@${known['@disgmetidev/ristrel'].version}`).replaceAll('@{{icons}}', `@${known['@disgmetidev/ristrel-icons'].version}`);
+    const found = sources().flatMap((file) => cdnProblems(file.startsWith('docs/patterns/') ? filled(file) : text(file), known).map((problem) => `${file}: ${problem}`));
     assert.deepEqual(found, []);
   });
 

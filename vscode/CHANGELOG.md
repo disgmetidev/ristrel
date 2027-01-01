@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+
+Names are those of Ristrel 0.12.0. Icons are those of @disgmetidev/ristrel-icons 0.3.0.
+
+- Change: the descriptions of `rl-bento`, `rl-masonry`, `rl-mask`, `rl-nav`, `rl-toast-queue`, `data-rl-cols` and `data-rl-fit` say what each one is for and where it goes.
+- Change: the snippet `rl:masonry` writes the number of columns.
+
 ## 0.11.0
 
 2026-12-25. Names are those of Ristrel 0.11.0. Icons are those of @disgmetidev/ristrel-icons 0.3.0.

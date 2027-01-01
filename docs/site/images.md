@@ -40,7 +40,7 @@ Every `img` has an `alt`. Describe what the picture adds to the page. An empty `
 
 ## Limits
 
-There is no styling for `picture` or for its sources. For a gallery see `rl-masonry` and `rl-bento` in [Stage](stage.md). `svg` is not resized by the base styles; give it a size of its own.
+There is no styling for `picture` or for its sources. For photos of different heights see `rl-masonry` in [Stage](stage.md), and for categories `rl-tiles` in [Patterns](patterns.md). `svg` is not resized by the base styles; give it a size of its own.
 
 ## Related
 

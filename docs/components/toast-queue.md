@@ -6,7 +6,7 @@ Example: [toast-queue.html](../examples/toast-queue.html).
 
 ## Anatomy
 
-Nothing is written in the page: the function makes the list.
+Nothing is written in the page: the function makes the list. It returns an object, not a function, and needs neither `init` nor `initApps`.
 
 ```js
 import { toastQueue } from '@disgmetidev/ristrel/behavior/apps';
@@ -48,6 +48,8 @@ Each text goes in a region with `role="status"`. The time stops while the pointe
 Tab reaches the buttons of the messages. Escape does nothing.
 
 ## Limitations
+
+While a modal dialog is open the rest of the page cannot be used, and the messages are part of it: their buttons do not answer. Say in the dialog what happens in it.
 
 A message with an action and a time can go before a slow reader uses it. Give it `ms: 0`.
 

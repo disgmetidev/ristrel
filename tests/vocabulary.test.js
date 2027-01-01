@@ -45,9 +45,11 @@ describe('the vocabulary', () => {
   });
 
   test('every address in the generated files is a file of the packed package at the current version', () => {
-    const packed = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { cwd: new URL('packages/ristrel/', root), encoding: 'utf8', shell: true }))[0].files.map((f) => f.path);
+    const files = (folder) => JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: new URL(`packages/${folder}/`, root), encoding: 'utf8', shell: true }))[0].files.map((f) => f.path);
+    const packed = files('ristrel');
+    const known = { '@disgmetidev/ristrel': { version: v.version, paths: packed }, '@disgmetidev/ristrel-icons': { version: JSON.parse(text('packages/ristrel-icons/package.json')).version, paths: files('ristrel-icons') } };
     assert.ok(packed.includes('llms.txt') && packed.includes('llms-full.txt'), 'the package ships the vocabulary files');
-    for (const [path, render] of OUTPUTS) assert.deepEqual(cdnProblems(render(), { '@disgmetidev/ristrel': { version: v.version, paths: packed } }), [], path);
+    for (const [path, render] of OUTPUTS) assert.deepEqual(cdnProblems(render(), known), [], path);
   });
 
   test('the generated files are the ones in the repository', () => {

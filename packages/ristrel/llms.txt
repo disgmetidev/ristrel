@@ -1,11 +1,11 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.11.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.12.0.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/dist/ristrel-all.min.css">
 ```
 
 ## A complete page
@@ -19,7 +19,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.11.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
     init(document);
   </script>
   -->
@@ -41,10 +41,16 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
 </html>
 ```
 
+## Icons
+
+420 outline icons are a package of their own, `npm install @disgmetidev/ristrel-icons` (0.3.0). From the CDN: `import { bagIcon, svg } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel-icons@0.3.0/dist/index.js'`.
+`element.innerHTML = svg(bagIcon, { size: 20 })` draws one. The export is the name in camel case with `Icon` at the end: `arrow-right` is `arrowRightIcon`. The names are in llms-full.txt.
+The sprite does not work from the CDN: a browser does not draw a `<use>` from another site.
+
 ## Read first
 
-- [Full vocabulary for AIs](https://disgmetidev.github.io/ristrel/llms-full.txt): every class, attribute, value, custom property and file, with the rules.
-- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 19 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
+- [Full vocabulary for AIs](https://disgmetidev.github.io/ristrel/llms-full.txt): markup to copy for a header, a hero, categories, a product card, a bag and messages, the common mistakes, the icons, and every class, attribute, value, custom property and file.
+- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 20 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
 - [Patterns](https://disgmetidev.github.io/ristrel/components/patterns.html): the header, hero, card, catalog, tiles, toolbar, split, features, footer and placeholder.
 - [Installation](https://disgmetidev.github.io/ristrel/docs/installation.html): the files of the package and how to load them.
 - [Layout guide](https://disgmetidev.github.io/ristrel/docs/layout-guide.html): which piece to use, the widths and breakpoints read from the CSS, and how to adapt a component to its container.
@@ -73,6 +79,7 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 - [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a landing page with features, pricing and questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
 - [One night at the lighthouse: scroll story recipe](https://disgmetidev.github.io/ristrel/recipes/scrollstory.html): A story read by scrolling: parallax, a pinned picture and a bar of reading progress. Look `editorial-mag`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/scrollstory.html
 - [Ledgerline: sign in and settings recipe](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form, a side menu, switches, a dropdown, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
+- [Fairly Cold: clothing shop recipe](https://disgmetidev.github.io/ristrel/recipes/shop.html): A clothing shop with a bag that works: categories with photos, a list with filters, search, order and saved pieces, quantities in a side panel, blocks of text of different sizes, a lookbook, a letter to sign up for. Look `kinetic`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/shop.html
 - [Northfold: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
 - [Low Tide, a case study: studio recipe](https://disgmetidev.github.io/ristrel/recipes/studio-case.html): A case study: a cover, the facts of the job, a pinned picture, a gallery and the next project. Look `brutalist`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/studio-case.html
 - [Corner Shop: studio recipe](https://disgmetidev.github.io/ristrel/recipes/studio.html): A design studio with its own identity: very large type over shapes, a cut band, projects in a bento, work read sideways, stacked cards. Look `brutalist`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/studio.html
@@ -115,7 +122,7 @@ Each is a whole page with no CSS of its own.
 
 - Link only the files in the table of files, and for a page load `ristrel-all.min.css`: it holds the core and every optional file, in layer order, in one request. A name that is not in the table is answered with 404, the browser ignores the link and the styles of that file are missing without any error on the page.
 - Do not write CSS for what a class here already does. Look for the class in the list before you write a rule. If you need custom CSS, put it in `@layer user` after the Ristrel files, keep it to a few lines and say what it is for. Do not reset margins or box sizing: the stylesheet does it in its own layer.
-- Set the look of the page with `data-rl-look` on `html`. Do not write colors, and do not set `color` or `background` on a Ristrel element.
+- Set the look of the page with `data-rl-look` on `html`. Do not write colors, and do not set `color` or `background` on a Ristrel element: a look changes its own colors between light and dark with `light-dark()`, and a fixed `#fff` or `rgb()` stays the same in both, so the text is lost in one of them. A color of your own is written for both modes, `light-dark(#fff4e0, #2a1c00)`.
 - Give each full-width section an `rl-band`: it keeps its own centered column. Use `rl-page` only for the content of a page that has no bands. Do not nest one in the other, it adds a second column.
 - Do not invent the address of a picture. Use an address the user gave you, a file that is in the project, or `rl-placeholder`. Every picture has an `alt`, or `role="img"` with an `aria-label` on a placeholder.
 - A child of `rl-stack` fills the line. Add `data-rl-justify="start"`, `center` or `end` to give it its own width on that side.

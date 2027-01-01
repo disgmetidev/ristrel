@@ -1,0 +1,9 @@
+<button class="rl-button" type="button" id="add">Add to bag</button>
+
+<script type="module">
+  import { toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@{{version}}/behavior/toastqueue.js';
+  const toasts = toastQueue();
+  document.getElementById('add').addEventListener('click', () => {
+    toasts.add('North hat is in your bag', { tone: 'ok', action: { label: 'Undo', run: () => toasts.add('Taken out again') } });
+  });
+</script>

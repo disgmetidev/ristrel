@@ -49,11 +49,11 @@ export function parse(html) {
     if (closing) {
       let up = node;
       while (up && up.tag !== lower) up = up.parent;
-      if (up) node = up.parent ?? up;
+      if (up) { for (let open = node; open !== up.parent && open; open = open.parent) open.end = match.index; node = up.parent ?? up; }
     } else {
       const attrs = {};
       for (const [, key, a, b, c] of rest.matchAll(/([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g)) attrs[key.toLowerCase()] = a ?? b ?? c ?? '';
-      const child = { tag: lower, attrs, children: [], line, parent: node, text: '' };
+      const child = { tag: lower, attrs, children: [], line, parent: node, text: '', start: tag.lastIndex, end: html.length };
       node.children.push(child);
       if (lower === 'style' || lower === 'script') {
         const end = html.toLowerCase().indexOf(`</${lower}`, tag.lastIndex);
@@ -62,7 +62,8 @@ export function parse(html) {
         tag.lastIndex = stop;
       } else if (!VOID.has(lower) && !whole.endsWith('/>')) node = child;
     }
-    line += lines(whole);
+    // From the tag to where the reading goes on: the text of a style or a script has lines too.
+    line += lines(html.slice(match.index, tag.lastIndex));
     last = tag.lastIndex;
   }
   return root;
@@ -93,6 +94,64 @@ export function closest(name, candidates, limit = 3) {
     if (d <= limit && (!best || d < best[0])) best = [d, candidate];
   }
   return best?.[1] ?? null;
+}
+
+// ---- the text of a title, line by line: a br ends a line, an entity is one character ----
+function textLines(html, node) {
+  return html.slice(node.start, node.end).replace(/<!--[\s\S]*?-->/g, '').split(/<br\b[^>]*>/i)
+    .map((line) => line.replace(/<[^>]*>/g, '').replace(/&(?:nbsp|#160|#xa0);/gi, ' ').replace(/&#?\w+;/g, 'x').replace(/\s+/g, ' ').trim());
+}
+
+// ---- the CSS of the page: enough to know which selector has which declaration ----
+// Comments and addresses become spaces of the same length, so the lines stay the same.
+const blank = (text) => text.replace(/[^\n]/g, ' ');
+export function cssRules(css) {
+  const text = css.replace(/\/\*[\s\S]*?\*\//g, blank).replace(/url\([^)]*\)/gi, blank);
+  const rules = [];
+  const open = [{ declarations: [] }];
+  let from = 0;
+  for (const { 0: mark, index } of text.matchAll(/[{};]/g)) {
+    const part = text.slice(from, index).trim();
+    if (mark === '{') {
+      const rule = { selector: part.replace(/\s+/g, ' '), line: text.slice(0, from + text.slice(from).search(/\S/)).split('\n').length - 1, declarations: [] };
+      rules.push(rule);
+      open.push(rule);
+    } else {
+      if (part.includes(':')) open.at(-1).declarations.push(part);
+      if (mark === '}' && open.length > 1) open.pop();
+    }
+    from = index + 1;
+  }
+  return rules.filter((rule) => !rule.selector.startsWith('@'));
+}
+// What a function such as light-dark() or var() returns is not a fixed color: the call is taken out, with the brackets inside it.
+function withoutCalls(value) {
+  let text = value;
+  for (let at; (at = text.search(/\b(?:light-dark|color-mix|var)\(/)) >= 0;) {
+    let end = text.indexOf('(', at) + 1;
+    for (let depth = 1; depth && end < text.length; end += 1) depth += text[end] === '(' ? 1 : text[end] === ')' ? -1 : 0;
+    text = `${text.slice(0, at)} ${text.slice(end)}`;
+  }
+  return text;
+}
+// The first color of these declarations that is the same in the light and in the dark.
+function fixedColor(declarations) {
+  const list = declarations.map((d) => [d.slice(0, d.indexOf(':')).trim().toLowerCase(), d.slice(d.indexOf(':') + 1)]).filter(([name]) => /^(?:color|background(?:-color|-image)?|--rl-[\w-]+)$/.test(name));
+  for (const [name, value] of list) {
+    const found = withoutCalls(value).match(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\([^)]*\)|\b(?:white|black)\b/i);
+    if (found && !list.some(([other, text]) => other === name && text.includes('light-dark('))) return found[0];
+  }
+  return null;
+}
+// The nodes the last part of a selector names. A part with no tag, class or id names nothing here.
+function named(selector, nodes) {
+  return selector.split(',').some((part) => {
+    const last = part.trim().split(/[\s>+~]+/).pop().replace(/:.*$/, '').replace(/\[[^\]]*\]/g, '');
+    const tag = last.match(/^[a-z][\w-]*/i)?.[0].toLowerCase();
+    const classes = [...last.matchAll(/\.([\w-]+)/g)].map((m) => m[1]);
+    const id = last.match(/#([\w-]+)/)?.[1];
+    return (tag || classes.length || id) && nodes.some((node) => (!tag || node.tag === tag) && (!id || node.attrs.id === id) && classes.every((name) => hasClass(node, name)));
+  });
 }
 
 // ---- the checks ----
@@ -152,10 +211,52 @@ export function checkHtml(html, vocabulary) {
     for (const name of ['data-rl-span', 'data-rl-start']) if (/[:]|^(?:[3-9]|1[0-2])\b/.test(node.attrs[name] ?? '') && node.parent?.attrs['data-rl-cols'] === undefined) add('warning', node.line, 'span-without-columns', `${name}="${node.attrs[name]}" does nothing: the parent is not a grid with data-rl-cols`);
     if (hasClass(node, 'rl-marquee') && !node.children.some((c) => hasClass(c, 'rl-marquee-pause'))) add('warning', node.line, 'marquee-without-pause', 'something that moves for more than five seconds needs a way to stop it: add a label.rl-marquee-pause with a checkbox');
     if (hasClass(node, 'rl-hscroll') && node.attrs.tabindex === undefined) add('warning', node.line, 'sideways-without-keyboard', 'rl-hscroll scrolls with the keyboard only when it can take the focus: add tabindex="0", role="region" and a name');
+    if (hasClass(node, 'rl-nav') && node.tag === 'nav' && node.children.some((c) => c.tag === 'a') && above.some((a) => hasClass(a, 'rl-header'))) add('warning', node.line, 'nav-without-list', 'the links of rl-nav in rl-header are direct children of the nav, so they are one under the other: put them in <ul class="rl-row"><li><a>');
+    if (hasClass(node, 'rl-mega') && node.attrs['data-rl-fit']) {
+      const fit = Number(node.attrs['data-rl-fit']);
+      const longest = Math.max(...textLines(html, node).map((line) => [...line].length));
+      if (longest > fit + 2) add('warning', node.line, 'mega-fit', `the longest line has ${longest} characters and data-rl-fit="${fit}" is for ${fit}, so the title is wider than its column: ${longest <= 16 ? `write data-rl-fit="${longest}", or break the line with <br>` : 'break it with <br> into lines of 16 characters or fewer, and write the length of the longest one'}`);
+    }
+    if (hasClass(node, 'rl-grid-data')) {
+      let table = false;
+      walkTree(node, (n) => { if (n.tag === 'table') table = true; });
+      if (node.tag === 'table') add('warning', node.line, 'grid-data-without-table', 'rl-grid-data goes on a div around the table and its region, not on the table');
+      else if (!table) add('warning', node.line, 'grid-data-without-table', 'rl-grid-data is for tables, use rl-grid + rl-card for products');
+    }
+    if (node.tag === 'img' && (node.attrs.width === undefined || node.attrs.height === undefined)) {
+      // These boxes have a shape or a height of their own, whatever the picture.
+      const holder = node.parent.tag === 'picture' ? node.parent.parent : node.parent;
+      if (!hasClass(node, 'rl-mask') && !['rl-ratio', 'rl-media', 'rl-mask'].some((name) => hasClass(holder, name))) add('note', node.line, 'image-size', 'a picture with no width and height moves what is under it when it arrives: write both, or put it in an rl-ratio');
+    }
     if (hasClass(node, 'rl-page') && above.some((a) => hasClass(a, 'rl-page'))) add('warning', node.line, 'page-in-page', 'rl-page inside rl-page: use rl-stack for the inner block');
     if (hasClass(node, 'rl-band') && above.some((a) => hasClass(a, 'rl-page'))) add('warning', node.line, 'band-in-page', 'rl-band inside rl-page stops at the column of the page and does not reach the edges of the window; put the bands outside rl-page');
     if (hasClass(node, 'rl-button') && node.parent && hasClass(node.parent, 'rl-stack') && node.attrs['data-rl-justify'] === undefined && node.attrs['data-rl-anchor'] === undefined && node.parent.attrs['data-rl-anchor'] === undefined && node.attrs.type !== 'submit' && !above.some((a) => a.tag === 'dialog') && !(node.parent.parent && hasClass(node.parent.parent, 'rl-split'))) add('note', node.line, 'stretched-button', 'a button that is a child of rl-stack fills the line; data-rl-justify="start" gives it its own width');
   });
+
+  // Fixed colors on a page with a look: the look changes the text in the dark, and a ground written as #fff stays.
+  const sheets = [];
+  const grounds = [];
+  let page = null;
+  let toggles = false;
+  let important = 0;
+  const count = (text) => { important += (text.match(/!\s*important/gi) ?? []).length; };
+  walkTree(tree, (node) => {
+    if (node.tag === 'html') page = node;
+    if (node.tag === 'style') { sheets.push(node); count(node.text.replace(/\/\*[\s\S]*?\*\//g, '')); }
+    if (node.attrs.style) count(node.attrs.style);
+    if (node.attrs['data-rl-theme-toggle'] !== undefined) toggles = true;
+    if (node.tag === 'body' || hasClass(node, 'rl-band') || hasClass(node, 'rl-card')) grounds.push(node);
+  });
+  const oneMode = ['light', 'dark'].includes(page?.attrs['data-rl-theme']) && !toggles;
+  if (page?.attrs['data-rl-look'] !== undefined && !oneMode) {
+    const warn = (line, where, color) => add('warning', line, 'fixed-colors', `${where} has the fixed color ${color} on a page with data-rl-look: in dark mode the look changes the text and this color stays, so the text may not be read. Remove it, or write both modes with light-dark()`);
+    for (const sheet of sheets) for (const rule of cssRules(sheet.text)) {
+      const color = named(rule.selector, grounds) && fixedColor(rule.declarations);
+      if (color) warn(sheet.line + rule.line, rule.selector, color);
+    }
+    for (const node of grounds) { const color = node.attrs.style && fixedColor(node.attrs.style.split(';').filter((d) => d.includes(':'))); if (color) warn(node.line, 'the style attribute', color); }
+  }
+  if (important) add('note', 1, 'important', `${important} ${important === 1 ? 'declaration' : 'declarations'} with !important: the layers of Ristrel let any rule of yours win without it`);
 
   // Navigation that disappears on a narrow window with nothing in its place.
   const styles = [];

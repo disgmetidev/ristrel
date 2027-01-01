@@ -33,7 +33,7 @@ Example: [overlay.html](../examples/overlay.html).
 - `data-rl-scrim="light"`: a light veil, with dark text.
 - `data-rl-scrim="bottom"`: a dark gradient that starts at about a third of the height and is as strong as `dark` at the bottom. Put the text at the bottom, which is where the layer sits by default.
 - `data-rl-scrim="side"`: from 64rem, as strong as `dark` over the first 55% from the start side and clear at the other; the content of the layer is held to 30rem so that it stays in the dark part. Narrower, the same as `dark`.
-- No attribute: no scrim. The text is yours to keep readable.
+- No attribute: no scrim. The text is yours to keep readable. An `rl-icon-button` has a ground of its own there, and an `rl-media` that is a cell of an `rl-bento` has a dark one under its text.
 - `data-rl-hint="fade"` on `rl-scroll-row`: the end of the row fades while there is more to scroll to. Where the engine has scroll timelines the fade goes away when the row reaches its end; elsewhere it stays. It is off while the row has focus, so the focus ring is whole.
 
 `rl-scroll-row` is a list that scrolls sideways. It needs `tabindex="0"` and a name, so that a keyboard can reach it. Without a hint, the last visible item is cut with no sign that there is more: add `data-rl-hint="fade"` or show part of the next item.

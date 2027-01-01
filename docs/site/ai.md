@@ -5,7 +5,7 @@ How to have an AI agent build a page with Ristrel and check what it wrote.
 ## What to give the agent
 
 - [`llms.txt`](../llms.txt) is a short file: what the library is, the rules and the links. It is at the root of the site and in the package.
-- [`llms-full.txt`](../llms-full.txt) lists every class, every attribute with its values, every custom property, every look and every file of the package, with the address of each. It is generated from the build, so it cannot name something that does not exist.
+- [`llms-full.txt`](../llms-full.txt) has markup to copy for a header, a hero, categories, a product card, a bag in a side panel and messages, the common mistakes and the icons. Then it lists every class, every attribute with its values, every custom property, every look and every file of the package, with the address of each. It is generated from the build, so it cannot name something that does not exist.
 - [`AGENTS.md`](https://github.com/disgmetidev/ristrel/blob/main/AGENTS.md), in the repository, holds the rules and the table of what to use for what for an agent that works inside a project.
 
 The rules are the same in the three files: link only the files of the table of files, load `ristrel-all.min.css`, set the look with `data-rl-look`, use `rl-page` and `rl-band` as the documentation says, and keep custom CSS to a few lines in `@layer user`.
@@ -16,7 +16,7 @@ The rules are the same in the three files: link only the files of the table of f
 npx @disgmetidev/ristrel check page.html
 ```
 
-The command reads one file and reports a link to a file that is not in the package, a class or an attribute that does not exist (with the closest name), a value that is not valid, a nesting that collapses, a navigation hidden on a narrow window with no menu, a picture from another site, and the lines of CSS of your own. It writes nothing, opens no connection and does not follow a link out of the folder of the file. The exit code is 1 when there is an error.
+The command reads one file and reports a link to a file that is not in the package, a class or an attribute that does not exist (with the closest name), a value that is not valid, a nesting that collapses, a navigation hidden on a narrow window with no menu, a picture from another site, and the lines of CSS of your own. It also warns about a header whose links have no list, a large title with more characters than its `data-rl-fit`, an `rl-grid-data` with no table, and fixed colors on a page with a look. It notes a picture with no `width` and `height`, and how many `!important` there are. It writes nothing, opens no connection and does not follow a link out of the folder of the file. The exit code is 1 when there is an error.
 
 ## Recipes
 

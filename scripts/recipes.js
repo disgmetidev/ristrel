@@ -9,6 +9,7 @@ export const RAW = 'https://raw.githubusercontent.com/disgmetidev/ristrel/main/d
 // Page you need -> the recipe to copy.
 export const KINDS = {
   'store.html': 'An online store: a photograph with text over it, categories, a catalog with filters, a bag in a side panel, a product with sizes',
+  'shop.html': 'A clothing shop with a bag that works: categories with photos, a list with filters, search, order and saved pieces, quantities in a side panel, blocks of text of different sizes, a lookbook, a letter to sign up for',
   'agency.html': 'A studio or agency: a hero beside a picture, projects of different sizes, a contact form',
   'saas.html': 'A software product: a landing page with features, pricing and questions',
   'blog.html': 'A blog or magazine: a featured article, a list, a reading column',

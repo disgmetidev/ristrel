@@ -1,5 +1,35 @@
 # Changelog
 
+## 0.12.0
+
+2026-12-31. `llms-full.txt` shows whole patterns to copy, and three parts of the stage accept the markup that people write. No class, attribute, event or export was renamed or removed.
+
+### Visual changes
+
+- Change: a direct child of `rl-bento` that is an `rl-media`, or that holds only one, is a photo that fills its cell, with its `rl-overlay` at the foot on a dark ground. It was a card with a framed picture and the text under it.
+- Change: an `rl-masonry` with one, two or three items has that many columns at most. The ones left over were empty.
+- Change: an `rl-icon-button` in the `rl-overlay` of an `rl-media` with no `data-rl-scrim` has the ground of a raised surface. It had none, and the icon was lost over some photos.
+- Fix: `rl-mega` with `data-rl-fit` in the `rl-overlay` of an `rl-hero` measures the column of the text. It measured the window and was cut in wide ones.
+- Fix: `rl-ratio rl-media` keeps the shape of `data-rl-ratio`. The photo gave the height, so the cards of a row were different and the button was out of the box.
+- Fix: the title of an `rl-tile` with an upright photo is inside the tile. It was below its edge, out of sight.
+
+### Added
+
+- New: `data-rl-cols` on `rl-masonry`, with the syntax of `rl-grid`: `data-rl-cols="1 sm:2 lg:3"`.
+- New: `rl-mask` on a link or a block that holds only the picture. It gives the same size and shape as on the picture.
+
+### Check
+
+- New: warnings for a header whose links have no list, an `rl-mega` with more characters than its `data-rl-fit`, an `rl-grid-data` with no table, and fixed colors on `body`, `rl-band` or `rl-card` of a page with a look.
+- New: notes for a picture with no `width` and `height`, and for the number of `!important`.
+- Fix: the line of a problem after a `style` or a `script` element was too low.
+
+### Documentation
+
+- New: `llms-full.txt` has "Patterns that work", "Common mistakes" and "Icons". Each fragment passes `ristrel check` with no warnings or the file is not written.
+- New: `llms.txt` says how to load `@disgmetidev/ristrel-icons`.
+- Fix: the description of `rl-toast-queue` said that it needs `initApps`. `toastQueue()` needs neither `init` nor `initApps`.
+
 ## 0.11.0
 
 2026-12-25. Studios and portfolios, motion that follows the scroll, and the parts of an application. No class, attribute, event or export was renamed or removed. Three things that were in the core or in a file already loaded look different; they are under Visual changes.

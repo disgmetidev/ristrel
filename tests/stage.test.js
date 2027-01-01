@@ -97,6 +97,119 @@ describe('stage', () => {
     const [a, b] = await page.locator('.rl-bento > li').evaluateAll((items) => items.slice(0, 2).map((el) => el.getBoundingClientRect().x));
     assert.ok(a < b);
   }));
+  test('very large type in a hero with a photo: the fit is for the column of the text, in every look and at every width', () => open('stage', async (page) => {
+    const looks = await page.evaluate(() => { const found = new Set(); for (const sheet of document.styleSheets) (function walk(rules) { for (const rule of rules) { if (rule.cssRules) walk(rule.cssRules); for (const m of (rule.selectorText ?? '').matchAll(/data-rl-look="([^"]+)"/g)) found.add(m[1]); } })(sheet.cssRules); return [...found]; });
+    await write(page, '<section class="rl-media rl-hero" data-rl-scrim="dark"><div class="rl-placeholder" role="img" aria-label="Placeholder for the cover"></div><div class="rl-overlay rl-stack"><h1 class="rl-mega" data-rl-fit="12">Dress louder<br>this winter</h1><p class="rl-lead">Six pieces.</p></div></section>');
+    for (const look of looks) for (const width of [360, 390, 768, 1280, 1600]) {
+      await page.setViewportSize({ width, height: 800 });
+      const { text, column, fitted } = await page.evaluate((name) => {
+        document.documentElement.dataset.rlLook = name;
+        // Firefox keeps the units of a container when a change of look alters only its padding. The hero is put again, as in a page that opens with that look.
+        const hero = document.querySelector('.rl-hero');
+        hero.replaceWith(hero.cloneNode(true));
+        const range = document.createRange();
+        range.selectNodeContents(document.querySelector('.rl-mega'));
+        const over = document.querySelector('.rl-overlay'), side = over.getBoundingClientRect(), css = getComputedStyle(over);
+        const type = getComputedStyle(document.querySelector('.rl-mega'));
+        return { text: range.getBoundingClientRect().width, column: side.width - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), fitted: parseFloat(type.fontSize) * 12 * parseFloat(type.getPropertyValue('--rl-mega-ratio') || 0.6) };
+      }, look);
+      assert.ok(text <= column + 1, `${look} ${width}: ${text} in ${column}`);
+      // The size of the type, and not the width of the text: the same face is not as wide in every engine.
+      assert.ok(Math.abs(fitted - column) <= 1, `${look} ${width}: the type is for ${fitted} and the column is ${column}`);
+    }
+  }));
+  // A white picture, upright, is the worst case: it is taller than its cell and light under the text.
+  const photo = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1200"><rect width="800" height="1200" fill="#fff"/></svg>');
+  const layer = '<div class="rl-overlay"><h3>Low Tide</h3><p>Headphones</p></div>';
+  const cells = {
+    'a list item': ['ul', `<li id="cell" class="rl-media" data-rl-cell="large"><img src="${photo}" alt="" width="800" height="1200">${layer}</li>`, '#cell'],
+    'a link': ['div', `<a id="cell" href="#x" class="rl-media" data-rl-cell="large"><img src="${photo}" alt="" width="800" height="1200">${layer}</a>`, '#cell'],
+    'a link in a list item': ['ul', `<li id="cell" data-rl-cell="large"><a href="#x" class="rl-media"><img src="${photo}" alt="" width="800" height="1200">${layer}</a></li>`, '#cell > a'],
+  };
+  for (const [name, [tag, cell, media]] of Object.entries(cells)) {
+    test(`bento, a photo as a cell (${name}): the picture fills the cell and does not make it taller, the text is at the foot on a dark ground, at every width`, () => open('stage', async (page) => {
+      const text = tag === 'ul' ? '<li data-rl-cell="small" id="text"><h3>Text</h3><p>Three</p></li>' : '<div data-rl-cell="small" id="text"><h3>Text</h3><p>Three</p></div>';
+      await write(page, `<h1>x</h1><section class="rl-band"><${tag} class="rl-bento">${cell}${text}</${tag}></section>`);
+      for (const width of [390, 768, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const [place, image, over, plain] = [await box(page, '#cell'), await box(page, '#cell img'), await box(page, '#cell .rl-overlay'), await box(page, '#text')];
+        for (const side of ['x', 'y', 'right', 'bottom']) assert.ok(Math.abs(place[side] - image[side]) < 1, `${width} ${side}: ${place[side]} ${image[side]}`);
+        // One row of 15rem, or two and the gap for a large cell. The picture alone would be 1.5 times as tall as wide.
+        assert.ok(Math.abs(place.height - (width === 1280 ? 496 : 240)) < 1, `${width}: ${place.height}`);
+        assert.ok(Math.abs(over.bottom - place.bottom) < 1 && over.y > place.y, `${width}: the text is at the foot`);
+        assert.ok(plain.height >= 240 && await page.locator('#text').evaluate((el) => parseFloat(getComputedStyle(el).paddingTop)) > 0, 'a cell of text keeps its padding');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} scrolls sideways`);
+      }
+      const [paint, ink] = await page.locator('#cell .rl-overlay').evaluate((el) => [getComputedStyle(el).backgroundImage, getComputedStyle(el).colorScheme]);
+      assert.match(paint, /gradient/);
+      assert.equal(ink, 'dark');
+      if (tag === 'div' || media !== '#cell') {
+        // The ring of the focus is outside the link: nothing around it may cut it.
+        await page.locator(media).focus();
+        assert.equal(await page.locator(media).evaluate((el) => (el.parentElement.matches('.rl-bento') ? 'visible' : getComputedStyle(el.parentElement).overflowX)), 'visible');
+      }
+    }));
+  }
+  test('bento, a photo as a cell: a white photo leaves the text at 4.5 to 1 or more in every look, light and dark, and the scrim of the author wins', () => open('stage', async (page) => {
+    await write(page, `<h1>x</h1><section class="rl-band"><ul class="rl-bento">${cells['a link in a list item'][1]}<li class="rl-media" id="own" data-rl-scrim="light"><img src="${photo}" alt="" width="800" height="1200">${layer}</li></ul></section>`);
+    assert.equal(await page.locator('#own .rl-overlay').evaluate((el) => getComputedStyle(el).backgroundImage), 'none');
+    const looks = await page.evaluate(() => { const found = new Set(); for (const sheet of document.styleSheets) (function walk(rules) { for (const rule of rules) { if (rule.cssRules) walk(rule.cssRules); for (const m of (rule.selectorText ?? '').matchAll(/data-rl-look="([^"]+)"/g)) found.add(m[1]); } })(sheet.cssRules); return [...found]; });
+    assert.ok(looks.length >= 13, `${looks.length} looks`);
+    for (const look of looks) for (const theme of ['light', 'dark']) {
+      const ratio = await page.evaluate(([l, t]) => {
+        Object.assign(document.documentElement.dataset, { rlLook: l, rlTheme: t });
+        const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+        // The lightest ground of the text: the white of the photo under the scrim.
+        const strength = 0.65, ground = Math.round(255 * (1 - strength));
+        const light = (rgb) => { const [r, g, b] = rgb.map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        return Math.min(...[...document.querySelectorAll('#cell h3, #cell p')].map((el) => { canvas.fillStyle = getComputedStyle(el).color; canvas.fillRect(0, 0, 1, 1); return (light([...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3)) + 0.05) / (light([ground, ground, ground]) + 0.05); }));
+      }, [look, theme]);
+      assert.ok(ratio >= 4.5, `${look} ${theme}: ${ratio.toFixed(2)}`);
+    }
+  }));
+  test('bento, a photo as a cell: data-rl-hover="zoom" makes the picture larger inside the cell, and not with reduced motion', async () => {
+    for (const [reducedMotion, moves] of [['no-preference', true], ['reduce', false]]) await open('stage', async (page) => {
+      await write(page, `<h1>x</h1><section class="rl-band"><ul class="rl-bento"><li class="rl-media" id="cell" data-rl-hover="zoom"><img src="${photo}" alt="" width="800" height="1200">${layer}</li></ul></section>`);
+      const before = await box(page, '#cell img');
+      await page.hover('#cell');
+      await page.waitForTimeout(400);
+      assert.equal((await box(page, '#cell img')).width > before.width + 1, moves, reducedMotion);
+      assert.equal(await page.locator('#cell').evaluate((el) => getComputedStyle(el).overflowX), 'hidden');
+    }, { reducedMotion });
+  });
+  test('mask: a block with a picture in it is the same as the mask on the picture, in every shape', () => open('stage', async (page) => {
+    const shapes = ['circle', 'arch', 'pill', 'blob', 'ring'];
+    await write(page, `<h1>x</h1><section class="rl-band"><div class="rl-grid" data-rl-cols="2">${shapes.map((s) => `<img class="rl-mask" data-rl-mask="${s}" src="${photo}" alt="" width="800" height="1200"><div class="rl-mask" data-rl-mask="${s}"><img src="${photo}" alt="" width="800" height="1200"></div>`).join('')}<div class="rl-mask" id="picture"><picture><source srcset="${photo}"><img src="${photo}" alt="" width="800" height="1200"></picture></div></div></section>`);
+    for (const width of [390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const pairs = await page.evaluate(() => [...document.querySelectorAll('div.rl-mask')].map((el) => { const place = (e) => { const { width: w, height: h } = e.getBoundingClientRect(); return [w, h]; }; const alone = el.previousElementSibling; return { shape: el.dataset.rlMask, block: place(el), inside: place(el.querySelector('img')), alone: el.id ? place(el) : place(alone), fit: getComputedStyle(el.querySelector('img')).objectFit, cut: el.id || getComputedStyle(el).clipPath === getComputedStyle(alone).clipPath }; }));
+      assert.equal(pairs.length, 6);
+      for (const { shape, block, inside, alone, fit, cut } of pairs) {
+        for (const i of [0, 1]) { assert.ok(Math.abs(block[i] - alone[i]) < 1, `${width} ${shape}: ${block} ${alone}`); assert.ok(Math.abs(block[i] - inside[i]) < 1, `${width} ${shape}: ${block} ${inside}`); }
+        assert.equal(fit, 'cover');
+        assert.ok(cut, shape);
+      }
+    }
+  }));
+  // The columns that hold something, read from the left side of each item.
+  const used = (page) => page.locator('.rl-masonry').evaluate((el) => ({ columns: new Set([...el.children].map((c) => Math.round(c.getBoundingClientRect().left))).size, right: Math.round(Math.max(...[...el.children].map((c) => c.getBoundingClientRect().right))), edge: Math.round(el.getBoundingClientRect().right) }));
+  const tiles = (heights) => heights.map((h) => `<li><div class="rl-ratio" data-rl-ratio="${h}"><div class="rl-placeholder" role="img" aria-label="Placeholder"></div></div></li>`).join('');
+  test('masonry takes data-rl-cols as a grid does', () => open('stage', async (page) => {
+    await write(page, `<h1>x</h1><section class="rl-band"><ul class="rl-masonry" data-rl-cols="1 sm:2 lg:3">${tiles(['3x4', '3x2', '1x1', '4x5', '2x1', '5x4', '3x4'])}</ul></section>`);
+    for (const [width, columns] of [[390, 1], [768, 2], [1280, 3]]) {
+      await page.setViewportSize({ width, height: 800 });
+      assert.equal((await used(page)).columns, columns, `${width}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}`);
+    }
+  }));
+  test('masonry with few items leaves no column empty: 1, 2 and 3 items reach the end of the line', () => open('stage', async (page) => {
+    for (const heights of [['3x4'], ['3x4', '1x1'], ['3x4', '1x1', '4x5']]) for (const cols of ['', ' data-rl-cols="4"']) {
+      await write(page, `<h1>x</h1><section class="rl-band"><ul class="rl-masonry"${cols}>${tiles(heights)}</ul></section>`);
+      const { columns, right, edge } = await used(page);
+      assert.equal(columns, heights.length, `${heights}${cols}`);
+      assert.ok(Math.abs(right - edge) <= 1, `${heights}${cols}: ${right} of ${edge}`);
+    }
+  }));
   test('forced colors: text with only an outline is filled', { skip: engine !== 'chromium' && 'only Chromium emulates forced colors with the paint' }, () => open('stage', async (page) => {
     assert.notEqual(await page.locator('.rl-outline-text').evaluate((el) => getComputedStyle(el).webkitTextFillColor), 'rgba(0, 0, 0, 0)');
   }, { forcedColors: 'active' }));

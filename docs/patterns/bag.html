@@ -1,0 +1,14 @@
+<button class="rl-button" type="button" command="show-modal" commandfor="bag"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.93 8H18.07a1 1 0 0 1 1 .92l.68 8.85a3 3 0 0 1-2.99 3.23H7.24a3 3 0 0 1-2.99-3.23l.68-8.85a1 1 0 0 1 1-.92zM8 11.5V7a3.99 3.99 0 0 1 8 0v4.5"/></svg> Bag</button>
+
+<dialog class="rl-dialog" id="bag" data-rl-side="end" aria-labelledby="bag-title">
+  <div class="rl-stack">
+    <div class="rl-dialog-head"><h2 id="bag-title">Your bag</h2><button class="rl-close" type="button" command="close" commandfor="bag" aria-label="Close the bag"></button></div>
+    <div class="rl-item">
+      <img src="photos/hat.jpg" width="800" height="1000" alt="A knitted hat with a white stripe">
+      <div class="rl-stack rl-gap-1"><strong>North hat</strong><span class="rl-muted">One piece</span><span>$38</span></div>
+    </div>
+    <hr class="rl-rule">
+    <div class="rl-row" data-rl-justify="between"><span>Total</span><strong>$38</strong></div>
+    <button class="rl-button" data-rl-emphasis="solid" type="button">Go to checkout</button>
+  </div>
+</dialog>

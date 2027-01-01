@@ -83,6 +83,52 @@ describe('what it reports', () => {
   });
 });
 
+// One file that is right and one that is wrong for each of these, read by the command as a person runs it.
+describe('the mistakes that pages written from llms-full.txt had', () => {
+  const dir = new URL('./check-cases/', import.meta.url);
+  const read = (name) => {
+    const run = spawnSync(process.execPath, [CLI, 'check', new URL(`${name}.html`, dir).pathname.replace(/^\/([A-Za-z]:)/, '$1'), '--json'], { encoding: 'utf8' });
+    assert.equal(run.status, 0, `${name}: a warning or a note does not stop a script. ${run.stderr}`);
+    return JSON.parse(run.stdout).problems;
+  };
+  const expected = {
+    'nav-without-list': [['warning', 12, /ul class="rl-row"/]],
+    'mega-fit': [['warning', 11, /20 characters.*data-rl-fit="10".*<br>/], ['warning', 12, /26 characters.*data-rl-fit="16".*<br>/]],
+    'grid-data-without-table': [['warning', 12, /rl-grid-data is for tables, use rl-grid \+ rl-card for products/], ['warning', 13, /on a div around the table/]],
+    'fixed-colors': [['warning', 9, /^body .*#ffffff.*dark.*light-dark\(\)/], ['warning', 11, /^\.promo .*#111/], ['warning', 18, /^the style attribute .*rgb\(255, 255, 255\)/], ['note', 1, /^2 declarations with !important/]],
+    'image-size': [['note', 12, /width and height/], ['note', 13, /width and height/]],
+  };
+  const counts = { 'fixed-colors': ['fixed-colors', 'important'] };
+  for (const [name, lines] of Object.entries(expected)) {
+    test(`${name}: the good file has no problem at all`, () => assert.deepEqual(read(`${name}.good`), []));
+    test(`${name}: the bad file has each one, with its line`, () => {
+      const problems = read(`${name}.bad`);
+      const rest = problems.filter((p) => !(counts[name] ?? [name]).includes(p.code));
+      assert.deepEqual(rest, []);
+      assert.equal(problems.length, lines.length, JSON.stringify(problems, null, 1));
+      for (const [level, line, message] of lines) assert.ok(problems.some((p) => p.level === level && p.line === line && message.test(p.message)), `${level} at ${line} ${message}\n${JSON.stringify(problems, null, 1)}`);
+    });
+  }
+  test('every file of the folder is a case of the list', () => assert.deepEqual(readdirSync(dir).sort(), Object.keys(expected).flatMap((name) => [`${name}.bad.html`, `${name}.good.html`]).sort()));
+  test('a fit a little short is not reported: the count is an approximation of the width', () => {
+    assert.ok(!codes(page('<h1 class="rl-mega" data-rl-fit="10">Dress louder</h1>')).includes('mega-fit'));
+    assert.match(checkHtml(page('<h1 class="rl-mega" data-rl-fit="9">Dress louder</h1>'), v).problems.find((p) => p.code === 'mega-fit').message, /data-rl-fit="12"/);
+  });
+  test('a line after a style or a script keeps its number, and a title with no closing tag ends with its parent', () => {
+    const html = page('<main>\n<p class="rl-nope">x</p>\n</main>', '<style>\n.a { margin: 0; }\n</style>\n<script>\nlet x;\n</script>');
+    const line = html.split('\n').findIndex((text) => text.includes('rl-nope')) + 1;
+    assert.equal(checkHtml(html, v).problems.find((p) => p.message.includes('rl-nope')).line, line);
+    assert.ok(!codes(page('<div><p class="rl-mega" data-rl-fit="5">Seven</div><p>A line of text that is long</p>')).includes('mega-fit'));
+  });
+  test('a page with one fixed mode, or with no look, may write its colors', () => {
+    const own = '<style>body { color: #111; }</style>';
+    const at = (attributes) => codes(page('<h1>x</h1>', own).replace('<html', `<html ${attributes}`)).includes('fixed-colors');
+    assert.equal(at('data-rl-look="mono"'), true);
+    assert.equal(at('data-rl-look="mono" data-rl-theme="light"'), false);
+    assert.equal(at(''), false);
+  });
+});
+
 describe('what it does not do', () => {
   const work = mkdtempSync(join(tmpdir(), 'rl-check-'));
   const run = (...args) => spawnSync(process.execPath, [CLI, 'check', ...args], { encoding: 'utf8', cwd: work });

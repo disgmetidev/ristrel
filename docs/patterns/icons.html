@@ -1,0 +1,8 @@
+<button class="rl-button rl-icon-button" type="button" aria-label="Save" data-icon="heart"></button>
+<a class="rl-button" href="#bag"><span data-icon="bag"></span> Bag</a>
+
+<script type="module">
+  import { bagIcon, heartIcon, svg } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel-icons@{{icons}}/dist/index.js';
+  const icons = { bag: bagIcon, heart: heartIcon };
+  for (const place of document.querySelectorAll('[data-icon]')) place.innerHTML = svg(icons[place.dataset.icon], { size: 20 });
+</script>

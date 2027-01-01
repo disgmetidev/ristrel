@@ -67,6 +67,50 @@ test('a catalog shows two columns on a phone, with a picture no taller than 300p
   }
 });
 
+test('a picture with a control over it keeps the shape of its ratio: the photos of a row are as tall as each other and the control is inside, at six widths', async () => {
+  const photo = (w, h) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"/>`)}`;
+  const cards = [[800, 1200], [800, 1000], [1440, 960], [600, 600]].map(([w, h]) => `<li class="rl-card"><div class="rl-ratio rl-media" data-rl-ratio="4x5"><img src="${photo(w, h)}" width="${w}" height="${h}" alt=""><div class="rl-overlay"><button class="rl-button rl-icon-button" type="button" aria-label="Save">+</button></div></div><div class="rl-stack"><h3>Name</h3></div></li>`).join('');
+  const { page, close } = await open(`<section class="rl-band"><ul class="rl-catalog">${cards}</ul></section>`, 1280);
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 800 });
+    const boxes = await page.evaluate(() => [...document.querySelectorAll('.rl-media')].map((el) => { const place = (e) => e.getBoundingClientRect(); const [box, image, button] = [place(el), place(el.querySelector('img')), place(el.querySelector('button'))]; return { ratio: box.width / box.height, image: Math.abs(image.height - box.height), inside: button.bottom <= box.bottom && button.top >= box.top }; }));
+    for (const { ratio, image, inside } of boxes) {
+      assert.ok(Math.abs(ratio - 0.8) < 0.01, `${width}: ${ratio}`);
+      assert.ok(image < 1, `${width}: the picture is ${image} px off`);
+      assert.ok(inside, `${width}: the control is outside`);
+    }
+  }
+  await close();
+});
+
+test('the title of a tile is inside it with an upright photo and with a wide one, at six widths', async () => {
+  const photo = (w, h) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"/>`)}`;
+  const { page, close } = await open(`<section class="rl-band"><ul class="rl-tiles" tabindex="0" aria-label="Kinds">${[[800, 1200], [800, 1000], [1440, 960], [600, 600]].map(([w, h]) => `<li><a class="rl-media rl-tile" href="#x"><img src="${photo(w, h)}" width="${w}" height="${h}" alt=""><span class="rl-overlay">Wind</span></a></li>`).join('')}</ul></section>`, 1280);
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 800 });
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('.rl-tile')].map((el) => Math.round(Math.abs(el.querySelector('.rl-overlay').getBoundingClientRect().bottom - el.getBoundingClientRect().bottom)))), [0, 0, 0, 0], `${width}`);
+  }
+  await close();
+});
+
+test('an icon button over a photo has a ground of its own, and its icon reads at 3:1 or more on it, pressed or not, in every look', async () => {
+  const { loadThemes } = await import('../scripts/themes.js');
+  const button = (pressed) => `<button class="rl-button rl-icon-button" type="button" aria-label="Save" aria-pressed="${pressed}"><svg class="rl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12H19"/></svg></button>`;
+  const { page, close } = await open(`<ul class="rl-catalog"><li class="rl-card"><div class="rl-ratio rl-media" data-rl-ratio="4x5"><div class="rl-placeholder" aria-hidden="true"></div><div class="rl-overlay rl-row">${button(false)}${button(true)}</div></div></li></ul>`, 1280, { reducedMotion: 'reduce' });
+  for (const look of Object.keys(loadThemes())) for (const theme of ['light', 'dark']) {
+    const result = await page.evaluate(async ([l, t]) => {
+      Object.assign(document.documentElement.dataset, { rlLook: l, rlTheme: t });
+      await Promise.all(document.getAnimations().map((a) => a.finished));
+      const canvas = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      const read = (color) => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = color; canvas.fillRect(0, 0, 1, 1); return [...canvas.getImageData(0, 0, 1, 1).data]; };
+      const light = (rgb) => { const [r, g, b] = rgb.map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      return [...document.querySelectorAll('.rl-icon-button')].map((el) => { const css = getComputedStyle(el), ground = read(css.backgroundColor), ink = read(css.color); const [a, b] = [light(ground), light(ink)].sort((x, y) => y - x); return { opaque: ground[3] === 255, ratio: (a + 0.05) / (b + 0.05) }; });
+    }, [look, theme]);
+    for (const { opaque, ratio } of result) { assert.ok(opaque, `${look} ${theme}: the ground lets the photo through`); assert.ok(ratio >= 3, `${look} ${theme}: ${ratio.toFixed(2)}`); }
+  }
+  await close();
+});
+
 test('the price and the button of a card line up across a row, with or without a rating', async () => {
   const { page, close } = await open(catalog(4), 1280);
   const r = await page.evaluate(() => [...document.querySelectorAll('.rl-catalog > li')].map((li) => ({ price: Math.round(li.querySelector('strong').getBoundingClientRect().top), button: Math.round(li.querySelector('button').getBoundingClientRect().bottom) })));

@@ -27,8 +27,8 @@ after(async () => {
   server.close();
 });
 
-test('there are eighteen recipes; the studio has a second page, its case study', () => {
-  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'booking-admin.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'inbox.html', 'kinetic.html', 'news.html', 'restaurant.html', 'saas.html', 'scrollstory.html', 'settings.html', 'store.html', 'studio-case.html', 'studio.html', 'taskboard.html']);
+test('there are nineteen recipes; the studio has a second page, its case study', () => {
+  assert.deepEqual([...recipes].sort(), ['agency.html', 'blog.html', 'booking-admin.html', 'conference.html', 'cooking.html', 'courses.html', 'dashboard.html', 'hosting.html', 'inbox.html', 'kinetic.html', 'news.html', 'restaurant.html', 'saas.html', 'scrollstory.html', 'settings.html', 'shop.html', 'store.html', 'studio-case.html', 'studio.html', 'taskboard.html']);
 });
 
 // The animations that end: a marquee has no end, and an entry that follows the scroll ends when the page is there.
@@ -295,6 +295,71 @@ test('the store: filters and search hide and show cards, and a bag button raises
   await close();
 });
 
+test('the shop: at 390, 768 and 1280 the header is one line, its menu opens and no category is alone in a row', async () => {
+  for (const width of [390, 768, 1280]) {
+    const { page, close } = await open('shop.html', { viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+    const middles = await page.$$eval('.rl-header > :not(nav), .rl-header > nav:not([popover]:popover-open) a', (all) => all.filter((el) => el.checkVisibility() && el.getBoundingClientRect().height).map((el) => { const box = el.getBoundingClientRect(); return Math.round(box.top + box.height / 2); }));
+    assert.ok(Math.max(...middles) - Math.min(...middles) <= 2, `${width}: ${middles}`);
+    const rows = await page.$$eval('.rl-tiles > li', (all) => all.map((el) => Math.round(el.getBoundingClientRect().top)));
+    assert.equal(new Set(rows).size, 1, `${width}: ${rows}`);
+    if (width < 1280) {
+      await page.click('.rl-menu-button');
+      assert.equal(await page.locator('.rl-header nav a').first().isVisible(), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.rl-header nav a').first().isVisible(), false);
+    }
+    await close();
+  }
+});
+
+test('the shop: weather, words, order and saved pieces change the list, and the bag counts, adds and removes with the keyboard', async () => {
+  const { page, close } = await open('shop.html', { reducedMotion: 'reduce' });
+  const names = () => page.$$eval('#list > li:not([hidden]) h3', (all) => all.map((el) => el.textContent));
+  const pill = (name) => page.click(`#kinds .rl-pill:text-is("${name}")`);
+  assert.equal((await names()).length, 7);
+  await pill('Snow');
+  assert.deepEqual(await names(), ['Minus Ten down jacket', 'First Snow parka', 'Long Frost puffer']);
+  assert.equal(await page.textContent('#shown'), '3 pieces');
+  await page.selectOption('#order', 'low');
+  assert.deepEqual(await names(), ['Minus Ten down jacket', 'Long Frost puffer', 'First Snow parka']);
+  await page.fill('#search', 'zzz');
+  assert.equal(await page.locator('#nothing').isVisible(), true);
+  await page.click('#clear');
+  assert.equal((await names()).length, 7);
+  await page.selectOption('#order', 'new');
+  // A category with a photo is a link to the list, already filtered.
+  await page.click('.rl-tile[data-show="Rain"]');
+  assert.deepEqual(await names(), ['All Day shell']);
+  await pill('All');
+  const card = (name) => page.locator('#list > li', { hasText: name });
+  await card('North hat').locator('[data-save]').click();
+  assert.equal(await card('North hat').locator('[data-save]').getAttribute('aria-pressed'), 'true');
+  await pill('Saved');
+  assert.deepEqual(await names(), ['North hat']);
+  await pill('All');
+  // The message has the way to the bag, and nothing says that this is a simulation until the checkout.
+  for (const name of ['North hat', 'North hat', 'Ridge coat']) await card(name).locator('[data-add]').click();
+  assert.equal(await page.textContent('#bag-count'), '3');
+  await page.locator('.rl-toast-queue button:text-is("Open the bag")').first().click();
+  assert.equal(await page.locator('#bag').evaluate((el) => el.matches(':modal')), true);
+  assert.equal(await page.textContent('#bag-total'), '$356');
+  const more = page.getByRole('button', { name: 'One more: North hat' });
+  await more.focus();
+  await page.keyboard.press('Enter');
+  assert.equal(await page.textContent('#bag-total'), '$394');
+  assert.equal(await more.evaluate((el) => el === document.activeElement), true, 'the focus stays on the button');
+  await page.getByRole('button', { name: 'Remove: North hat' }).press('Enter');
+  assert.equal(await page.textContent('#bag-total'), '$280');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'bag-close', 'the button is gone: the focus goes to the first control of the bag');
+  await page.getByRole('button', { name: 'One less: Ridge coat' }).press('Enter');
+  assert.equal(await page.locator('#bag-empty').isVisible(), true);
+  assert.equal(await page.locator('#bag-foot').isVisible(), false);
+  assert.equal(await page.textContent('#bag-count'), '0');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#bag').isVisible(), false);
+  await close();
+});
+
 test('the SaaS page switches its prices, the hosting page prices a slider, the cooking page scales its quantities, the dashboard filters its alerts', async () => {
   let { page, close } = await open('saas.html');
   await page.click('.rl-pill:has-text("Yearly")');
@@ -336,6 +401,13 @@ test('the figures that move by themselves are only touched while the window show
   assert.ok(seen.size > 1, 'the figure changed at least once in 13 seconds');
   assert.equal(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length), 0, 'no animation is left running');
   await close();
+});
+
+test('no recipe has the same id twice: a button would open the first one', () => {
+  for (const file of recipes) {
+    const ids = [...read(file).matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [], file);
+  }
 });
 
 test('every recipe has one h1, a language and a description of each picture and placeholder', () => {

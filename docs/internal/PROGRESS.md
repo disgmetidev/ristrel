@@ -1,3 +1,44 @@
+# Progress: Ristrel 0.12.0, Part 17 (pages written by an AI)
+
+State: written, built and tested in the work tree. Nothing committed, pushed or published. The commands are in PUBLISHING.md.
+To resume: "Lee la Parte 17 en docs/internal/PROGRESS.md y PUBLISHING.md; la 0.12.0 esta terminada y falta publicar".
+
+### Decisions
+
+- D220. Version 0.12.0, not 0.11.1. The work adds an attribute to `rl-masonry` and new behavior to `rl-mask` and `rl-bento`, and new checks. By D67 that is a minor release while the major is 0. The extension goes with it, because a test asks for one version everywhere. The icons do not change: 0.3.0.
+- D221. The patterns of `llms-full.txt` are files, `docs/patterns/*.html`. `scripts/llms.js` checks each one with `checkHtml` and throws on an error or a warning, so a wrong fragment stops the build. Notes do not stop it. The fragments are apart from `docs/anatomy`, whose list is fixed by its own test and shows only how parts nest.
+- D222. The request said that `toastQueue` needs `initApps`. The code says that it does not. The mistake was ours: the description of `rl-toast-queue` in `vocabulary.json` said so. The description is corrected and the pattern says that it needs neither.
+- D223. The cap of `ristrel-stage.min.css` goes from 3,560 to 3,800 B gzip. The file is 3,675 B: the photo cell of the bento, the mask on a block, the columns of masonry and the measure of the large title in a hero.
+- D224. The photo cell of a bento is chosen by its markup (`rl-media` as the child or as the only child of it), with no new attribute. The pages of the repository were compared with the published 0.11.0, box by box, and none changes. Without a `data-rl-scrim` the text has a dark ground of its own; with one, the one of the author is used.
+- D225. Masonry counts one, two and three items in CSS, and not more. A photo is not split between columns, so photos of the same height leave a column empty with four in three columns, and with five, six or nine in four. A rule for five and six was tried and taken out: it changed three pages of the site that were right. The way out is `data-rl-cols`, and it is written in the documentation.
+- D226. The number of `data-rl-cols` is read from any element, not only from `rl-grid`. It only sets `--_cols`, which `rl-grid` and `rl-masonry` use.
+- D227. Five corrections that the shop needed and the request did not name: the measure of `rl-mega` in a hero, `rl-ratio rl-media` with the shape of the ratio, the title of an `rl-tile` with an upright photo, the ground of an icon button over a photo, and the line numbers of `ristrel check` after a `style` or a `script`. Each has a test that failed before.
+- D228. The check of fixed colors is silent with no look, and with one `data-rl-theme` on `html` and no button to change it: there the page has one mode and a fixed color is not lost.
+- D229. `shop.html` is the reference. It uses `kinetic`, as `kinetic.html` does: the recipes no longer have one look each since there are more recipes than looks. It has its own script for the bag, with `toastQueue`, because `simulation.js` has a counter and not a list of quantities.
+- D230. The test with a model is `docs/internal/ai-smoke.md`. The request named two places; this one is out of the package and next to the other internal notes. It is done by hand and has no results. The prompt was written from the description of the first test, whose exact words were not in the repository.
+
+### Results
+
+- `npm test`, last run on the final tree: 1,349 tests, 1,348 pass, 0 fail, 1 skipped. The package installed from its tarball: pass.
+- Browser tests of the package (11 files, 658 tests) in Firefox 162.0.1, WebKit 27.2, Firefox 132.0 and WebKit 18.2: 0 fail in the four; 623, 621, 621 and 619 pass and the rest are skipped.
+- The first run of the new tests in Firefox and WebKit had failures of the tests and not of the CSS: a face that is narrower in Firefox, `-0` against `0`, and no `OffscreenCanvas` in WebKit.
+- Pages of the repository against the published 0.11.0: 252 pages by width, 18,097 elements, box and colors of each, 0 differences.
+- `shop.html`: `ristrel check` 0 errors, 0 warnings, 0 notes, 0 lines of CSS. At 390, 768 and 1280 px, light and dark: axe 0, no error in the console, no sideways scroll, no broken picture.
+- Sizes in bytes, and with gzip level 9. `llms-full.txt` 117,163 (29,888) to 139,002 (36,984). `llms.txt` 12,872 (4,077) to 14,149 (4,547). `ristrel-stage.min.css` 13,919 (3,384) to 15,147 (3,675). `ristrel-columns.min.css` 6,972 (928) to 6,763 (946). `ristrel-patterns.min.css` 12,111 (3,114) to 12,353 (3,194). `ristrel-all.min.css` 153,831 (28,046) to 155,092 (28,381). The core does not change.
+
+### NOT verified
+
+- That a model writes a right page with this file. It is the test of `ai-smoke.md`, by hand.
+- The addresses of 0.12.0 on the CDN: they exist after publishing.
+- The pages of the site in Firefox and WebKit: this time only the tests of the package ran there.
+- Screen readers and a real phone.
+
+### Known and not changed
+
+- A hero is as tall as its photo at the width of the window. An upright photo gives a hero taller than the screen. It is written in the documentation; changing it would change published pages.
+- `data-rl-fit` measures the band, the page or the text of a hero, not a column of `rl-grid` or `rl-split`.
+- The field of a newsletter on an accent band is not readable. The correction is in `git stash`, "Ristrel 0.11.1 en pausa", and is not part of this version.
+
 ## After Part 16: the example of the login page, 2026-12-28
 
 - D217. `web/gallery/login-looks.html`: a login page on two bands, in the 14 looks. It is the 62nd example made for the site, 78 in the list, 2 in Looks. The options of its list are compared by a test with the values in `ristrel-themes.css`.

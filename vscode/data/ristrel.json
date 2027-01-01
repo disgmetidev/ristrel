@@ -1,5 +1,5 @@
 {
- "ristrel": "0.11.0",
+ "ristrel": "0.12.0",
  "site": "https://disgmetidev.github.io/ristrel/",
  "classes": [
   {
@@ -47,9 +47,9 @@
   {
    "name": "rl-bento",
    "kind": "component",
-   "text": "The other blocks of the file need no stage: `rl-mega`, `rl-mask`, `rl-bento`, `rl-masonry`, `rl-stack-cards` and `rl-hscroll`.",
-   "title": "Stage",
-   "page": "components/stage.html"
+   "text": "An `rl-icon-button` has a ground of its own there, and an `rl-media` that is a cell of an `rl-bento` has a dark one under its text.",
+   "title": "Overlay",
+   "page": "components/overlay.html"
   },
   {
    "name": "rl-brand",

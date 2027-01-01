@@ -43,6 +43,11 @@
   .rl-card { --rl-scroll-cover: var(--rl-card-bg, var(--rl-raised)); display: flex; flex-direction: column; min-inline-size: 0; overflow: hidden; color: var(--rl-ink); background: var(--rl-card-bg, var(--rl-raised)); border: var(--rl-edge-thin) solid var(--rl-card-border, var(--rl-line)); border-radius: var(--rl-card-radius, var(--rl-radius-card)); box-shadow: var(--rl-card-shadow, var(--rl-shadow-2)); transition: transform var(--rl-duration-state) var(--rl-ease-state), box-shadow var(--rl-duration-state) var(--rl-ease-state); }
   .rl-card > .rl-ratio { position: relative; background: var(--rl-plane); }
   .rl-card > .rl-ratio > .rl-badge { position: absolute; inset-block-start: var(--rl-space-3); inset-inline-start: var(--rl-space-3); }
+  /* A picture with a layer over it, in a box with a shape: the shape gives the height, not the photo. */
+  .rl-media:is(.rl-ratio, .rl-tile) { grid-template-rows: minmax(0, 1fr); }
+  .rl-media.rl-ratio { min-block-size: 0; }
+  /* A photo has light and dark parts: an icon button on it brings its own ground. */
+  .rl-media:not([data-rl-scrim]) > .rl-overlay .rl-icon-button:not([data-rl-emphasis], [aria-pressed="true"], :hover) { background: var(--rl-raised); }
   .rl-card > .rl-stack { flex: 1; padding: var(--rl-card-padding, var(--_pad)); }
   .rl-card { --_pad: var(--rl-space-4); }
   /* A card with no picture and no stack holds its content itself. */

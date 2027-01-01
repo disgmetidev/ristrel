@@ -99,7 +99,7 @@ ${filters(all.map((e) => e.kind).sort(), 'Kind')}
 export const examplesContents = () => examples().map((e) => ({ id: e.name, text: e.title, keywords: [e.kind, ...new Set((e.html.match(/\b(?:data-)?rl-[a-z][a-z-]*/g) ?? []))].join(' ') }));
 
 export function recipesBody() {
-  const group = (r) => r.kind.match(/store|catalog/i) ? 'Commerce' : r.kind.match(/dashboard|sign-in|hosting|software/i) ? 'Product' : 'Content';
+  const group = (r) => r.kind.match(/store|\bshop\b|catalog/i) ? 'Commerce' : r.kind.match(/dashboard|sign-in|hosting|software/i) ? 'Product' : 'Content';
   const cards = recipeList().map((r) => thumbnail(r, `<span class="rl-muted rl-text-sm">${escape(r.kind)}. Look <code>${r.look}</code>${r.light ? `, <code>${r.light}</code> in the light` : ''}.</span>`).replace('<article ', `<article data-kind="${group(r)}" `));
   return `<div class="rl-stack"><h1 class="rl-display">Recipes</h1>
 <p class="rl-lead">${recipeList().length} complete pages made only with <code>ristrel-all.min.css</code>: no CSS of their own.</p>
