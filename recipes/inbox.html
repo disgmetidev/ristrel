@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Counter: inbox recipe</title>
-  <meta name="description" content="A support inbox: a tree of folders beside a table that sorts, filters and splits in pages, a state for each message and a search for the person who answers.">
+  <meta name="description" content="The inbox of a small shop: folders in a tree, a table that sorts, filters and has pages, messages that open at the side with a first draft of the answer, and a person to give them to.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
   <script src="theme.js"></script>
@@ -15,8 +15,9 @@
 <aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
 <header class="rl-header">
   <a class="rl-brand" href="#inbox-title">Counter</a>
-  <div class="rl-row"><button class="rl-button" data-rl-emphasis="solid" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V13M10 13.5V11.21a.5 .5 0 0 1 .15-.36l6.79-6.79a1.5 1.5 0 0 1 2.12 0l.88 .88a1.5 1.5 0 0 1 0 2.12l-6.79 6.79a.5 .5 0 0 1-.36 .15H10.5a.5 .5 0 0 1-.5-.5z"/></svg>New message</button></div>
+  <div class="rl-row"><ul class="rl-avatars rl-hide-sm-down" aria-label="Who is here today"><li class="rl-avatar" data-rl-size="small">AS</li><li class="rl-avatar" data-rl-size="small">LP</li><li class="rl-avatar" data-rl-size="small">NW</li></ul><button class="rl-button" data-rl-emphasis="solid" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5H7a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3V13M10 13.5V11.21a.5 .5 0 0 1 .15-.36l6.79-6.79a1.5 1.5 0 0 1 2.12 0l.88 .88a1.5 1.5 0 0 1 0 2.12l-6.79 6.79a.5 .5 0 0 1-.36 .15H10.5a.5 .5 0 0 1-.5-.5z"/></svg>New message</button></div>
 </header>
+
 <main class="rl-band" data-rl-size="tight" data-sim="app" data-rl-sample>
   <div class="rl-split-pane" data-rl-bleed>
     <nav class="rl-p-4" aria-label="Folders">
@@ -35,7 +36,7 @@
     </nav>
     <div role="separator" aria-label="Width of the folders" aria-valuenow="22" aria-valuemin="15" aria-valuemax="50"></div>
     <div class="rl-stack rl-p-4">
-      <h1 id="inbox-title">Inbox</h1>
+      <div class="rl-row" data-rl-justify="between"><h1 id="inbox-title">Inbox</h1><div class="rl-stack rl-gap-1"><span class="rl-text-sm" id="today">14 of 20 answered today</span><meter class="rl-meter" id="today-bar" min="0" max="20" value="14" aria-label="Answered today">14 of 20</meter></div></div>
       <div class="rl-toolbar">
         <div class="rl-row" role="group" aria-label="State">
           <button class="rl-pill" type="button" aria-pressed="true" value="" data-rl-filter-for="messages">All</button>
@@ -56,18 +57,18 @@
             <caption id="caption">Messages</caption>
             <thead><tr><th><input type="checkbox" aria-label="Choose every message of this page"></th><th scope="col" data-rl-sort>From</th><th scope="col" data-rl-sort>About</th><th scope="col" data-rl-sort>Folder</th><th scope="col" data-rl-sort>State</th><th scope="col" data-rl-sort>Date</th></tr></thead>
             <tbody>
-            <tr><td><input type="checkbox" value="m1" aria-label="Choose the message of Ana Pereira"></td><th scope="row">Ana Pereira</th><td>My order came without the lid</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-12T09:20">12 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m2" aria-label="Choose the message of Luis Ferrer"></td><th scope="row">Luis Ferrer</th><td>Invoice for February</td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-12T08:05">12 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m3" aria-label="Choose the message of Paula Gomez"></td><th scope="row">Paula Gomez</th><td>Can I change the address?</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-11T17:41">11 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m4" aria-label="Choose the message of Diego Silva"></td><th scope="row">Diego Silva</th><td>Refund of the blue lamp</td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-11T12:10">11 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m5" aria-label="Choose the message of Marta Rios"></td><th scope="row">Marta Rios</th><td>Two of the plates are broken</td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-10T19:32">10 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m6" aria-label="Choose the message of Tomas Vega"></td><th scope="row">Tomas Vega</th><td>Thank you</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-10T10:00">10 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m7" aria-label="Choose the message of Sofia Luna"></td><th scope="row">Sofia Luna</th><td>A copy of an old invoice</td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-09T16:25">9 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m8" aria-label="Choose the message of Bruno Paz"></td><th scope="row">Bruno Paz</th><td>Do you open on Sunday?</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-09T09:14">9 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m9" aria-label="Choose the message of Elena Mora"></td><th scope="row">Elena Mora</th><td>The parcel is at the wrong shop</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-08T13:50">8 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m10" aria-label="Choose the message of Hugo Sanz"></td><th scope="row">Hugo Sanz</th><td>Change the name on the invoice</td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-07T11:35">7 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m11" aria-label="Choose the message of Irene Costa"></td><th scope="row">Irene Costa</th><td>The lamp works again</td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-06T18:02">6 March</time></td></tr>
-            <tr><td><input type="checkbox" value="m12" aria-label="Choose the message of Jon Ibarra"></td><th scope="row">Jon Ibarra</th><td>Where is my order?</td><td>Orders</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-05T08:48">5 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m1" aria-label="Choose the message of Ana Pereira"></td><th scope="row">Ana Pereira</th><td><a href="#message" data-read>My order came without the lid</a></td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-12T09:20">12 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m2" aria-label="Choose the message of Luis Ferrer"></td><th scope="row">Luis Ferrer</th><td><a href="#message" data-read>Invoice for February</a></td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-12T08:05">12 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m3" aria-label="Choose the message of Paula Gomez"></td><th scope="row">Paula Gomez</th><td><a href="#message" data-read>Can I change the address?</a></td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-11T17:41">11 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m4" aria-label="Choose the message of Diego Silva"></td><th scope="row">Diego Silva</th><td><a href="#message" data-read>Refund of the blue lamp</a></td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-11T12:10">11 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m5" aria-label="Choose the message of Marta Rios"></td><th scope="row">Marta Rios</th><td><a href="#message" data-read>Two of the plates are broken</a></td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-10T19:32">10 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m6" aria-label="Choose the message of Tomas Vega"></td><th scope="row">Tomas Vega</th><td><a href="#message" data-read>Thank you</a></td><td>Orders</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-10T10:00">10 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m7" aria-label="Choose the message of Sofia Luna"></td><th scope="row">Sofia Luna</th><td><a href="#message" data-read>A copy of an old invoice</a></td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-09T16:25">9 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m8" aria-label="Choose the message of Bruno Paz"></td><th scope="row">Bruno Paz</th><td><a href="#message" data-read>Do you open on Sunday?</a></td><td>Orders</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-09T09:14">9 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m9" aria-label="Choose the message of Elena Mora"></td><th scope="row">Elena Mora</th><td><a href="#message" data-read>The parcel is at the wrong shop</a></td><td>Orders</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-08T13:50">8 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m10" aria-label="Choose the message of Hugo Sanz"></td><th scope="row">Hugo Sanz</th><td><a href="#message" data-read>Change the name on the invoice</a></td><td>Invoices</td><td><span class="rl-chip" data-rl-tone="accent">Open</span></td><td><time datetime="2026-03-07T11:35">7 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m11" aria-label="Choose the message of Irene Costa"></td><th scope="row">Irene Costa</th><td><a href="#message" data-read>The lamp works again</a></td><td>Refunds</td><td><span class="rl-chip" data-rl-tone="ok">Closed</span></td><td><time datetime="2026-03-06T18:02">6 March</time></td></tr>
+            <tr><td><input type="checkbox" value="m12" aria-label="Choose the message of Jon Ibarra"></td><th scope="row">Jon Ibarra</th><td><a href="#message" data-read>Where is my order?</a></td><td>Orders</td><td><span class="rl-chip" data-rl-tone="warn">Waiting</span></td><td><time datetime="2026-03-05T08:48">5 March</time></td></tr>
             </tbody>
           </table>
         </div>
@@ -75,6 +76,17 @@
       </div>
     </div>
   </div>
+  <!-- A message opens in a dialog at the side. The tone writes the answer, and the answer can still be changed. -->
+  <dialog class="rl-dialog" id="message" data-rl-side="end" aria-labelledby="message-title">
+    <form class="rl-stack" id="reply" action="#">
+      <div class="rl-dialog-head"><h2 id="message-title">My order came without the lid</h2><button class="rl-close" type="button" command="close" commandfor="message" aria-label="Close the message"></button></div>
+      <div class="rl-row"><span class="rl-avatar" id="message-initials" aria-hidden="true">AP</span><div class="rl-stack rl-gap-1"><strong id="message-from">Ana Pereira</strong><span class="rl-muted rl-text-sm" id="message-when">12 March</span></div></div>
+      <dl class="rl-facts"><div><dt>Folder</dt><dd id="message-folder">Orders</dd></div><div><dt>State</dt><dd id="message-state">Open</dd></div></dl>
+      <div class="rl-row" data-rl-justify="between"><span class="rl-label" id="tone-label">Start from</span><div class="rl-button-group" id="tone" role="group" aria-labelledby="tone-label"><button class="rl-button" type="button" aria-pressed="true" value="short">Short</button><button class="rl-button" type="button" aria-pressed="false" value="warm">Warm</button><button class="rl-button" type="button" aria-pressed="false" value="no">A no</button></div></div>
+      <div class="rl-field"><label class="rl-label" for="draft">Answer</label><textarea class="rl-input" id="draft" name="draft" rows="5" required></textarea></div>
+      <div class="rl-dialog-foot"><span class="rl-tip"><button class="rl-button rl-icon-button" type="button" id="later" aria-label="Keep it for tomorrow"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.99 8.99 0 0 1-18 0a8.99 8.99 0 0 1 18 0zM12 7v5l3.5 2"/></svg></button><span class="rl-tooltip" role="tooltip">Keep it for tomorrow</span></span><button class="rl-button" data-rl-emphasis="solid" type="submit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.18 5.12l-5.33 13.7a1 1 0 0 1-1.84 .06l-2.28-4.89a1.5 1.5 0 0 0-.72-.72L5.12 10.99a1 1 0 0 1 .06-1.84l13.7-5.33a1 1 0 0 1 1.3 1.3zM20.2 3.8l-9.7 9.7"/></svg>Send the answer</button></div>
+    </form>
+  </dialog>
 </main>
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
@@ -99,6 +111,49 @@
     const name = by('answers').value;
     const { length } = grid.selected();
     queue.add(name && length ? `${length} for ${name}` : 'Choose the messages and a person first', { tone: name && length ? 'ok' : 'warn' });
+  });
+
+  // ---- one message: the row gives the words, the tone gives the first draft ----
+  const dialog = by('message');
+  const TONES = {
+    short: (name) => `Hello ${name}, we have it. You hear from us today.`,
+    warm: (name) => `Dear ${name}, thank you for writing, and sorry for the trouble. We are on it and will call you before six.`,
+    no: (name) => `Hello ${name}, this time we cannot do it. Here is what we can offer instead:`,
+  };
+  let open;
+  const write = (tone) => {
+    for (const button of by('tone').children) button.ariaPressed = String(button.value === tone);
+    by('draft').value = TONES[tone](open.cells[1].textContent.split(' ')[0]);
+  };
+  body.addEventListener('click', (event) => {
+    const { target } = event;
+    if (!target.matches('[data-read]')) return;
+    event.preventDefault();
+    open = target.closest('tr');
+    const from = open.cells[1].textContent;
+    by('message-title').textContent = target.textContent;
+    by('message-from').textContent = from;
+    by('message-initials').textContent = from.split(' ').map((word) => word[0]).join('');
+    by('message-when').textContent = open.querySelector('time').textContent;
+    by('message-folder').textContent = open.cells[3].textContent;
+    by('message-state').textContent = open.cells[4].textContent;
+    write('short');
+    dialog.showModal();
+  });
+  by('tone').addEventListener('click', ({ target }) => { if (target.value) write(target.value); });
+  const settle = (state, tone, text) => {
+    const chip = open.querySelector('.rl-chip');
+    chip.textContent = state;
+    chip.dataset.rlTone = tone;
+    dialog.close();
+    queue.add(text, { tone: 'ok' });
+  };
+  by('later').addEventListener('click', () => settle('Waiting', 'warn', 'It comes back tomorrow at nine'));
+  by('reply').addEventListener('submit', (event) => {
+    event.preventDefault();
+    by('today-bar').value += 1;
+    by('today').textContent = `${by('today-bar').value} of 20 answered today`;
+    settle('Closed', 'ok', `Sent to ${open.cells[1].textContent}`);
   });
 </script>
 <script type="module" src="simulation.js"></script>

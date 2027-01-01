@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pixelpit: game hosting recipe</title>
-  <meta name="description" content="Game server hosting: a server panel in the opening, games in a carousel, a price that follows a slider and the status of the network.">
+  <meta name="description" content="Game server hosting: cards of a running server one over the other, games in a carousel, mods to pick as tiles, a price that follows a slider, a status table and the release notes of the panel.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -19,6 +19,7 @@
     <ul class="rl-row">
       <li><a href="#top" aria-current="true">Overview</a></li>
       <li><a href="#games">Games</a></li>
+      <li><a href="#mods">Mods</a></li>
       <li><a href="#plans">Plans</a></li>
       <li><a href="#status">Status</a></li>
     </ul>
@@ -29,6 +30,7 @@
   </div>
 </header>
 
+
 <main id="top">
   <section class="rl-band" aria-labelledby="hero-title" data-rl-sample>
     <div class="rl-grid rl-gap-8" data-rl-cols="1 md:2" data-rl-align="center">
@@ -38,14 +40,13 @@
         <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#plans">Start a server</a><a class="rl-button" data-rl-size="large" href="#games">See the games</a></div>
         <p class="rl-muted"><span class="rl-badge" data-rl-tone="ok">Live</span> <span data-sim="live" data-sim-start="48213" data-sim-min="48000" data-sim-max="48600">48213</span> servers online</p>
       </div>
-      <div class="rl-surface rl-stack" data-rl-elevation="3" role="group" aria-label="The panel of a server">
-        <div class="rl-row" data-rl-justify="between"><strong>Mossy Keep</strong><span class="rl-chip" data-rl-tone="ok">Running</span></div>
-        <div class="rl-stat-band"><div class="rl-metric"><span class="rl-metric-label">Players</span><span class="rl-metric-value">14 / 20</span></div><div class="rl-metric"><span class="rl-metric-label">Tick rate</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="19.9" data-sim-min="19.6" data-sim-max="20" data-sim-decimals="1">19.9</span></span></div></div>
-        <div class="rl-code"><div class="rl-code-head">console</div><pre tabindex="0"><code>[18:02] ana joined the game
+      <div class="rl-hero-stack" role="group" aria-label="The panel of a server">
+        <div class="rl-surface rl-stack" data-rl-elevation="2"><div class="rl-row" data-rl-justify="between"><strong>Mossy Keep</strong><span class="rl-chip" data-rl-tone="ok">Running</span></div><div class="rl-row rl-gap-8"><div class="rl-metric"><span class="rl-metric-label">Players</span><span class="rl-metric-value">14 / 20</span></div><div class="rl-metric"><span class="rl-metric-label">Tick rate</span><span class="rl-metric-value"><span data-sim="live" data-sim-start="19.9" data-sim-min="19.6" data-sim-max="20" data-sim-decimals="1">19.9</span></span></div></div></div>
+        <div class="rl-code" data-rl-elevation="3"><div class="rl-code-head">console</div><pre tabindex="0"><code>[18:02] ana joined the game
 [18:04] backup 0412 saved in 3.1 s
 [18:07] tom found diamonds
 [18:09] mod "Tall Trees" updated</code></pre></div>
-        <div class="rl-row"><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.06 11a8 8 0 0 1 15.14-2.5M20 4V8.5H15.5M19.94 13a8 8 0 0 1-15.14 2.5M4 20V15.5H8.5"/></svg>Restart</button><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.8 15.5a4 4 0 0 1 .2-8a5.5 5.5 0 0 1 10.3 1a3.5 3.5 0 0 1 .2 7M12 20.5V12M9 15l3-3l3 3"/></svg>Back up now</button><button class="rl-button" type="button"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 9h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM6 15a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3"/></svg>Copy the address</button></div>
+        <div class="rl-surface rl-stack rl-gap-2" data-rl-level="3"><strong>Players, last 12 hours</strong><svg class="rl-chart-line" viewBox="0 0 220 60" preserveAspectRatio="none" role="img" aria-label="Players over the last twelve hours: two in the morning, fourteen now"><path d="M0 54 L20 54 L40 48 L60 50 L80 40 L100 42 L120 30 L140 32 L160 20 L180 22 L200 10 L220 6"/></svg></div>
       </div>
     </div>
   </section>
@@ -53,21 +54,40 @@
   <section class="rl-band" id="games" data-rl-fill="plane" aria-labelledby="games-title" data-rl-sample>
     <h2 id="games-title">Tuned for the game you play</h2>
     <div class="rl-carousel" role="group" aria-roledescription="carousel" aria-label="Games">
-      <ul class="rl-carousel-track" data-rl-columns="3" tabindex="0" aria-label="Slides">
-        <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-survival.webp" srcset="../photos/host-survival-640.webp 640w, ../photos/host-survival.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="700" alt="Four colored buttons of a game controller, close up" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Survival worlds</h3><p class="rl-muted">Mods, maps and a backup every hour.</p></div></li>
-        <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-arcade.webp" srcset="../photos/host-arcade-640.webp 640w, ../photos/host-arcade.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="A joystick with a pink ball top over a row of arcade buttons" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Arcade lobbies</h3><p class="rl-muted">Low latency for two or two hundred.</p></div></li>
-        <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-shooter.webp" srcset="../photos/host-shooter-640.webp 640w, ../photos/host-shooter.webp 1000w" sizes="(min-width: 48rem) 33vw, 100vw" width="1000" height="774" alt="A dark game controller seen from above" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Team shooters</h3><p class="rl-muted">128 ticks a second on every size.</p></div></li>
-        <li class="rl-card" data-rl-hover="zoom"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-cables.webp" srcset="../photos/host-cables-640.webp 640w, ../photos/host-cables.webp 1024w" sizes="(min-width: 48rem) 33vw, 100vw" width="1024" height="639" alt="Network cables in a rack" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Your own image</h3><p class="rl-muted">Bring a container and we run it.</p></div></li>
+      <ul class="rl-carousel-track" data-rl-columns="3" tabindex="0" aria-label="Slides" role="list">
+        <li class="rl-card" data-rl-hover="glow"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-survival.webp" srcset="../photos/host-survival-640.webp 640w, ../photos/host-survival.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="700" alt="Four colored buttons of a game controller, close up" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Survival worlds</h3><p class="rl-muted">Mods, maps and a backup every hour.</p></div></li>
+        <li class="rl-card" data-rl-hover="glow"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-arcade.webp" srcset="../photos/host-arcade-640.webp 640w, ../photos/host-arcade.webp 960w" sizes="(min-width: 48rem) 33vw, 100vw" width="960" height="640" alt="A joystick with a pink ball top over a row of arcade buttons" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Arcade lobbies</h3><p class="rl-muted">Low latency for two or two hundred.</p></div></li>
+        <li class="rl-card" data-rl-hover="glow"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-shooter.webp" srcset="../photos/host-shooter-640.webp 640w, ../photos/host-shooter.webp 1000w" sizes="(min-width: 48rem) 33vw, 100vw" width="1000" height="774" alt="A dark game controller seen from above" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Team shooters</h3><p class="rl-muted">128 ticks a second on every size.</p></div></li>
+        <li class="rl-card" data-rl-hover="glow"><div class="rl-ratio" data-rl-ratio="4x3"><img src="../photos/host-cables.webp" srcset="../photos/host-cables-640.webp 640w, ../photos/host-cables.webp 1024w" sizes="(min-width: 48rem) 33vw, 100vw" width="1024" height="639" alt="Network cables in a rack" loading="lazy"></div><div class="rl-stack rl-gap-2"><h3>Your own image</h3><p class="rl-muted">Bring a container and we run it.</p></div></li>
       </ul>
       <div class="rl-carousel-bar"><button class="rl-button rl-icon-button" type="button" data-rl-scroll="prev" aria-label="Previous"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6L9 12l6 6"/></svg></button><div class="rl-carousel-dots" role="group" aria-label="Choose a slide"></div><button class="rl-button rl-icon-button" type="button" data-rl-scroll="next" aria-label="Next"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6L9 18"/></svg></button></div>
     </div>
   </section>
 
-  <section class="rl-band" id="plans" aria-labelledby="plans-title" data-rl-sample>
+  <section class="rl-band" id="mods" aria-labelledby="mods-title" data-rl-sample>
     <div class="rl-grid rl-gap-8" data-rl-cols="12">
-      <div class="rl-stack" data-rl-span="12 md:5"><h2 id="plans-title">Pay for the players you have</h2><p class="rl-lead">Move the slider any day of the month. We charge the difference by the day.</p><ul class="rl-checks"><li>Backups for thirty days</li><li>Protection against attacks</li><li>One click for 400 tested mods</li><li>Pause it and pay only for storage</li></ul></div>
+      <div class="rl-stack" data-rl-span="12 md:4"><h2 id="mods-title">Mods, one click each</h2><p class="rl-lead">Four hundred of them, tested together every night.</p><p role="status"><strong id="picked">2 picked</strong>, <span class="rl-muted">they go in with the next restart.</span></p></div>
+      <ul class="rl-icon-grid" id="tiles" data-rl-span="12 md:8">
+        <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.35 4.63l4.42 9.22a1.5 1.5 0 0 1-1.35 2.15H7.58a1.5 1.5 0 0 1-1.35-2.15l4.42-9.22a1.5 1.5 0 0 1 2.7 0zM12 12v9"/></svg>Tall Trees</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.62 6.24l4.8-2a1.5 1.5 0 0 1 1.16 0l4.84 2.02a1.5 1.5 0 0 0 1.16 0l4.04-1.68a1 1 0 0 1 1.38 .92V16.83a1 1 0 0 1-.62 .93l-4.8 2a1.5 1.5 0 0 1-1.16 0L9.58 17.74a1.5 1.5 0 0 0-1.16 0L4.38 19.42a1 1 0 0 1-1.38-.92V7.17a1 1 0 0 1 .62-.93zM9 4V17.5M15 6.5V20"/></svg>Live map</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="true"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11V9a4 4 0 0 1 4-4H17a4 4 0 0 1 4 4v2M3 11H21M3 11v6a3 3 0 0 0 3 3H18a3 3 0 0 0 3-3V11M12 11v4"/></svg>Shared chests</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 13l8.06-8.53a1.5 1.5 0 0 1 1.09-.47H19.5a.5 .5 0 0 1 .5 .5V6.85a1.5 1.5 0 0 1-.47 1.09L11 16M6 11l7 7M9.5 14.5L4 20"/></svg>Arena</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3V8.33a6.5 6.5 0 1 0 4 0V3M5.52 14H18.48"/></svg>Alchemy</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 15.5a3.99 3.99 0 0 1 0-8a5.5 5.5 0 0 1 10.3 1a3.5 3.5 0 0 1 .2 7zM8.5 18.5L7.5 21M12.5 18.5l-1 2.5M16.5 18.5l-1 2.5"/></svg>Seasons</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM5 11a6.99 6.99 0 0 0 14 0M12 18v3"/></svg>Near voices</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20.5V10a6.99 6.99 0 0 1 14 0V20.5l-2.33-1.7l-2.34 1.7L12 18.8L9.67 20.5L7.33 18.8zM10 10.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM15 10.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg>Night mobs</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM5 11H19M12 3v8M9.5 14.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM15.5 14.5a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM8 18L6 21M16 18l2 3"/></svg>Railways</button></li>
+        <li><button type="button" class="rl-icon-tile" aria-pressed="false"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l8 3v5c0 5-3.4 8.4-8 10c-4.6-1.6-8-5-8-10V6z"/></svg>Land claims</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rl-band" id="plans" data-rl-fill="plane" aria-labelledby="plans-title" data-rl-sample>
+    <div class="rl-grid rl-gap-8" data-rl-cols="12">
+      <div class="rl-stack" data-rl-span="12 md:5"><h2 id="plans-title">Pay for the players you have</h2><p class="rl-lead">Move the slider any day of the month. We charge the difference by the day.</p><ul class="rl-checks"><li>Backups for thirty days</li><li>Protection against attacks</li><li>Pause it and pay only for storage</li></ul></div>
       <form class="rl-surface rl-stack rl-gap-6" data-rl-elevation="2" data-rl-span="12 md:7" action="#">
-        <div class="rl-field"><label class="rl-label" for="slots">Player slots: <strong data-sim-players>20</strong></label><input class="rl-range" id="slots" type="range" min="10" max="100" step="10" value="20" data-sim-base="4" data-sim-rate="0.4"></div>
+        <div class="rl-field"><label class="rl-label" for="slots">Player slots: <strong data-sim-players>20</strong></label><input class="rl-range" data-rl-filled id="slots" type="range" min="10" max="100" step="10" value="20" data-sim-base="4" data-sim-rate="0.4"></div>
+        <div class="rl-field"><label class="rl-label" for="address">Address for your friends</label><div class="rl-group"><input class="rl-input" id="address" name="address" value="mossy-keep" autocomplete="off" aria-describedby="address-end"><span class="rl-addon" id="address-end">.pixelpit.example</span></div></div>
         <fieldset class="rl-stack rl-gap-2"><legend class="rl-label">Where your friends are</legend><div class="rl-row"><label class="rl-choice"><input type="radio" name="region" checked> Frankfurt</label><label class="rl-choice"><input type="radio" name="region"> Virginia</label><label class="rl-choice"><input type="radio" name="region"> Singapore</label></div></fieldset>
         <hr class="rl-rule">
         <div class="rl-row" data-rl-justify="between"><p><strong class="rl-plan-price" data-sim-price>$ 12.00</strong> a month</p><button class="rl-button" data-rl-emphasis="solid" data-rl-size="large" type="submit">Start this server</button></div>
@@ -75,18 +95,29 @@
     </div>
   </section>
 
-  <section class="rl-band" id="status" data-rl-size="small" aria-labelledby="status-title" data-rl-sample>
+  <section class="rl-band" id="status" aria-labelledby="status-title" data-rl-sample>
     <div class="rl-row" data-rl-justify="between"><h2 id="status-title">Network, right now</h2><a href="#">History of the last 90 days</a></div>
     <div role="region" aria-label="Network status by region" tabindex="0">
       <table class="rl-table">
         <caption>Latency and load by region</caption>
         <thead><tr><th scope="col">Region</th><th scope="col">Ping</th><th scope="col">Load</th><th scope="col">Status</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Frankfurt</th><td><span data-sim="live" data-sim-start="18" data-sim-min="12" data-sim-max="28" data-sim-unit=" ms">18 ms</span></td><td><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="46" aria-label="Load in Frankfurt">46 percent</meter></td><td><span class="rl-chip" data-rl-tone="ok">Operational</span></td></tr>
-          <tr><th scope="row">Virginia</th><td><span data-sim="live" data-sim-start="31" data-sim-min="22" data-sim-max="44" data-sim-unit=" ms">31 ms</span></td><td><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="72" aria-label="Load in Virginia">72 percent</meter></td><td><span class="rl-chip" data-rl-tone="ok">Operational</span></td></tr>
-          <tr><th scope="row">Singapore</th><td><span data-sim="live" data-sim-start="64" data-sim-min="48" data-sim-max="90" data-sim-unit=" ms">64 ms</span></td><td><meter data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="88" aria-label="Load in Singapore">88 percent</meter></td><td><span class="rl-chip" data-rl-tone="warn">Busy</span></td></tr>
+          <tr><th scope="row">Frankfurt</th><td><span data-sim="live" data-sim-start="18" data-sim-min="12" data-sim-max="28" data-sim-unit=" ms">18 ms</span></td><td><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="46" aria-label="Load in Frankfurt">46 percent</meter></td><td><span class="rl-chip" data-rl-tone="ok">Operational</span></td></tr>
+          <tr><th scope="row">Virginia</th><td><span data-sim="live" data-sim-start="31" data-sim-min="22" data-sim-max="44" data-sim-unit=" ms">31 ms</span></td><td><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="72" aria-label="Load in Virginia">72 percent</meter></td><td><span class="rl-chip" data-rl-tone="ok">Operational</span></td></tr>
+          <tr><th scope="row">Singapore</th><td><span data-sim="live" data-sim-start="64" data-sim-min="48" data-sim-max="90" data-sim-unit=" ms">64 ms</span></td><td><meter class="rl-meter" data-sim="live" min="0" max="100" low="60" high="85" optimum="20" value="88" aria-label="Load in Singapore">88 percent</meter></td><td><span class="rl-chip" data-rl-tone="warn">Busy</span></td></tr>
         </tbody>
       </table>
+    </div>
+  </section>
+
+  <section class="rl-band" id="releases" data-rl-fill="plane" aria-labelledby="releases-title" data-rl-sample>
+    <h2 id="releases-title">What changed in the panel</h2>
+    <div class="rl-sidebar">
+      <aside aria-label="Versions"><ul class="rl-version-list"><li><a href="#r62" aria-current="true">6.2 <span class="rl-chip" data-rl-tone="accent">New</span></a></li><li><a href="#r61">6.1</a></li><li><a href="#">6.0</a></li></ul></aside>
+      <div class="rl-stack">
+        <article class="rl-release" id="r62"><h3>6.2, March</h3><p>Restarts no longer throw your friends out.</p><ul><li><span class="rl-chip" data-rl-tone="ok">Added</span><span>Players wait in a lobby while the world restarts, and come back where they stood.</span></li><li><span class="rl-chip" data-rl-tone="warn">Changed</span><span>Backups run every hour on all sizes, not only on the large ones.</span></li></ul></article>
+        <article class="rl-release" id="r61"><h3>6.1, February</h3><p>Smaller, and easier to read on a phone.</p><ul><li><span class="rl-chip" data-rl-tone="accent">Fixed</span><span>The console keeps its place when a new line arrives.</span></li></ul></article>
+      </div>
     </div>
   </section>
 </main>
@@ -99,6 +130,15 @@
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
   init();
+
+  // A tile is a button that stays pressed. The line beside the tiles says how many are.
+  const tiles = document.getElementById('tiles');
+  tiles.addEventListener('click', ({ target }) => {
+    const tile = target.closest('button');
+    if (!tile) return;
+    tile.ariaPressed = String(tile.ariaPressed !== 'true');
+    document.getElementById('picked').textContent = `${tiles.querySelectorAll('[aria-pressed="true"]').length} picked`;
+  });
 </script>
 <script type="module" src="simulation.js"></script>
 </body>

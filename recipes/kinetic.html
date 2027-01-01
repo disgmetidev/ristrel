@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Say It: kinetic type recipe</title>
-  <meta name="description" content="A page for a night of spoken word: a title that enters letter by letter, lines that cross as the page is scrolled, a moving line that can be paused and numbers that count.">
+  <meta name="description" content="A night of talks told with type: letters that enter one by one, lines that cross with the scroll, a band with teeth, voices read sideways and very large type over a photo.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. -->
   <script src="theme.js"></script>
@@ -56,7 +56,7 @@
     </ol>
   </section>
 
-  <section class="rl-band" data-rl-fill="accent" aria-labelledby="numbers-title" data-rl-sample>
+  <section class="rl-band" data-rl-fill="accent" data-rl-cut="teeth" aria-labelledby="numbers-title" data-rl-sample>
     <h2 id="numbers-title">Last year</h2>
     <ul class="rl-grid" data-rl-cols="1 sm:3">
       <li class="rl-metric"><span class="rl-metric-label">Seats taken</span><span class="rl-metric-value" data-rl-count>1,840</span></li>
@@ -67,12 +67,18 @@
 
   <section class="rl-band" id="voices" aria-labelledby="voices-title" data-rl-sample>
     <h2 id="voices-title">Voices</h2>
-    <ul class="rl-grid" data-rl-cols="1 sm:2 lg:4" data-rl-stagger="rise">
-      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" data-rl-mask="blob" role="img" aria-label="Placeholder for a portrait of Ines Duarte"></div><h3>Ines Duarte</h3><p class="rl-muted">Bus driver</p></li>
-      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" data-rl-mask="arch" role="img" aria-label="Placeholder for a portrait of Omar Reyes"></div><h3>Omar Reyes</h3><p class="rl-muted">Teaches chemistry</p></li>
-      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" role="img" aria-label="Placeholder for a portrait of Lena Fox"></div><h3>Lena Fox</h3><p class="rl-muted">Was a judge</p></li>
-      <li class="rl-stack" data-rl-align="center"><div class="rl-placeholder rl-mask" data-rl-mask="blob" role="img" aria-label="Placeholder for a portrait of Teo Lund"></div><h3>Teo Lund</h3><p class="rl-muted">Sixteen years old</p></li>
-    </ul>
+    <div class="rl-hscroll" role="region" aria-label="Last year, one card each" tabindex="0">
+      <article class="rl-surface rl-stack rl-gap-6" data-rl-tint="1"><h2>The last bus knows everything</h2><p data-rl-anchor="end"><strong>Ines Duarte</strong><br>Bus driver</p></article>
+      <article class="rl-surface rl-stack rl-gap-6" data-rl-tint="2"><h2>I blew up a school, a little</h2><p data-rl-anchor="end"><strong>Omar Reyes</strong><br>Teaches chemistry</p></article>
+      <article class="rl-surface rl-stack rl-gap-6" data-rl-tint="3"><h2>I changed my mind in court</h2><p data-rl-anchor="end"><strong>Lena Fox</strong><br>Was a judge</p></article>
+      <article class="rl-surface rl-stack rl-gap-6" data-rl-tint="4"><h2>Ask me before you ask my mother</h2><p data-rl-anchor="end"><strong>Teo Lund</strong><br>Finishes school in June</p></article>
+      <article class="rl-surface rl-stack rl-gap-6" data-rl-tint="1"><h2>Nobody steals a tuba</h2><p data-rl-anchor="end"><strong>Marit Aas</strong><br>Drives an orchestra</p></article>
+    </div>
+  </section>
+
+  <section class="rl-media rl-hero" data-rl-scrim="dark" aria-labelledby="mic-title" data-rl-sample>
+    <img src="../photos/conf-mic.webp" srcset="../photos/conf-mic-640.webp 640w, ../photos/conf-mic.webp 960w" sizes="100vw" width="960" height="640" alt="A microphone on its stand in front of an empty room" loading="lazy">
+    <div class="rl-overlay rl-stack"><h2 class="rl-mega" id="mic-title" data-rl-motion="scale">One of these</h2><p class="rl-lead">It is on when you walk up to it. That is all the technical help you get.</p></div>
   </section>
 
   <section class="rl-band rl-sequence" id="tickets" data-rl-fill="plane" aria-labelledby="tickets-title" data-rl-sample>

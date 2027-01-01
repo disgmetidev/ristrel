@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Low Tide, a case study: studio recipe</title>
-  <meta name="description" content="A case study of the studio recipe: the cover, the facts of the job, a picture that stays while the text passes, a gallery and a link to the next project.">
+  <meta name="description" content="A case study: a wide cover, the facts of the job, three boxes that stay while the story passes, a gallery with captions, figures that count and the next project.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, numbers and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -47,7 +47,11 @@
     <section class="rl-stack" id="idea" aria-labelledby="idea-title">
       <h2 id="idea-title">The idea</h2>
       <div class="rl-scene">
-        <div data-rl-motion="pin"><div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for the open box, seen from above"></div></div></div>
+        <div data-rl-motion="pin"><ul class="rl-grid" data-rl-cols="3" aria-label="The three boxes">
+          <li class="rl-surface rl-stack" data-rl-tint="1"><strong>Ebb</strong><span class="rl-display">E</span><span>On the ear</span></li>
+          <li class="rl-surface rl-stack" data-rl-tint="3"><strong>Slack</strong><span class="rl-display">S</span><span>In the ear</span></li>
+          <li class="rl-surface rl-stack" data-rl-tint="4"><strong>Flood</strong><span class="rl-display">F</span><span>Over the ear</span></li>
+        </ul></div>
         <ol class="rl-scene-steps">
           <li class="rl-stack"><h3>A box that is quiet to open</h3><p>The old one had tape, foam and a plastic tray. The new one is a single sheet of card that folds, and it does not squeak.</p></li>
           <li class="rl-stack"><h3>A name you can say on the phone</h3><p>The first name was seven letters without a vowel. Low Tide is what the street sounds like at five in the morning.</p></li>
@@ -58,14 +62,20 @@
     <section class="rl-stack" id="pictures" aria-labelledby="pictures-title">
       <h2 id="pictures-title">Pictures</h2>
       <div class="rl-case-gallery">
-        <div class="rl-ratio" data-rl-ratio="2x1"><img src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 48rem) 50vw, 100vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint, where the colors were tested" loading="lazy"></div>
-        <div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for the three boxes in a line"></div></div>
-        <div class="rl-ratio" data-rl-ratio="5x4"><div class="rl-placeholder" role="img" aria-label="Placeholder for the folded card, flat"></div></div>
+        <figure class="rl-stack rl-gap-2"><div class="rl-ratio" data-rl-ratio="2x1"><img src="../photos/agency-wall.webp" srcset="../photos/agency-wall-640.webp 640w, ../photos/agency-wall.webp 1100w" sizes="(min-width: 72rem) 70rem, 100vw" width="1100" height="614" alt="A wall covered in thick red, white and yellow paint" loading="lazy"></div><figcaption>Where the colors started</figcaption></figure>
+        <figure class="rl-stack rl-gap-2"><div class="rl-ratio" data-rl-ratio="5x4"><img src="../photos/agency-kiln.webp" srcset="../photos/agency-kiln-640.webp 640w, ../photos/agency-kiln.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="679" alt="A red neon sign that reads Open" loading="lazy"></div><figcaption>The window, after dark</figcaption></figure>
+        <figure class="rl-stack rl-gap-2"><div class="rl-ratio" data-rl-ratio="5x4"><img src="../photos/agency-maple.webp" srcset="../photos/agency-maple-640.webp 640w, ../photos/agency-maple.webp 900w" sizes="(min-width: 48rem) 50vw, 100vw" width="900" height="600" alt="A pink neon sign that reads Thank you on a concrete wall" loading="lazy"></div><figcaption>The wall by the door, on the way out</figcaption></figure>
       </div>
     </section>
-    <section class="rl-stack" id="after" aria-labelledby="after-title">
+    <section class="rl-stack rl-gap-8" id="after" aria-labelledby="after-title">
       <h2 id="after-title">After</h2>
-      <blockquote class="rl-lead"><p>People keep the box. We did not ask them to.</p><footer>Marta Leal, Low Tide</footer></blockquote>
+      <div class="rl-stat-band">
+        <div class="rl-metric"><span class="rl-metric-label">Returns, before</span><span class="rl-metric-value">9%</span></div>
+        <div class="rl-metric"><span class="rl-metric-label">Returns, after</span><span class="rl-metric-value" data-rl-count>4%</span></div>
+        <div class="rl-metric"><span class="rl-metric-label">Plastic in the box</span><span class="rl-metric-value" data-rl-count>0 g</span></div>
+        <div class="rl-metric"><span class="rl-metric-label">Shops that sell it</span><span class="rl-metric-value" data-rl-count>212</span></div>
+      </div>
+      <blockquote class="rl-quote rl-stack" data-rl-motion="fade"><p class="rl-display">People keep the box. We did not ask them to.</p><footer>Marta Leal, Low Tide</footer></blockquote>
     </section>
     <a class="rl-case-next" href="studio.html#work"><span>Next project</span><strong>Copper Row</strong></a>
   </article>
@@ -78,7 +88,9 @@
 </footer>
 <script type="module">
   import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+  import { initMotion } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/motion.js';
   init();
+  initMotion(document);
 </script>
 <script type="module" src="simulation.js"></script>
 </body>

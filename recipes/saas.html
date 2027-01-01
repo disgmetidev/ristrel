@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tallyhouse: SaaS landing recipe</title>
-  <meta name="description" content="A software product: a centered opening with the product under it, a feature grid, prices with a yearly switch, and questions.">
+  <meta name="description" content="A landing page for a bookkeeping product: the app itself in three tabs, features in blocks of different sizes, prices by month or year, a table that compares the plans and questions.">
   <link rel="icon" href="data:,">
   <!-- Everything on this page is sample content (data-rl-sample): replace the names, prices and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
   <script src="theme.js"></script>
@@ -37,9 +37,10 @@
       <div class="rl-row"><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#pricing">Start free</a><a class="rl-button" data-rl-size="large" href="#features">See how it works</a></div>
       <p class="rl-muted rl-text-sm">Fourteen days, no card.</p>
     </div>
-    <div class="rl-surface rl-stack" data-rl-elevation="3" role="group" aria-label="The month end screen of Tallyhouse">
-      <div class="rl-row" data-rl-justify="between"><strong>March, month end</strong><span class="rl-chip" data-rl-tone="ok">On track for Friday</span></div>
-      <div class="rl-grid" data-rl-cols="12">
+    <!-- The product, not a picture of it: three tabs of real markup. -->
+    <div class="rl-surface rl-stack rl-gap-6" data-rl-elevation="3" data-rl-shape="large" role="group" aria-label="The month end screen of Tallyhouse">
+      <div class="rl-row" data-rl-justify="between"><ul class="rl-segmented" data-rl-tabs data-rl-overflow="scroll" aria-label="Screens"><li><a class="rl-button" href="#lines">Bank lines</a></li><li><a class="rl-button" href="#receipts">Receipts</a></li><li><a class="rl-button" href="#checklist">Checklist</a></li></ul><span class="rl-chip" data-rl-tone="ok">On track for Friday</span></div>
+      <section id="lines" aria-label="Bank lines"><div class="rl-grid rl-gap-8" data-rl-cols="12">
         <div class="rl-stack" data-rl-span="12 md:7">
           <div class="rl-stat-band"><div class="rl-metric"><span class="rl-metric-label">Matched</span><span class="rl-metric-value">1,204 <span class="rl-delta" data-rl-tone="ok">96%</span></span></div><div class="rl-metric"><span class="rl-metric-label">Need you</span><span class="rl-metric-value">11</span></div></div>
           <svg class="rl-chart-area" viewBox="0 0 320 90" preserveAspectRatio="none" role="img" aria-label="Open items this month: 540 on the first, falling to 11 today"><path d="M0 8 L40 16 L80 14 L120 34 L160 42 L200 60 L240 66 L280 80 L320 86 L320 90 L0 90 Z"/></svg>
@@ -50,19 +51,30 @@
           <li><div class="rl-row" data-rl-justify="between"><span>Card fee, $12.40</span><span class="rl-chip" data-rl-tone="ok">Matched</span></div></li>
           <li><div class="rl-row" data-rl-justify="between"><span>Transfer, $6,000</span><span class="rl-chip" data-rl-tone="warn">Two options</span></div></li>
         </ul>
-      </div>
+      </div></section>
+      <section id="receipts" aria-label="Receipts"><ul class="rl-grid" data-rl-cols="1 md:3">
+        <li class="rl-surface rl-stack rl-gap-2"><div class="rl-row" data-rl-justify="between"><strong>Port Bakery</strong><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 7H7.23a.5 .5 0 0 0 .42-.22L9.2 4.45a1 1 0 0 1 .84-.45h3.92a1 1 0 0 1 .84 .45l1.55 2.33a.5 .5 0 0 0 .42 .22H18a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3zM15.5 13a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0z"/></svg></div><p class="rl-muted">$31.60, photo from a phone</p><span class="rl-chip" data-rl-tone="ok" data-rl-justify="start">Read in 9 seconds</span></li>
+        <li class="rl-surface rl-stack rl-gap-2"><div class="rl-row" data-rl-justify="between"><strong>Hale &amp; Sons</strong><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3.28 6.73L12 13l8.72-6.27"/></svg></div><p class="rl-muted">$412.00, forwarded by email</p><span class="rl-chip" data-rl-tone="ok" data-rl-justify="start">Read in 4 seconds</span></li>
+        <li class="rl-surface rl-stack rl-gap-3" aria-label="One more receipt is being read"><strong>Reading one more</strong><span class="rl-skeleton" aria-hidden="true"></span><span class="rl-skeleton" aria-hidden="true"></span><span class="rl-skeleton" aria-hidden="true"></span></li>
+      </ul></section>
+      <section class="rl-stack" id="checklist" aria-label="Checklist"><progress value="17" max="21" aria-label="Steps done, 17 of 21">17 of 21</progress><ul class="rl-list-group">
+        <li><div class="rl-row" data-rl-justify="between"><label class="rl-choice"><input type="checkbox" checked> <span>Bank lines are in</span></label><span class="rl-avatar" data-rl-size="small" role="img" aria-label="Ana Ruiz">AR</span></div></li>
+        <li><div class="rl-row" data-rl-justify="between"><label class="rl-choice"><input type="checkbox" checked> <span>Payroll is booked</span></label><span class="rl-avatar" data-rl-size="small" role="img" aria-label="Jon Bell">JB</span></div></li>
+        <li><div class="rl-row" data-rl-justify="between"><label class="rl-choice"><input type="checkbox"> <span>Tax return, second reading</span></label><span class="rl-avatar" data-rl-size="small" role="img" aria-label="Mia Olsen">MO</span></div></li>
+      </ul></section>
     </div>
     <ul class="rl-logos" aria-label="Customers"><li>Oakfield Vets</li><li>Lumen Studio</li><li>Port Bakery</li><li>Hale &amp; Sons</li></ul>
   </section>
 
   <section class="rl-band" id="features" data-rl-fill="plane" aria-labelledby="features-title" data-rl-sample>
     <div class="rl-stack"><h2 id="features-title">What changes on Monday</h2><p class="rl-lead">The dull part is gone before you open the laptop.</p></div>
-    <div class="rl-grid" data-rl-cols="12">
-      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:7"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12l4 4l8-8M12.5 16l.5 .5l8-8"/></svg><h3>Matching that explains itself</h3><p>Each match says why: same amount, same week, same supplier. One key accepts it, another opens both papers side by side.</p><p><kbd class="rl-kbd">A</kbd> accept <kbd class="rl-kbd">O</kbd> open both</p></article>
-      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:5"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.13 12.71L6.11 5.9a1.5 1.5 0 0 1 1.37-.9h9.04a1.5 1.5 0 0 1 1.37 .9l2.98 6.81a1.5 1.5 0 0 1 .13 .6V16a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V13.31a1.5 1.5 0 0 1 .13-.6zM3 13H7.07a1.5 1.5 0 0 1 1.34 .83l.68 1.34a1.5 1.5 0 0 0 1.34 .83h3.14a1.5 1.5 0 0 0 1.34-.83l.68-1.34a1.5 1.5 0 0 1 1.34-.83H21"/></svg><h3>One inbox for receipts</h3><p>Forward a photo or an email. It lands on the right line within a minute.</p></article>
-      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:5"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.5 6H20M10.5 12H20M10.5 18H20M4.2 5.2L5.7 4V9M4.2 15.7a1.6 1.6 0 0 1 3.1 .4c0 1.3-2.9 2.3-3.1 3.9H7.4"/></svg><h3>A checklist with owners</h3><p>Every step has a name and a date, so nobody asks where things stand.</p><progress value="17" max="21" aria-label="Steps done, 17 of 21">17 of 21</progress></article>
-      <article class="rl-surface rl-stack" data-rl-hover="lift" data-rl-span="12 md:7"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 7a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0zM3 20.5c.4-3.2 2.8-5.5 6-5.5c3.2 0 5.6 2.3 6 5.5M15.8 3.7a3.5 3.5 0 0 1 0 6.6M18 15.4c1.7 1 2.8 2.8 3 5.1"/></svg><h3>Your accountant is already in</h3><p>They get their own sign-in, see every change with its author, and export to the format they use. It does not count as a seat.</p><ul class="rl-avatars" aria-label="People on this close"><li class="rl-avatar">AR</li><li class="rl-avatar">JB</li><li class="rl-avatar">MO</li></ul></article>
-    </div>
+    <ul class="rl-bento">
+      <li class="rl-stack" data-rl-cell="large"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12l4 4l8-8M12.5 16l.5 .5l8-8"/></svg><h3>Matching that explains itself</h3><p>Each match says why: same amount, same week, same supplier. One key accepts it, another opens both papers side by side.</p><div class="rl-row"><span class="rl-tip"><button class="rl-button" type="button">Accept <kbd class="rl-kbd">A</kbd></button><span class="rl-tooltip" role="tooltip">Same amount, two days apart</span></span><span class="rl-tip"><button class="rl-button" type="button">Open both <kbd class="rl-kbd">O</kbd></button><span class="rl-tooltip" role="tooltip">The invoice and the bank line</span></span></div><svg class="rl-chart-bar" viewBox="0 0 320 100" preserveAspectRatio="none" role="img" aria-label="Lines matched without a person, by month: from 71 percent in October to 96 percent in March"><path d="M0 29h44v71h-44zM55 24h44v76h-44zM110 18h44v82h-44zM165 13h44v87h-44zM220 8h44v92h-44zM275 4h44v96h-44z"/></svg><p class="rl-muted rl-text-sm">Matched without a person, October to March</p></li>
+      <li class="rl-stack" data-rl-cell="wide" data-rl-tint="2"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.13 12.71L6.11 5.9a1.5 1.5 0 0 1 1.37-.9h9.04a1.5 1.5 0 0 1 1.37 .9l2.98 6.81a1.5 1.5 0 0 1 .13 .6V16a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V13.31a1.5 1.5 0 0 1 .13-.6zM3 13H7.07a1.5 1.5 0 0 1 1.34 .83l.68 1.34a1.5 1.5 0 0 0 1.34 .83h3.14a1.5 1.5 0 0 0 1.34-.83l.68-1.34a1.5 1.5 0 0 1 1.34-.83H21"/></svg><h3>One inbox for receipts</h3><p>Forward a photo or an email. It lands on the right line within a minute.</p></li>
+      <li class="rl-stack" data-rl-cell="small" data-rl-tint="4"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17 17H5c1.2-1.2 1.5-3 1.5-7a5.5 5.5 0 0 1 .74-2.76M9.4 5.15a5.5 5.5 0 0 1 8.1 4.85c0 1.36 .03 2.47 .13 3.39M9.8 19.9a2.7 2.7 0 0 0 4.4 0M4 4L20 20"/></svg><h3>No reminders</h3><p>It asks once, in the right place.</p></li>
+      <li class="rl-stack" data-rl-cell="small"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15M7 10l5 5l5-5M4 16v1a3 3 0 0 0 3 3H17a3 3 0 0 0 3-3V16"/></svg><h3>Every format</h3><p>Yours, your bank's and the tax office's.</p></li>
+      <li class="rl-stack" data-rl-cell="wide"><svg class="rl-icon" data-rl-size="32" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 7a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0zM3 20.5c.4-3.2 2.8-5.5 6-5.5c3.2 0 5.6 2.3 6 5.5M15.8 3.7a3.5 3.5 0 0 1 0 6.6M18 15.4c1.7 1 2.8 2.8 3 5.1"/></svg><h3>Your accountant is already in</h3><p>They see every change with its author. It does not count as a seat.</p><ul class="rl-avatars" aria-label="People on this close"><li class="rl-avatar">AR</li><li class="rl-avatar">JB</li><li class="rl-avatar">MO</li></ul></li>
+    </ul>
   </section>
 
   <section class="rl-band" id="pricing" aria-labelledby="pricing-title" data-rl-sample>
@@ -72,6 +84,11 @@
       <li class="rl-plan" data-rl-featured data-rl-hover="lift"><h3>Team <span class="rl-badge" data-rl-tone="accent">Popular</span></h3><p><span class="rl-plan-price" data-monthly="$49" data-yearly="$41">$49</span> a month</p><ul><li>Five companies</li><li>Unlimited lines</li><li>Month end checklist</li><li>Accountant access</li></ul><a class="rl-button" data-rl-emphasis="solid" href="#">Start the trial</a></li>
       <li class="rl-plan" data-rl-hover="lift"><h3>Firm</h3><p><span class="rl-plan-price" data-monthly="$199" data-yearly="$166">$199</span> a month</p><ul><li>Unlimited companies</li><li>Roles and audit trail</li><li>A person to call</li></ul><a class="rl-button" href="#">Talk to us</a></li>
     </ul>
+    <div role="region" aria-label="Plans compared" tabindex="0"><table class="rl-table"><caption>The small print, in large print</caption><thead><tr><th scope="col">In the plan</th><th scope="col">Starter</th><th scope="col">Team</th><th scope="col">Firm</th></tr></thead><tbody><tr><th scope="row">Bank connections</th><td>1</td><td>10</td><td>No limit</td></tr><tr><th scope="row">History of changes</th><td>30 days</td><td>7 years</td><td>10 years</td></tr><tr><th scope="row">Answer from a person</th><td>2 days</td><td>4 hours</td><td>1 hour</td></tr></tbody></table></div>
+  </section>
+
+  <section class="rl-band" data-rl-tint="2" data-rl-cut="curve" aria-label="A customer" data-rl-sample>
+    <blockquote class="rl-quote rl-stack" data-rl-align="center"><p class="rl-display">I left at five on the last day of the month. Nobody believed me.</p><footer>Petra Hale, Hale &amp; Sons</footer></blockquote>
   </section>
 
   <section class="rl-band" id="questions" data-rl-size="small" aria-labelledby="questions-title" data-rl-sample>
@@ -83,10 +100,6 @@
         <details class="rl-accordion" name="faq"><summary>What happens when the trial ends?</summary><p>You move to Starter. Nothing is deleted and nothing is charged.</p></details>
       </div>
     </div>
-  </section>
-
-  <section class="rl-band" data-rl-fill="accent" data-rl-size="small" aria-labelledby="end-title" data-rl-sample>
-    <div class="rl-row" data-rl-justify="between"><h2 id="end-title">March closes on Friday.</h2><a class="rl-button" data-rl-emphasis="solid" data-rl-size="large" href="#pricing">Start free</a></div>
   </section>
 </main>
 <footer class="rl-band" data-rl-size="small" data-rl-theme="dark" data-rl-sample>
