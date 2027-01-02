@@ -169,6 +169,7 @@ export function themeExtras(slug, theme) {
 const own = `[data-rl-look="${slug}"]`;
 const lines = [];
 if (theme.heading?.style) lines.push(`  ${own} :is(h1, h2, .rl-display, .rl-mega) { font-style: ${theme.heading.style}; }`);
+if (theme.ok) lines.push(`  ${own} { --rl-ok-bg: light-dark(${theme.ok.bg.join(', ')}); --rl-ok-ink: light-dark(${theme.ok.ink.join(', ')}); }`);
 if (theme.heading?.weight === 900) lines.push(`  ${own} { font-synthesis-weight: none; }`);
 if (theme.aurora) {
 const [a, b, c] = theme.aurora.stops.map(([light, dark]) => `light-dark(${light}, ${dark})`);

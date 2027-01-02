@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en" data-rl-look="arcade" data-rl-theme="dark" data-sim-light="clean-saas">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixelpit panel: game server panel recipe</title>
+  <meta name="description" content="The panel where a person runs their game servers: servers with a cover that start and stop, use of processor, memory and disk, the SFTP details, a console that answers, files, plugins, players and backups.">
+  <link rel="icon" href="data:,">
+  <!-- Everything on this page is sample content (data-rl-sample): replace the names, figures and text. The pictures are in docs/photos, each with its author and license in ASSETS.md. -->
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.1/dist/ristrel-all.min.css">
+</head>
+<body>
+<a class="rl-skip" href="#servers-title">Skip to the servers</a>
+<aside class="rl-notice" aria-label="Simulation"><p><strong>This is a demo page.</strong> <span class="rl-hide-sm-down">Buttons, forms and links here are a simulation: nothing is sent, saved or bought.</span> <a href="./">All recipes</a></p><button class="rl-button rl-theme-button" data-rl-emphasis="quiet" type="button" role="switch" aria-checked="false" aria-label="Dark theme" data-rl-theme-toggle></button></aside>
+<div class="rl-shell" data-sim="app">
+<header class="rl-stack rl-gap-6">
+  <a class="rl-brand" href="hosting.html">Pixelpit</a>
+  <nav class="rl-nav rl-stack rl-gap-3" data-rl-spy aria-label="Main">
+    <strong class="rl-hide-md-down" id="nav-general">General</strong>
+    <ul class="rl-stack" aria-labelledby="nav-general">
+      <li><a href="#servers" aria-current="true"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4H19a2 2 0 0 1 2 2V8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 13.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V15.5a2 2 0 0 1 2-2zM7.5 7.25a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM7.5 16.75a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM14 7.25h3M14 16.75h3"/></svg>Servers</a></li>
+      <li><a href="#dashboard"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.64 19.36a9 9 0 1 1 12.72 0M12 13l4-4"/></svg>Dashboard</a></li>
+      <li><a href="#console"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Console</a></li>
+    </ul>
+    <strong class="rl-hide-md-down" id="nav-management">Management</strong>
+    <ul class="rl-stack" aria-labelledby="nav-management">
+      <li><a href="#files"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H9l3 3h6a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z"/></svg>Files</a></li>
+      <li><a href="#plugins"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8H8.6a2.6 2.6 0 1 1 4.8 0H17v3.6a2.6 2.6 0 1 1 0 4.8V20H5z"/></svg>Plugins</a></li>
+      <li><a href="#players"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.5 7a3.49 3.49 0 0 1-7 0a3.49 3.49 0 0 1 7 0zM3 20.5c.4-3.2 2.8-5.5 6-5.5c3.2 0 5.6 2.3 6 5.5M15.8 3.7a3.5 3.5 0 0 1 0 6.6M18 15.4c1.7 1 2.8 2.8 3 5.1"/></svg>Players</a></li>
+      <li><a href="#backups"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4V8.5H8.5M4.8 8.5a8 8 0 1 1-.74 4.5M12 8v4l3 2"/></svg>Backups</a></li>
+    </ul>
+  </nav>
+  <div class="rl-surface rl-p-3 rl-stack rl-gap-2 rl-hide-lg-down"><div class="rl-row rl-gap-2"><span class="rl-avatar" data-rl-size="small" aria-hidden="true">AR</span><strong>Ana Ruiz</strong></div><meter class="rl-meter" data-rl-size="small" min="0" max="48" low="36" high="44" optimum="12" value="32" aria-label="Memory of the plan, 32 of 48 GB">32 of 48 GB</meter><span class="rl-muted rl-text-sm">32 of 48 GB of the plan</span></div>
+</header>
+<!-- rl-page: the columns of each section follow the width beside the menu, not the one of the window. -->
+<main class="rl-page" id="top">
+  <section class="rl-stack rl-gap-6" id="servers" aria-labelledby="servers-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between">
+      <div class="rl-row"><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4H19a2 2 0 0 1 2 2V8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 13.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V15.5a2 2 0 0 1 2-2zM7.5 7.25a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM7.5 16.75a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM14 7.25h3M14 16.75h3"/></svg></span><div><h1 id="servers-title">Servers</h1><p class="rl-muted" id="running" role="status">4 of 5 online, 71 people playing</p></div></div>
+      <div class="rl-row"><div class="rl-segmented" id="detail" role="group" aria-label="Detail of the cards"><button class="rl-button" type="button" aria-pressed="true" value="simple">Simple</button><button class="rl-button" type="button" aria-pressed="false" value="advanced">Advanced</button></div><button class="rl-button" type="button" command="show-modal" commandfor="commands"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11a6.99 6.99 0 0 1-14 0a6.99 6.99 0 0 1 14 0zM16 16l4 4"/></svg>Find <kbd class="rl-kbd rl-hide-sm-down">Ctrl K</kbd></button></div>
+    </div>
+    <ul class="rl-grid rl-gap-3" data-rl-cols="1 sm:2 lg:4">
+      <li class="rl-surface rl-stretch rl-p-3" data-rl-hover="lift"><div class="rl-row rl-gap-3" data-rl-justify="between"><div class="rl-row rl-gap-3"><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5H18a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM3 10H21M7 15h3"/></svg></span><span><strong>Billing</strong><br><span class="rl-muted rl-text-sm">Invoices and credit</span></span></div><a class="rl-stretched" href="#" aria-label="Billing"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6L9 18"/></svg></a></div></li>
+      <li class="rl-surface rl-stretch rl-p-3" data-rl-hover="lift"><div class="rl-row rl-gap-3" data-rl-justify="between"><div class="rl-row rl-gap-3"><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8.99 8.99 0 0 1-18 0a8.99 8.99 0 0 1 18 0zM16 12a3.99 3.99 0 0 1-8 0a3.99 3.99 0 0 1 8 0zM9.17 9.17L5.64 5.64M14.83 9.17l3.53-3.53M9.17 14.83L5.64 18.36M14.83 14.83l3.53 3.53"/></svg></span><span><strong>Support</strong><br><span class="rl-muted rl-text-sm">Help in 9 minutes</span></span></div><a class="rl-stretched" href="#" aria-label="Support"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6L9 18"/></svg></a></div></li>
+      <li class="rl-surface rl-stretch rl-p-3" data-rl-hover="lift"><div class="rl-row rl-gap-3" data-rl-justify="between"><div class="rl-row rl-gap-3"><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5c-6-4.5-9-7.9-9-11.5a4.9 4.9 0 0 1 9-2.6a4.9 4.9 0 0 1 9 2.6c0 3.6-3 7-9 11.5zM7 12H9.5L11 9.5l2 5L14.5 12H17"/></svg></span><span><strong>Status</strong><br><span class="rl-muted rl-text-sm">Everything is up</span></span></div><a class="rl-stretched" href="hosting.html#status" aria-label="Status"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6L9 18"/></svg></a></div></li>
+      <li class="rl-surface rl-stretch rl-p-3" data-rl-hover="lift"><div class="rl-row rl-gap-3" data-rl-justify="between"><div class="rl-row rl-gap-3"><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h7a3 3 0 0 1 3 3V9a3 3 0 0 1-3 3H9.5L6 15V12a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM19.2 9.3a3 3 0 0 1 1.8 2.7v3a3 3 0 0 1-3 3v3l-3.5-3H13a3 3 0 0 1-2.8-2"/></svg></span><span><strong>Community</strong><br><span class="rl-muted rl-text-sm">812 people now</span></span></div><a class="rl-stretched" href="#" aria-label="Community"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6L9 18"/></svg></a></div></li>
+    </ul>
+    <ul class="rl-grid" id="list" data-rl-cols="1 sm:2 lg:3">
+      <li class="rl-card" data-server="hedge" data-rl-hover="zoom"><div class="rl-ratio rl-media" data-rl-ratio="3x2" data-rl-scrim="fade"><img src="../photos/blog-hedge.webp" srcset="../photos/blog-hedge-640.webp 640w, ../photos/blog-hedge.webp 800w" sizes="(min-width: 80rem) 310px, (min-width: 48rem) 40vw, 90vw" width="800" height="600" alt="A narrow brick path between two tall green hedges"><span class="rl-badge" data-rl-tone="ok" data-field="state">Online</span><div class="rl-overlay rl-stack rl-gap-2"><h2>Hedge Maze</h2><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h8a5 5 0 0 1 5 5v4.5a2.5 2.5 0 0 1-4.6 1.4l-.9-1.4h-7l-.9 1.4a2.5 2.5 0 0 1-4.6-1.4V11a5 5 0 0 1 5-5zM8.5 9v3M7 10.5h3M14.9 11.8a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM17.6 9.4a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg><span><span class="rl-muted">Playing</span> <strong>Survival</strong></span></p></div></div>
+        <div class="rl-stack rl-gap-3"><code class="rl-muted rl-text-sm">hedge.pixelpit.example</code><p class="rl-muted rl-text-sm" data-field="advanced" hidden>Madrid 17, version 1.21.4, port 25570</p>
+          <div class="rl-grid rl-gap-2" data-rl-cols="2"><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">CPU</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="cpu">42%</strong><span class="rl-muted rl-text-sm">/ 100</span></div><meter class="rl-meter" data-rl-size="small" data-field="cpu-bar" min="0" max="100" low="70" high="90" optimum="20" value="42" aria-label="CPU of Hedge Maze">42 of 100%</meter></div><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">RAM</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="memory">5.1 GB</strong><span class="rl-muted rl-text-sm">/ 8</span></div><meter class="rl-meter" data-rl-size="small" data-field="memory-bar" min="0" max="8" low="5.6" high="7.2" optimum="1.6" value="5.1" aria-label="Memory of Hedge Maze">5.1 of 8 GB</meter></div></div>
+          <div class="rl-row rl-gap-2"><button class="rl-button rl-icon-button" data-rl-tone="alert" type="button" data-field="power" aria-label="Stop Hedge Maze"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v8M7.5 6.39a8 8 0 1 0 9 0"/></svg></button><button class="rl-button rl-flex-grow" data-rl-emphasis="solid" type="button" data-field="open" aria-current="true" aria-label="Manage Hedge Maze"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Manage</button></div></div></li>
+      <li class="rl-card" data-server="circuit" data-rl-hover="zoom"><div class="rl-ratio rl-media" data-rl-ratio="3x2" data-rl-scrim="fade"><img src="../photos/news-traffic.webp" srcset="../photos/news-traffic-640.webp 640w, ../photos/news-traffic.webp 900w" sizes="(min-width: 80rem) 310px, (min-width: 48rem) 40vw, 90vw" width="900" height="600" alt="Light trails of cars on a motorway at night between towers"><span class="rl-badge" data-rl-tone="ok" data-field="state">Online</span><div class="rl-overlay rl-stack rl-gap-2"><h2>Night Circuit</h2><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h8a5 5 0 0 1 5 5v4.5a2.5 2.5 0 0 1-4.6 1.4l-.9-1.4h-7l-.9 1.4a2.5 2.5 0 0 1-4.6-1.4V11a5 5 0 0 1 5-5zM8.5 9v3M7 10.5h3M14.9 11.8a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM17.6 9.4a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg><span><span class="rl-muted">Playing</span> <strong>Races</strong></span></p></div></div>
+        <div class="rl-stack rl-gap-3"><code class="rl-muted rl-text-sm">circuit.pixelpit.example</code><p class="rl-muted rl-text-sm" data-field="advanced" hidden>Madrid 17, version 2.8, port 25573</p>
+          <div class="rl-grid rl-gap-2" data-rl-cols="2"><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">CPU</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="cpu">67%</strong><span class="rl-muted rl-text-sm">/ 100</span></div><meter class="rl-meter" data-rl-size="small" data-field="cpu-bar" min="0" max="100" low="70" high="90" optimum="20" value="67" aria-label="CPU of Night Circuit">67 of 100%</meter></div><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">RAM</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="memory">11.4 GB</strong><span class="rl-muted rl-text-sm">/ 12</span></div><meter class="rl-meter" data-rl-size="small" data-field="memory-bar" min="0" max="12" low="8.4" high="10.8" optimum="2.4" value="11.4" aria-label="Memory of Night Circuit">11.4 of 12 GB</meter></div></div>
+          <div class="rl-row rl-gap-2"><button class="rl-button rl-icon-button" data-rl-tone="alert" type="button" data-field="power" aria-label="Stop Night Circuit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v8M7.5 6.39a8 8 0 1 0 9 0"/></svg></button><button class="rl-button rl-flex-grow" data-rl-emphasis="solid" type="button" data-field="open" aria-current="false" aria-label="Manage Night Circuit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Manage</button></div></div></li>
+      <li class="rl-card" data-server="arcade" data-rl-hover="zoom"><div class="rl-ratio rl-media" data-rl-ratio="3x2" data-rl-scrim="fade"><img src="../photos/host-arcade.webp" srcset="../photos/host-arcade-640.webp 640w, ../photos/host-arcade.webp 960w" sizes="(min-width: 80rem) 310px, (min-width: 48rem) 40vw, 90vw" width="960" height="640" alt="A joystick with a pink ball top over a row of arcade buttons"><span class="rl-badge" data-rl-tone="ok" data-field="state">Online</span><div class="rl-overlay rl-stack rl-gap-2"><h2>Arcade Lobby</h2><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h8a5 5 0 0 1 5 5v4.5a2.5 2.5 0 0 1-4.6 1.4l-.9-1.4h-7l-.9 1.4a2.5 2.5 0 0 1-4.6-1.4V11a5 5 0 0 1 5-5zM8.5 9v3M7 10.5h3M14.9 11.8a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM17.6 9.4a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg><span><span class="rl-muted">Playing</span> <strong>Minigames</strong></span></p></div></div>
+        <div class="rl-stack rl-gap-3"><code class="rl-muted rl-text-sm">arcade.pixelpit.example</code><p class="rl-muted rl-text-sm" data-field="advanced" hidden>Paris 4, version 1.20.6, port 25572</p>
+          <div class="rl-grid rl-gap-2" data-rl-cols="2"><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">CPU</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="cpu">23%</strong><span class="rl-muted rl-text-sm">/ 100</span></div><meter class="rl-meter" data-rl-size="small" data-field="cpu-bar" min="0" max="100" low="70" high="90" optimum="20" value="23" aria-label="CPU of Arcade Lobby">23 of 100%</meter></div><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">RAM</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="memory">3.4 GB</strong><span class="rl-muted rl-text-sm">/ 8</span></div><meter class="rl-meter" data-rl-size="small" data-field="memory-bar" min="0" max="8" low="5.6" high="7.2" optimum="1.6" value="3.4" aria-label="Memory of Arcade Lobby">3.4 of 8 GB</meter></div></div>
+          <div class="rl-row rl-gap-2"><button class="rl-button rl-icon-button" data-rl-tone="alert" type="button" data-field="power" aria-label="Stop Arcade Lobby"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v8M7.5 6.39a8 8 0 1 0 9 0"/></svg></button><button class="rl-button rl-flex-grow" data-rl-emphasis="solid" type="button" data-field="open" aria-current="false" aria-label="Manage Arcade Lobby"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Manage</button></div></div></li>
+      <li class="rl-card" data-server="frost" data-rl-hover="zoom"><div class="rl-ratio rl-media" data-rl-ratio="3x2" data-rl-scrim="fade"><img src="../photos/store-puffer.webp" srcset="../photos/store-puffer-640.webp 640w, ../photos/store-puffer.webp 1440w" sizes="(min-width: 80rem) 310px, (min-width: 48rem) 40vw, 90vw" width="1440" height="960" alt="A person in a gray puffer jacket with a fur hood facing snowy mountains"><span class="rl-badge" data-rl-tone="alert" data-field="state">Stopped</span><div class="rl-overlay rl-stack rl-gap-2"><h2>Frostpeak</h2><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h8a5 5 0 0 1 5 5v4.5a2.5 2.5 0 0 1-4.6 1.4l-.9-1.4h-7l-.9 1.4a2.5 2.5 0 0 1-4.6-1.4V11a5 5 0 0 1 5-5zM8.5 9v3M7 10.5h3M14.9 11.8a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM17.6 9.4a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg><span><span class="rl-muted">Playing</span> <strong>Hardcore</strong></span></p></div></div>
+        <div class="rl-stack rl-gap-3"><code class="rl-muted rl-text-sm">frost.pixelpit.example</code><p class="rl-muted rl-text-sm" data-field="advanced" hidden>Oslo 2, version 1.21.4, port 25569</p>
+          <div class="rl-grid rl-gap-2" data-rl-cols="2"><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">CPU</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="cpu">0%</strong><span class="rl-muted rl-text-sm">/ 100</span></div><meter class="rl-meter" data-rl-size="small" data-field="cpu-bar" min="0" max="100" low="70" high="90" optimum="20" value="0" aria-label="CPU of Frostpeak">0 of 100%</meter></div><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">RAM</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="memory">0 GB</strong><span class="rl-muted rl-text-sm">/ 8</span></div><meter class="rl-meter" data-rl-size="small" data-field="memory-bar" min="0" max="8" low="5.6" high="7.2" optimum="1.6" value="0" aria-label="Memory of Frostpeak">0 of 8 GB</meter></div></div>
+          <div class="rl-row rl-gap-2"><button class="rl-button rl-icon-button" type="button" data-field="power" aria-label="Start Frostpeak"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v8M7.5 6.39a8 8 0 1 0 9 0"/></svg></button><button class="rl-button rl-flex-grow" data-rl-emphasis="solid" type="button" data-field="open" aria-current="false" aria-label="Manage Frostpeak"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Manage</button></div></div></li>
+      <li class="rl-card" data-server="ember" data-rl-hover="zoom"><div class="rl-ratio rl-media" data-rl-ratio="3x2" data-rl-scrim="fade"><img src="../photos/rest-fire.webp" srcset="../photos/rest-fire-640.webp 640w, ../photos/rest-fire.webp 960w" sizes="(min-width: 80rem) 310px, (min-width: 48rem) 40vw, 90vw" width="960" height="640" alt="Iron pans over a wood fire, seen from above"><span class="rl-badge" data-rl-tone="ok" data-field="state">Online</span><div class="rl-overlay rl-stack rl-gap-2"><h2>Ember Forge</h2><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h8a5 5 0 0 1 5 5v4.5a2.5 2.5 0 0 1-4.6 1.4l-.9-1.4h-7l-.9 1.4a2.5 2.5 0 0 1-4.6-1.4V11a5 5 0 0 1 5-5zM8.5 9v3M7 10.5h3M14.9 11.8a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM17.6 9.4a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg><span><span class="rl-muted">Playing</span> <strong>Dungeons</strong></span></p></div></div>
+        <div class="rl-stack rl-gap-3"><code class="rl-muted rl-text-sm">ember.pixelpit.example</code><p class="rl-muted rl-text-sm" data-field="advanced" hidden>Paris 4, version 0.9.1, port 25571</p>
+          <div class="rl-grid rl-gap-2" data-rl-cols="2"><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">CPU</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="cpu">14%</strong><span class="rl-muted rl-text-sm">/ 100</span></div><meter class="rl-meter" data-rl-size="small" data-field="cpu-bar" min="0" max="100" low="70" high="90" optimum="20" value="14" aria-label="CPU of Ember Forge">14 of 100%</meter></div><div class="rl-surface rl-stack rl-gap-2 rl-p-3"><span class="rl-muted rl-text-sm">RAM</span><div class="rl-row rl-gap-2" data-rl-justify="between"><strong data-field="memory">2.2 GB</strong><span class="rl-muted rl-text-sm">/ 12</span></div><meter class="rl-meter" data-rl-size="small" data-field="memory-bar" min="0" max="12" low="8.4" high="10.8" optimum="2.4" value="2.2" aria-label="Memory of Ember Forge">2.2 of 12 GB</meter></div></div>
+          <div class="rl-row rl-gap-2"><button class="rl-button rl-icon-button" data-rl-tone="alert" type="button" data-field="power" aria-label="Stop Ember Forge"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v8M7.5 6.39a8 8 0 1 0 9 0"/></svg></button><button class="rl-button rl-flex-grow" data-rl-emphasis="solid" type="button" data-field="open" aria-current="false" aria-label="Manage Ember Forge"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4H18a3 3 0 0 1 3 3V17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM7 9l3 3L7 15M13 15h4"/></svg>Manage</button></div></div></li>
+      <li class="rl-surface rl-stack rl-gap-3 rl-justify-center"><span class="rl-badge rl-p-2" data-rl-justify="start" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5V19M5 12H19"/></svg></span><h2>A new server</h2><p class="rl-muted">Pick a game and a size. It is online in a minute.</p><a class="rl-button" data-rl-justify="start" href="hosting.html#plans">See the plans</a></li>
+    </ul>
+  </section>
+
+  <section class="rl-stack rl-gap-6" id="dashboard" aria-labelledby="name" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between">
+      <div class="rl-row"><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.64 19.36a9 9 0 1 1 12.72 0M12 13l4-4"/></svg></span><div><strong>Dashboard</strong><p class="rl-muted" id="address">hedge.pixelpit.example</p></div></div>
+      <div class="rl-button-group" role="group" aria-label="Power"><button class="rl-button" type="button" value="start" disabled><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.54 5.04l8.64 5.25a2 2 0 0 1 0 3.42L9.54 18.96a2 2 0 0 1-3.04-1.71V6.75a2 2 0 0 1 3.04-1.71z"/></svg>Start</button><button class="rl-button" type="button" value="restart"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.06 11a8 8 0 0 1 15.14-2.5M20 4V8.5H15.5M19.94 13a8 8 0 0 1-15.14 2.5M4 20V15.5H8.5"/></svg>Restart</button><button class="rl-button" data-rl-tone="alert" type="button" value="stop"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v8M7.5 6.39a8 8 0 1 0 9 0"/></svg>Stop</button></div>
+    </div>
+    <ul class="rl-bento"><li class="rl-media" data-rl-cell="full"><img id="photo" src="../photos/blog-hedge.webp" srcset="../photos/blog-hedge-640.webp 640w, ../photos/blog-hedge.webp 800w" sizes="(min-width: 80rem) 976px, 90vw" width="800" height="600" alt="A narrow brick path between two tall green hedges" loading="lazy"><div class="rl-overlay"><p class="rl-row rl-gap-2"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h8a5 5 0 0 1 5 5v4.5a2.5 2.5 0 0 1-4.6 1.4l-.9-1.4h-7l-.9 1.4a2.5 2.5 0 0 1-4.6-1.4V11a5 5 0 0 1 5-5zM8.5 9v3M7 10.5h3M14.9 11.8a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM17.6 9.4a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0z"/></svg><span>Playing <strong id="game">Survival</strong></span></p><h2 class="rl-display" id="name">Hedge Maze</h2></div></li></ul>
+    <ul class="rl-grid" data-rl-cols="1 sm:3">
+      <li class="rl-surface rl-stack rl-gap-3"><div class="rl-row" data-rl-justify="between"><div class="rl-metric"><span class="rl-metric-label">CPU usage</span><span class="rl-metric-value" id="cpu">42%</span></div><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zM11 10h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V11a1 1 0 0 1 1-1zM9.5 3V6M21 9.5H18M14.5 21V18M3 14.5H6M14.5 3V6M21 14.5H18M9.5 21V18M3 9.5H6"/></svg></span></div><meter class="rl-meter" data-rl-size="small" id="cpu-bar" min="0" max="100" low="70" high="90" optimum="20" value="42" aria-label="CPU in use">42%</meter></li>
+      <li class="rl-surface rl-stack rl-gap-3"><div class="rl-row" data-rl-justify="between"><div class="rl-metric"><span class="rl-metric-label">Memory usage</span><span class="rl-metric-value" id="memory">5.1 GB</span></div><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4H19a2 2 0 0 1 2 2V8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM5 13.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V15.5a2 2 0 0 1 2-2zM7.5 7.25a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM7.5 16.75a.49 .49 0 0 1-1 0a.49 .49 0 0 1 1 0zM14 7.25h3M14 16.75h3"/></svg></span></div><meter class="rl-meter" data-rl-size="small" id="memory-bar" min="0" max="8" low="5.6" high="7.2" optimum="1.6" value="5.1" aria-label="Memory in use">5.1 of 8 GB</meter></li>
+      <li class="rl-surface rl-stack rl-gap-3"><div class="rl-row" data-rl-justify="between"><div class="rl-metric"><span class="rl-metric-label">Disk usage</span><span class="rl-metric-value" id="disk">31 GB</span></div><span class="rl-badge rl-p-2" data-rl-tone="accent"><svg class="rl-icon" data-rl-size="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h8.59a1 1 0 0 1 .7 .29l3.42 3.42a1 1 0 0 1 .29 .7V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 4V7a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5V4M8 20V15.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5V20"/></svg></span></div><meter class="rl-meter" data-rl-size="small" id="disk-bar" min="0" max="50" low="35" high="45" optimum="10" value="31" aria-label="Disk in use">31 of 50 GB</meter></li>
+    </ul>
+    <div class="rl-grid" data-rl-cols="1 md:2">
+      <form class="rl-surface rl-stack" id="sftp" action="#" aria-labelledby="sftp-title">
+        <h3 id="sftp-title">SFTP details</h3>
+        <div class="rl-field"><label class="rl-label" for="sftp-address">Server address</label><div class="rl-group"><input class="rl-input" id="sftp-address" value="sftp://hedge.pixelpit.example:2022" readonly><button class="rl-button rl-icon-button" type="button" value="sftp-address" aria-label="Copy the address"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 9h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM6 15a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3"/></svg></button></div></div>
+        <div class="rl-field"><label class="rl-label" for="sftp-user">Username</label><div class="rl-group"><input class="rl-input" id="sftp-user" value="ana.hedge" readonly><button class="rl-button rl-icon-button" type="button" value="sftp-user" aria-label="Copy the username"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 9h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3zM6 15a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3"/></svg></button></div></div>
+        <div class="rl-row" data-rl-justify="between"><span class="rl-muted rl-text-sm">The password is the one of this panel.</span><button class="rl-button" data-rl-emphasis="solid" type="submit">Open SFTP</button></div>
+      </form>
+      <div class="rl-surface rl-stack">
+        <h3>Server info</h3>
+        <ul class="rl-list-group" id="info">
+          <li><div class="rl-row" data-rl-justify="between"><span>Status</span><span class="rl-badge" id="state" data-rl-tone="ok">Online</span></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Players</span><strong id="players-now">18 of 40</strong></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Running for</span><strong id="uptime">6 days</strong></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Version</span><strong id="version">1.21.4</strong></div></li>
+          <li><div class="rl-row" data-rl-justify="between"><span>Node</span><strong id="node">Madrid 17</strong></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="rl-stack" id="console" aria-labelledby="console-title" data-rl-sample>
+    <h2 id="console-title">Console</h2>
+    <div class="rl-code"><div class="rl-code-head"><span id="console-name">hedge.pixelpit.example</span><button class="rl-button" data-rl-size="small" type="button" id="clear">Clear</button></div><pre tabindex="0" role="log" aria-label="Console output"><code id="log">[18:02] kettle joined the game
+[18:04] Saved the world in 1.2 s
+[18:06] ruedasol reached the last door
+[18:07] mossfox: who moved the bridge
+[18:09] Plugin "Tall Trees" is up to date
+[18:11] 18 of 40 people online</code></pre></div>
+    <form class="rl-group" id="command" action="#"><input class="rl-input" name="line" aria-label="Command" placeholder="help, list, say hello, save" autocomplete="off" required><button class="rl-button" data-rl-emphasis="solid" type="submit"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.18 5.12l-5.33 13.7a1 1 0 0 1-1.84 .06l-2.28-4.89a1.5 1.5 0 0 0-.72-.72L5.12 10.99a1 1 0 0 1 .06-1.84l13.7-5.33a1 1 0 0 1 1.3 1.3zM20.2 3.8l-9.7 9.7"/></svg>Send</button></form>
+  </section>
+
+  <section class="rl-stack" id="files" aria-labelledby="files-title" data-rl-sample>
+    <h2 id="files-title">Files</h2>
+    <div class="rl-grid" data-rl-cols="12">
+      <nav class="rl-surface" data-rl-span="12 md:4" aria-label="Files of the server">
+        <ul class="rl-tree" id="tree" aria-label="Files">
+          <li><button type="button" aria-current="true" value="server.properties">server.properties</button></li>
+          <li><button type="button" value="allowlist.json">allowlist.json</button></li>
+          <li><details open><summary>plugins</summary><ul><li><button type="button" value="tall-trees.yml">tall-trees.yml</button></li><li><button type="button" value="night-shop.yml">night-shop.yml</button></li></ul></details></li>
+          <li><details><summary>worlds</summary><ul><li><button type="button" value="level.json">level.json</button></li></ul></details></li>
+        </ul>
+      </nav>
+      <div class="rl-code" data-rl-span="12 md:8"><div class="rl-code-head"><span id="file-name">server.properties</span><button class="rl-button" data-rl-size="small" type="button" id="copy-file">Copy</button></div><pre tabindex="0" role="region" aria-label="Content of the file"><code id="file">name=Hedge Maze
+game=survival
+seats=40
+difficulty=hard
+view-distance=12
+allow-flight=false
+save-every=10m</code></pre></div>
+    </div>
+  </section>
+
+  <section class="rl-stack" id="plugins" aria-labelledby="plugins-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between"><h2 id="plugins-title">Plugins</h2><span class="rl-chip" data-rl-tone="accent" id="plugins-on" role="status">4 of 6 on</span></div>
+    <ul class="rl-grid" id="switches" data-rl-cols="1 sm:2 lg:3">
+      <li class="rl-surface"><label class="rl-choice"><input type="checkbox" role="switch" checked> <span><strong>Tall Trees</strong> <span class="rl-muted rl-text-sm">2.4</span><br><span class="rl-muted rl-text-sm">Forests four times as high.</span></span></label></li>
+      <li class="rl-surface"><label class="rl-choice"><input type="checkbox" role="switch" checked> <span><strong>Night Shop</strong> <span class="rl-muted rl-text-sm">1.9</span><br><span class="rl-muted rl-text-sm">A trader who comes after dark.</span></span></label></li>
+      <li class="rl-surface"><label class="rl-choice"><input type="checkbox" role="switch"> <span><strong>Slow Seasons</strong> <span class="rl-muted rl-text-sm">0.8</span><br><span class="rl-muted rl-text-sm">Snow in winter, mud in spring.</span></span></label></li>
+      <li class="rl-surface"><label class="rl-choice"><input type="checkbox" role="switch" checked> <span><strong>Claim Stones</strong> <span class="rl-muted rl-text-sm">3.1</span><br><span class="rl-muted rl-text-sm">Nobody else builds on your land.</span></span></label></li>
+      <li class="rl-surface"><label class="rl-choice"><input type="checkbox" role="switch" checked> <span><strong>Live Map</strong> <span class="rl-muted rl-text-sm">5.0</span><br><span class="rl-muted rl-text-sm">The world as a page to open.</span></span></label></li>
+      <li class="rl-surface"><label class="rl-choice"><input type="checkbox" role="switch"> <span><strong>Duels</strong> <span class="rl-muted rl-text-sm">1.2</span><br><span class="rl-muted rl-text-sm">Two people, one arena, a score.</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="rl-stack" id="players" aria-labelledby="players-title" data-rl-sample>
+    <h2 id="players-title">Players</h2>
+    <ul class="rl-grid" id="people" data-rl-cols="1 sm:2">
+      <li class="rl-surface rl-p-3"><div class="rl-row" data-rl-justify="between"><span class="rl-row"><span class="rl-avatar" aria-hidden="true">MF</span><span><strong>mossfox</strong><br><span class="rl-muted rl-text-sm">2 hours, operator</span></span></span><button class="rl-button" data-rl-size="small" type="button" aria-label="Remove mossfox">Remove</button></div></li>
+      <li class="rl-surface rl-p-3"><div class="rl-row" data-rl-justify="between"><span class="rl-row"><span class="rl-avatar" aria-hidden="true">KT</span><span><strong>kettle</strong><br><span class="rl-muted rl-text-sm">9 minutes</span></span></span><button class="rl-button" data-rl-size="small" type="button" aria-label="Remove kettle">Remove</button></div></li>
+      <li class="rl-surface rl-p-3"><div class="rl-row" data-rl-justify="between"><span class="rl-row"><span class="rl-avatar" aria-hidden="true">RS</span><span><strong>ruedasol</strong><br><span class="rl-muted rl-text-sm">48 minutes</span></span></span><button class="rl-button" data-rl-size="small" type="button" aria-label="Remove ruedasol">Remove</button></div></li>
+      <li class="rl-surface rl-p-3"><div class="rl-row" data-rl-justify="between"><span class="rl-row"><span class="rl-avatar" aria-hidden="true">TH</span><span><strong>tomhaw</strong><br><span class="rl-muted rl-text-sm">1 hour</span></span></span><button class="rl-button" data-rl-size="small" type="button" aria-label="Remove tomhaw">Remove</button></div></li>
+    </ul>
+  </section>
+
+  <section class="rl-stack" id="backups" aria-labelledby="backups-title" data-rl-sample>
+    <div class="rl-row" data-rl-justify="between"><h2 id="backups-title">Backups</h2><button class="rl-button" type="button" id="save"><svg class="rl-icon" data-rl-size="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h8.59a1 1 0 0 1 .7 .29l3.42 3.42a1 1 0 0 1 .29 .7V17a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 4V7a1.5 1.5 0 0 0 1.5 1.5h3a1.5 1.5 0 0 0 1.5-1.5V4M8 20V15.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5V20"/></svg>Save a copy now</button></div>
+    <div class="rl-surface"><ol class="rl-timeline" id="copies"><li><strong>Today, 18:00</strong><br><span class="rl-muted">2.1 GB, automatic</span></li><li><strong>Today, 12:00</strong><br><span class="rl-muted">2.1 GB, automatic</span></li><li><strong>Yesterday, 23:40</strong><br><span class="rl-muted">2.0 GB, by Ana before the new bridge</span></li></ol></div>
+  </section>
+</main>
+</div>
+
+<dialog class="rl-dialog rl-command" id="commands" aria-label="Commands" data-rl-shortcut="mod+k">
+  <input class="rl-input" type="text" aria-label="Search a command" placeholder="Open a server or run a command">
+  <ul class="rl-options">
+    <li data-rl-words="manage server survival"><button type="button" value="open:hedge">Open Hedge Maze</button></li>
+    <li data-rl-words="manage server race"><button type="button" value="open:circuit">Open Night Circuit</button></li>
+    <li data-rl-words="manage server minigames"><button type="button" value="open:arcade">Open Arcade Lobby</button></li>
+    <li data-rl-words="manage server hardcore snow"><button type="button" value="open:frost">Open Frostpeak</button></li>
+    <li data-rl-words="manage server dungeons"><button type="button" value="open:ember">Open Ember Forge</button></li>
+    <li data-rl-words="reboot"><button type="button" value="restart">Restart this server</button></li>
+    <li data-rl-words="backup"><button type="button" value="save">Save a copy now</button></li>
+  </ul>
+  <p data-rl-when="empty" hidden>No command has that name.</p>
+</dialog>
+
+<script type="module">
+  import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.1/behavior/index.js';
+  import { initApps, toastQueue } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.1/behavior/apps.js';
+  init();
+  initApps(document);
+  const queue = toastQueue();
+  const by = (id) => document.getElementById(id);
+  const clock = () => new Date().toTimeString().slice(0, 5);
+
+  // ---- the servers: this object is what the page shows, and paint() is the only thing that writes the figures ----
+  const SERVERS = {
+    hedge: { name: 'Hedge Maze', game: 'Survival', state: 'Online', players: 18, seats: 40, cpu: 42, memory: 5.1, of: 8, disk: 31, room: 50, uptime: '6 days', version: '1.21.4', node: 'Madrid 17' },
+    circuit: { name: 'Night Circuit', game: 'Races', state: 'Online', players: 32, seats: 60, cpu: 67, memory: 11.4, of: 12, disk: 8, room: 30, uptime: '19 hours', version: '2.8', node: 'Madrid 17' },
+    arcade: { name: 'Arcade Lobby', game: 'Minigames', state: 'Online', players: 15, seats: 80, cpu: 23, memory: 3.4, of: 8, disk: 12, room: 50, uptime: '31 days', version: '1.20.6', node: 'Paris 4' },
+    frost: { name: 'Frostpeak', game: 'Hardcore', state: 'Stopped', players: 0, seats: 20, cpu: 0, memory: 0, of: 8, disk: 19, room: 30, uptime: '', version: '1.21.4', node: 'Oslo 2' },
+    ember: { name: 'Ember Forge', game: 'Dungeons', state: 'Online', players: 6, seats: 12, cpu: 14, memory: 2.2, of: 12, disk: 9, room: 30, uptime: '3 days', version: '0.9.1', node: 'Paris 4' },
+  };
+  const TONES = { Online: 'ok', Starting: 'warn', Stopped: 'alert' };
+  const card = (id) => by('list').querySelector(`[data-server="${id}"]`);
+  const write = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  const state = (el, s) => { write(el, s.state); el.dataset.rlTone = TONES[s.state]; };
+  const bar = (meter, value, max, unit) => { meter.max = max; meter.low = max * 0.7; meter.high = max * 0.9; meter.value = value; write(meter, `${value} of ${max}${unit}`); };
+  let open = 'hedge';
+
+  function paint() {
+    const all = Object.values(SERVERS);
+    write(by('running'), `${all.filter((s) => s.state === 'Online').length} of ${all.length} online, ${all.reduce((sum, s) => sum + s.players, 0)} people playing`);
+    for (const [id, s] of Object.entries(SERVERS)) {
+      const at = (field) => card(id).querySelector(`[data-field="${field}"]`);
+      state(at('state'), s);
+      write(at('cpu'), `${s.cpu}%`);
+      bar(at('cpu-bar'), s.cpu, 100, '%');
+      write(at('memory'), `${s.memory} GB`);
+      bar(at('memory-bar'), s.memory, s.of, ' GB');
+      const power = at('power');
+      power.ariaLabel = `${s.state === 'Stopped' ? 'Start' : 'Stop'} ${s.name}`;
+      if (s.state === 'Stopped') delete power.dataset.rlTone; else power.dataset.rlTone = 'alert';
+      at('open').setAttribute('aria-current', String(id === open));
+    }
+    const s = SERVERS[open];
+    state(by('state'), s);
+    write(by('players-now'), `${s.players} of ${s.seats}`);
+    write(by('uptime'), s.state === 'Online' ? s.uptime : '-');
+    write(by('cpu'), `${s.cpu}%`);
+    bar(by('cpu-bar'), s.cpu, 100, '%');
+    write(by('memory'), `${s.memory} GB`);
+    bar(by('memory-bar'), s.memory, s.of, ' GB');
+    write(by('disk'), `${s.disk} GB`);
+    bar(by('disk-bar'), s.disk, s.room, ' GB');
+    for (const button of document.querySelectorAll('#dashboard [role="group"] button')) button.disabled = button.value === 'start' ? s.state !== 'Stopped' : s.state !== 'Online';
+  }
+
+  // ---- the console keeps its last nine lines ----
+  const print = (line) => { by('log').textContent = [...by('log').textContent.split('\n').filter(Boolean), `[${clock()}] ${line}`].slice(-9).join('\n'); };
+
+  // ---- start, stop and restart ----
+  const AT_WORK = Object.fromEntries(Object.entries(SERVERS).map(([id, s]) => [id, s.players ? { players: s.players, cpu: s.cpu, memory: s.memory } : { players: 1, cpu: 11, memory: 1.3 }]));
+  const start = (id) => {
+    const s = SERVERS[id];
+    Object.assign(s, { state: 'Starting', players: 0, cpu: 88, memory: 0.6 });
+    paint();
+    setTimeout(() => {
+      if (s.state !== 'Starting') return;
+      Object.assign(s, AT_WORK[id], { state: 'Online', uptime: 'less than a minute' });
+      paint();
+      if (id === open) print(`${s.name} is online`);
+      queue.add(`${s.name} is online`, { tone: 'ok' });
+    }, 1600);
+  };
+  const stop = (id) => {
+    const s = SERVERS[id];
+    Object.assign(s, { state: 'Stopped', players: 0, cpu: 0, memory: 0 });
+    paint();
+    if (id === open) print(`${s.name} stopped`);
+    queue.add(`${s.name} stopped`, { ms: 8000, action: { label: 'Start again', run: () => start(id) } });
+  };
+  const restart = (id) => { if (id === open) print('Restarting'); start(id); };
+
+  // ---- another server in the dashboard ----
+  const go = (id) => {
+    open = id;
+    const s = SERVERS[id];
+    const photo = card(id).querySelector('img');
+    for (const name of ['srcset', 'src', 'alt']) by('photo')[name] = photo[name];
+    write(by('name'), s.name);
+    write(by('game'), s.game);
+    write(by('address'), `${id}.pixelpit.example`);
+    write(by('console-name'), `${id}.pixelpit.example`);
+    by('sftp-address').value = `sftp://${id}.pixelpit.example:2022`;
+    by('sftp-user').value = `ana.${id}`;
+    write(by('version'), s.version);
+    write(by('node'), s.node);
+    by('log').textContent = '';
+    print(s.state === 'Online' ? `${s.players} of ${s.seats} people online` : `${s.name} is stopped. Type start.`);
+    paint();
+    by('dashboard').scrollIntoView();
+  };
+  by('list').addEventListener('click', ({ target }) => {
+    const button = target.closest('button');
+    const id = target.closest('li').dataset.server;
+    if (button?.dataset.field === 'open') go(id);
+    if (button?.dataset.field === 'power') (SERVERS[id].state === 'Stopped' ? start : stop)(id);
+  });
+  document.querySelector('#dashboard [role="group"]').addEventListener('click', ({ target }) => ({ start, restart, stop })[target.closest('button')?.value]?.(open));
+
+  // ---- simple or advanced cards ----
+  by('detail').addEventListener('click', ({ target }) => {
+    if (!target.value) return;
+    for (const button of by('detail').children) button.ariaPressed = String(button === target);
+    for (const line of document.querySelectorAll('[data-field="advanced"]')) line.hidden = target.value === 'simple';
+  });
+
+  // ---- what the console answers ----
+  const ANSWERS = {
+    help: () => 'help, list, say <words>, save, stop, start',
+    list: () => `${SERVERS[open].players} of ${SERVERS[open].seats} people online`,
+    say: (words) => `[Server] ${words || '...'}`,
+    save: () => { save(); return 'Saving the world'; },
+    stop: () => { stop(open); },
+    start: () => { start(open); return 'Starting'; },
+  };
+  by('command').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const line = event.target.line.value.trim();
+    const [word, ...rest] = line.split(' ');
+    print(`> ${line}`);
+    const answer = Object.hasOwn(ANSWERS, word) ? ANSWERS[word](rest.join(' ')) : `There is no command "${word}". Type help.`;
+    if (answer) print(answer);
+    event.target.reset();
+  });
+  by('clear').addEventListener('click', () => { by('log').textContent = ''; });
+
+  // ---- a person leaves the list, and the message brings them back ----
+  by('people').addEventListener('click', ({ target }) => {
+    if (!target.matches('button')) return;
+    const row = target.closest('li');
+    const next = row.nextSibling;
+    const name = row.querySelector('strong').textContent;
+    row.remove();
+    print(`${name} was removed`);
+    queue.add(`${name} was removed`, { ms: 8000, action: { label: 'Undo', run: () => by('people').insertBefore(row, next) } });
+  });
+
+  // ---- the files ----
+  const FILES = {
+    'server.properties': by('file').textContent,
+    'allowlist.json': '[\n  "mossfox",\n  "kettle",\n  "ruedasol",\n  "tomhaw"\n]',
+    'tall-trees.yml': 'height: 4\nleaves: dense\nbiomes:\n  - forest\n  - taiga',
+    'night-shop.yml': 'opens: sunset\ncloses: dawn\nstock: 12\ncurrency: coral',
+    'level.json': '{\n  "seed": 20270101,\n  "day": 412,\n  "weather": "fog"\n}',
+  };
+  by('tree').addEventListener('click', ({ target }) => {
+    const text = FILES[target.value];
+    if (!text) return;
+    for (const button of by('tree').querySelectorAll('[aria-current]')) button.removeAttribute('aria-current');
+    target.setAttribute('aria-current', 'true');
+    by('file-name').textContent = target.value;
+    by('file').textContent = text;
+  });
+
+  // ---- what can be copied ----
+  const copy = async (text, words) => { try { await navigator.clipboard.writeText(text); queue.add(words, { tone: 'ok' }); } catch { queue.add('The browser did not let us copy. Select the text instead.', { tone: 'warn' }); } };
+  by('sftp').addEventListener('click', ({ target }) => { const field = by(target.closest('button')?.value); if (field) copy(field.value, `${field.labels[0].textContent} copied`); });
+  by('copy-file').addEventListener('click', () => copy(by('file').textContent, `${by('file-name').textContent} copied`));
+
+  // ---- plugins and backups ----
+  by('switches').addEventListener('change', () => { const all = [...by('switches').querySelectorAll('input')]; by('plugins-on').textContent = `${all.filter((input) => input.checked).length} of ${all.length} on`; });
+  const save = () => {
+    const item = document.createElement('li');
+    item.innerHTML = `<strong>Today, ${clock()}</strong><br><span class="rl-muted">2.1 GB, by Ana</span>`;
+    by('copies').prepend(item);
+    queue.add('Copy saved', { tone: 'ok' });
+  };
+  by('save').addEventListener('click', save);
+
+  // ---- the command palette ----
+  by('commands').addEventListener('click', ({ target }) => {
+    const [what, id] = (target.closest('.rl-options button')?.value ?? '').split(':');
+    if (!what) return;
+    by('commands').close();
+    if (what === 'open') go(id);
+    if (what === 'restart') restart(open);
+    if (what === 'save') save();
+  });
+
+  // ---- the figures move a little while the page is in sight ----
+  const near = (value, step, max) => Math.min(max, Math.max(0, value + (Math.random() - 0.5) * step));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      if (document.hidden) return;
+      for (const s of Object.values(SERVERS)) if (s.state === 'Online') { s.cpu = Math.round(near(s.cpu, 8, 92)); s.memory = +near(s.memory, 0.3, s.of * 0.98).toFixed(1); }
+      paint();
+    }, 2000);
+  }
+</script>
+<script type="module" src="simulation.js"></script>
+</body>
+</html>

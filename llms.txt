@@ -1,11 +1,11 @@
 # Ristrel
 
-> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.12.0.
+> A web UI library with its own look: layout, components and a few patterns, in plain CSS with no dependencies. Prefix `rl-`. Version 0.12.1.
 
 To build a page with Ristrel, link one file and use the classes of the vocabulary. Do not write CSS for what is in it.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/dist/ristrel-all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.1/dist/ristrel-all.min.css">
 ```
 
 ## A complete page
@@ -19,7 +19,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My page</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/dist/ristrel-all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.1/dist/ristrel-all.min.css">
 </head>
 <body>
   <main>
@@ -33,7 +33,7 @@ Start every page from this one: it is valid, it needs nothing else, and it has n
   </main>
   <!-- Optional: tabs, form messages and the command attribute in older browsers.
   <script type="module">
-    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.0/behavior/index.js';
+    import { init } from 'https://cdn.jsdelivr.net/npm/@disgmetidev/ristrel@0.12.1/behavior/index.js';
     init(document);
   </script>
   -->
@@ -50,7 +50,7 @@ The sprite does not work from the CDN: a browser does not draw a `<use>` from an
 ## Read first
 
 - [Full vocabulary for AIs](https://disgmetidev.github.io/ristrel/llms-full.txt): markup to copy for a header, a hero, categories, a product card, a bag and messages, the common mistakes, the icons, and every class, attribute, value, custom property and file.
-- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 20 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
+- [Recipes](https://disgmetidev.github.io/ristrel/recipes/): 21 complete pages with no CSS of their own. Copy the one closest to the page you need, replace the content and the pictures, and remove the simulation notice and the demonstration script; see "Recipes" below.
 - [Patterns](https://disgmetidev.github.io/ristrel/components/patterns.html): the header, hero, card, catalog, tiles, toolbar, split, features, footer and placeholder.
 - [Installation](https://disgmetidev.github.io/ristrel/docs/installation.html): the files of the package and how to load them.
 - [Layout guide](https://disgmetidev.github.io/ristrel/docs/layout-guide.html): which piece to use, the widths and breakpoints read from the CSS, and how to adapt a component to its container.
@@ -78,6 +78,7 @@ Two things agents got wrong without a rule: a class that starts with `rl-` must 
 - [Ember: restaurant recipe](https://disgmetidev.github.io/ristrel/recipes/restaurant.html): A restaurant: a menu in tabs, photos in steps, the night hour by hour, opening hours, a booking dialog with a calendar. Look `warm-craft`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/restaurant.html
 - [Tallyhouse: SaaS landing recipe](https://disgmetidev.github.io/ristrel/recipes/saas.html): A software product: a product shown in three tabs, blocks of different sizes with a chart, pricing, a table that compares the plans, questions. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/saas.html
 - [One night at the lighthouse: scroll story recipe](https://disgmetidev.github.io/ristrel/recipes/scrollstory.html): A story read by scrolling: parallax, a pinned picture drawn with shapes, a photo that fills the window, a bar of reading progress. Look `editorial-mag`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/scrollstory.html
+- [Pixelpit panel: game server panel recipe](https://disgmetidev.github.io/ristrel/recipes/server-panel.html): The panel of a game server host: server cards with a cover that start and stop, a dashboard with meters, SFTP details and server info, a console that answers, a tree of files, plugins with switches, players, backups, a command palette. Look `arcade`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/server-panel.html
 - [Ledgerline: sign in and settings recipe](https://disgmetidev.github.io/ristrel/recipes/settings.html): Sign in and account settings: a sign-in form with floating labels, a side menu, switches, a list of several choices, a time zone to search, days away in a calendar, use of the plan, a delete dialog. Look `clean-saas`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/settings.html
 - [Fairly Cold: clothing shop recipe](https://disgmetidev.github.io/ristrel/recipes/shop.html): A clothing shop with a bag that works: categories with photos, a list with filters, search, order and saved pieces, quantities in a side panel, a slider of degrees that picks the clothes, blocks of text of different sizes, a lookbook, a letter to sign up for. Look `kinetic`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/shop.html
 - [Northfold: store recipe](https://disgmetidev.github.io/ristrel/recipes/store.html): An online store: a photograph with text over it, departments in arches, a catalog with filters, a bag in a side panel, a product with sizes, a band of repairs with its steps, a shop finder to search. Look `sober-consulting`. Source: https://raw.githubusercontent.com/disgmetidev/ristrel/main/docs/recipes/store.html
